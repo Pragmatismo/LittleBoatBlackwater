@@ -43,18 +43,24 @@ func chart_draw(x: float,y: float,w: float):
         var p: Vector2 = origin+(dot-MAP_ORIGIN)*factor
         if last!=Vector2.ZERO: draw_line(last,p,Color("bbe8dc"),1.7)
         last = p
-    for i in trial.ROUTE.size():
+    for i in trial.route.size():
         if i>=5 and i<9 and i!=trial.gate: continue
-        var p: Vector2 = origin+(trial.ROUTE[i]-MAP_ORIGIN)*factor
+        var p: Vector2 = origin+(trial.route[i]-MAP_ORIGIN)*factor
         draw_circle(p,5 if large_chart else 3,AMBER if i==trial.gate else LIGHT)
         if i==trial.gate: draw_arc(p,9,0,TAU,24,AMBER,1.5)
         if large_chart: txt(p.x-8,p.y-14,"Home" if i==9 else str(1+mini(i,8-i)),15)
+    if large_chart and trial.water.maldon:
+        for site in [[-367,-120,"Hythe Quay"],[-354,-36,"St Mary’s"],[-165,82,"Marine Lake"],[48,76,"Promenade Park"],[237,130,"Yacht club"],[250,69,"Byrhtnoth"]]:
+            var at := origin+(Vector2(site[0],site[1])-MAP_ORIGIN)*factor
+            var span := font.get_string_size(site[2],HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+18
+            card(at.x-span*.5,at.y-11,span,23)
+            txt(at.x-82,at.y+5,site[2],14,INK,HORIZONTAL_ALIGNMENT_CENTER,164)
     var pos: Vector2 = origin+(trial.craft.position-MAP_ORIGIN)*factor
     var v: Vector2 = trial.craft.bow()
     draw_circle(pos,10,NAVY)
     draw_colored_polygon(PackedVector2Array([pos+v*10,pos-v*6+v.orthogonal()*5,pos-v*6-v.orthogonal()*5]),INK)
     txt(x+8,y+20,"N ↑",13)
-    if large_chart: txt(x+15,y+w/2-13,"TOLLESBURY FLEET      /      Bed relief     •     1.4 km across     •     Simulation only",15)
+    if large_chart: txt(x+15,y+w/2-13,("MALDON" if trial.water.maldon else "TOLLESBURY FLEET")+"      /      Bed relief     •     1.4 km across     •     Simulation only",15)
 
 func _draw():
     if not chart: return
@@ -62,15 +68,17 @@ func _draw():
     var a = trial.water
     var left := 24
     var y := size.y-135
-    var target: Vector2 = trial.ROUTE[trial.gate]
+    var target: Vector2 = trial.route[trial.gate]
     var dir: Vector2 = target-b.position
     var label := "Home berth" if trial.gate==9 else ("Back via %d"%(9-trial.gate) if trial.gate>=5 else "Mark %d  /  5"%(trial.gate+1))
+    if a.maldon and trial.gate<5: label = a.Town.NAMES[trial.gate]
     if b.moored: label = "Run complete" if trial.complete else "Home berth"
     card(left,22,330,92)
-    txt(44,48,"T O L L E S B U R Y    F L E E T",14,AMBER)
+    txt(44,48,"M A L D O N" if a.maldon else "T O L L E S B U R Y    F L E E T",14,AMBER)
+    txt(237,48,"B   Shore lock" if trial.view.land_lock else "B   Boat lock",13,LIGHT)
     txt(44,84,label,24)
-    if not b.moored: txt(235,82,"%d m"%roundi(dir.length()),20,MINT)
-    txt(44,103,"SHORE POWER CONNECTED" if b.moored else "Return and tie up" if trial.gate==9 else "Pass close to the buoy pair",13,LIGHT)
+    if not b.moored: txt(256,82,"%d m"%roundi(dir.length()),20,MINT)
+    txt(44,103,"SHORE POWER CONNECTED" if b.moored else "Return and tie up" if trial.gate==9 else "Cruise past the waterfront" if a.maldon else "Pass close to the buoy pair",13,LIGHT)
     card(size.x*.5-152,22,304,44)
     middle(50,"%02d:%02d     •     %s   %+.2f m     •     %d×"%[int(a.minutes/60),int(a.minutes)%60,"Rising" if a.rate>0 else "Falling",a.level,trial.time_scale],17)
     if not large_chart: chart_draw(size.x-284,30,252)
@@ -123,11 +131,13 @@ func _draw():
         if i==1: txt(xp,y+76,"Set  %03d°"%(roundi(rad_to_deg(b.current.angle())+450)%360) if b.current.length()>.005 else "Slack",13,LIGHT)
         if i==2: txt(xp,y+76,"Helm  %+d°"%roundi(b.helm*32),13,LIGHT)
     card(x+50,y+95,900,32)
-    middle(y+117,"W / S   Throttle       X   Neutral       A / D   Steer       T   Time       M   Chart       V   View       H   Controls       P   Pause",15)
+    middle(y+117,"1   Tollesbury     2   Maldon       •       B   Camera lock       V   Overhead       M   Chart       T   Time       H   Controls       P   Pause",15)
     if large_chart: chart_draw(size.x/2-470,size.y/2-240,940)
     if help or trial.paused:
-        card(size.x/2-309,size.y/2-202,618,404,Color("102f38fc"))
-        middle(size.y/2-152,"Paused" if trial.paused else "Helm notes",28,AMBER)
-        var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","Follow five marks, then turn back through the channel."]
-        for i in lines.size(): middle(size.y/2-107+i*32,lines[i],16)
-        middle(size.y/2+168,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
+        card(size.x/2-309,size.y/2-233,618,466,Color("102f38fc"))
+        middle(size.y/2-185,"Paused" if trial.paused else "Helm notes",28,AMBER)
+        var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","B    Switch between land height and the rolling boat",
+            "1    Tollesbury     •     2    Maldon     •     Resets the trip",
+            "Follow five marks, then turn back through the channel."]
+        for i in lines.size(): middle(size.y/2-144+i*32,lines[i],16)
+        middle(size.y/2+202,"P   Resume" if trial.paused else "H   Close notes",16,MINT)

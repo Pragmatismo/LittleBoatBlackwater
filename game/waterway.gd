@@ -6,14 +6,24 @@ const WEST_NORTH = Vector2(-600,-420)
 const CELL = 20.0
 const BOUNDS = Rect2(-485,-320,1360,675)
 const Margin = preload("res://intertidal.gd")
-var margin: Margin
+const Town = preload("res://maldon.gd")
+var maldon := false
+var margin
 var bed := PackedFloat32Array()
 var flows: Array[PackedVector2Array] = []
 var minutes := 465.0
 var level := 0.0
 var rate := 0.0
 
-func _init():
+func _init(at_maldon:=false):
+    maldon = at_maldon
+    if maldon:
+        margin = Town.new()
+        for j in 45:
+            for i in 81:
+                bed.append(margin.relief(i*20.-600.,j*20.-420.))
+        advance(0)
+        return
     var bytes := Marshalls.base64_to_raw(Data.BED)
     for i in 81*45:
         bed.append(bytes.decode_s16(i*2)*0.01)
@@ -44,9 +54,16 @@ func cell(p: Vector2) -> Vector2:
     return ((p-WEST_NORTH)/CELL).clamp(Vector2.ZERO,Vector2(79.9999,43.9999))
 
 func bottom(p: Vector2) -> float:
-    if Rect2(Margin.START,Margin.SIZE).has_point(p):
-        return margin.sample(p)
-    return grid_bottom(p)
+    if not Rect2(margin.START,margin.SIZE).has_point(p):
+        return grid_bottom(p)
+    var heights: PackedFloat32Array = margin.heights
+    var cols: int = margin.COLS
+    var q: Vector2 = (p-margin.START)/margin.STEP
+    # A coordinate just inside the east/south border can round up to the last sample.
+    var cell := q.floor().min(Vector2(cols-2,margin.ROWS-2))
+    var k := int(cell.y)*cols+int(cell.x)
+    var f := q-cell
+    return lerpf(lerpf(heights[k],heights[k+1],f.x),lerpf(heights[k+cols],heights[k+cols+1],f.x),f.y)
 
 func grid_bottom(p: Vector2) -> float:
     var c := cell(p)
@@ -65,6 +82,9 @@ func vector_at(c: Vector2, field: PackedVector2Array) -> Vector2:
 func flow(p: Vector2) -> Vector2:
     if depth(p)<0.05:
         return Vector2.ZERO
+    if maldon:
+        var direction := Vector2(-1,-smoothstep(100.,275.,-p.x)).normalized()
+        return direction*clampf(rate*1650.,-.45,.45)*smoothstep(.05,1.4,depth(p))
     var c := cell(p)
     var band := clampf(level*5+5,0,16.9999)
     var i := floori(band)

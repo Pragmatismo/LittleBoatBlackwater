@@ -5,6 +5,7 @@ const View = preload("res://view/estuary.gd")
 const HelmConsole = preload("res://view/console.gd")
 @export var boat_visual: PackedScene = preload("res://view/launch.tscn")
 const ROUTE = [Vector2(-176,2),Vector2(-55,-3),Vector2(71,-18),Vector2(210,-14),Vector2(316,0),Vector2(210,-14),Vector2(71,-18),Vector2(-55,-3),Vector2(-176,2),Drive.HOME]
+var route := ROUTE
 var water := Waterway.new()
 var craft := Drive.new()
 var view := View.new()
@@ -21,12 +22,37 @@ func _ready():
     craft.berth(water)
     craft.energy(0,water.minutes)
     add_child(view)
-    view.setup(water,craft,ROUTE,boat_visual)
+    view.setup(water,craft,route,boat_visual)
     var layer := CanvasLayer.new()
     add_child(layer)
     hud.trial = self
     layer.add_child(hud)
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    hud.create_chart()
+
+func visit(town: bool):
+    if town==water.maldon: return
+    var old := view
+    remove_child(old)
+    old.queue_free()
+    var minutes := water.minutes
+    water = Waterway.new(town)
+    water.minutes = minutes
+    water.advance(0)
+    route = water.Town.ROUTE if town else ROUTE
+    craft.berth(water)
+    craft.contact = ""
+    craft.energy(0,minutes)
+    view = View.new()
+    view.land_lock = old.land_lock
+    view.grain = old.grain
+    add_child(view)
+    view.setup(water,craft,route,boat_visual)
+    time_scale = 1
+    gate = 0
+    track.clear()
+    complete = false
+    remaining = 0.
     hud.create_chart()
 
 func say(s: String):
@@ -43,14 +69,14 @@ func mooring():
         say("Lines clear    /    Hold W to add power")
     elif craft.can_moor():
         craft.berth(water)
-        if gate == ROUTE.size()-1:
+        if gate == route.size()-1:
             complete = true
     else:
         say("Come within 10 m of the berth below 1.25 kn")
 
 func _unhandled_input(e):
     if e is InputEventMouseButton and e.pressed:
-        if e.button_index==MOUSE_BUTTON_WHEEL_UP: view.zoom = maxf(6,view.zoom*.87)
+        if e.button_index==MOUSE_BUTTON_WHEEL_UP: view.zoom = maxf(10 if view.land_lock and not view.overhead else 6,view.zoom*.87)
         if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: view.zoom = minf(50,view.zoom/.87)
     if e is InputEventMouseMotion and e.button_mask&MOUSE_BUTTON_MASK_RIGHT:
         view.orbit += e.relative.x*.006
@@ -60,6 +86,7 @@ func _unhandled_input(e):
         KEY_ESCAPE, KEY_P: paused = not paused
         KEY_H: hud.help = not hud.help
         KEY_M: hud.large_chart = not hud.large_chart
+        KEY_B: view.land_lock = not view.land_lock
         KEY_V: view.overhead = not view.overhead
         KEY_C:
             view.pitch = .30
@@ -68,6 +95,8 @@ func _unhandled_input(e):
             view.overhead = false
     if paused: return
     match e.keycode:
+        KEY_1: visit(false)
+        KEY_2: visit(true)
         KEY_SPACE: mooring()
         KEY_X: craft.lever = 0.0
         KEY_T: time_scale = 4 if time_scale==1 else (12 if time_scale==4 else 1)
@@ -87,7 +116,7 @@ func _unhandled_input(e):
             gate = 0
             complete = false
             track.clear()
-            view.heading = 0
+            view.heading = craft.angle
             say("Returned to the berth    /    Battery and time retained")
 
 func _physics_process(dt):
@@ -103,7 +132,7 @@ func _physics_process(dt):
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:
                 track.append(craft.position)
                 if track.size()>1000: track.remove_at(0)
-            if gate<ROUTE.size()-1 and craft.position.distance_to(ROUTE[gate])<12:
+            if gate<route.size()-1 and craft.position.distance_to(route[gate])<(16 if water.maldon else 12):
                 gate += 1
                 say("Turn for home" if gate==5 else "Mark %d passed"%(gate if gate<5 else 10-gate))
 

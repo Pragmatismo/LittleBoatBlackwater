@@ -12,6 +12,7 @@ const PANEL_W = 400.0
 const SHORE_W = 1000.0
 const HOTEL_W = 28.0
 const KNOTS = 1.943844
+var home := HOME
 var position := HOME
 var velocity := Vector2.ZERO
 var current := Vector2.ZERO
@@ -34,8 +35,9 @@ func bow() -> Vector2:
 
 func berth(water):
     moored = true
-    position = HOME
-    angle = 0
+    home = water.Town.HOME if water.maldon else HOME
+    position = home
+    angle = -PI+.07 if water.maldon else 0.
     stop()
     grounded = false
     clearance = water.depth(position)-DRAUGHT
@@ -50,7 +52,7 @@ func stop():
     stw = 0
 
 func can_moor() -> bool:
-    return position.distance_to(HOME)<10 and velocity.length()<0.65
+    return position.distance_to(home)<10 and velocity.length()<0.65
 
 func energy(seconds: float, minutes: float):
     # Clear-day illustration, no weather, latitude or panel attitude model yet.
@@ -96,7 +98,9 @@ func tick(dt: float, steer: float, throttle: float, water):
     var candidate := position+velocity*dt
     if not water.BOUNDS.has_point(candidate):
         contact = "Trial boundary"
-    elif PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate):
+    elif water.maldon and water.margin.blocks(candidate):
+        contact = "Moored craft"
+    elif not water.maldon and (PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate)):
         contact = "Pontoon"
     elif water.depth(candidate)<DRAUGHT:
         contact = "Keel touching"

@@ -10,7 +10,7 @@ func check(ok: bool, reason: String):
 
 func _initialize():
     var w := Water.new()
-    var m := w.margin
+    var m: Water.Margin = w.margin
     check(m.heights.size()==m.COLS*m.ROWS,"Wrong fine grid extent")
     for p in Trial.ROUTE:
         check(is_equal_approx(w.bottom(p),w.grid_bottom(p)),"Fairway changed at "+str(p))

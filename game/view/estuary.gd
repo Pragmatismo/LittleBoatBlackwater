@@ -4,6 +4,7 @@ const Sea = preload("res://view/water.gdshader")
 const Marsh = preload("res://view/marsh.gdshader")
 const SkyShader = preload("res://view/sky.gdshader")
 const Reflection = preload("res://view/reflection.gd")
+var lake_material: ShaderMaterial
 var strand := preload("res://view/strand.gd").new()
 var reflection := Reflection.new()
 var wake := preload("res://view/wake.gd").new()
@@ -22,38 +23,47 @@ var zoom := 14.0
 var orbit := 0.0
 var pitch := 0.30
 var heading := 0.0
+var land_lock := true
 var overhead := false
 var clock := 0.0
 var drift := Vector2.ZERO
 var rng := RandomNumberGenerator.new()
 
 var arrival := .42
-var grain := NoiseTexture2D.new()
+var grain: NoiseTexture2D
 var sections := {}
-var ramp := MeshInstance3D.new()
+var ramp: MeshInstance3D
 
 func setup(channel, craft, route, proxy: PackedScene):
     water = channel
     launch = craft
+    heading = craft.angle
+    if channel.maldon: arrival = -.24
     rng.seed = 991
-    grain.noise = FastNoiseLite.new()
-    grain.noise.frequency = .034
-    grain.noise.fractal_octaves = 4
-    grain.seamless = true
-    grain.width = 512
-    grain.height = 512
+    if not grain:
+        grain = NoiseTexture2D.new()
+        grain.noise = FastNoiseLite.new()
+        grain.noise.frequency = .034
+        grain.noise.fractal_octaves = 4
+        grain.seamless = true
+        grain.width = 512
+        grain.height = 512
     lighting()
     landscape()
     wake.install(self,surface)
     reflection.install(self,surface)
     add_child(tide)
+    if water.maldon:
+        preload("res://view/maldon_front.gd").new().build(self)
+    else:
+        wharf()
+        for j in 5:
+            var p: Vector2 = route[j]
+            buoy(p+Vector2(0,-7.5),"257254")
+            buoy(p+Vector2(0,7.5),"c54125")
+        shore()
     surface.set_shader_parameter("floats",floats)
-    wharf()
-    for j in 5:
-        var p: Vector2 = route[j]
-        buoy(p+Vector2(0,-7.5),"257254")
-        buoy(p+Vector2(0,7.5),"c54125")
-    shore()
+    surface.set_shader_parameter("wharf",Vector2(323,34) if water.maldon else Vector2(-260,5.5))
     strand.install(self)
     batch()
     boat = proxy.instantiate()
@@ -79,19 +89,19 @@ func lighting():
     e.fog_enabled = true
     e.fog_light_color = Color("d9ded5")
     e.fog_light_energy = 1.03
-    e.fog_density = .00197
+    e.fog_density = .00124 if water.maldon else .00197
     e.fog_sky_affect = .09
     e.fog_sun_scatter = .035
     env.environment = e
     add_child(env)
     var light := DirectionalLight3D.new()
     light.light_color = Color("ffedcb")
-    light.light_energy = .83
+    light.light_energy = .66 if water.maldon else .83
     light.light_specular = .23
     light.shadow_enabled = true
     light.directional_shadow_max_distance = 145
     add_child(light)
-    light.look_at(Vector3(-.9,-.76,.36))
+    light.look_at(Vector3(-.5,-.87,.83) if water.maldon else Vector3(-.9,-.76,.36))
     camera.current = true
 
 func landscape():
@@ -125,8 +135,8 @@ func landscape():
         for x in range(-600,1000,40):
             var tile := MeshInstance3D.new()
             tile.position = Vector3(x+20,0,z+20)
-            tile.mesh = bank if abs(x+20)<400 and abs(z+20)<=120 else flat
-            tile.custom_aabb = AABB(Vector3(-20,-10,-20),Vector3(40,40,40))
+            tile.mesh = bank if abs(x+20)<400 and abs(z+20)<=m.SIZE.y*.5 else flat
+            tile.custom_aabb = AABB(Vector3(-20,-10,-20),Vector3(40,52,40))
             tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
             add_child(tile)
 
@@ -206,6 +216,7 @@ func wharf():
         for side in [-1,1]:
             prop(p+Vector3(.94*side,-1.9,0),Vector3(.2,5.8,.2),"69513e")
             prop(p+Vector3(.94*side,.86,0),Vector3(.1,.14,2.55),"a18762")
+    ramp = MeshInstance3D.new()
     ramp.mesh = BoxMesh.new()
     ramp.material_override = StandardMaterial3D.new()
     ramp.material_override.albedo_color = Color("b69a76")
@@ -267,14 +278,16 @@ func shore():
 
 func refresh(delta: float,elapsed: float):
     clock += delta
+    if lake_material: lake_material.set_shader_parameter("clock",clock)
     strand.foliage.set_shader_parameter("clock",clock)
     drift += launch.current*elapsed
     var p: Vector2 = launch.position
     tide.position.y = water.level
-    var rise: float = 2.38-water.level
-    ramp.position = Vector3(-260,2.88-rise*.5,7.5)
-    ramp.scale = Vector3(2.0,.17,sqrt(9.0+rise*rise))
-    ramp.rotation.x = -atan2(rise,3.0)
+    if ramp:
+        var rise: float = 2.38-water.level
+        ramp.position = Vector3(-260,2.88-rise*.5,7.5)
+        ramp.scale = Vector3(2.0,.17,sqrt(9.0+rise*rise))
+        ramp.rotation.x = -atan2(rise,3.0)
     ground.set_shader_parameter("level",water.level)
     ground.set_shader_parameter("ebb",clampf(-water.rate*3000.,0.,1.))
     surface.set_shader_parameter("clock",clock)
@@ -293,13 +306,24 @@ func refresh(delta: float,elapsed: float):
     boat.position = pos+Vector3.UP*.042*sin(clock*1.84)*rocking
     boat.rotation = Vector3(.012*sin(clock*1.63)*rocking-.013*launch.stw,-launch.angle-PI/2,.023*sin(clock*1.41)*rocking+launch.yaw*.35)
     heading = lerp_angle(heading,launch.angle,1-exp(-delta*4))
+    # A fixed eye AND a fixed aim let the hull travel vertically through frame.
+    # In boat mode use the same heave and a fraction of the roll, in camera space.
+    var focus := boat.position
+    if land_lock: focus.y = .77
     if overhead:
-        camera.position = pos+Vector3.UP*zoom*4
+        camera.position = focus+Vector3.UP*zoom*4
         camera.rotation = Vector3(-PI/2,0,0)
     else:
-        arrival = move_toward(arrival, .42 if launch.moored else 0., delta*.22)
+        arrival = move_toward(arrival, (-.24 if water.maldon else .42) if launch.moored else 0., delta*.22)
         var azimuth := heading+orbit+arrival
         var forward := Vector3(cos(azimuth),0,sin(azimuth))
-        camera.position = pos-forward*cos(pitch)*zoom+Vector3.UP*(1.2+sin(pitch)*zoom)
-        camera.look_at(pos+forward*.23*zoom+Vector3.UP*.8)
+        # Keep enough room in the fixed frame for both tide extremes.
+        var distance := maxf(10.,zoom) if land_lock else zoom
+        camera.position = focus-forward*cos(pitch)*distance+Vector3.UP*(1.2+sin(pitch)*distance)
+        var aim := focus+forward*.23*distance+Vector3.UP*(-.14 if land_lock else .8)
+        if land_lock:
+            camera.position.y = maxf(camera.position.y,3.65)
+        camera.look_at(aim)
+        if not land_lock:
+            camera.rotate_object_local(Vector3.BACK,boat.rotation.z*.47*cos(orbit+arrival))
     reflection.follow(camera,water.level)

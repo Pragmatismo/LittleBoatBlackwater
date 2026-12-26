@@ -73,11 +73,3 @@ func creek(start: Vector2, heading: Vector2, length_m: float, width: float, bed:
             next += rng.randf_range(.21,.34)
             side = -side
         p += tangent*STEP
-
-func sample(pos: Vector2) -> float:
-    var q := (pos-START)/STEP
-    # A coordinate just inside the east/south border can round up to the last sample.
-    var cell := q.floor().min(Vector2(COLS-2,ROWS-2))
-    var k := int(cell.y)*COLS+int(cell.x)
-    var f := q-cell
-    return lerpf(lerpf(heights[k],heights[k+1],f.x),lerpf(heights[k+COLS],heights[k+COLS+1],f.x),f.y)

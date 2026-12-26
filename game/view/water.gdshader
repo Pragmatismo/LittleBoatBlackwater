@@ -6,6 +6,7 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 uniform sampler2D mirror : filter_linear, repeat_disable;
 uniform vec2 drift;
 uniform vec2 boat;
+uniform vec2 wharf;
 uniform float course;
 uniform vec2 floats[10];
 varying vec3 world;
@@ -104,7 +105,7 @@ void fragment(){
     vec2 offset = p-boat;
     vec2 local = vec2(dot(offset,f),dot(offset,vec2(-f.y,f.x)));
     tint *= 1.-.57*(1.-smoothstep(.62,1.44,length(local*vec2(.40,.85))));
-    vec2 wharf = abs(p-vec2(-260.,5.5))-vec2(11.,1.5);
-    tint *= .64+.36*smoothstep(0.,1.4,length(max(wharf,vec2(0.))));
+    vec2 pier = abs(p-wharf)-vec2(11.,1.5);
+    tint *= .64+.36*smoothstep(0.,1.4,length(max(pier,vec2(0.))));
     ALBEDO = tint;
 }

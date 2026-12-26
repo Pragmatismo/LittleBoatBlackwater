@@ -1,8 +1,20 @@
-# Tollesbury Fleet • electric launch trial
+# Tollesbury Fleet and Maldon • electric launch trial
 
 Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` from the repository root. Tested in Godot 4.8 using the Compatibility renderer. The terrain and currents are included. No lab server, add-ons or data download are needed.
 
-## A first run
+## Two views of the tide
+
+Start at Tollesbury or press **2** for Maldon. While tied up, use **F** a few times and watch the waterline on a pile or the sea wall. In Shore lock, the camera follows the boat across the water but keeps both eye and aim at fixed heights. The hull rises in the frame. Press **B** for Boat lock to follow the hull's height and feel some of its roll. The overhead view stays north-up.
+
+## The Maldon waterfront
+
+Cast off from the east pontoon and head west. Keep Byrhtnoth on your left as you pass the end of the prom. The wreck and yacht club are tucked behind the point. Follow the wall past the lakes to St Mary’s, then turn towards the two barges and the Queen’s Head on Hythe Quay. The upper spire is All Saints. Use **M** to find the landmarks and the return course.
+
+The [Essex coast sheet](../coast/README.md) shows where the two reaches sit. Switching reaches starts a fresh trip at the other berth and keeps the clock, battery and camera lock. The intervening coast is a proposal. Maldon is compressed for the view from the water. Buildings, boats and the statue are scenery. Most props have no collision.
+
+**maldon.gd** shapes the banks and channel in local metres. Maldon uses the same tide replay as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
+
+## A first run at Tollesbury
 
 Cast off with Space, then hold W for about a second. Release it and the throttle stays where you left it. Pass near the centre of the first pair of buoys. The amber ring shows the next target. Follow all five pairs, turn in the wider water beyond the last one, then retrace the channel. The inner bank catches a straight run home at low tide. This is a proximity exercise with no timer or penalty for missing a mark.
 
@@ -10,6 +22,8 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 
 | Controls | Action |
 |---|---|
+| 1 / 2 | Switch to Tollesbury Fleet / Maldon while unpaused |
+| B | Switch between Shore lock (default) and Boat lock |
 | W / S or up / down | Increase or decrease retained throttle through neutral to astern |
 | A / D or left / right | Steer, with spring return and reversed response astern |
 | X | Neutral |
@@ -24,8 +38,8 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 ## What drives the scene
 
 - **drive.gd** integrates position and yaw at 60 Hz, including water-relative drag, lateral slip, thrust, shallow-water resistance and a spring-centred helm. Higher time scales repeat the small step. The provisional test values are 1,120 kg, 0.70 m draught, 3 kW input, 5.12 kWh storage, 400 Wp solar, 1 kW shore supply and 28 W background load. These are tuning assumptions. Speed, battery and clearance have no real-world validation. The simple flat-bottom contact check uses a centre sample. Touching a bank cuts the throttle. Falling water can strand the boat. Buoys and scenery are illustrative, with contact only for bed, pontoon area and trial boundary.
-- **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The trial starts at 07:45, replaying a regional gauge proxy from 11 December 2026 with the final hour blended back to midnight. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. Solar is an illustrative clear-day curve from 06:00 to 18:00. The sky is fixed morning light. No weather or night lighting yet.
-- **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The origin is British National Grid E 597090, N 211410. Elevations are metres ODN. This is a game trial, never for navigation.
+- At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The trial starts at 07:45, replaying a regional gauge proxy from 11 December 2026 with the final hour blended back to midnight. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. Solar is an illustrative clear-day curve from 06:00 to 18:00. The sky is fixed morning light. No weather or night lighting yet.
+- **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The Tollesbury origin is British National Grid E 597090, N 211410. Fleet elevations are metres ODN.
 - **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and placeholder launch. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake is a cosmetic surface effect sized for this test launch. Hull appearance, motion at the surface and horizontal handling are independent.
 - **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.
 
@@ -39,6 +53,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --path game --script tests/reaches_test.gd` to check location changes, both camera modes across a tide and an out-and-back run at Maldon.
 
 Run `godot --headless --path game --script tests/drive_test.gd` from the repository root. It checks energy, thrust, coasting, astern motion, loss of power, grounding, refloating, passage and a slow return to shore power. Run `godot --headless --path game --quit-after 10` for a scene startup check. Inspect the water, light, camera and instrument overlays in a rendered run.
 
