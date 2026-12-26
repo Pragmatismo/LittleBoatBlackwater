@@ -1,0 +1,133 @@
+extends Control
+
+var trial
+var large_chart := false
+var help := false
+var chart: ImageTexture
+const NAVY = Color("102f38ee")
+const INK = Color("fffae7")
+const LIGHT = Color("afcfc8")
+const MINT = Color("86e4bf")
+const AMBER = Color("ffd283")
+const CORAL = Color("ff9e73")
+const MAP_ORIGIN = Vector2(-500,-330)
+var font := ThemeDB.fallback_font
+
+func create_chart():
+    var im := Image.create(350,175,false,Image.FORMAT_RGB8)
+    for y in 175:
+        for x in 350:
+            var h: float = trial.water.bottom(MAP_ORIGIN+Vector2(x,y)*4)
+            im.set_pixel(x,y,Color("91a575") if h>1.2 else Color("c0ae84") if h>-.35 else Color("4c898c") if h>-1.3 else Color("215665"))
+    chart = ImageTexture.create_from_image(im)
+
+func card(x,y,w,h,col:=NAVY):
+    var style := StyleBoxFlat.new()
+    style.set_corner_radius_all(12)
+    style.bg_color = col
+    draw_style_box(style,Rect2(x,y,w,h))
+
+func txt(x,y,s,pt:=16,col:=INK,align:=HORIZONTAL_ALIGNMENT_LEFT,w:=-1.0):
+    draw_string(font,Vector2(x,y),s,align,w,pt,col)
+
+func middle(y,s,pt:=16,col:=INK):
+    txt(0,y,s,pt,col,HORIZONTAL_ALIGNMENT_CENTER,size.x)
+
+func chart_draw(x: float,y: float,w: float):
+    var factor := w/1400.0
+    var origin := Vector2(x,y)
+    card(x-8,y-8,w+16,w/2+16)
+    draw_texture_rect(chart,Rect2(x,y,w,w*.5),false)
+    var last := Vector2.ZERO
+    for dot in trial.track:
+        var p: Vector2 = origin+(dot-MAP_ORIGIN)*factor
+        if last!=Vector2.ZERO: draw_line(last,p,Color("bbe8dc"),1.7)
+        last = p
+    for i in trial.ROUTE.size():
+        if i>=5 and i<9 and i!=trial.gate: continue
+        var p: Vector2 = origin+(trial.ROUTE[i]-MAP_ORIGIN)*factor
+        draw_circle(p,5 if large_chart else 3,AMBER if i==trial.gate else LIGHT)
+        if i==trial.gate: draw_arc(p,9,0,TAU,24,AMBER,1.5)
+        if large_chart: txt(p.x-8,p.y-14,"Home" if i==9 else str(1+mini(i,8-i)),15)
+    var pos: Vector2 = origin+(trial.craft.position-MAP_ORIGIN)*factor
+    var v: Vector2 = trial.craft.bow()
+    draw_circle(pos,10,NAVY)
+    draw_colored_polygon(PackedVector2Array([pos+v*10,pos-v*6+v.orthogonal()*5,pos-v*6-v.orthogonal()*5]),INK)
+    txt(x+8,y+20,"N ↑",13)
+    if large_chart: txt(x+15,y+w/2-13,"TOLLESBURY FLEET      /      Bed relief     •     1.4 km across     •     Simulation only",15)
+
+func _draw():
+    if not chart: return
+    var b = trial.craft
+    var a = trial.water
+    var left := 24
+    var y := size.y-135
+    var target: Vector2 = trial.ROUTE[trial.gate]
+    var dir: Vector2 = target-b.position
+    var label := "Home berth" if trial.gate==9 else ("Back via %d"%(9-trial.gate) if trial.gate>=5 else "Mark %d  /  5"%(trial.gate+1))
+    if b.moored: label = "Run complete" if trial.complete else "Home berth"
+    card(left,22,330,92)
+    txt(44,48,"T O L L E S B U R Y    F L E E T",14,AMBER)
+    txt(44,84,label,24)
+    if not b.moored: txt(235,82,"%d m"%roundi(dir.length()),20,MINT)
+    txt(44,103,"SHORE POWER CONNECTED" if b.moored else "Return and tie up" if trial.gate==9 else "Pass close to the buoy pair",13,LIGHT)
+    card(size.x*.5-152,22,304,44)
+    middle(50,"%02d:%02d     •     %s   %+.2f m     •     %d×"%[int(a.minutes/60),int(a.minutes)%60,"Rising" if a.rate>0 else "Falling",a.level,trial.time_scale],17)
+    if not large_chart: chart_draw(size.x-284,30,252)
+    if not b.moored and not large_chart:
+        var world := Vector3(target.x,a.level+3,target.y)
+        var cam: Camera3D = trial.view.camera
+        var d := wrapf(dir.angle()-b.angle,-PI,PI)
+        var on_screen := not cam.is_position_behind(world)
+        var p := cam.unproject_position(world) if on_screen else Vector2.ZERO
+        if on_screen and p.x>74 and p.x<size.x-74 and p.y>110 and p.y<y-30:
+            draw_arc(p,9,0,TAU,28,NAVY,5)
+            draw_arc(p,9,0,TAU,28,AMBER,2.6)
+            draw_line(p+Vector2(0,10),p+Vector2(0,24),AMBER,2)
+        elif not trial.view.overhead:
+            card(size.x/2-108,78,216,34)
+            middle(101,("Port " if d<0 else "Starboard ")+"%d°"%roundi(abs(rad_to_deg(d))),16,AMBER)
+    var info := ""
+    if b.moored: info = "SPACE   Cast off        F   Wait 30 min & charge"
+    elif b.grounded: info = "Grounded    /    F   Wait for tide    •    R   Recover"
+    elif b.contact!="": info = b.contact+"    /    Select reverse or press R"
+    elif b.wh<1: info = "Battery empty    /    R   Return to shore power"
+    elif b.can_moor(): info = "SPACE   Tie up & charge"
+    elif trial.remaining>0: info = trial.message
+    elif b.clearance<.35: info = "Shallow water    /    Reduce power"
+    if info!="":
+        card(size.x*.5-235,y-56,470,38)
+        middle(y-30,info,16,AMBER)
+    var x := (size.x-1000)*.5
+    card(x,y,1000,89)
+    var data := [
+        ["OVER GROUND","%.2f kn"%(b.velocity.length()*b.KNOTS)],
+        ["THRU WATER","%.2f kn"%(b.stw*b.KNOTS)],
+        ["HEADING","%03d°"%(roundi(rad_to_deg(b.angle)+90+360)%360)],
+        ["UNDER KEEL","%.2f m"%b.clearance],
+        ["THROTTLE","%+d%%"%roundi(b.lever*100)],
+        ["MOTOR","%.2f kW"%(b.motor*.001)],
+        ["SOLAR","%d W"%roundi(b.solar)],
+        ["BATTERY","%.1f%%"%(b.wh/b.CAPACITY*100)]]
+    for i in data.size():
+        var xp := x+19+i*121
+        var col := CORAL if (i==3 and b.clearance<.35) or (i==7 and b.wh<512) else MINT if i==7 else INK
+        txt(xp,y+25,data[i][0],12,LIGHT)
+        txt(xp,y+55,data[i][1],21,col)
+        if i==7:
+            txt(xp,y+77,"%+d W net"%roundi(b.net),13,MINT)
+        if i==4:
+            draw_rect(Rect2(xp,y+68,90,4),Color("597c79"))
+            draw_line(Vector2(xp+36,y+70),Vector2(xp+36+b.lever*54,y+70),AMBER,5)
+        if i==0: txt(xp,y+76,"Flow  %.2f kn"%(b.current.length()*b.KNOTS),13,LIGHT)
+        if i==1: txt(xp,y+76,"Set  %03d°"%(roundi(rad_to_deg(b.current.angle())+450)%360) if b.current.length()>.005 else "Slack",13,LIGHT)
+        if i==2: txt(xp,y+76,"Helm  %+d°"%roundi(b.helm*32),13,LIGHT)
+    card(x+50,y+95,900,32)
+    middle(y+117,"W / S   Throttle       X   Neutral       A / D   Steer       T   Time       M   Chart       V   View       H   Controls       P   Pause",15)
+    if large_chart: chart_draw(size.x/2-470,size.y/2-240,940)
+    if help or trial.paused:
+        card(size.x/2-309,size.y/2-202,618,404,Color("102f38fc"))
+        middle(size.y/2-152,"Paused" if trial.paused else "Helm notes",28,AMBER)
+        var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","Follow five marks, then turn back through the channel."]
+        for i in lines.size(): middle(size.y/2-107+i*32,lines[i],16)
+        middle(size.y/2+168,"P   Resume" if trial.paused else "H   Close notes",16,MINT)

@@ -1,0 +1,274 @@
+extends Node3D
+
+const Sea = preload("res://view/water.gdshader")
+const Marsh = preload("res://view/marsh.gdshader")
+const SkyShader = preload("res://view/sky.gdshader")
+var surface := ShaderMaterial.new()
+var ground := ShaderMaterial.new()
+var tide := Node3D.new()
+var camera := Camera3D.new()
+var boat: Node3D
+var water
+var launch
+var zoom := 14.0
+var orbit := 0.0
+var pitch := 0.30
+var heading := 0.0
+var overhead := false
+var clock := 0.0
+var drift := Vector2.ZERO
+var rng := RandomNumberGenerator.new()
+
+var arrival := .42
+var grain := NoiseTexture2D.new()
+var sections := {}
+var ramp := MeshInstance3D.new()
+
+func setup(channel, craft, route, proxy: PackedScene):
+    water = channel
+    launch = craft
+    rng.seed = 991
+    grain.noise = FastNoiseLite.new()
+    grain.noise.frequency = .034
+    grain.noise.fractal_octaves = 4
+    grain.seamless = true
+    grain.width = 512
+    grain.height = 512
+    lighting()
+    landscape()
+    add_child(tide)
+    wharf()
+    for j in 5:
+        var p: Vector2 = route[j]
+        buoy(p+Vector2(0,-7.5),"257254")
+        buoy(p+Vector2(0,7.5),"c54125")
+    shore()
+    batch()
+    boat = proxy.instantiate()
+    add_child(boat)
+    add_child(camera)
+    camera.near = .18
+    camera.far = 1550
+    camera.fov = 53
+    refresh(0,0)
+
+func lighting():
+    var env := WorldEnvironment.new()
+    var e := Environment.new()
+    e.background_mode = Environment.BG_SKY
+    e.sky = Sky.new()
+    var sky_material := ShaderMaterial.new()
+    sky_material.shader = SkyShader
+    sky_material.set_shader_parameter("grain",grain)
+    e.sky.sky_material = sky_material
+    e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    e.ambient_light_color = Color("c6d6de")
+    e.ambient_light_energy = .51
+    e.fog_enabled = true
+    e.fog_light_color = Color("d9ded5")
+    e.fog_light_energy = 1.03
+    e.fog_density = .00197
+    e.fog_sky_affect = .09
+    e.fog_sun_scatter = .035
+    env.environment = e
+    add_child(env)
+    var light := DirectionalLight3D.new()
+    light.light_color = Color("ffedcb")
+    light.light_energy = .83
+    light.light_specular = .23
+    light.shadow_enabled = true
+    light.directional_shadow_max_distance = 145
+    add_child(light)
+    light.look_at(Vector3(-.9,-.76,.36))
+    camera.current = true
+
+func landscape():
+    var img := Image.create_from_data(81,45,false,Image.FORMAT_RF,water.bed.to_byte_array())
+    surface.shader = Sea
+    surface.set_shader_parameter("height_grid",ImageTexture.create_from_image(img))
+    ground.shader = Marsh
+    for mat in [ground,surface]:
+        mat.set_shader_parameter("grain",grain)
+    var sea := MeshInstance3D.new()
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(1780,1040)
+    plane.subdivide_width = 264
+    plane.subdivide_depth = 164
+    sea.mesh = plane
+    sea.material_override = surface
+    sea.position = Vector3(200,0,20)
+    sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    tide.add_child(sea)
+    var mesh := SurfaceTool.new()
+    mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var cols := 321
+    for j in 177:
+        for i in cols:
+            var p := Vector2(i*5-600,j*5-420)
+            mesh.add_vertex(Vector3(p.x,water.bottom(p),p.y))
+            if i and j:
+                var n := j*cols+i
+                for k in [n-cols-1,n-cols,n,n-cols-1,n,n-1]:
+                    mesh.add_index(k)
+    mesh.generate_normals()
+    var land := MeshInstance3D.new()
+    land.mesh = mesh.commit()
+    land.material_override = ground
+    add_child(land)
+
+# Batch static props per material and parent. Local +Y is up.
+func prop(pos: Vector3, dims: Vector3, paint: String, angle:=Vector3.ZERO, floating:=false, pole:=false):
+    var key := paint+str(int(floating))+str(int(pole))
+    if not sections.has(key):
+        sections[key]=[]
+    sections[key].append(Transform3D(Basis.from_euler(angle).scaled_local(dims),pos))
+
+func batch():
+    for key in sections:
+        var list: Array = sections[key]
+        var inst := MultiMeshInstance3D.new()
+        var multi := MultiMesh.new()
+        multi.transform_format = MultiMesh.TRANSFORM_3D
+        multi.mesh = BoxMesh.new()
+        if key.ends_with("1"):
+            var cyl := CylinderMesh.new()
+            cyl.radial_segments = 9
+            cyl.rings = 1
+            cyl.height = 1
+            multi.mesh = cyl
+        if key.substr(0,6) in ["5c6938","63733e","7b884b","576431","526646","738047"]:
+            var crown := SphereMesh.new()
+            crown.radial_segments = 7
+            crown.rings = 4
+            crown.height = 1.0
+            multi.mesh = crown
+        var mat := StandardMaterial3D.new()
+        mat.albedo_color = Color(key.substr(0,6))
+        multi.mesh.material = mat
+        multi.instance_count = list.size()
+        for i in list.size():
+            multi.set_instance_transform(i,list[i])
+        inst.multimesh = multi
+        var parent: Node3D = tide if key[6]=="1" else self
+        parent.add_child(inst)
+
+func buoy(p: Vector2, paint: String):
+    var spot := Vector3(p.x,0,p.y)
+    prop(spot+Vector3.UP*.22,Vector3(.84,.64,.84),paint,Vector3.ZERO,true,true)
+    prop(spot+Vector3.UP*.57,Vector3(.69,.14,.69),"faf1da",Vector3.ZERO,true,true)
+    prop(spot+Vector3.UP*1.17,Vector3(.16,1.2,.16),paint,Vector3.ZERO,true,true)
+    prop(spot+Vector3.UP*1.79,Vector3(.44,.34,.44),paint,Vector3.ZERO,true,true)
+    prop(spot+Vector3.UP*2.04,Vector3(.19,.16,.19),"ffe491",Vector3.ZERO,true,true)
+
+func wharf():
+    for j in 84:
+        prop(Vector3(-270.9+j*.26,.41,5.5),Vector3(.246,.21,3.0),["977355","a77f59","aa8765"][j%3],Vector3.ZERO,true)
+    prop(Vector3(-260,.19,5.5),Vector3(22,.38,2.91),"413f36",Vector3.ZERO,true)
+    for x in [-270,-266,-255,-250]:
+        prop(Vector3(x,.3,4.16),Vector3(.28,6.6,.28),"59473a",Vector3.ZERO,false,true)
+        prop(Vector3(x,3.47,4.16),Vector3(.31,.32,.31),"fff0cd",Vector3.ZERO,false,true)
+        prop(Vector3(x,.26,4.04),Vector3(.37,.88,.4),"242e32",Vector3.ZERO,true,true)
+    prop(Vector3(-256,1.02,5),Vector3(.62,1.17,.55),"e2e1d4",Vector3.ZERO,true)
+    prop(Vector3(-256,1.48,5),Vector3(.65,.19,.58),"267988",Vector3.ZERO,true)
+    for i in 19:
+        var p := Vector3(-260,2.85,10+2.5*i)
+        prop(p,Vector3(2.18,.27,2.52),"967759")
+        for side in [-1,1]:
+            prop(p+Vector3(.94*side,-1.9,0),Vector3(.2,5.8,.2),"69513e")
+            prop(p+Vector3(.94*side,.86,0),Vector3(.1,.14,2.55),"a18762")
+    ramp.mesh = BoxMesh.new()
+    ramp.material_override = StandardMaterial3D.new()
+    ramp.material_override.albedo_color = Color("b69a76")
+    add_child(ramp)
+
+func shed(p: Vector2,paint: String, width: float):
+    var at := Vector3(p.x,maxf(3.0,water.bottom(p)),p.y)
+    var span := width*.5
+    prop(at+Vector3(0,1.8,0),Vector3(width,3.6,7),paint)
+    for side in [-1,1]:
+        prop(at+Vector3(span*side*.5,4.25,0),Vector3(span*1.21,.21,7.9),"384546",Vector3(0,0,-side*.43))
+        prop(at+Vector3(span*side*.53,1.98,-3.52),Vector3(span*.58,1.2,.14),"b9d4cf")
+        prop(at+Vector3(span*side*.53,1.98,-3.625),Vector3(.07,1.2,.09),"fff3ca")
+        for end in [-1,1]:
+            prop(at+Vector3(side*(span-.25),-2.3,end*3),Vector3(.37,5.0,.38),"584a39")
+    for i in 12:
+        prop(at+Vector3(0,3.55+.135*i,0),Vector3(width*(1.-.081*i),.15,7),paint)
+    for i in 4:
+        var post := at+Vector3(span-.4,1.9,i*1.4-2.1)
+        prop(post,Vector3(.97,1.24,.9),"d6e1da")
+    prop(at+Vector3(0,-.14,0),Vector3(width+.5,.27,7.6),"5e4b41")
+    prop(at+Vector3(0,1.35,-3.58),Vector3(1.32,2.7,.15),"ecdeb7")
+
+func shore():
+    for j in 6:
+        shed(Vector2(-301+14*j,61+rng.randf_range(-3,3)),["854c3b","ebe1c1","435d59"][j%3],6.5)
+    for j in 15:
+        shed(Vector2(-440+j*25,110+rng.randf_range(0,30)),["8a6650","536261","c29c75"][j%3],8)
+    for j in 5:
+        shed(Vector2(-176+19*j,53+6*sin(j)),["814536","415d62","a39773"][j%3],9)
+    for j in 4:
+        shed(Vector2(-158+15*j,-74-3*cos(j)),["a08357","b66b49","757357"][j%3],8)
+    for i in 90:
+        var p := Vector2(rng.randf_range(-255,240),rng.randf_range(65,110))
+        if i%2: p.y = -p.y-10
+        var base := Vector3(p.x,maxf(1.7,water.bottom(p)),p.y)
+        var height := rng.randf_range(4,13)
+        prop(base+Vector3(0,height*.30,0),Vector3(.5,height*.6,.5),"534739")
+        for j in 3:
+            prop(base+Vector3(j-1,height*(.65+.1*j),rng.randf_range(-2,2)),Vector3(height*.47,height*.58,height*.52),["5c6938","63733e","7b884b"][j],Vector3(.24,.8,.15),false,true)
+    for i in 420:
+        var p := Vector2(rng.randf_range(-265,120),rng.randf_range(32,53))
+        if i%2: p.y = -p.y-14
+        if water.bottom(p)<.01: continue
+        var tint: String = ["a49c4b","83823e","957e34"][i%3]
+        for j in 12:
+            var a := p+Vector2(rng.randf_range(-2.6,2.6),rng.randf_range(-1,1))
+            var h: float = water.bottom(a)
+            prop(Vector3(a.x,h+.36,a.y),Vector3(.17,rng.randf_range(.56,1.62),.12),tint,Vector3(.14,.13,rng.randf_range(-.36,.38)))
+    for i in 35:
+        var p := Vector2(-233+i*3.5,32+sin(i*.22)*4)
+        prop(Vector3(p.x,.6+rng.randf_range(-.3,.5),p.y),Vector3(.27,2.8,.27),"564739",Vector3(.09,0,rng.randf_range(-.24,.24)),false,true)
+    for i in 3800:
+        var p := Vector2(rng.randf_range(-470,550),rng.randf_range(-208,205))
+        var h: float = water.bottom(p)
+        if h<.4: continue
+        if h>2.45 and i%6==0:
+            var size := rng.randf_range(2,6)
+            prop(Vector3(p.x,h+1,p.y),Vector3(.38,3.9,.38),"514637")
+            prop(Vector3(p.x,h+size*.53+1.2,p.y),Vector3(size*.73,size,size*.78),["576431","526646","738047"][i%5%3],Vector3(.2,.1,.11),false,true)
+        elif h<2.65:
+            var color: String = ["aca352","958a43","a99856","908545"][i%4]
+            for j in 7:
+                var a := p+Vector2(rng.randf_range(-2,2),rng.randf_range(-1,1))
+                prop(Vector3(a.x,water.bottom(a)+.25,a.y),Vector3(.15,rng.randf_range(.45,1.25),.12),color,Vector3(.24,.1,rng.randf_range(-.32,.32)))
+
+func refresh(delta: float,elapsed: float):
+    clock += delta
+    drift += launch.current*elapsed
+    var p: Vector2 = launch.position
+    tide.position.y = water.level
+    var rise: float = 2.38-water.level
+    ramp.position = Vector3(-260,2.88-rise*.5,7.5)
+    ramp.scale = Vector3(2.0,.17,sqrt(9.0+rise*rise))
+    ramp.rotation.x = -atan2(rise,3.0)
+    ground.set_shader_parameter("level",water.level)
+    surface.set_shader_parameter("clock",clock)
+    surface.set_shader_parameter("drift",drift)
+    surface.set_shader_parameter("boat",p)
+    surface.set_shader_parameter("course",launch.angle)
+    surface.set_shader_parameter("wash",clampf(launch.stw*.52,0,1))
+    var rocking := 0.0 if launch.grounded else 1.0
+    var height: float = max(water.level,water.bottom(p)+launch.DRAUGHT)
+    var pos := Vector3(p.x,height,p.y)
+    boat.position = pos+Vector3.UP*.042*sin(clock*1.84)*rocking
+    boat.rotation = Vector3(.012*sin(clock*1.63)*rocking-.013*launch.stw,-launch.angle-PI/2,.023*sin(clock*1.41)*rocking+launch.yaw*.35)
+    heading = lerp_angle(heading,launch.angle,1-exp(-delta*4))
+    if overhead:
+        camera.position = pos+Vector3.UP*zoom*4
+        camera.rotation = Vector3(-PI/2,0,0)
+    else:
+        arrival = move_toward(arrival, .42 if launch.moored else 0., delta*.22)
+        var azimuth := heading+orbit+arrival
+        var forward := Vector3(cos(azimuth),0,sin(azimuth))
+        camera.position = pos-forward*cos(pitch)*zoom+Vector3.UP*(1.2+sin(pitch)*zoom)
+        camera.look_at(pos+forward*.23*zoom+Vector3.UP*.8)

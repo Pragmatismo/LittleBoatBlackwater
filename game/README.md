@@ -1,0 +1,34 @@
+# Tollesbury Fleet • electric launch trial
+
+Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` from the repository root. Tested in Godot 4.8 using the Compatibility renderer. The terrain and currents are included. No lab server, add-ons or data download are needed.
+
+## A first run
+
+Cast off with Space, then hold W for about a second. Release it and the throttle stays where you left it. Pass near the centre of the first pair of buoys. The amber ring shows the next target. Follow all five pairs, turn in the wider water beyond the last one, then retrace the channel. The inner bank catches a straight run home at low tide. This is a proximity exercise with no timer or penalty for missing a mark.
+
+Approach the berth slowly. X cuts power and lets you coast. A little astern thrust on S can arrest the last of your motion. Press Space within 10 m at less than 1.25 kn over ground. Shore charging starts automatically. Try repeating the run after waiting at the berth. Watch the difference between speed through water and speed over ground.
+
+| Controls | Action |
+|---|---|
+| W / S or up / down | Increase or decrease retained throttle through neutral to astern |
+| A / D or left / right | Steer, with spring return and reversed response astern |
+| X | Neutral |
+| Space | Cast off or tie up |
+| T | Cycle 1×, 4× and 12×. The throttle lever still takes real time to move |
+| F | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
+| R | Return to the berth, keeping time and charge and resetting the course |
+| Right drag / wheel / C | Orbit, zoom, reset camera |
+| M / V | Large relief chart / overhead view |
+| H / P | Help / pause |
+
+## What drives the scene
+
+- **drive.gd** integrates position and yaw at 60 Hz, including water-relative drag, lateral slip, thrust, shallow-water resistance and a spring-centred helm. Higher time scales repeat the small step. The provisional test values are 1,120 kg, 0.70 m draught, 3 kW input, 5.12 kWh storage, 400 Wp solar, 1 kW shore supply and 28 W background load. These are tuning assumptions. Speed, battery and clearance have no real-world validation. The simple flat-bottom contact check uses a centre sample. Touching a bank cuts the throttle. Falling water can strand the boat. Buoys and scenery are illustrative, with contact only for bed, pontoon area and trial boundary.
+- **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The trial starts at 07:45, replaying a regional gauge proxy from 11 December 2026 with the final hour blended back to midnight. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. Solar is an illustrative clear-day curve from 06:00 to 18:00. The sky is fixed morning light. No weather or night lighting yet.
+- **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The origin is British National Grid E 597090, N 211410. Elevations are metres ODN. This is a game trial, never for navigation.
+- **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and placeholder launch. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake is a cosmetic surface effect sized for this test launch. Hull appearance, motion at the surface and horizontal handling are independent.
+- **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.
+
+## Checks
+
+Run `godot --headless --path game --script tests/drive_test.gd` from the repository root. It checks energy, thrust, coasting, astern motion, loss of power, grounding, refloating, passage and a slow return to shore power. Run `godot --headless --path game --quit-after 10` for a scene startup check. Inspect the water, light, camera and instrument overlays in a rendered run.

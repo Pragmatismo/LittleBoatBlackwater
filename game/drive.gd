@@ -1,0 +1,109 @@
+## Test craft. Horizontal metres: +X east and +Y south (Godot world +Z).
+## Angle zero faces east, positive clockwise. All internal units SI except Wh.
+extends RefCounted
+
+const HOME = Vector2(-260,1)
+const PIER = Rect2(-271,4,22,3)
+const DRAUGHT = 0.70
+const CAPACITY = 5120.0
+const MASS = 1120.0
+const MAX_W = 3000.0
+const PANEL_W = 400.0
+const SHORE_W = 1000.0
+const HOTEL_W = 28.0
+const KNOTS = 1.943844
+var position := HOME
+var velocity := Vector2.ZERO
+var current := Vector2.ZERO
+var angle := 0.0
+var yaw := 0.0
+var helm := 0.0
+var lever := 0.0
+var motor := 0.0
+var solar := 0.0
+var net := 0.0
+var wh := 0.78*CAPACITY
+var clearance := 0.0
+var moored := true
+var grounded := false
+var contact := ""
+var stw := 0.0
+
+func bow() -> Vector2:
+    return Vector2.from_angle(angle)
+
+func berth(water):
+    moored = true
+    position = HOME
+    angle = 0
+    stop()
+    grounded = false
+    clearance = water.depth(position)-DRAUGHT
+    current = water.flow(position)
+
+func stop():
+    velocity = Vector2.ZERO
+    yaw = 0
+    helm = 0
+    lever = 0
+    motor = 0
+    stw = 0
+
+func can_moor() -> bool:
+    return position.distance_to(HOME)<10 and velocity.length()<0.65
+
+func energy(seconds: float, minutes: float):
+    # Clear-day illustration, no weather, latitude or panel attitude model yet.
+    solar = PANEL_W*0.82*maxf(0,sin(PI*(minutes-360.0)/720.0))
+    var load := HOTEL_W+motor
+    var supply := solar+(SHORE_W if moored else 0.0)
+    net = (supply-load)*(0.93 if supply>load else 1.0)
+    var old := wh
+    wh = clampf(wh+net*seconds/3600.0,0,CAPACITY)
+    if seconds>0 and (wh==CAPACITY or wh==0):
+        net = (wh-old)*3600/seconds
+
+func tick(dt: float, steer: float, throttle: float, water):
+    current = water.flow(position)
+    clearance = water.depth(position)-DRAUGHT
+    contact = ""
+    if moored or clearance<0:
+        stop()
+        grounded = not moored
+        energy(dt,water.minutes)
+        return
+    grounded = false
+    helm = move_toward(helm,steer,dt*2.25)
+    lever = clampf(lever+throttle*dt*0.56,-0.62,1.0)
+    if wh<=0:
+        lever = 0
+    motor = minf(absf(lever)*MAX_W,wh*3600.0/maxf(dt,.001))
+    energy(dt,water.minutes)
+    var f := bow()
+    var side := Vector2(-f.y,f.x)
+    var relative := velocity-current
+    var along := relative.dot(f)
+    var across := relative.dot(side)
+    # Propeller thrust is bounded at bollard pull and by available shaft power.
+    var thrust := signf(lever)*minf(940.0*pow(absf(lever),0.71),motor*0.54/maxf(0.45,absf(along)))
+    var shallow := 1.0+0.4*clampf(1.0-clearance,0,1)
+    var resistance := along*(28+absf(along)*60+pow(absf(along),3)*6)*shallow
+    var lateral := -across*(640+700*absf(across))
+    var turn := helm*(0.103*along+0.053*thrust/940.0)
+    yaw += (turn-yaw)*(1-exp(-1.6*dt))
+    angle = wrapf(angle+yaw*dt,-PI,PI)
+    velocity += (f*(thrust-resistance)+side*lateral)*dt/MASS
+    var candidate := position+velocity*dt
+    if not water.BOUNDS.has_point(candidate):
+        contact = "Trial boundary"
+    elif PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate):
+        contact = "Pontoon"
+    elif water.depth(candidate)<DRAUGHT:
+        contact = "Keel touching"
+    if contact!="":
+        velocity = Vector2.ZERO
+        lever = 0
+        motor = 0
+    else:
+        position = candidate
+    stw = (velocity-current).length()
