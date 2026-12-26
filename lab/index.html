@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estuary Laboratory · Little Boat in the Blackwater</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece6;color:#183740;font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,.toolbar,.legend,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:#12343c;color:white;padding:15px 2.5vw;gap:15px}
+h1,h2,p{margin:0}h1{font:normal 26px Georgia,serif}h2{font:normal 23px Georgia,serif}
+header small,.caps,label,.tag{font-size:11px;font-weight:bold;letter-spacing:1.35px;text-transform:uppercase}
+header small{color:#a3c9bf;font-size:10px}header .tag{color:#ffda98}
+.push{margin-left:auto}button,select,.file{font:inherit;font-weight:600;color:inherit;background:#fffef8;border:1px solid #c7d1c9;border-radius:6px;padding:8px 11px;cursor:pointer}
+button:hover,select:hover,.file:hover{background:#e1ece7}button:disabled{opacity:.5;cursor:default}
+button.active,.primary{background:#166960;color:white;border-color:#166960}
+header button{color:white;background:transparent;border-color:#628184}
+header button:hover{background:#25515a}
+main{max-width:1690px;margin:auto;padding:18px 2.5vw}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:15px}
+.panel{background:#fffef8;border-radius:10px;border:1px solid #ced6cb;overflow:hidden}
+.toolbar{padding:11px 14px}.toolbar b{font:normal 20px Georgia,serif}
+select{max-width:100%}
+canvas{display:block;width:100%;touch-action:none}
+#map{background:#264852;cursor:crosshair;height:clamp(350px,calc(100vh - 460px),780px)}
+#chart{height:102px;cursor:ew-resize}
+.legend{padding:10px 16px;color:#475f61;font-size:12px;gap:16px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--key);margin-right:5px;border-radius:2px}
+nav{padding:8px;gap:2px;border-bottom:1px solid #dae1d9}
+nav button{border:0;flex:1;padding:9px 5px}section{padding:16px 17px}
+.caps,label{display:block;color:#526f70}label{margin:14px 0 7px}
+label.check{display:flex;align-items:center;gap:8px;font:14px 'Segoe UI',Arial;letter-spacing:0;text-transform:none;color:#193c43}
+input{accent-color:#14796b}input[type=range]{width:100%;margin:6px 0}
+input[type=checkbox]{width:16px;height:16px;margin:0}output{float:right;color:#164c52}
+.muted,p{color:#51696a;line-height:1.48;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;margin:15px 0}
+.stats b{font-size:20px;font-weight:500;display:block;margin-top:3px}
+hr{border:none;border-top:1px solid #dce1d8;margin:15px 0}
+.good,.bad{background:#e2efe6;color:#226755;padding:5px 9px;border-radius:5px;font-size:13px}
+.bad{background:#f9e5d3;color:#943d23}
+.note{padding:10px 12px;background:#eef1e9;border-radius:6px;margin:12px 0;font-size:13px;line-height:1.45}
+.controls{padding:12px 16px 4px;gap:9px}
+.time{font-size:23px;letter-spacing:.3px;font-weight:600}
+.timeline{margin-top:14px;padding-bottom:5px}
+#period{max-width:140px}
+footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#536765;padding:12px 2px;font-size:12px}
+dialog{max-width:min(540px,94vw);border:0;border-radius:12px;padding:26px;background:#fffef8;color:#173840}
+dialog::backdrop{background:#102e38aa}dialog p{margin-top:13px;font-size:14px}a{color:#136960}
+#hint{min-height:22px;font-size:13px;color:#206455;padding:0 16px 9px}
+#section{height:90px}
+#tool{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#drifts{max-height:120px;overflow:auto}
+#drifts div{display:flex;align-items:center;gap:6px;padding:3px 0}
+#drifts button{padding:3px 7px}
+[hidden]{display:none!important}
+@media(min-width:1001px) and (max-height:840px){header{padding:8px 2.5vw}main{padding-top:9px}.toolbar{padding:7px 12px}.timeline{margin-top:8px}#chart{height:82px}.legend{padding:7px 16px}}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 295px}main{padding:10px}.toolbar b{font-size:16px}.toolbar{gap:5px}button,select{padding:8px}#map{height:450px}}
+@media(max-width:780px){.layout{display:flex;flex-direction:column}.layout>aside{order:3}.timeline{margin-top:10px}#map{height:58vw;min-height:270px}header small,.tag{display:none}h1{font-size:21px}.controls{padding:9px;gap:5px}.time{font-size:19px}header{padding:10px;gap:8px}.legend{gap:9px}.toolbar b{width:100%}.toolbar .push{margin-left:0}.layout{gap:9px}header svg{width:32px}}
+</style>
+<header>
+<svg width="45" height="45" viewBox="0 0 48 48" fill="none" stroke="#ffd49a" stroke-width="1.6" stroke-linejoin="round">
+<circle cx="24" cy="24" r="22"/><path d="M9 24L40 20L34 28H13Z M15 23L18 17H29L33 21M24 17V10M23 10L30 12L24 14 M9 32q4-3 8 0t8 0t8 0t6 0M15 36q3-2 6 0t7 0t6 0"/></svg>
+<div><small>Little Boat in the Blackwater</small><h1>Estuary Laboratory</h1></div>
+<span class="tag push">Experimental · Not for navigation</span><button id="about">Field notes</button>
+</header>
+<main>
+<div class="layout">
+<div>
+<div class="panel">
+<div class="toolbar"><b id="location">Tollesbury Fleet</b>
+<select id="layer" aria-label="Map layer" class="push"><option>Estuary</option><option>Bed elevation</option><option>Current speed</option><option>Boat clearance</option></select>
+<button id="arrows" class="active">↝ Flow</button>
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+</div>
+<canvas id="map" aria-label="Estuary map. Click to probe, scroll to zoom and drag to pan."></canvas>
+<div id="legend" class="legend"></div>
+<div id="hint" role="status"></div>
+</div>
+<div class="panel timeline">
+<div class="controls"><button class="primary" id="play">▶︎ Play</button>
+<select id="speed" aria-label="Time speed"><option>30×</option><option>120×</option><option selected>300×</option><option>900×</option><option>1800×</option></select>
+<select id="day" aria-label="UTC day"></select><div class="time" id="clock"></div><small>UTC</small>
+<b class="push" id="height"></b><span id="phase" class="good"></span>
+</div>
+<canvas id="chart" aria-label="24 hour tide curve. Click or drag to seek."></canvas>
+<div class="controls" style="padding:0 15px 8px">
+<select id="mode" aria-label="Tide source"><option value="gauge">Harwich replay</option><option value="ideal">Ideal spring–neap</option></select>
+<span class="muted" id="source"></span>
+<button class="push" id="low">Next low</button><button id="high">Next high</button></div>
+</div>
+</div>
+<aside class="panel">
+<nav><button class="active">Probe</button><button>Drift</button><button>Terrain</button><button>Files</button></nav>
+<section>
+<div class="row"><h2>Soundings</h2><span class="push" id="state"></span></div>
+<p id="coord" style="margin-top:7px"></p>
+<div id="stats" class="stats"></div>
+<hr>
+<label for="draft">Aquarius draught <output id="draftval"></output></label>
+<input type="range" id="draft" min="0.2" max="1.6" value=".7" step=".05">
+<div class="row"><span>Under keel</span><b id="clear" class="push"></b></div>
+<div class="note" id="next"></div>
+<div class="caps">Bed profile · west to east</div>
+<canvas id="section" aria-label="Cross section at selected row"></canvas>
+<hr><div class="row">Wet area <b id="area" class="push"></b></div>
+<div class="row" style="margin-top:8px">Isolated pools <b id="pool" class="push"></b></div>
+<hr><button id="drop">Drop drifter here</button>
+</section>
+<section hidden>
+<h2>Drift trials</h2>
+<p class="note">Click water to release a numbered float. Play the tide to follow its trail. A grounded float can lift off again. Seeking in time resets each trail to its release point.</p>
+<div id="drifts"></div><hr>
+<div class="row"><button id="again">Re-release all</button><button id="remove">Clear all</button></div>
+<label class="check"><input type="checkbox" id="trails" checked> Show trails</label>
+<p>Current arrows point in the direction of travel. Longer arrows mean faster flow. Speeds are approximate.</p>
+</section>
+<section hidden>
+<h2>Edit terrain</h2>
+<div id="tool"><button class="active">Lower</button><button>Raise</button><button>Set height</button><button>Restore</button></div>
+<label for="radius">Brush radius <output id="radval"></output></label><input id="radius" type="range" min="20" max="360" step="20" value="100">
+<label id="amountlabel" for="amount"><span>Depth per stroke</span> <output id="amtval"></output></label><input id="amount" type="range" min=".1" max="4" step=".1" value="1">
+<div class="row"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="reset">Reset</button></div>
+<hr><label class="check"><input type="checkbox" checked id="cuts">Estimated channels</label>
+<p id="bednote">Adds illustrative depths below low LiDAR returns. Switch off for the resampled terrain alone. Edits are offsets to this surface.</p>
+<div class="note">Try cutting a gap in a sea wall and running the next high tide. The map recalculates when you lift the brush. Shift-drag to pan.</div>
+</section>
+<section hidden>
+<h2>Field files</h2>
+<p class="note">Save a scenario before closing. The file includes terrain, tide settings, the probe and drifter positions and trails.</p>
+<div class="row"><button id="save" class="primary">Save scenario</button><button id="load">Load…</button></div>
+<input hidden type="file" id="file" accept=".json,.asc">
+<hr><h2>Export</h2>
+<label>Godot grid</label><p>Current frame with bed, water depth, wet state and east/north velocity in SI units.</p><br>
+<button id="snapshot">Export frame</button>
+<label>Measurements</label><button id="csv">Probe CSV · 24 h</button>
+<hr><h2>Import terrain</h2><p style="margin:8px 0">Use an ESRI ASCII grid in metres ODN, north up. The eastern edge opens to the tide. No missing cells.</p>
+<button id="import">Import .asc</button> <button id="original">Original map</button>
+</section>
+</aside>
+</div>
+<footer><span>Environment Agency · 1 m LiDAR aggregated to 20 m cells · Tide gauge E71439</span><span>Regional tide input · Modelled local depths and flow</span></footer>
+</main>
+<dialog id="notes">
+<button style="float:right" id="closeNotes">Close</button><h2>Field notes</h2>
+<p><b>Tollesbury, Essex.</b> The model covers 6.4 × 4 km. Pick a shallow bank and drag the time cursor. Try the boat clearance layer to see where Aquarius would touch bottom.</p>
+<p><b>Water levels.</b> The teal curve replays Harwich readings from 11–25 December 2026 UTC. The dashed ochre curve is an idealised tide with an arbitrary phase. Select either as the driving level. Harwich is a different port. Neither curve predicts the Blackwater.</p>
+<p><b>What is modelled?</b> Water enters at the eastern boundary. Enclosed hollows retain water after overtopping. Flow estimates follow paths of low resistance. There is no wind, river runoff, wave action or local tidal lag. The bed under open water is uncertain. Depths and clearance are experiments only.</p>
+<p><b>Map controls.</b> Wheel to zoom. Drag in Probe or Shift-drag in any tool to pan. Space toggles time. Changes live in memory until saved under Files.</p>
+<p><a href="https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc">LiDAR</a> © Environment Agency copyright and/or database right 2022. All rights reserved. This uses Environment Agency tide gauge data from the <a href="https://environment.data.gov.uk/flood-monitoring/doc/tidegauge">real-time data API (Beta)</a>. Both under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+</dialog>
+<script src="fixture.js"></script>
+<script src="model.js"></script>
+<script src="lab.js"></script>
+</html>
