@@ -5,6 +5,8 @@ const MINUTES = 1440.0
 const WEST_NORTH = Vector2(-600,-420)
 const CELL = 20.0
 const BOUNDS = Rect2(-485,-320,1360,675)
+const Margin = preload("res://intertidal.gd")
+var margin: Margin
 var bed := PackedFloat32Array()
 var flows: Array[PackedVector2Array] = []
 var minutes := 465.0
@@ -21,6 +23,7 @@ func _init():
         for i in 81*45:
             field.append(Vector2(bytes.decode_s16(i*4),bytes.decode_s16(i*4+2))*0.0001)
         flows.append(field)
+    margin = Margin.new(self)
     advance(0)
 
 func height_at(m: float) -> float:
@@ -41,6 +44,11 @@ func cell(p: Vector2) -> Vector2:
     return ((p-WEST_NORTH)/CELL).clamp(Vector2.ZERO,Vector2(79.9999,43.9999))
 
 func bottom(p: Vector2) -> float:
+    if Rect2(Margin.START,Margin.SIZE).has_point(p):
+        return margin.sample(p)
+    return grid_bottom(p)
+
+func grid_bottom(p: Vector2) -> float:
     var c := cell(p)
     var i := floori(c.y)*81+floori(c.x)
     var f := c-c.floor()

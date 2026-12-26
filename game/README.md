@@ -43,3 +43,13 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 Run `godot --headless --path game --script tests/drive_test.gd` from the repository root. It checks energy, thrust, coasting, astern motion, loss of power, grounding, refloating, passage and a slow return to shore power. Run `godot --headless --path game --quit-after 10` for a scene startup check. Inspect the water, light, camera and instrument overlays in a rendered run.
 
 Run `godot --headless --path game --script tests/wake_test.gd` for the wake history, flow, decay and reset checks. With a display available, run `godot --path game --script tests/water_render_test.gd` to check that the rendered field stays unchanged during an instantaneous change of heading and clears on reset.
+
+## The intertidal banks
+
+At 07:45, look to starboard between the pontoon and the first red buoy. The twin lines of old timber mark the exposed mud. Wait at the berth with F to compare the same patch half an hour later. Try V over the next bend to see the water splitting round the tongues of marsh.
+
+- **intertidal.gd** builds a seeded 800 × 240 m strip at 0.625 m spacing. It adds raised shelves and branching creeks to the lab terrain and fades back to the original grid at the margins and in the deep fairway. The small channels are invented for the scene. The chart, depth reading, grounding check, shore mesh and water shader all sample this bed. Currents still come from the original 20 m flow fields.
+- **view/marsh.gdshader** shades wet silt, cut faces, shell drifts and turf. Exposed clay retains more sheen on a falling tide. The small silver pools use an angle-dependent sky approximation. They are surface detail with no extra navigable depth or drainage simulation.
+- **view/strand.gd** plants salt grass and samphire in patches and scatters flints. A contact texture darkens the ground beneath tufts and adds wet hollows around stones. The detailed clumps give way to fewer blades at a distance.
+
+Run `godot --headless --path game --script tests/shore_test.gd` to check the grid edges, fairway and flooding of the first bank.

@@ -1,20 +1,93 @@
 shader_type spatial;
 render_mode cull_disabled;
-uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
+#include "res://view/bed.gdshaderinc"
+uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D imprint : filter_linear_mipmap, repeat_disable;
 uniform float level;
+uniform float ebb;
 varying vec3 world;
-void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
+varying vec3 up;
+
+void vertex(){
+    world = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    world.y = bottom_at(world.xz);
+    VERTEX.y = world.y;
+    vec2 e = vec2(.4,0.);
+    vec2 slope = vec2(bottom_at(world.xz+e.xy)-bottom_at(world.xz-e.xy),
+                      bottom_at(world.xz+e.yx)-bottom_at(world.xz-e.yx));
+    up = normalize(vec3(-slope.x,.8,-slope.y));
+}
+
+float grain_at(vec2 p){ return texture(grain,p).r; }
+
 void fragment(){
     if(CAMERA_POSITION_WORLD.y < level && world.y < level) discard;
-    vec2 p=world.xz;
-    float a=texture(grain,p*.015).r;
-    float b=texture(grain,p*.26).r;
-    float c=texture(grain,p*.0016).r;
-    float h=world.y+(.3*a+.13*b-.215);
-    vec3 earth=mix(vec3(.115,.092,.068),vec3(.34,.237,.136),a+.25*b);
-    vec3 marsh=mix(vec3(.092,.143,.047),vec3(.53,.45,.122),clamp(c*1.6+a*.7-.66,0.,1.));
-    vec3 col=mix(earth,marsh,smoothstep(.6,1.65,h+.54*(a-.5)));
-    float dry=smoothstep(.02,.34,h-level);
-    ALBEDO=col*(.59+.41*dry)*(.81+.39*b);
-    ROUGHNESS=mix(.21,.96,dry);
+    vec2 p = world.xz;
+    vec3 look = normalize(CAMERA_POSITION_WORLD-world);
+    float low_angle = pow(1.-abs(look.y),2.);
+    float bank = smoothstep(.018,.155,1.-up.y);
+    // Long swathes of different sediment. Compress the little runnels across the shore.
+    float bed = grain_at(p*.0027);
+    float patch = grain_at(p*vec2(.012,.021));
+    float lace = grain_at(p*.087);
+    vec2 q = p+vec2(lace,patch)*.36;
+    float dent = grain_at(q*vec2(.042,.081));
+    float crumbs = grain_at(q*.33);
+    float grit = grain_at(p*.94);
+    float sand = grain_at(p*2.33);
+    float fine = 1.-smoothstep(.012,.10,length(fwidth(p)));
+    float pits = dent*.48+lace*.19+crumbs*.22+grit*.11;
+    float h = world.y+.26*(patch-.5)+.14*(crumbs-.5);
+    float exposed = h-level;
+    float wet = 1.-smoothstep(.03,.88+.51*ebb,exposed);
+    float damp = max(wet,.73*(1.-smoothstep(-.4,.74,h)));
+    vec2 uv = (p-shore_start)/(shore_step*(vec2(textureSize(shore_grid,0))-1.));
+    vec2 contact = texture(imprint,uv).rg;
+    contact *= smoothstep(0.,.012,min(.5-abs(uv.x-.5),.5-abs(uv.y-.5)));
+    pits -= contact.r*.246;
+    float fill = .298+.13*damp+.142*(patch-.5)-.18*bank;
+    float aa = clamp(fwidth(pits)*.51,.008,.055);
+    float pool = (1.-smoothstep(fill-aa,fill+aa,pits))*smoothstep(.12,.57,damp);
+    float lip = 1.-smoothstep(.006,.066,abs(pits-fill));
+    float film = smoothstep(.42,.74,.82-pits+.38*wet+.25*(patch-.5));
+    // Oyster grey wet silt, bleached clay, olive algal rafts and banks of shell.
+    vec3 wet_silt = mix(vec3(.163,.167,.166),vec3(.352,.316,.282),bed);
+    vec3 clay = mix(vec3(.33,.287,.263),vec3(.56,.509,.44),patch);
+    vec3 soil = mix(clay,wet_silt,damp);
+    soil *= .64+.48*crumbs+.24*grit+.34*(pits-.46)-.23*lip-.31*bank;
+    float weeds = smoothstep(.553,.674,.61*patch+.23*bed+.16*grit+.07*bank);
+    vec3 algae = mix(vec3(.068,.093,.046),vec3(.26,.303,.083),crumbs);
+    soil = mix(soil,algae,weeds*smoothstep(-.51,.24,h));
+    // Crumbling seams in the drier clay, interrupted by shell spits.
+    float fissure = 1.-smoothstep(.003,.035,abs(.66*dent+.34*crumbs-.5));
+    soil *= 1.-fissure*(.16+.26*bank)*fine*(1.-damp);
+    float shell = smoothstep(.519,.66,.69*bed+.31*lace+.19*(grit-.5))*smoothstep(.09,.69,h)*(1.-bank);
+    float chips = smoothstep(.60,.74,grit)+.42*smoothstep(.62,.73,crumbs);
+    vec3 shingle = vec3(.54,.468,.39)*(.61+.71*grit)+vec3(.33,.303,.253)*chips;
+    shingle += (sand-.5)*.48*fine;
+    soil = mix(soil,shingle,shell);
+    float flecks = smoothstep(.64,.707,sand)*smoothstep(.49,.65,grit+.21*shell);
+    soil += vec3(.254,.231,.203)*flecks*fine*(.25+.75*shell);
+    float turf = smoothstep(.62,1.1,h+.9*(patch-.5)+.55*(lace-.5)-.58*shell)*(1.-bank);
+    vec3 grass = mix(vec3(.064,.125,.069),vec3(.37,.347,.112),smoothstep(.28,.79,bed));
+    soil = mix(soil,grass*(.43+.73*crumbs+.44*grit),turf);
+    // The thin films have a broken sheen, the pools return a smoother sky.
+    soil *= 1.-.58*contact.g-.15*contact.r;
+    float water = pool*(1.-turf)*(1.-bank);
+    float shine = (1.-bank)*(1.-turf)*film*damp;
+    vec2 bump = vec2(crumbs-.5,grit-.5)+fine*(sand-.5)*.52;
+    vec3 n = normalize(mix(up+vec3(bump.x,0.,bump.y)*.51,vec3(0.,1.,0.),water));
+    vec3 ray = reflect(-look,n);
+    float cloud = grain_at(ray.xz*.095/(max(.0,ray.y)+.15));
+    vec3 sky = mix(vec3(.43,.64,.79),vec3(.92,.897,.827),.52*low_angle+.47*cloud);
+    float sun = max(0.,dot(ray,normalize(vec3(.9,.29,-.36))));
+    float spec = pow(sun,96.)*.39+pow(sun,12.)*.16;
+    float glimmer = mix(shine*(.18+.28*low_angle),.62+.36*low_angle,water);
+    glimmer *= 1.-.47*smoothstep(.66,.995,contact.r);
+    glimmer *= 1.-.52*contact.g;
+    ALBEDO = soil*(1.-glimmer);
+    EMISSION = glimmer*(sky+spec*vec3(1.,.79,.48));
+    NORMAL = normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
+    ROUGHNESS = mix(.94,.31,max(shine,water));
+    SPECULAR = .13;
 }

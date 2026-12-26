@@ -4,6 +4,7 @@ const Sea = preload("res://view/water.gdshader")
 const Marsh = preload("res://view/marsh.gdshader")
 const SkyShader = preload("res://view/sky.gdshader")
 const Reflection = preload("res://view/reflection.gd")
+var strand := preload("res://view/strand.gd").new()
 var reflection := Reflection.new()
 var wake := preload("res://view/wake.gd").new()
 var sea := MeshInstance3D.new()
@@ -53,6 +54,7 @@ func setup(channel, craft, route, proxy: PackedScene):
         buoy(p+Vector2(0,-7.5),"257254")
         buoy(p+Vector2(0,7.5),"c54125")
     shore()
+    strand.install(self)
     batch()
     boat = proxy.instantiate()
     add_child(boat)
@@ -95,10 +97,17 @@ func lighting():
 func landscape():
     var img := Image.create_from_data(81,45,false,Image.FORMAT_RF,water.bed.to_byte_array())
     surface.shader = Sea
-    surface.set_shader_parameter("height_grid",ImageTexture.create_from_image(img))
+    var m = water.margin
+    var fine := Image.create_from_data(m.COLS,m.ROWS,false,Image.FORMAT_RF,m.heights.to_byte_array())
+    var low := ImageTexture.create_from_image(img)
+    var high := ImageTexture.create_from_image(fine)
     ground.shader = Marsh
     for mat in [ground,surface]:
         mat.set_shader_parameter("grain",grain)
+        mat.set_shader_parameter("height_grid",low)
+        mat.set_shader_parameter("shore_grid",high)
+        mat.set_shader_parameter("shore_start",m.START)
+        mat.set_shader_parameter("shore_step",m.STEP)
     sea.layers = Reflection.WATER_LAYER
     var plane := PlaneMesh.new()
     plane.size = Vector2(2,2)
@@ -109,22 +118,25 @@ func landscape():
     sea.custom_aabb = AABB(Vector3(-1700,-1,-1700),Vector3(3400,2,3400))
     sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     tide.add_child(sea)
-    var mesh := SurfaceTool.new()
-    mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var cols := 321
-    for j in 177:
-        for i in cols:
-            var p := Vector2(i*5-600,j*5-420)
-            mesh.add_vertex(Vector3(p.x,water.bottom(p),p.y))
-            if i and j:
-                var n := j*cols+i
-                for k in [n-cols-1,n-cols,n,n-cols-1,n,n-1]:
-                    mesh.add_index(k)
-    mesh.generate_normals()
-    var land := MeshInstance3D.new()
-    land.mesh = mesh.commit()
-    land.material_override = ground
-    add_child(land)
+    # Two shared meshes. All tile borders coincide with lab grid lines.
+    var flat := land_tile(5.)
+    var bank := land_tile(m.STEP)
+    for z in range(-420,460,40):
+        for x in range(-600,1000,40):
+            var tile := MeshInstance3D.new()
+            tile.position = Vector3(x+20,0,z+20)
+            tile.mesh = bank if abs(x+20)<400 and abs(z+20)<=120 else flat
+            tile.custom_aabb = AABB(Vector3(-20,-10,-20),Vector3(40,40,40))
+            tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            add_child(tile)
+
+func land_tile(spacing: float) -> PlaneMesh:
+    var tile := PlaneMesh.new()
+    tile.size = Vector2(40,40)
+    tile.subdivide_width = roundi(40/spacing)-1
+    tile.subdivide_depth = tile.subdivide_width
+    tile.material = ground
+    return tile
 
 # Batch static props per material and parent. Local +Y is up.
 func prop(pos: Vector3, dims: Vector3, paint: String, angle:=Vector3.ZERO, floating:=false, pole:=false, is_buoy:=false):
@@ -226,42 +238,36 @@ func shore():
         shed(Vector2(-176+19*j,53+6*sin(j)),["814536","415d62","a39773"][j%3],9)
     for j in 4:
         shed(Vector2(-158+15*j,-74-3*cos(j)),["a08357","b66b49","757357"][j%3],8)
-    for i in 90:
-        var p := Vector2(rng.randf_range(-255,240),rng.randf_range(65,110))
+    # The trial's spring high is 2.43 m. Keep the tree line above the wrack.
+    for i in 420:
+        var p := Vector2(rng.randf_range(-255,240),rng.randf_range(65,187))
         if i%2: p.y = -p.y-10
-        var base := Vector3(p.x,maxf(1.7,water.bottom(p)),p.y)
+        if water.bottom(p)<2.47: continue
+        var base := Vector3(p.x,water.bottom(p)-.2,p.y)
         var height := rng.randf_range(4,13)
         prop(base+Vector3(0,height*.30,0),Vector3(.5,height*.6,.5),"534739")
         for j in 3:
             prop(base+Vector3(j-1,height*(.65+.1*j),rng.randf_range(-2,2)),Vector3(height*.47,height*.58,height*.52),["5c6938","63733e","7b884b"][j],Vector3(.24,.8,.15),false,true)
-    for i in 420:
-        var p := Vector2(rng.randf_range(-265,120),rng.randf_range(32,53))
-        if i%2: p.y = -p.y-14
-        if water.bottom(p)<.01: continue
-        var tint: String = ["a49c4b","83823e","957e34"][i%3]
-        for j in 12:
-            var a := p+Vector2(rng.randf_range(-2.6,2.6),rng.randf_range(-1,1))
-            var h: float = water.bottom(a)
-            prop(Vector3(a.x,h+.36,a.y),Vector3(.17,rng.randf_range(.56,1.62),.12),tint,Vector3(.14,.13,rng.randf_range(-.36,.38)))
-    for i in 35:
-        var p := Vector2(-233+i*3.5,32+sin(i*.22)*4)
-        prop(Vector3(p.x,.6+rng.randf_range(-.3,.5),p.y),Vector3(.27,2.8,.27),"564739",Vector3(.09,0,rng.randf_range(-.24,.24)),false,true)
-    for i in 3800:
+    # A broken double row of old timbers out on the flats.
+    rng.seed = 1526
+    for row in 2:
+        for i in 57:
+            if rng.randf()<.27 or (i>19 and i<25): continue
+            var p := Vector2(-243+i*1.71+rng.randf_range(-.3,.3),31+row*3+sin(i*.12)*3+rng.randf_range(-.35,.35))
+            var h := rng.randf_range(.21,1.56)
+            var w := rng.randf_range(.11,.25)
+            prop(Vector3(p.x,water.bottom(p)+h*.5-.23,p.y),Vector3(w,h+.46,w),"413b31",Vector3(.09,0,rng.randf_range(-.32,.32)),false,true)
+    for i in 740:
         var p := Vector2(rng.randf_range(-470,550),rng.randf_range(-208,205))
         var h: float = water.bottom(p)
-        if h<.4: continue
-        if h>2.45 and i%6==0:
+        if h>2.47:
             var size := rng.randf_range(2,6)
             prop(Vector3(p.x,h+1,p.y),Vector3(.38,3.9,.38),"514637")
             prop(Vector3(p.x,h+size*.53+1.2,p.y),Vector3(size*.73,size,size*.78),["576431","526646","738047"][i%5%3],Vector3(.2,.1,.11),false,true)
-        elif h<2.65:
-            var color: String = ["aca352","958a43","a99856","908545"][i%4]
-            for j in 7:
-                var a := p+Vector2(rng.randf_range(-2,2),rng.randf_range(-1,1))
-                prop(Vector3(a.x,water.bottom(a)+.25,a.y),Vector3(.15,rng.randf_range(.45,1.25),.12),color,Vector3(.24,.1,rng.randf_range(-.32,.32)))
 
 func refresh(delta: float,elapsed: float):
     clock += delta
+    strand.foliage.set_shader_parameter("clock",clock)
     drift += launch.current*elapsed
     var p: Vector2 = launch.position
     tide.position.y = water.level
@@ -270,6 +276,7 @@ func refresh(delta: float,elapsed: float):
     ramp.scale = Vector3(2.0,.17,sqrt(9.0+rise*rise))
     ramp.rotation.x = -atan2(rise,3.0)
     ground.set_shader_parameter("level",water.level)
+    ground.set_shader_parameter("ebb",clampf(-water.rate*3000.,0.,1.))
     surface.set_shader_parameter("clock",clock)
     surface.set_shader_parameter("drift",drift)
     surface.set_shader_parameter("boat",p)

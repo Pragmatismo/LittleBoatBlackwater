@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
-uniform sampler2D height_grid : filter_linear, repeat_disable;
+#include "res://view/bed.gdshaderinc"
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 #include "res://view/swell.gdshaderinc"
 uniform sampler2D mirror : filter_linear, repeat_disable;
@@ -24,8 +24,7 @@ void vertex(){
 
 void fragment(){
     vec2 p = world.xz;
-    vec2 uv = ((p+vec2(600.,420.))/20.+.5)/vec2(81.,45.);
-    float bed = texture(height_grid,uv).r;
+    float bed = bottom_at(p);
     float h = max(0.,world.y-bed);
     vec2 q = p-drift;
     vec3 look = normalize(CAMERA_POSITION_WORLD-world);
@@ -85,6 +84,9 @@ void fragment(){
     float glint = pow(spec,420.)*.71 + pow(spec,37.)*.11;
     tint += vec3(1.,.86,.58)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
     tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail;
+    // Let wet silt show through the last few centimetres around the banks.
+    float shallows = 1.-smoothstep(.0,.16,h+.06*(b-.5));
+    tint = mix(tint,vec3(.365,.349,.318)+.24*(a-.5)+.2*reflected,shallows*.68);
     // A ragged line of foam follows the moving waterline.
     float edge = 1.-smoothstep(.015,.065,abs(h-.078-.145*(a-.5)));
     float swash = smoothstep(.46,.68,b+.12*sin(h*29.-clock*2.7+c*4.));
