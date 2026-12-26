@@ -29,6 +29,17 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 - **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and placeholder launch. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake is a cosmetic surface effect sized for this test launch. Hull appearance, motion at the surface and horizontal handling are independent.
 - **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.
 
+## Water and wake
+
+Make a tight turn in the wide part of the channel, then cut power with X. Use V for the overhead view or hold the right mouse button to look astern. The boat should leave a curved line of churn between two pairs of outward-moving waves. Older water continues to drift and settle after the boat turns, idles or runs aground. P freezes the wake. Waiting with F and recovery with R clear it.
+
+- **view/wake.gd** emits packets every 0.125 simulated seconds from the shoulders, quarters and propeller. Their positions, travel directions, age and strength are independent of the launch. They drift with the local current, lose energy in the shallows and disappear on exposed ground. The jet changes direction in reverse. The longest-lived crests last 23 simulated seconds. The history advances at the physics time scale. Ambient chop and hull bob keep their original real-time pace.
+- **view/stamp.gdshader** draws the packets additively into a 128 m square moving window. Red stores crests, green foam and blue churn. An empty field is cleared once and then left idle. The GPU cost is bounded by the texture size and a fixed stamp budget. The grid follows the launch, while samples retain their world coordinates.
+- **view/swell.gdshaderinc** supplies the water mesh and buoy motion with the same swell and wake heights. **view/water.gdshader** uses a denser mesh near the launch. It mixes depth colour, ripples, sun glints and foam with a reduced-resolution mirrored view from **view/reflection.gd**. Layer 2 is reserved for water and excluded from the reflected view. Keep future reflected scenery on layer 1.
+- Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
+
 ## Checks
 
 Run `godot --headless --path game --script tests/drive_test.gd` from the repository root. It checks energy, thrust, coasting, astern motion, loss of power, grounding, refloating, passage and a slow return to shore power. Run `godot --headless --path game --quit-after 10` for a scene startup check. Inspect the water, light, camera and instrument overlays in a rendered run.
+
+Run `godot --headless --path game --script tests/wake_test.gd` for the wake history, flow, decay and reset checks. With a display available, run `godot --path game --script tests/water_render_test.gd` to check that the rendered field stays unchanged during an instantaneous change of heading and clears on reset.

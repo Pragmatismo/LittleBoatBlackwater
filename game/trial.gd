@@ -73,6 +73,7 @@ func _unhandled_input(e):
         KEY_T: time_scale = 4 if time_scale==1 else (12 if time_scale==4 else 1)
         KEY_F:
             if craft.moored or craft.grounded:
+                view.wake.clear()
                 for i in 30:
                     water.advance(60)
                     craft.tick(60 if craft.moored or water.depth(craft.position)<Drive.DRAUGHT else 0,0,0,water)
@@ -80,6 +81,7 @@ func _unhandled_input(e):
                 say("Waited at the berth" if craft.moored else "Waiting for water" if craft.grounded else "Afloat again")
             else: say("Wait while tied up or grounded")
         KEY_R:
+            view.wake.clear()
             craft.berth(water)
             time_scale = 1
             gate = 0
@@ -96,6 +98,7 @@ func _physics_process(dt):
     for i in time_scale:
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
+        view.wake.tick(dt,craft,water)
         if not craft.moored:
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:
                 track.append(craft.position)

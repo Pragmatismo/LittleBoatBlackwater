@@ -5,6 +5,7 @@ uniform float level;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 void fragment(){
+    if(CAMERA_POSITION_WORLD.y < level && world.y < level) discard;
     vec2 p=world.xz;
     float a=texture(grain,p*.015).r;
     float b=texture(grain,p*.26).r;

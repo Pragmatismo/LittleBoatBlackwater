@@ -3,6 +3,13 @@ extends Node3D
 const Sea = preload("res://view/water.gdshader")
 const Marsh = preload("res://view/marsh.gdshader")
 const SkyShader = preload("res://view/sky.gdshader")
+const Reflection = preload("res://view/reflection.gd")
+var reflection := Reflection.new()
+var wake := preload("res://view/wake.gd").new()
+var sea := MeshInstance3D.new()
+var materials: Array[ShaderMaterial] = []
+var buoy_paints: Array[ShaderMaterial] = []
+var floats := PackedVector2Array()
 var surface := ShaderMaterial.new()
 var ground := ShaderMaterial.new()
 var tide := Node3D.new()
@@ -36,7 +43,10 @@ func setup(channel, craft, route, proxy: PackedScene):
     grain.height = 512
     lighting()
     landscape()
+    wake.install(self,surface)
+    reflection.install(self,surface)
     add_child(tide)
+    surface.set_shader_parameter("floats",floats)
     wharf()
     for j in 5:
         var p: Vector2 = route[j]
@@ -89,14 +99,14 @@ func landscape():
     ground.shader = Marsh
     for mat in [ground,surface]:
         mat.set_shader_parameter("grain",grain)
-    var sea := MeshInstance3D.new()
+    sea.layers = Reflection.WATER_LAYER
     var plane := PlaneMesh.new()
-    plane.size = Vector2(1780,1040)
-    plane.subdivide_width = 264
-    plane.subdivide_depth = 164
+    plane.size = Vector2(2,2)
+    plane.subdivide_width = 359
+    plane.subdivide_depth = 359
     sea.mesh = plane
     sea.material_override = surface
-    sea.position = Vector3(200,0,20)
+    sea.custom_aabb = AABB(Vector3(-1700,-1,-1700),Vector3(3400,2,3400))
     sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     tide.add_child(sea)
     var mesh := SurfaceTool.new()
@@ -117,8 +127,8 @@ func landscape():
     add_child(land)
 
 # Batch static props per material and parent. Local +Y is up.
-func prop(pos: Vector3, dims: Vector3, paint: String, angle:=Vector3.ZERO, floating:=false, pole:=false):
-    var key := paint+str(int(floating))+str(int(pole))
+func prop(pos: Vector3, dims: Vector3, paint: String, angle:=Vector3.ZERO, floating:=false, pole:=false, is_buoy:=false):
+    var key := paint+str(int(floating))+str(int(is_buoy))+str(int(pole))
     if not sections.has(key):
         sections[key]=[]
     sections[key].append(Transform3D(Basis.from_euler(angle).scaled_local(dims),pos))
@@ -142,8 +152,15 @@ func batch():
             crown.rings = 4
             crown.height = 1.0
             multi.mesh = crown
-        var mat := StandardMaterial3D.new()
-        mat.albedo_color = Color(key.substr(0,6))
+        var mat := ShaderMaterial.new()
+        mat.shader = preload("res://view/props.gdshader")
+        if key[7]=="1":
+            mat.shader = preload("res://view/buoy.gdshader")
+            mat.set_shader_parameter("wake_field",wake.viewport.get_texture())
+            mat.set_shader_parameter("wake_span",wake.SPAN)
+            buoy_paints.append(mat)
+        mat.set_shader_parameter("paint",Color(key.substr(0,6)))
+        materials.append(mat)
         multi.mesh.material = mat
         multi.instance_count = list.size()
         for i in list.size():
@@ -153,12 +170,13 @@ func batch():
         parent.add_child(inst)
 
 func buoy(p: Vector2, paint: String):
+    floats.append(p)
     var spot := Vector3(p.x,0,p.y)
-    prop(spot+Vector3.UP*.22,Vector3(.84,.64,.84),paint,Vector3.ZERO,true,true)
-    prop(spot+Vector3.UP*.57,Vector3(.69,.14,.69),"faf1da",Vector3.ZERO,true,true)
-    prop(spot+Vector3.UP*1.17,Vector3(.16,1.2,.16),paint,Vector3.ZERO,true,true)
-    prop(spot+Vector3.UP*1.79,Vector3(.44,.34,.44),paint,Vector3.ZERO,true,true)
-    prop(spot+Vector3.UP*2.04,Vector3(.19,.16,.19),"ffe491",Vector3.ZERO,true,true)
+    prop(spot+Vector3.UP*.22,Vector3(.84,.64,.84),paint,Vector3.ZERO,true,true,true)
+    prop(spot+Vector3.UP*.57,Vector3(.69,.14,.69),"faf1da",Vector3.ZERO,true,true,true)
+    prop(spot+Vector3.UP*1.17,Vector3(.16,1.2,.16),paint,Vector3.ZERO,true,true,true)
+    prop(spot+Vector3.UP*1.79,Vector3(.44,.34,.44),paint,Vector3.ZERO,true,true,true)
+    prop(spot+Vector3.UP*2.04,Vector3(.19,.16,.19),"ffe491",Vector3.ZERO,true,true,true)
 
 func wharf():
     for j in 84:
@@ -256,7 +274,12 @@ func refresh(delta: float,elapsed: float):
     surface.set_shader_parameter("drift",drift)
     surface.set_shader_parameter("boat",p)
     surface.set_shader_parameter("course",launch.angle)
-    surface.set_shader_parameter("wash",clampf(launch.stw*.52,0,1))
+    wake.render(p)
+    for mat in materials:
+        mat.set_shader_parameter("waterline",water.level)
+    for mat in buoy_paints:
+        mat.set_shader_parameter("clock",clock)
+        mat.set_shader_parameter("wake_origin",p.round()-Vector2.ONE*wake.SPAN*.5)
     var rocking := 0.0 if launch.grounded else 1.0
     var height: float = max(water.level,water.bottom(p)+launch.DRAUGHT)
     var pos := Vector3(p.x,height,p.y)
@@ -272,3 +295,4 @@ func refresh(delta: float,elapsed: float):
         var forward := Vector3(cos(azimuth),0,sin(azimuth))
         camera.position = pos-forward*cos(pitch)*zoom+Vector3.UP*(1.2+sin(pitch)*zoom)
         camera.look_at(pos+forward*.23*zoom+Vector3.UP*.8)
+    reflection.follow(camera,water.level)
