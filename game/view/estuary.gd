@@ -53,7 +53,10 @@ func setup(channel, craft, route, proxy: PackedScene):
     wake.install(self,surface)
     reflection.install(self,surface)
     add_child(tide)
-    if water.maldon:
+    if water.regional:
+        preload("res://view/upper_front.gd").new().build(self)
+        for i in 10: floats.append(Vector2(-500,-500))
+    elif water.maldon:
         preload("res://view/maldon_front.gd").new().build(self)
     else:
         wharf()
@@ -70,7 +73,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     add_child(boat)
     add_child(camera)
     camera.near = .18
-    camera.far = 1550
+    camera.far = 2360 if water.regional else 1550
     camera.fov = 53
     refresh(0,0)
 
@@ -89,7 +92,7 @@ func lighting():
     e.fog_enabled = true
     e.fog_light_color = Color("d9ded5")
     e.fog_light_energy = 1.03
-    e.fog_density = .00124 if water.maldon else .00197
+    e.fog_density = .00102 if water.regional else (.00124 if water.maldon else .00197)
     e.fog_sky_affect = .09
     e.fog_sun_scatter = .035
     env.environment = e
@@ -101,14 +104,19 @@ func lighting():
     light.shadow_enabled = true
     light.directional_shadow_max_distance = 145
     add_child(light)
-    light.look_at(Vector3(-.5,-.87,.83) if water.maldon else Vector3(-.9,-.76,.36))
+    light.look_at(Vector3(-.5,-.87,.83) if water.maldon or water.regional else Vector3(-.9,-.76,.36))
     camera.current = true
 
 func landscape():
-    var img := Image.create_from_data(81,45,false,Image.FORMAT_RF,water.bed.to_byte_array())
+    var img: Image
     surface.shader = Sea
     var m = water.margin
     var fine := Image.create_from_data(m.COLS,m.ROWS,false,Image.FORMAT_RF,m.heights.to_byte_array())
+    if water.regional:
+        img = fine
+        fine = Image.create_from_data(1281,961,false,Image.FORMAT_RF,m.detail.to_byte_array())
+    else:
+        img = Image.create_from_data(81,45,false,Image.FORMAT_RF,water.bed.to_byte_array())
     var low := ImageTexture.create_from_image(img)
     var high := ImageTexture.create_from_image(fine)
     ground.shader = Marsh
@@ -116,8 +124,9 @@ func landscape():
         mat.set_shader_parameter("grain",grain)
         mat.set_shader_parameter("height_grid",low)
         mat.set_shader_parameter("shore_grid",high)
-        mat.set_shader_parameter("shore_start",m.START)
-        mat.set_shader_parameter("shore_step",m.STEP)
+        mat.set_shader_parameter("shore_start",m.HYTHE.position if water.regional else m.START)
+        mat.set_shader_parameter("shore_step",1. if water.regional else m.STEP)
+        mat.set_shader_parameter("regional",water.regional)
     sea.layers = Reflection.WATER_LAYER
     var plane := PlaneMesh.new()
     plane.size = Vector2(2,2)
@@ -128,6 +137,29 @@ func landscape():
     sea.custom_aabb = AABB(Vector3(-1700,-1,-1700),Vector3(3400,2,3400))
     sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     tide.add_child(sea)
+    if water.regional:
+        # Two shared 160 m meshes. Use the same lattice as the CPU sampler.
+        sea.custom_aabb = AABB(Vector3(-3000,-2,-3000),Vector3(18000,4,14000))
+        surface.set_shader_parameter("extent",2500.)
+        var patch := PlaneMesh.new()
+        patch.size = Vector2(160,160)
+        patch.subdivide_width = 39
+        patch.subdivide_depth = 39
+        patch.material = ground
+        var waterfront := patch.duplicate() as PlaneMesh
+        waterfront.subdivide_width = 159
+        waterfront.subdivide_depth = 159
+        waterfront.material = ground
+        for z in range(82,8000,160):
+            for x in range(82,12000,160):
+                var tile := MeshInstance3D.new()
+                tile.mesh = waterfront if m.HYTHE.has_point(Vector2(x,z)) else patch
+                tile.position = Vector3(x,0,z)
+                tile.custom_aabb = AABB(Vector3(-80,-10,-80),Vector3(160,76,160))
+                tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                tile.visibility_range_end = 2360
+                add_child(tile)
+        return
     # Two shared meshes. All tile borders coincide with lab grid lines.
     var flat := land_tile(5.)
     var bank := land_tile(m.STEP)
@@ -190,6 +222,7 @@ func batch():
         inst.multimesh = multi
         var parent: Node3D = tide if key[6]=="1" else self
         parent.add_child(inst)
+    sections.clear()
 
 func buoy(p: Vector2, paint: String):
     floats.append(p)
@@ -282,6 +315,9 @@ func refresh(delta: float,elapsed: float):
     strand.foliage.set_shader_parameter("clock",clock)
     drift += launch.current*elapsed
     var p: Vector2 = launch.position
+    if water.regional:
+        strand.follow(self,p)
+        surface.set_shader_parameter("wharf",launch.home+water.Region.OFFSETS[water.margin.berth])
     tide.position.y = water.level
     if ramp:
         var rise: float = 2.38-water.level

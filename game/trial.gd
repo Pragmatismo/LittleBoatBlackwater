@@ -6,7 +6,7 @@ const HelmConsole = preload("res://view/console.gd")
 @export var boat_visual: PackedScene = preload("res://view/launch.tscn")
 const ROUTE = [Vector2(-176,2),Vector2(-55,-3),Vector2(71,-18),Vector2(210,-14),Vector2(316,0),Vector2(210,-14),Vector2(71,-18),Vector2(-55,-3),Vector2(-176,2),Drive.HOME]
 var route := ROUTE
-var water := Waterway.new()
+var water := Waterway.new(false,true)
 var craft := Drive.new()
 var view := View.new()
 var hud := HelmConsole.new()
@@ -30,13 +30,19 @@ func _ready():
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     hud.create_chart()
 
-func visit(town: bool):
-    if town==water.maldon: return
+func visit(town: bool, berth: int = -1):
+    hud.map_zoom=1.
+    if water.regional and berth>=0:
+        water.margin.berth = berth
+        recover()
+        return
+    if not water.regional and berth<0 and town==water.maldon: return
     var old := view
     remove_child(old)
     old.queue_free()
     var minutes := water.minutes
-    water = Waterway.new(town)
+    water = Waterway.new(town,berth>=0)
+    if water.regional: water.margin.berth = berth
     water.minutes = minutes
     water.advance(0)
     route = water.Town.ROUTE if town else ROUTE
@@ -59,6 +65,14 @@ func say(s: String):
     message = s
     remaining = 3.5
 
+func nearby_berth() -> int:
+    if craft.velocity.length()>=.65: return -1
+    if water.regional:
+        for i in water.Region.BERTHS.size():
+            if craft.position.distance_to(water.Region.BERTHS[i])<10: return i
+        return -1
+    return 0 if craft.can_moor() else -1
+
 func mooring():
     if craft.moored:
         craft.moored = false
@@ -67,14 +81,22 @@ func mooring():
             complete = false
             track.clear()
         say("Lines clear    /    Hold W to add power")
-    elif craft.can_moor():
+    elif nearby_berth()>=0:
+        if water.regional: water.margin.berth=nearby_berth()
         craft.berth(water)
-        if gate == route.size()-1:
+        if not water.regional and gate == route.size()-1:
             complete = true
     else:
         say("Come within 10 m of the berth below 1.25 kn")
 
 func _unhandled_input(e):
+    if hud.large_chart and water.regional and e is InputEventMouse:
+        if e is InputEventMouseButton and e.pressed:
+            if e.button_index==MOUSE_BUTTON_WHEEL_UP: hud.zoom_sheet(2.)
+            if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: hud.zoom_sheet(.5)
+        if e is InputEventMouseMotion and e.button_mask&MOUSE_BUTTON_MASK_RIGHT:
+            hud.pan_sheet(e.relative)
+        return
     if e is InputEventMouseButton and e.pressed:
         if e.button_index==MOUSE_BUTTON_WHEEL_UP: view.zoom = maxf(10 if view.land_lock and not view.overhead else 6,view.zoom*.87)
         if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: view.zoom = minf(50,view.zoom/.87)
@@ -85,7 +107,9 @@ func _unhandled_input(e):
     match e.keycode:
         KEY_ESCAPE, KEY_P: paused = not paused
         KEY_H: hud.help = not hud.help
-        KEY_M: hud.large_chart = not hud.large_chart
+        KEY_M:
+            hud.large_chart = not hud.large_chart
+            hud.map_zoom = 1.
         KEY_B: view.land_lock = not view.land_lock
         KEY_V: view.overhead = not view.overhead
         KEY_C:
@@ -97,6 +121,7 @@ func _unhandled_input(e):
     match e.keycode:
         KEY_1: visit(false)
         KEY_2: visit(true)
+        KEY_3, KEY_4, KEY_5: visit(false,e.keycode-KEY_3)
         KEY_SPACE: mooring()
         KEY_X: craft.lever = 0.0
         KEY_T: time_scale = 4 if time_scale==1 else (12 if time_scale==4 else 1)
@@ -109,15 +134,18 @@ func _unhandled_input(e):
                     if not craft.moored and not craft.grounded: break
                 say("Waited at the berth" if craft.moored else "Waiting for water" if craft.grounded else "Afloat again")
             else: say("Wait while tied up or grounded")
-        KEY_R:
-            view.wake.clear()
-            craft.berth(water)
-            time_scale = 1
-            gate = 0
-            complete = false
-            track.clear()
-            view.heading = craft.angle
-            say("Returned to the berth    /    Battery and time retained")
+        KEY_R: recover()
+
+func recover():
+    view.wake.clear()
+    craft.berth(water)
+    craft.contact = ""
+    time_scale = 1
+    gate = 0
+    complete = false
+    track.clear()
+    view.heading = craft.angle
+    say("Returned to the berth    /    Battery and time retained")
 
 func _physics_process(dt):
     if paused: return
@@ -131,8 +159,8 @@ func _physics_process(dt):
         if not craft.moored:
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:
                 track.append(craft.position)
-                if track.size()>1000: track.remove_at(0)
-            if gate<route.size()-1 and craft.position.distance_to(route[gate])<(16 if water.maldon else 12):
+                if track.size()>(5000 if water.regional else 1000): track.remove_at(0)
+            if not water.regional and gate<route.size()-1 and craft.position.distance_to(route[gate])<(16 if water.maldon else 12):
                 gate += 1
                 say("Turn for home" if gate==5 else "Mark %d passed"%(gate if gate<5 else 10-gate))
 

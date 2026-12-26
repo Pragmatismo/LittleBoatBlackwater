@@ -1,20 +1,30 @@
-# Tollesbury Fleet and Maldon • electric launch trial
+# Little Boat in the Blackwater • electric launch trial
 
 Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` from the repository root. Tested in Godot 4.8 using the Compatibility renderer. The terrain and currents are included. No lab server, add-ons or data download are needed.
 
+## Start at Hythe Quay
+
+The game opens on the continuous upper Blackwater at 10:15 on a rising tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
+
+**M** opens the chart. Wheel zooms towards the pointer and right drag pans. Hover to see the British National Grid position and simulated depth. The white frame marks the sailing limits. The chart shows relief throughout the tide, so some of the flats can be underwater. The boat keeps moving with the chart open. The bottom strip gives the current area when driving.
+
+**3**, **4** and **5** restart the trip at Hythe Quay, Osea or Blackwater Marina at Maylandsea respectively. The clock and battery carry over. You can also sail to any of the other pontoons and tie up with Space. **R** recovers to the last selected or visited berth. Use **T** for the longer stretches. Try around 40% throttle to give the battery more range.
+
+See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
+
 ## Two views of the tide
 
-Start at Tollesbury or press **2** for Maldon. While tied up, use **F** a few times and watch the waterline on a pile or the sea wall. In Shore lock, the camera follows the boat across the water but keeps both eye and aim at fixed heights. The hull rises in the frame. Press **B** for Boat lock to follow the hull's height and feel some of its roll. The overhead view stays north-up.
+While tied up, use **F** a few times and watch the waterline on a pile or the sea wall. In Shore lock, the camera follows the boat across the water but keeps both eye and aim at fixed heights. The hull rises in the frame. Press **B** for Boat lock to follow the hull's height and feel some of its roll. The overhead view stays north-up.
 
-## The Maldon waterfront
+## Original compressed Maldon trial (2)
 
 Cast off from the east pontoon and head west. Keep Byrhtnoth on your left as you pass the end of the prom. The wreck and yacht club are tucked behind the point. Follow the wall past the lakes to St Mary’s, then turn towards the two barges and the Queen’s Head on Hythe Quay. The upper spire is All Saints. Use **M** to find the landmarks and the return course.
 
-The [Essex coast sheet](../coast/README.md) shows where the two reaches sit. Switching reaches starts a fresh trip at the other berth and keeps the clock, battery and camera lock. The intervening coast is a proposal. Maldon is compressed for the view from the water. Buildings, boats and the statue are scenery. Most props have no collision.
+The [original design sheet](../coast/README.md) shows where the two short trials sit. Switching reaches starts a fresh trip at the other berth and keeps the clock, battery and camera lock. The intervening coast is a proposal. Maldon is compressed for the view from the water. Buildings, boats and the statue are scenery. Most props have no collision.
 
 **maldon.gd** shapes the banks and channel in local metres. Maldon uses the same tide replay as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
 
-## A first run at Tollesbury
+## A first run at Tollesbury (1)
 
 Cast off with Space, then hold W for about a second. Release it and the throttle stays where you left it. Pass near the centre of the first pair of buoys. The amber ring shows the next target. Follow all five pairs, turn in the wider water beyond the last one, then retrace the channel. The inner bank catches a straight run home at low tide. This is a proximity exercise with no timer or penalty for missing a mark.
 
@@ -22,7 +32,8 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 
 | Controls | Action |
 |---|---|
-| 1 / 2 | Switch to Tollesbury Fleet / Maldon while unpaused |
+| 1 / 2 | Switch to Tollesbury Fleet / compressed Maldon while unpaused |
+| 3 / 4 / 5 | Upper Blackwater from Hythe Quay / Osea / Maylandsea |
 | B | Switch between Shore lock (default) and Boat lock |
 | W / S or up / down | Increase or decrease retained throttle through neutral to astern |
 | A / D or left / right | Steer, with spring return and reversed response astern |
@@ -53,6 +64,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --path game --script tests/upper_test.gd` to drive three continuous passages on the regional terrain, check the two drying roads, inspect secondary channels at high water and cast off from all three berths.
 
 Run `godot --headless --path game --script tests/reaches_test.gd` to check location changes, both camera modes across a tide and an out-and-back run at Maldon.
 

@@ -12,6 +12,7 @@ const IRON = "36484b"
 const BRONZE = "385048"
 const OAK = "805634"
 var v
+var offset := Vector3.ZERO
 var rng := RandomNumberGenerator.new()
 var land := SurfaceTool.new()
 var afloat := SurfaceTool.new()
@@ -33,10 +34,13 @@ func build(scene):
         box(Vector3(x,4.6,32.2),Vector3(.28,.36,.28),CREAM)
     for i in 5:
         var p: Vector2 = Town.ROUTE[i]
-        var offset := Vector3(9,0,0) if i>=3 else Vector3(0,0,10)
+        var side_offset := Vector3(9,0,0) if i>=3 else Vector3(0,0,10)
         for side in [-1,1]:
-            var at: Vector3 = Vector3(p.x,0,p.y)+offset*side
+            var at: Vector3 = Vector3(p.x,0,p.y)+side_offset*side
             v.buoy(Vector2(at.x,at.z),"257254" if side==1 else "c54125")
+    finish()
+
+func finish():
     var mat := ShaderMaterial.new()
     mat.shader = preload("res://view/front.gdshader")
     v.materials.append(mat)
@@ -48,18 +52,18 @@ func build(scene):
         parent.add_child(node)
 
 func box(p: Vector3, size: Vector3, paint: String, floating:=false):
-    v.prop(p,size,paint,Vector3.ZERO,floating)
+    v.prop(p+offset,size,paint,Vector3.ZERO,floating)
 
 func rod(a: Vector3,b: Vector3,w: float,paint: String,floating:=false):
     var axis := (b-a).normalized()
-    v.prop((a+b)*.5,Vector3(w,a.distance_to(b),w),paint,Basis(Quaternion(Vector3.UP,axis)).get_euler(),floating,true)
+    v.prop((a+b)*.5+offset,Vector3(w,a.distance_to(b),w),paint,Basis(Quaternion(Vector3.UP,axis)).get_euler(),floating,true)
 
 func face(a: Vector3,b: Vector3,c: Vector3,paint: String,floating:=false):
     var st := afloat if floating else land
     var normal := (c-a).cross(b-a).normalized()
     st.set_normal(normal)
     st.set_color(Color(paint))
-    for p in [a,b,c]: st.add_vertex(p)
+    for p in [a,b,c]: st.add_vertex(p+offset)
 
 func quad(a,b,c,d,paint,f:=false):
     face(a,b,c,paint,f)
@@ -172,8 +176,8 @@ func hull(p: Vector3,l: float,w: float,h: float,paint: String,f:=true):
         face(top,top+a,top+b,"8e6a48",f)
         rod(top+a,top+b,.11,CREAM,f)
 
-func barge(z: float,paint: String):
-    var p := Vector3(-284.6,0,z)
+func barge(z: float,paint: String,x:=-284.6):
+    var p := Vector3(x,0,z)
     hull(p,31,6.8,1.25,TAR)
     box(p+Vector3(0,1.56,-1),Vector3(4.72,.55,14),paint,true)
     box(p+Vector3(0,2,10),Vector3(4.75,1.65,4),CREAM,true)
@@ -205,7 +209,7 @@ func signboard(p: Vector3,words: String):
     label.font_size = 68
     label.pixel_size = .015
     label.modulate = Color("ffe4a4")
-    label.position = p+Vector3(.16,0,0)
+    label.position = p+offset+Vector3(.16,0,0)
     label.rotation.y = PI/2
     v.add_child(label)
 
@@ -298,7 +302,9 @@ func promenade():
         box(p+Vector3(0,1.7,-2.52),Vector3(5,1,.17),CREAM)
         cone(p+Vector3(0,2.7,0),5.4,2.2,8,SLATE)
     # Bronze silhouette on a rough stone plinth, shield and upright spear.
-    var s := Vector3(242,3.55,70)
+    statue(Vector3(242,3.55,70))
+
+func statue(s: Vector3):
     box(s+Vector3(0,.38,0),Vector3(3.4,.84,3.3),"afa58e")
     box(s+Vector3(0,1.17,0),Vector3(2.28,1.05,2.18),"94856d")
     for side in [-1,1]:
@@ -313,6 +319,11 @@ func promenade():
     face(s+Vector3(-.35,4.92,-.36),s+Vector3(-2.08,2.77,-.4),s+Vector3(-.21,3.28,.48),BRONZE)
 
 func haven():
+    clubhouse()
+    wreck_at(Vector3(227,-.52,108))
+    moorings()
+
+func clubhouse():
     # Broadside of the clubhouse barge, on the inside of the spit.
     box(Vector3(187,1.3,92),Vector3(25,3.9,8),TAR)
     box(Vector3(187,3.22,92),Vector3(25.4,.2,8.4),CREAM)
@@ -333,7 +344,7 @@ func haven():
     for j in range(6):
         box(Vector3(166+j*1.48,3.82,88),Vector3(1.45,.14,12),OAK)
     # Continuous slab from the club lawn down to the mud.
-    v.prop(Vector3(165,2.31,117),Vector3(35,.66,5),"9b9382",Vector3(0,0,-.125))
+    v.prop(offset+Vector3(165,2.31,117),Vector3(35,.66,5),"9b9382",Vector3(0,0,-.125))
     for j in range(8):
         box(Vector3(170,1.83,83+j*1.5),Vector3(.22,4,.22),TAR)
     for i in range(5):
@@ -346,7 +357,8 @@ func haven():
         hull(p,3.6,1.72,.44,["bb5d3a",CREAM,GLASS][i%3],false)
         rod(p,p+Vector3(0,5.55,0),.09,CREAM)
     # An open, broken skeleton. The keel stays on the mud as the tide comes in.
-    var wreck := Vector3(227,-.52,108)
+
+func wreck_at(wreck: Vector3):
     box(wreck,Vector3(.41,.47,16),"48372b")
     for j in range(-8,9):
         var width := 2.47-.032*j*j
@@ -355,6 +367,8 @@ func haven():
             rod(p,p+Vector3(width*side,rng.randf_range(1.21,2.37),0),.21,"514232")
             if j<7 and (side==1 or j<1):
                 rod(p+Vector3(width*side,1.27,0),p+Vector3((2.47-.032*(j+1)*(j+1))*side,1.27,1),.4,"79634a")
+
+func moorings():
     for i in 3:
         hull(Vector3(34+i*6,1.64,41),3.6,1.5,.47,["835044","d2bc8e","a7a28c"][i],false)
     for p in [Vector3(211,0,-23),Vector3(55,0,-41),Vector3(-92,0,-37),Vector3(-186,0,-73)]:

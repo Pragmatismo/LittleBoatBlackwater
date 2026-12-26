@@ -38,6 +38,10 @@ func berth(water):
     home = water.Town.HOME if water.maldon else HOME
     position = home
     angle = -PI+.07 if water.maldon else 0.
+    if water.regional:
+        home = water.Region.BERTHS[water.margin.berth]
+        position = home
+        angle = water.Region.HEADINGS[water.margin.berth]
     stop()
     grounded = false
     clearance = water.depth(position)-DRAUGHT
@@ -96,11 +100,11 @@ func tick(dt: float, steer: float, throttle: float, water):
     angle = wrapf(angle+yaw*dt,-PI,PI)
     velocity += (f*(thrust-resistance)+side*lateral)*dt/MASS
     var candidate := position+velocity*dt
-    if not water.BOUNDS.has_point(candidate):
+    if not water.limits.has_point(candidate):
         contact = "Trial boundary"
-    elif water.maldon and water.margin.blocks(candidate):
+    elif (water.maldon or water.regional) and water.margin.blocks(candidate):
         contact = "Moored craft"
-    elif not water.maldon and (PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate)):
+    elif not water.regional and not water.maldon and (PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate)):
         contact = "Pontoon"
     elif water.depth(candidate)<DRAUGHT:
         contact = "Keel touching"

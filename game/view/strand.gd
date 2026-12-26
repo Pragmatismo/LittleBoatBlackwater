@@ -31,6 +31,11 @@ func install(view):
     view.materials.append_array([foliage,stone])
     meshes = [tuft(false),tuft(true),pebble()]
     distant = [simplified(meshes[0]),simplified(meshes[1])]
+    if view.water.regional:
+        var blank := Image.create(1,1,false,Image.FORMAT_RG8)
+        blank.fill(Color.BLACK)
+        view.ground.set_shader_parameter("imprint",ImageTexture.create_from_image(blank))
+        return
     var shore = view.water.margin
     width = int(shore.SIZE.x)*RES
     height = int(shore.SIZE.y)*RES
@@ -154,7 +159,7 @@ func scatter(tile: Vector2, water):
             var tint := paint*rng.randf_range(.81,1.22)
             if not spots.has(kind): spots[kind]=[]
             spots[kind].append([pose,tint])
-            if j<4:
+            if j<4 and width>0:
                 var offset := Vector2(-.29,.14)*y if plants else Vector2.ZERO
                 mark(p+offset,scale*(1.44 if plants else 2.25),1 if plants else 0)
 
@@ -182,3 +187,32 @@ func section(view, list: Array, mesh: Mesh, near_m: float, far_m: float):
     inst.visibility_range_end = far_m
     inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     view.add_child(inst)
+
+# Reuse the Fleet clumps in a small window. Keep seeded patches fixed in the
+# world. Generate at most one new cell per frame when cruising.
+var patches := {}
+var pending: Array[Vector2i] = []
+var previous := Vector2i(-999,-999)
+
+func follow(view, p: Vector2):
+    var cell := Vector2i((p/40.).floor())
+    if cell!=previous:
+        previous=cell
+        pending.clear()
+        for key: Vector2i in patches.keys():
+            if key.distance_squared_to(cell)>30:
+                patches[key].queue_free()
+                patches.erase(key)
+        for z in range(-5,6):
+            for x in range(-5,6):
+                var key := cell+Vector2i(x,z)
+                if x*x+z*z<=25 and not patches.has(key): pending.append(key)
+        pending.sort_custom(func(a,b):return a.distance_squared_to(cell)>b.distance_squared_to(cell))
+    if pending.is_empty(): return
+    var key: Vector2i = pending.pop_back()
+    var group := Node3D.new()
+    view.add_child(group)
+    patches[key]=group
+    rng.seed=hash(key)
+    scatter(Vector2(key)*40,view.water)
+    batch(group)

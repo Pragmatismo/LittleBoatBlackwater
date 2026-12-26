@@ -7,6 +7,9 @@ const CELL = 20.0
 const BOUNDS = Rect2(-485,-320,1360,675)
 const Margin = preload("res://intertidal.gd")
 const Town = preload("res://maldon.gd")
+const Region = preload("res://blackwater.gd")
+var regional := false
+var limits := BOUNDS
 var maldon := false
 var margin
 var bed := PackedFloat32Array()
@@ -15,7 +18,14 @@ var minutes := 465.0
 var level := 0.0
 var rate := 0.0
 
-func _init(at_maldon:=false):
+func _init(at_maldon:=false,upper:=false):
+    regional = upper
+    if regional:
+        margin = Region.new()
+        limits = Region.LIMITS
+        minutes = 615.
+        advance(0)
+        return
     maldon = at_maldon
     if maldon:
         margin = Town.new()
@@ -55,12 +65,17 @@ func cell(p: Vector2) -> Vector2:
 
 func bottom(p: Vector2) -> float:
     if not Rect2(margin.START,margin.SIZE).has_point(p):
-        return grid_bottom(p)
+        return 5. if regional else grid_bottom(p)
+    if regional and Region.HYTHE.has_point(p):
+        return sample_grid(margin.detail,1281,p-Region.HYTHE.position)
     var heights: PackedFloat32Array = margin.heights
     var cols: int = margin.COLS
     var q: Vector2 = (p-margin.START)/margin.STEP
     # A coordinate just inside the east/south border can round up to the last sample.
-    var cell := q.floor().min(Vector2(cols-2,margin.ROWS-2))
+    return sample_grid(heights,cols,q.min(Vector2(cols-1,margin.ROWS-1)))
+
+func sample_grid(heights: PackedFloat32Array,cols: int,q: Vector2) -> float:
+    var cell := q.floor().min(Vector2(cols-2,heights.size()/cols-2))
     var k := int(cell.y)*cols+int(cell.x)
     var f := q-cell
     return lerpf(lerpf(heights[k],heights[k+1],f.x),lerpf(heights[k+cols],heights[k+cols+1],f.x),f.y)
@@ -82,6 +97,8 @@ func vector_at(c: Vector2, field: PackedVector2Array) -> Vector2:
 func flow(p: Vector2) -> Vector2:
     if depth(p)<0.05:
         return Vector2.ZERO
+    if regional:
+        return margin.ebb(p)*clampf(-rate*1700.,-.55,.55)*smoothstep(.05,1.4,depth(p))
     if maldon:
         var direction := Vector2(-1,-smoothstep(100.,275.,-p.x)).normalized()
         return direction*clampf(rate*1650.,-.45,.45)*smoothstep(.05,1.4,depth(p))

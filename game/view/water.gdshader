@@ -4,6 +4,7 @@ render_mode unshaded, cull_disabled;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 #include "res://view/swell.gdshaderinc"
 uniform sampler2D mirror : filter_linear, repeat_disable;
+uniform float extent = 1610.;
 uniform vec2 drift;
 uniform vec2 boat;
 uniform vec2 wharf;
@@ -16,7 +17,7 @@ float noise_at(vec2 p){return texture(grain,p).r;}
 void vertex(){
     // Concentrate vertices around the launch. Keep all waves in world space.
     vec2 grid = VERTEX.xz;
-    vec2 p = floor(boat*4.)*.25 + 42.*grid + 1610.*grid*pow(abs(grid),vec2(7.));
+    vec2 p = floor(boat*4.)*.25 + 42.*grid + extent*grid*pow(abs(grid),vec2(7.));
     VERTEX.xz = p;
     float surface = MODEL_MATRIX[3].y;
     VERTEX.y = wave_at(p);
