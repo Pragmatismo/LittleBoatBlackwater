@@ -15,6 +15,19 @@ func key(code: Key):
     e.pressed = true
     trial._unhandled_input(e)
 
+# Go through GUI picking so a full-screen HUD swallowing motion fails here.
+func mouse_look():
+    var motion := InputEventMouseMotion.new()
+    motion.position = root.get_visible_rect().size*.5
+    motion.relative = Vector2(64,-32)
+    var yaw: float = crew.yaw
+    var pitch: float = crew.pitch
+    root.push_input(motion,true)
+    check(crew.yaw<yaw and crew.pitch>pitch,"Mouse look blocked in mode %d"%crew.mode)
+    motion = motion.duplicate()
+    motion.relative *= -1
+    root.push_input(motion,true)
+
 func aim(at: Vector3):
     var dir: Vector3 = crew.eye().direction_to(at)
     crew.yaw = atan2(-dir.x,-dir.z)
@@ -35,6 +48,7 @@ func run():
     view.refresh(0.,0.)
     check(not boat.canopy.visible and not crew.driving(),"Plan should expose the bunks")
     key(KEY_TAB)
+    mouse_look()
     key(KEY_SPACE)
     trial.craft.lever = .63
     for i in 220: trial._physics_process(1./60.)
@@ -42,6 +56,7 @@ func run():
     check(crew.driving() and crew.first_person() and boat.canopy.visible,"Enter helm")
     var origin: Vector2 = trial.craft.position
     key(KEY_E)
+    mouse_look()
     trial.time_scale = 4
     var press := InputEventKey.new()
     press.keycode = KEY_W
@@ -73,6 +88,7 @@ func run():
         if name in crew.SEATS:
             key(KEY_E)
             check(crew.seat==name,"Sit on "+name)
+            mouse_look()
             key(KEY_E)
             check(crew.mode==crew.WALK,"Stand from "+name)
     for dir in [Vector2.UP,Vector2.LEFT,Vector2.DOWN,Vector2.RIGHT]:
@@ -81,7 +97,8 @@ func run():
     var mouse := InputEventMouseButton.new()
     mouse.button_index = MOUSE_BUTTON_RIGHT
     mouse.pressed = true
-    trial._unhandled_input(mouse)
+    mouse.position = root.get_visible_rect().size*.5
+    root.push_input(mouse,true)
     view.refresh(.01,.01)
     check(view.camera.fov<25.,"Binocular zoom")
     key(KEY_M)

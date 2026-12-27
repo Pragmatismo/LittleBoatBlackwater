@@ -26,6 +26,8 @@ func _ready():
     var layer := CanvasLayer.new()
     add_child(layer)
     hud.trial = self
+    # The HUD only draws. Let pointer events reach the camera and chart.
+    hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
     layer.add_child(hud)
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     hud.create_chart()
