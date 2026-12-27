@@ -26,6 +26,12 @@ void vertex(){
 
 void fragment(){
     vec2 p = world.xz;
+    // Keep the lowered cabin sole dry. This cut stays inside the hull
+    // even at the extremes of the visual pitch and roll.
+    vec2 f = vec2(cos(course),sin(course));
+    vec2 offset = p-boat;
+    vec2 local = vec2(dot(offset,f),dot(offset,vec2(-f.y,f.x)));
+    if (local.x > -.81 && local.x < 2.04 && abs(local.y) < .946) discard;
     float bed = bottom_at(p);
     float h = max(0.,world.y-bed);
     vec2 q = p-drift;
@@ -102,10 +108,7 @@ void fragment(){
     tint += vec3(.092,.141,.122)*field.r + vec3(.095,.16,.18)*dot(lift,normalize(vec2(.81,-.42)));
     tint += max(0.,ring)*vec3(.17,.23,.21);
     tint = mix(tint,vec3(.89,.972,.914),froth*smoothstep(.0,.18,h));
-    vec2 f = vec2(cos(course),sin(course));
-    vec2 offset = p-boat;
-    vec2 local = vec2(dot(offset,f),dot(offset,vec2(-f.y,f.x)));
-    tint *= 1.-.57*(1.-smoothstep(.62,1.44,length(local*vec2(.40,.85))));
+    tint *= 1.-.57*(1.-smoothstep(.62,1.44,length(local*vec2(.286,.755))));
     vec2 pier = abs(p-wharf)-vec2(11.,1.5);
     tint *= .64+.36*smoothstep(0.,1.4,length(max(pier,vec2(0.))));
     ALBEDO = tint;

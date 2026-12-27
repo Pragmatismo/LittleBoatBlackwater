@@ -92,12 +92,12 @@ func emit(boat):
             var pressure := clampf(1.0+relative.dot(n)*.5,.6,1.4)
             var magnitude := strength*pressure
             var travel := clampf(speed*.317,.18,.95)
-            history.append(Packet.new(p+ahead*1.5+n*.71,n,current,travel,magnitude,false))
-            history.append(Packet.new(p-ahead*1.7+n*.82,n,current,travel*.84,magnitude*.59,false))
+            history.append(Packet.new(p+ahead*2.15+n*.95,n,current,travel,magnitude,false))
+            history.append(Packet.new(p-ahead*2.54+n*1.04,n,current,travel*.84,magnitude*.59,false))
     var thrust := clampf(boat.motor/boat.MAX_W,0.0,1.0)
     if thrust>.005 or strength>.002:
         var jet := -f if boat.lever>=0.0 else f
-        history.append(Packet.new(p-f*2.27,jet,current,1.55*sqrt(thrust),.82*sqrt(thrust)+.18*strength,true))
+        history.append(Packet.new(p-f*3.38,jet,current,1.55*sqrt(thrust),.82*sqrt(thrust)+.18*strength,true))
 
 func evolve(water):
     var count := 0

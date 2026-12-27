@@ -38,6 +38,7 @@ func visit(town: bool, berth: int = -1):
         return
     if not water.regional and berth<0 and town==water.maldon: return
     var old := view
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     remove_child(old)
     old.queue_free()
     var minutes := water.minutes
@@ -89,13 +90,38 @@ func mooring():
     else:
         say("Come within 10 m of the berth below 1.25 kn")
 
+func mouse_mode():
+    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help)
+    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
+    if not capture: view.aboard.binoculars = false
+
 func _unhandled_input(e):
+    var crew = view.aboard
+    if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE,KEY_P,KEY_H,KEY_M]:
+        match e.keycode:
+            KEY_ESCAPE,KEY_P: paused = not paused
+            KEY_H: hud.help = not hud.help
+            KEY_M:
+                hud.large_chart = not hud.large_chart
+                hud.map_zoom = 1.
+        mouse_mode()
+        return
+    if paused: return
     if hud.large_chart and water.regional and e is InputEventMouse:
         if e is InputEventMouseButton and e.pressed:
             if e.button_index==MOUSE_BUTTON_WHEEL_UP: hud.zoom_sheet(2.)
             if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: hud.zoom_sheet(.5)
         if e is InputEventMouseMotion and e.button_mask&MOUSE_BUTTON_MASK_RIGHT:
             hud.pan_sheet(e.relative)
+        return
+    if crew.first_person() and e is InputEventMouse:
+        if hud.help or hud.large_chart: return
+        if e is InputEventMouseMotion: crew.turn(e.relative)
+        if e is InputEventMouseButton:
+            if e.button_index==MOUSE_BUTTON_RIGHT: crew.binoculars = e.pressed
+            if crew.binoculars and e.pressed:
+                if e.button_index==MOUSE_BUTTON_WHEEL_UP: crew.power = minf(10.,crew.power+1.)
+                if e.button_index==MOUSE_BUTTON_WHEEL_DOWN: crew.power = maxf(2.,crew.power-1.)
         return
     if e is InputEventMouseButton and e.pressed:
         if e.button_index==MOUSE_BUTTON_WHEEL_UP: view.zoom = maxf(10 if view.land_lock and not view.overhead else 6,view.zoom*.87)
@@ -104,12 +130,24 @@ func _unhandled_input(e):
         view.orbit += e.relative.x*.006
         view.pitch = clampf(view.pitch+e.relative.y*.005,.08,1.35)
     if not e is InputEventKey or not e.pressed or e.echo: return
+    if e.keycode in [KEY_TAB,KEY_L,KEY_C,KEY_V]:
+        if crew.available:
+            var next = crew.OUTSIDE
+            if e.keycode==KEY_TAB and not crew.first_person(): next = crew.HELM
+            if e.keycode==KEY_L and crew.mode!=crew.PLAN: next = crew.PLAN
+            crew.change(next)
+            if next!=crew.OUTSIDE: view.overhead = false
+            hud.large_chart = false
+            hud.help = false
+            mouse_mode()
+    if crew.first_person() and not (hud.help or hud.large_chart):
+        match e.keycode:
+            KEY_E: crew.use()
+            KEY_Q: crew.change(crew.HELM)
+    if e.keycode==KEY_F and not crew.driving():
+        if crew.mode==crew.WALK and not (hud.help or hud.large_chart): crew.use(true)
+        return
     match e.keycode:
-        KEY_ESCAPE, KEY_P: paused = not paused
-        KEY_H: hud.help = not hud.help
-        KEY_M:
-            hud.large_chart = not hud.large_chart
-            hud.map_zoom = 1.
         KEY_B: view.land_lock = not view.land_lock
         KEY_V: view.overhead = not view.overhead
         KEY_C:
@@ -117,12 +155,11 @@ func _unhandled_input(e):
             view.orbit = 0
             view.zoom = 14
             view.overhead = false
-    if paused: return
-    match e.keycode:
         KEY_1: visit(false)
         KEY_2: visit(true)
         KEY_3, KEY_4, KEY_5: visit(false,e.keycode-KEY_3)
-        KEY_SPACE: mooring()
+        KEY_SPACE:
+            if crew.driving(): mooring()
         KEY_X: craft.lever = 0.0
         KEY_T: time_scale = 4 if time_scale==1 else (12 if time_scale==4 else 1)
         KEY_F:
@@ -152,6 +189,11 @@ func _physics_process(dt):
     remaining -= dt
     var steer := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
     var throttle := float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))-float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
+    var crew = view.aboard
+    if not crew.driving():
+        if not (hud.large_chart or hud.help): crew.walk(Vector2(steer,-throttle),dt)
+        steer = 0.
+        throttle = 0.
     for i in time_scale:
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)

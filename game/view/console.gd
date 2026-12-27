@@ -70,14 +70,90 @@ func chart_draw(x: float,y: float,w: float):
     txt(x+8,y+20,"N ↑",13)
     if large_chart: txt(x+15,y+w/2-13,("MALDON" if trial.water.maldon else "TOLLESBURY FLEET")+"      /      Bed relief     •     1.4 km across     •     Simulation only",15)
 
+func deck_notes():
+    var cam: Camera3D = trial.view.camera
+    var hull: Node3D = trial.view.boat
+    card(24,23,231,68)
+    txt(43,51,"A Q U A R I U S",18,AMBER)
+    txt(43,74,"Deck plan    /    Bow up",15)
+    for item in [
+        [-.28,1.03,-2.86,"Foredeck solar"],
+        [-.61,.26,-.89,"Sofa bed  ·  locker"],
+        [.705,.56,.01,"Cupboards"],
+        [.78,.97,-.56,"Media screen"],
+        [.08,.56,-1.84,"Pilot display"],
+        [.71,1.41,1.13,"Helm"],
+        [-.77,.74,1.53,"Lounger"],
+        [.47,.79,2.98,"Aft seat  ·  locker"]
+    ]:
+        var p := cam.unproject_position(hull.global_transform*Vector3(item[0],item[1],item[2]))
+        var left: bool = item[0]<0
+        var x := size.x*.5+(-319 if left else 146)
+        var end := Vector2(x+(173 if left else 0),p.y)
+        draw_line(p,end,NAVY,3.,true)
+        draw_line(p,end,AMBER,1.4,true)
+        draw_circle(p,4.,NAVY)
+        draw_circle(p,2.4,AMBER)
+        card(x,p.y-16,173,32)
+        txt(x,p.y+5,item[3],15,INK,HORIZONTAL_ALIGNMENT_CENTER,173)
+    card(24,size.y-102,240,78)
+    txt(42,size.y-76,"L   Outside     Tab   Helm",16,MINT)
+    txt(42,size.y-47,"P   Pause     X   Cut power",15)
+
+func onboard():
+    var crew = trial.view.aboard
+    var b = trial.craft
+    var centre := size*.5
+    var spot: String = trial.water.margin.area(b.position) if trial.water.regional else ("Maldon" if trial.water.maldon else "Fleet")
+    var status := "Helm" if crew.driving() else "Aboard"
+    if crew.binoculars:
+        # Binocular field stop with a thin central reticle.
+        var radius := size.y*.457
+        draw_arc(centre,radius+size.x*.5,0,TAU,144,Color("081719f8"),size.x,true)
+        draw_arc(centre,radius,0,TAU,144,Color("425455"),3.,true)
+        var bearing := roundi(rad_to_deg(b.angle-crew.yaw)+810)%360
+        card(centre.x-37,size.y*.13-21,74,27)
+        middle(size.y*.13,"%03d°"%bearing,18,INK)
+        for side in [-1,1]:
+            draw_line(centre+Vector2(side*5,0),centre+Vector2(side*31,0),NAVY,1.)
+    elif not crew.driving():
+        draw_circle(centre,4,NAVY)
+        draw_circle(centre,2.3,MINT if crew.focus()!="" else INK)
+    var warning := ""
+    if b.grounded: warning = "Grounded"
+    elif b.contact!="": warning = b.contact
+    elif not b.moored and b.clearance<.35: warning = "Shallows"
+    elif not b.moored and b.wh<1.: warning = "Battery empty"
+    var line := "Moored" if b.moored else "%.1f kn    %03d°    %+.0f%%" % [b.velocity.length()*b.KNOTS,roundi(rad_to_deg(b.angle)+450)%360,b.lever*100]
+    card(20,18,324,69)
+    txt(37,45,spot,16)
+    txt(37,70,"%s    •    %s    •    %d×"%[status,line,trial.time_scale],14,MINT)
+    card(size.x-239,18,219,69)
+    txt(size.x-222,45,"%.2f m under keel"%b.clearance,16,CORAL if warning!="" else INK)
+    txt(size.x-222,70,warning if warning!="" else "Battery   %.0f%%"%(100.*b.wh/b.CAPACITY),15,AMBER if warning!="" else MINT)
+    var controls := "Q   Helm     X   Cut power" if not crew.driving() else ("Space   Cast off" if b.moored else "WASD   Drive     X   Cut power")
+    if crew.driving() and not b.moored and trial.nearby_berth()>=0: controls = "Space   Tie up"
+    var message: String = crew.prompt()+"      /      "+controls+"      /      Tab   Outside"
+    if not crew.binoculars: message+="      /      Hold RMB   Binoculars"
+    var span := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+44.
+    card(centre.x-span*.5,size.y-61,span,39)
+    middle(size.y-35,message,15,INK)
+
 func _draw():
     if not chart: return
     var b = trial.craft
     var a = trial.water
+    if not (large_chart or help or trial.paused):
+        if trial.view.aboard.mode==trial.view.aboard.PLAN:
+            deck_notes()
+            return
+        if trial.view.aboard.first_person():
+            onboard()
+            return
     if large_chart and a.regional and not help and not trial.paused:
         var span := minf(size.x-84,(size.y-108)*1.34)
         draw_rect(Rect2(Vector2.ZERO,size),Color("0b283db0"))
-        middle(30,"UPPER BLACKWATER      /      %s      •      M   Return to helm"%a.margin.area(b.position),17)
+        middle(30,"UPPER BLACKWATER      /      %s      •      M   Close chart"%a.margin.area(b.position),17)
         chart_draw((size.x-span)*.5,(size.y-span/1.34)*.5,span)
         return
     var left := 24
@@ -149,18 +225,21 @@ func _draw():
     if a.regional:
         txt(x+70,y+117,"NOW IN",12,AMBER)
         txt(x+137,y+117,a.margin.area(b.position),16,INK)
-        txt(x+538,y+117,"M   Chart     B   Camera     T   Time     H   Controls",15,LIGHT)
+        txt(x+538,y+117,"Tab   Aboard    L   Layout    M   Chart    H   Controls",15,LIGHT)
     else:
-        middle(y+117,"1   Fleet     2   Maldon     3   Blackwater       •       B   Camera       V   Overhead       M   Chart       T   Time       H   Controls",15)
+        middle(y+117,"Tab   Aboard    L   Layout    B   Camera    V   Overhead    M   Chart    T   Time    H   Controls",15)
     if large_chart and not a.regional: chart_draw(size.x/2-470,size.y/2-240,940)
     if help or trial.paused:
-        card(size.x/2-309,size.y/2-233,618,466,Color("102f38fc"))
-        middle(size.y/2-185,"Paused" if trial.paused else "Helm notes",28,AMBER)
+        card(size.x/2-309,size.y/2-275,618,550,Color("102f38fc"))
+        middle(size.y/2-231,"Paused" if trial.paused else "Helm notes",28,AMBER)
         var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","B    Switch between land height and the rolling boat",
             "1    Fleet trial     •     2    Maldon trial     •     3    Upper Blackwater",
-            "3    Hythe     4    Osea     5    Maylandsea    /    Restart at berth"]
-        for i in lines.size(): middle(size.y/2-144+i*32,lines[i],16)
-        middle(size.y/2+202,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
+            "3    Hythe     4    Osea     5    Maylandsea    /    Restart at berth",
+            "Tab    Board or leave    •    L    Deck plan    •    Q    Return to helm",
+            "E    Get up, sit or use cupboard    •    WASD    Walk after getting up",
+            "F    Cushion locker while walking    •    Hold RMB + wheel    Binoculars"]
+        for i in lines.size(): middle(size.y/2-194+i*31,lines[i],16)
+        middle(size.y/2+242,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)
 const TOP_LEFT := Vector2(250,0)

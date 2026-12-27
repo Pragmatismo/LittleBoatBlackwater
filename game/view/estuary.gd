@@ -16,6 +16,7 @@ var surface := ShaderMaterial.new()
 var ground := ShaderMaterial.new()
 var tide := Node3D.new()
 var camera := Camera3D.new()
+var aboard := preload("res://view/aboard.gd").new()
 var boat: Node3D
 var water
 var launch
@@ -71,6 +72,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     batch()
     boat = proxy.instantiate()
     add_child(boat)
+    aboard.available = boat.has_method("display") and boat.get("canopy")!=null
     add_child(camera)
     camera.near = .18
     camera.far = 2360 if water.regional else 1550
@@ -362,4 +364,5 @@ func refresh(delta: float,elapsed: float):
         camera.look_at(aim)
         if not land_lock:
             camera.rotate_object_local(Vector3.BACK,boat.rotation.z*.47*cos(orbit+arrival))
+    aboard.update(boat,camera,launch,delta)
     reflection.follow(camera,water.level)
