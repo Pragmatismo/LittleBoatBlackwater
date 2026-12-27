@@ -11,6 +11,8 @@ const CLAY = "875241"
 const IRON = "36484b"
 const BRONZE = "385048"
 const OAK = "805634"
+const Architecture = preload("res://view/buildings.gd")
+var buildings: Architecture
 var v
 var offset := Vector3.ZERO
 var rng := RandomNumberGenerator.new()
@@ -19,6 +21,7 @@ var afloat := SurfaceTool.new()
 
 func build(scene):
     v = scene
+    buildings = Architecture.new(v)
     rng.seed = 1791
     for mesh in [land,afloat]: mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
     skyline()
@@ -41,6 +44,7 @@ func build(scene):
     finish()
 
 func finish():
+    buildings.finish()
     var mat := ShaderMaterial.new()
     mat.shader = preload("res://view/front.gdshader")
     v.materials.append(mat)
@@ -75,36 +79,16 @@ func cone(p: Vector3,r: float,h: float,count: int,paint: String):
         var b := a.rotated(Vector3.UP,TAU/count)
         face(p+a,p+b,p+Vector3(0,h,0),paint)
 
-# Eaves run north-south. The gables are visible coming up the river.
+# The compact trial shares the same palette and facade treatment.
 func house(base: Vector3,w: float,d: float,h: float,wall: String,roof: String,detail:=false):
-    box(base+Vector3(0,h*.5,0),Vector3(w,h,d),wall)
-    var ridge := base+Vector3(0,h+w*.36,0)
-    var edge := Vector3(0,0,d*.5+.34)
-    for side in [-1,1]:
-        var eave := base+Vector3(side*(w*.5+.34),h-.18,0)
-        quad(eave-edge,eave+edge,ridge+edge,ridge-edge,roof)
-        var g := base+Vector3(0,h,side*d*.5)
-        face(g+Vector3(-w*.5,0,0),g+Vector3(w*.5,0,0),g+Vector3(0,w*.36,0),wall)
-    box(base+Vector3(-.11*w,h+.33*w,d*.27),Vector3(.92,2.65,1.15),BRICK)
-    if detail:
-        box(base+Vector3(w*.5+.1,h+.03,0),Vector3(.26,.24,d+.45),"eadcbf")
-        box(base+Vector3(w*.5+.12,.32,0),Vector3(.26,.62,d),"736854")
-        for side in [-1,1]:
-            for level in [1.8,4.58]:
-                for j in [-1,1]:
-                    box(base+Vector3(j*1.82,level,side*(d*.5+.02)),Vector3(1.43,1.75,.15),GLASS)
-    for i in (4 if detail else 2):
-        for floor_i in (2 if h>5 else 1):
-            var pt := base+Vector3(w*.5+.035,h*.28+floor_i*h*.46,d*((i+.5)/(4. if detail else 2.)-.5))
-            if detail:
-                box(pt,Vector3(.12,1.91,1.52),CREAM)
-                box(pt+Vector3(.075,0,0),Vector3(.09,1.65,1.29),GLASS)
-                box(pt+Vector3(.13,0,0),Vector3(.05,1.67,.085),CREAM)
-                box(pt+Vector3(.13,.16,0),Vector3(.05,.08,1.3),CREAM)
-            else: box(pt,Vector3(.13,1.48,1.19),GLASS)
+    buildings.site(base,PI/2)
+    var rise := w*.36
+    buildings.shell(d,w,h,rise,wall,roof,Architecture.BOARD if detail else Architecture.RENDER)
+    buildings.stack(-d*.32,h+rise,detail)
+    if detail and w>=9.: buildings.dormers(d,w,h,rise,2,roof)
 
 func church(p: Vector3, upper: bool):
-    var stone := "8d644e" if not upper else "8e8070"
+    var stone := "805746" if not upper else "847667"
     var tower := p+Vector3(-6,0,0)
     box(p+Vector3(6,5,0),Vector3(25,10,13),stone)
     for side in [-1,1]:
@@ -123,6 +107,18 @@ func church(p: Vector3, upper: bool):
         var a := p+Vector3(18.59,6,1.68*i)
         box(a,Vector3(.2,5,1.25),GLASS)
         face(a+Vector3(.11,2.5,-.63),a+Vector3(.11,2.5,.63),a+Vector3(.11,4,0),GLASS)
+        box(a+Vector3(.15,0,0),Vector3(.12,5.,.08),"b19477")
+        box(a+Vector3(.15,.64,0),Vector3(.12,.12,1.24),"b19477")
+        for side in [-1,1]:
+            rod(a+Vector3(.17,2.5,side*.65),a+Vector3(.17,4.1,0),.14,"b19477")
+    # Raked stone coping and a round light in the east gable.
+    for side in [-1,1]:
+        rod(p+Vector3(19.06,9.95,side*7.04),p+Vector3(19.06,16.08,0),.32,"ad8e73")
+    for band in [[1.85,"baa17d"],[1.47,TAR]]:
+        var pt := p+Vector3(18.52,11.87,0)
+        rod(pt,pt+Vector3(.19 if band[1]==TAR else .14,0,0),band[0],band[1])
+    box(p+Vector3(18.75,11.87,0),Vector3(.11,1.45,.12),"baa17d")
+    box(p+Vector3(18.75,11.87,0),Vector3(.11,.12,1.45),"baa17d")
     box(tower+Vector3(0,10,0),Vector3(9,20,9),stone)
     for i in [-1,1]:
         for j in [-1,1]:
@@ -132,9 +128,14 @@ func church(p: Vector3, upper: bool):
             box(tower+Vector3(j,20.51,i*4.17),Vector3(1.05,1.1,.82),stone)
         box(tower+Vector3(i*4.52,16.3,0),Vector3(.16,2.95,1.4),TAR)
         box(tower+Vector3(0,16.3,i*4.52),Vector3(1.4,2.95,.16),TAR)
+        for j in 6:
+            box(tower+Vector3(i*4.63,15.12+j*.43,0),Vector3(.18,.13,1.36),"745c48")
+            box(tower+Vector3(0,15.12+j*.43,i*4.63),Vector3(1.36,.13,.18),"745c48")
     for h in [12.,18.9]: box(tower+Vector3(0,h,0),Vector3(9.42,.32,9.42),"bda283")
     rod(tower+Vector3(0,20,0),tower+Vector3(0,24,0),3.6,CREAM)
     cone(tower+Vector3(0,23.8,0),3 if not upper else 4.7,9 if not upper else 15,8,SLATE)
+    var cross := tower+Vector3(0,39.4 if upper else 34.4,0)
+    rod(cross-Vector3(0,0,.55),cross+Vector3(0,0,.55),.15,"bd9043")
     rod(tower+Vector3(0,31,0),tower+Vector3(0,35 if not upper else 40,0),.15,"bd9043")
 
 func tree(x: float,z: float,h: float):
@@ -219,16 +220,8 @@ func hythe():
     for z in range(-173,-33,4):
         box(Vector3(-289.61,1,z),Vector3(.5,7.36,.57),"544137")
         box(Vector3(-289.61,4.67,z),Vector3(.61,.18,.66),CREAM)
-    house(Vector3(-304,3.78,-98),10,17,6.95,"e9d6aa","65473d",true)
-    signboard(Vector3(-298.7,7.31,-98),"THE QUEEN’S HEAD")
-    box(Vector3(-298.88,5.07,-98),Vector3(.55,2.58,1.76),"21423b")
-    for z in [-105,-102,-94,-91]:
-        box(Vector3(-295,4.66,z),Vector3(1.96,.16,1.3),OAK)
-        for side in [-1,1]:
-            box(Vector3(-295,4.2,z+side*.81),Vector3(1.98,.19,.39),OAK)
-            box(Vector3(-295+side*.6,4.16,z),Vector3(.12,1.02,.4),OAK)
-    for z in [-166,-148,-128,-66,-49]:
-        if z==-49: continue
+    buildings.queens_head(Vector3(-305,3.78,-98))
+    for z in [-166,-148,-128,-66]:
         house(Vector3(-302,3.72,z),9,14,5.8,["344043","e5d5b6","542f25"][absi(z)%3],CLAY,true)
     barge(-115,"953e2f")
     barge(-71,"a65339")

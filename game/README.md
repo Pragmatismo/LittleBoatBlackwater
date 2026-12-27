@@ -12,6 +12,12 @@ The game opens on the continuous upper Blackwater at 10:15 on a rising tide. Pre
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
 
+## Buildings from the water
+
+Look back at the Queen’s Head between the barges, find the twin roofs of the Old Ship at Heybridge Basin, or sail past the raised beach huts at Osea Leisure Park. From berth 4, look inland along the south shore for the manor’s two pointed roofs. At Maylandsea look for the parallel gables of the boat sheds.
+
+[buildings.gd](view/buildings.gd) fits the scenery to the mapped rectangles. Most buildings get a repeatable design from their position, size and type. The landmark overrides use local grid centres in metres. They are artistic interpretations for the view from a boat, without interiors. [buildings.gdshader](view/buildings.gdshader) draws cladding, windows and doors on the walls. Shells share a mesh per 400 m square and the trim uses the existing prop batches.
+
 ## Two views of the tide
 
 While tied up, use **F** a few times and watch the waterline on a pile or the sea wall. In Shore lock, the camera follows the boat across the water but keeps both eye and aim at fixed heights. The hull rises in the frame. Press **B** for Boat lock to follow the hull's height and feel some of its roll. The overhead view stays north-up.
@@ -64,6 +70,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --path game --script tests/buildings_test.gd` to check footprint rotation, regional batches, the Heybridge sign and registration for reflection clipping.
 
 Run `godot --headless --path game --script tests/upper_test.gd` to drive three continuous passages on the regional terrain, check the two drying roads, inspect secondary channels at high water and cast off from all three berths.
 

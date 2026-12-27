@@ -1,5 +1,4 @@
-## Preserve the detailed waterfront in its real setting. Other buildings
-## are simple volumes at the mapped footprints, batched by paint.
+## Continuous upper Blackwater, with the detailed Maldon frontage.
 extends "res://view/maldon_front.gd"
 
 func point(p: Array) -> Vector2:
@@ -13,23 +12,8 @@ func build(scene):
     rng.seed=991
     for mesh in [land,afloat]: mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
     var db: Dictionary = v.water.margin.places
-    for b in db.buildings:
-        var p := Vector2(b[0],b[1])
-        var w: float=b[2]
-        var d: float=b[3]
-        var h: float=b[4]
-        var base := at(p)
-        var wall: String = [CREAM,"d5c3a1","bc9175","995c43","d5cfb6"][rng.randi()%5]
-        var roof: String = [SLATE,"625450",CLAY][rng.randi()%3]
-        if b[6]:
-            wall=["cdcaba","e1d8bd","a0b09b"][rng.randi()%3]
-            roof="9d9b88"
-        if p.x>1300 and p.x<1750 and absf(p.y-2170)<180 and w<19 and d<19 and h>4:
-            house(base-Vector3.UP*.9,w,d,h+.9,wall,roof,p.x>1650)
-        else:
-            var turn := Vector3(0,b[5],0)
-            v.prop(base+Vector3.UP*(h*.5-.8),Vector3(w,h+1.6,d),wall,turn)
-            v.prop(base+Vector3.UP*h,Vector3(w+.5,.56,d+.5),roof,turn)
+    buildings = Architecture.new(v)
+    for b in db.buildings: buildings.mapped(b)
     for a in db.trees: tree(a[0],a[1],rng.randf_range(6,15))
     var crowns: Array = JSON.parse_string(v.water.Region.unpack("crowns").get_string_from_utf8())
     for a in crowns: tree(a[0],a[1],a[2])
@@ -65,6 +49,7 @@ func build(scene):
         for sign_x in [-1,1]:
             box(mid+Vector3(sign_x*6,0,1.4).rotated(Vector3.UP,turn.y),Vector3(.24,7,.24),TAR)
             box(mid+Vector3(sign_x*6,3.6,1.4).rotated(Vector3.UP,turn.y),Vector3(.28,.22,.28),CREAM)
+    buildings.queens_head(Vector3(1719,4.1,2150))
     maldon(db)
     holiday_shores(db)
     finish()
@@ -72,14 +57,40 @@ func build(scene):
 func maldon(db: Dictionary):
     church(at(Vector2(1688,2249),-1.2),false)
     church(at(Vector2(935,1934),-1.),true)
-    house(Vector3(1719,3.6,2150),12,17,7.6,"e9d6aa","65473d",true)
-    signboard(Vector3(1725.2,7.5,2150),"THE QUEEN’S HEAD")
     barge(2130,"953e2f",1751)
     barge(2178,"a65339",1770)
-    for j in range(38):
-        var base := Vector3(1723+j*.9,3.27,2113+j*2.66)
-        v.prop(base-Vector3.UP*2.6,Vector3(2,5.3,3.3),"565047",Vector3(0,.326,0))
-        box(base+Vector3(1,0,0),Vector3(.32,1.2,.32),TAR)
+    # Level stone apron over the sloping bank, with the timber piles
+    # showing all the way down to the mud on the river side.
+    var along := Vector3(.9,0,2.66)
+    var quay_turn := Vector3(0,atan2(along.x,along.z),0)
+    var quay := Vector3(1723,3.94,2113)
+    var quay_mid := quay+along*18.5
+    var length_m := along.length()*38.
+    v.prop(quay_mid-Vector3(0,3.25,0),Vector3(2.,6.25,length_m),"565047",quay_turn)
+    v.prop(quay_mid-Vector3(3.06,.57,-1.04),Vector3(8.46,1.14,length_m),"867b6d",quay_turn)
+    v.prop(quay_mid-Vector3(0,.09,0),Vector3(2.11,.2,length_m+.1),"9d927d",quay_turn)
+    for j in 38:
+        var post := quay+along*j+Vector3(1.1,0,0)
+        v.prop(post-Vector3.UP*2.91,Vector3(.39,6.66,.39),TAR,quay_turn)
+        v.prop(post+Vector3.UP*.45,Vector3(.41,.09,.41),"c5b397",quay_turn)
+    for z in [2131,2165,2188,2205]:
+        var post := Vector3(1718.7+(z-2122)*.331,3.94,z)
+        rod(post,post+Vector3.UP*3.34,.125,IRON)
+        box(post+Vector3.UP*3.58,Vector3(.37,.52,.37),"ffe2a1")
+        box(post+Vector3.UP*3.87,Vector3(.49,.1,.49),TAR)
+        cone(post+Vector3.UP*3.9,.33,.33,4,TAR)
+    # Churchyard boundary on the rise behind the barges.
+    for i in 19:
+        var a := at(Vector2(1708.+i*.58,2164.+i*2.1))
+        var b := at(Vector2(1708.58+i*.58,2166.1+i*2.1))
+        var mid := (a+b)*.5
+        v.prop(mid,Vector3(.54,2.28,2.25),"825642",Vector3(0,.27,0))
+        v.prop(mid+Vector3.UP*1.17,Vector3(.66,.16,2.27),"b5a185",Vector3(0,.27,0))
+        if i%4==0:
+            box(a+Vector3.UP*.55,Vector3(.87,1.82,.87),"875641")
+            box(a+Vector3.UP*1.5,Vector3(.98,.19,.98),"b5a185")
+        if i in [1,3,6,13,15,16]:
+            tree(a.x-3,a.z,6.+sin(i)*2.)
     for j in range(1,db.prom.size()):
         var a := point(db.prom[j-1])
         var b := point(db.prom[j])
@@ -114,13 +125,8 @@ func holiday_shores(db: Dictionary):
     for i in 17:
         var x := 4430.+i*8.
         var z := 1617.+i*8.6
-        var p := Vector3(x,3.45,z)
-        for side in [-1,1]:
-            box(p+Vector3(1.35*side,-1.72,0),Vector3(.23,3.78,.28),OAK)
-        var turn := Vector3(0,-.82,0)
-        v.prop(p+Vector3.UP*1.25,Vector3(4.8,2.5,5.1),["95b9b1","f0e0bf","9bafbf","b98472"][i%4],turn)
-        v.prop(p+Vector3.UP*2.6,Vector3(5.3,.27,5.7),SLATE,turn)
-        v.prop(p+Vector3(-1.59,1.5,2.1),Vector3(3.83,1.5,.15),GLASS,turn)
+        var p := Vector2(x,z)
+        buildings.hut(Vector3(x,maxf(3.45,v.water.bottom(p)+.5),z),i)
     # Fill unmapped pitches within the actual holiday park outline.
     for park in db.parks:
         var poly := PackedVector2Array()
@@ -131,8 +137,7 @@ func holiday_shores(db: Dictionary):
                     var p := Vector2(x,z)+Vector2(0,sin(x*.02)*5.)
                     if not Geometry2D.is_point_in_polygon(p,poly):continue
                     var foot := at(p)
-                    box(foot+Vector3.UP*1.26,Vector3(12,3.6,4.32),["c6beaa","cbcaba","b8c3ad"][rng.randi()%3])
-                    box(foot+Vector3.UP*3.12,Vector3(12.4,.23,4.6),"89897b")
+                    buildings.caravan(foot,0.,12.,4.32)
     for p in [Vector2(9210,3110),Vector2(3330,2050),Vector2(6370,6420)]:
         for i in 16:
             var foot := at(p+Vector2(rng.randf_range(-41,41),rng.randf_range(-26,26)))
