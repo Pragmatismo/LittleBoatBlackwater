@@ -16,6 +16,8 @@ var paused := false
 var complete := false
 var message := ""
 var remaining := 0.0
+var errand := preload("res://hat_run.gd").new()
+var kit
 var track := PackedVector2Array()
 
 func _ready():
@@ -66,6 +68,12 @@ func visit(town: bool, berth: int = -1):
 
 func setup_chart():
     hud.create_chart()
+    errand.reading = false
+    kit = null
+    if water.regional and view.boat.has_method("bake") and view.aboard.available:
+        kit = preload("res://view/salvage.gd").new()
+        view.add_child(kit)
+        kit.setup(view,errand)
     if view.aboard.available:
         view.boat.regional = water.regional
         view.boat.plotter.set_shader_parameter("chart",hud.chart)
@@ -99,12 +107,21 @@ func mooring():
         say("Come within 10 m of the berth below 1.25 kn")
 
 func mouse_mode():
-    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help)
+    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help or errand.reading)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
     if not capture: view.aboard.binoculars = false
 
 func _unhandled_input(e):
     var crew = view.aboard
+    if errand.reading:
+        if e is InputEventKey and e.pressed and not e.echo:
+            errand.reading = false
+            mouse_mode()
+            if e.keycode==KEY_ENTER and errand.finish:
+                errand.replay()
+                return
+            if e.keycode in [KEY_E,KEY_ESCAPE]: return
+        else: return
     if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE,KEY_P,KEY_H,KEY_M]:
         match e.keycode:
             KEY_ESCAPE,KEY_P: paused = not paused
@@ -115,6 +132,10 @@ func _unhandled_input(e):
         mouse_mode()
         return
     if paused: return
+    if hud.large_chart and crew.first_person() and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_E:
+        hud.large_chart = false
+        mouse_mode()
+        return
     if hud.large_chart and water.regional and e is InputEventMouse:
         if e is InputEventMouseButton and e.pressed:
             if e.button_index==MOUSE_BUTTON_WHEEL_UP: hud.zoom_sheet(2.)
@@ -152,10 +173,23 @@ func _unhandled_input(e):
         match e.keycode:
             KEY_CTRL: crew.toggle_crouch()
             KEY_SPACE: crew.climb()
-            KEY_E: crew.use()
+            KEY_E:
+                if kit and errand.plotter_in_view(crew):
+                    hud.large_chart = true
+                    hud.map_zoom = 2.
+                    var span: Vector2 = hud.OVERVIEW/hud.map_zoom
+                    # Keep the whole western bend in frame near Hythe.
+                    var centre := Vector2(maxf(3570.,craft.position.x),craft.position.y)
+                    hud.map_start = (centre-span*.5).clamp(hud.TOP_LEFT,hud.TOP_LEFT+hud.OVERVIEW-span)
+                    mouse_mode()
+                elif kit and errand.use(view,water):
+                    mouse_mode()
+                else: crew.use()
             KEY_Q: crew.change(crew.HELM)
     if e.keycode==KEY_F and not crew.driving():
-        if crew.mode==crew.WALK and not (hud.help or hud.large_chart): crew.use(true)
+        if crew.mode==crew.WALK and not (hud.help or hud.large_chart or crew.binoculars):
+            if kit and errand.locker_in_view(crew): crew.opened.Bench = false
+            else: crew.use(true)
         return
     match e.keycode:
         KEY_B: view.land_lock = not view.land_lock
@@ -200,14 +234,16 @@ func _physics_process(dt):
     var steer := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
     var throttle := float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))-float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
     var crew = view.aboard
+    if kit: errand.tick(water,dt,time_scale)
     if not crew.driving():
-        if not (hud.large_chart or hud.help): crew.walk(Vector2(steer,-throttle),dt)
+        if not (hud.large_chart or hud.help or errand.reading): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
     for i in time_scale:
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
         view.wake.tick(dt,craft,water)
+        if kit: errand.pass_hull(craft)
         if not craft.moored:
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:
                 track.append(craft.position)
@@ -219,4 +255,5 @@ func _physics_process(dt):
 func _process(dt):
     var elapsed: float = 0.0 if paused else dt
     view.refresh(elapsed,elapsed*time_scale)
+    if kit: kit.sync()
     hud.queue_redraw()

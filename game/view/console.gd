@@ -85,7 +85,7 @@ func deck_notes():
         [.62,.52,-1.335,"Chart + laptop"],
         [.71,1.41,1.13,"Helm"],
         [-.77,.74,1.53,"Lounger  ·  locker"],
-        [.47,.79,2.98,"Aft seat  ·  locker"]
+        [.47,.79,2.98,"Aft seat  ·  boathook" if trial.kit and not trial.errand.hook else "Aft seat  ·  locker"]
     ]:
         var p := cam.unproject_position(hull.global_transform*Vector3(item[0],item[1],item[2]))
         var left: bool = item[0]<0
@@ -106,6 +106,7 @@ func onboard():
     var b = trial.craft
     var centre := size*.5
     var spot: String = trial.water.margin.area(b.position) if trial.water.regional else ("Maldon" if trial.water.maldon else "Fleet")
+    var interaction: String = trial.errand.action(trial.view,trial.water) if trial.kit else ""
     var status := "Helm" if crew.driving() else "Aboard"
     if crew.binoculars:
         # Binocular field stop with a thin central reticle.
@@ -119,7 +120,7 @@ func onboard():
             draw_line(centre+Vector2(side*5,0),centre+Vector2(side*31,0),NAVY,1.)
     elif not crew.driving():
         draw_circle(centre,4,NAVY)
-        draw_circle(centre,2.3,MINT if crew.focus()!="" else INK)
+        draw_circle(centre,2.3,MINT if crew.focus()!="" or interaction!="" else INK)
     var warning := ""
     if b.grounded: warning = "Grounded"
     elif b.contact!="": warning = b.contact
@@ -137,10 +138,21 @@ func onboard():
     var message: String = crew.prompt()+"      /      "+controls+"      /      Tab   Outside"
     if crew.mode==crew.WALK and not crew.binoculars:
         message = crew.prompt()
-        if crew.can_climb(): message += "    /    Space   "+("Climb down" if crew.topside else "Climb roof")
+        if interaction!="":
+            message = "E   "+interaction
+            if trial.errand.locker_in_view(crew): message += "    F   Close locker"
+            if interaction=="Hook hat": draw_arc(centre,14,0,TAU,32,MINT,2.,true)
+        if crew.can_climb() and interaction=="": message += "    /    Space   "+("Climb down" if crew.topside else "Climb roof")
         if crew.climb_time==0.: message += "    /    Ctrl   "+("Stand" if crew.crouched else "Crouch")
         message += "    /    "+controls
     elif not crew.binoculars: message+="      /      Hold RMB   Binoculars"
+    if trial.kit:
+        var hint: String = trial.errand.advice(crew)
+        if hint!="":
+            var width := font.get_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+38.
+            var hint_y := 94 if centre.x-width*.5<352 else 20
+            card(centre.x-width*.5,hint_y,width,38)
+            middle(hint_y+25,hint,15,AMBER)
     var span := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+44.
     card(centre.x-span*.5,size.y-61,span,39)
     middle(size.y-35,message,15,INK)
@@ -149,6 +161,17 @@ func _draw():
     if not chart: return
     var b = trial.craft
     var a = trial.water
+    if trial.kit and trial.errand.reading:
+        var width := minf(size.x-90,(size.y-116)*1200./830.)
+        var sheet := Vector2(width,width*830./1200.)
+        draw_rect(Rect2(Vector2.ZERO,size),Color("0c242bd9"))
+        draw_texture_rect(trial.kit.page.get_texture(),Rect2((size-sheet)*.5,sheet),false)
+        middle(36,"E    Put down       /       M    Check the chart       /       Q    Helm       /       X    Cut power",16,INK)
+        if trial.errand.finish:
+            middle(size.y-25,"Both hats safely aboard    /    Enter   Play again",16,AMBER)
+            return
+        middle(size.y-25,"Take the boathook from the aft bench. Aim from the bow and press E. Stow each hat, then the hook.",16,AMBER)
+        return
     if not (large_chart or help or trial.paused):
         if trial.view.aboard.mode==trial.view.aboard.PLAN:
             deck_notes()
@@ -200,6 +223,8 @@ func _draw():
     elif trial.nearby_berth()>=0: info = "SPACE   Tie up & charge"
     elif trial.remaining>0: info = trial.message
     elif b.clearance<.35: info = "Shallow water    /    Reduce power"
+    if trial.kit and not trial.errand.seen and b.moored and not trial.errand.finish:
+        info = "Tab   Aboard    /    Two hats adrift • note in cabin"
     if info!="":
         card(size.x*.5-235,y-56,470,38)
         middle(y-30,info,16,AMBER)
@@ -244,8 +269,9 @@ func _draw():
             "Tab    Board or leave    •    L    Deck plan    •    Q    Return to helm",
             "E    Get up, sit or use cupboard    •    WASD    Walk after getting up",
             "F    Cushion locker while walking    •    Hold RMB + wheel    Binoculars",
-            "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof"]
-        for i in lines.size(): middle(size.y/2-194+i*29,lines[i],16)
+            "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof",
+            "E    Read note, take hook, catch hat at bow or stow aft"]
+        for i in lines.size(): middle(size.y/2-194+i*28,lines[i],16)
         middle(size.y/2+242,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)

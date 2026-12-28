@@ -18,11 +18,23 @@ Press **L** for a labelled deck plan with the cabin roof lifted away. Press **L*
 
 From the helm, cast off with **Space**, hold **W** briefly and release. Press **E** to stand. Use the mouse to look around and **WASD** to walk down the middle of the cockpit and into the cabin. The camera ducks under the roof. The throttle stays where you left it and the wheel springs back to centre. Current and turning momentum still affect the boat. **Q** takes you straight back to the wheel. **X** cuts power from anywhere.
 
-On foot, tap **Ctrl** to crouch or stand. Look at a cushion or cupboard until the dot turns green. **E** sits down, stands up or opens and closes a cupboard. The paired doors straight ahead slide apart to reveal the empty electronics bay. **F** lifts the sofa bed, port lounger or aft bench to get at the locker underneath. Close the lid before sitting. All five storage spaces and the bay start empty.
+On foot, tap **Ctrl** to crouch or stand. Look at a cushion or cupboard until the dot turns green. **E** sits down, stands up or opens and closes a cupboard. The paired doors straight ahead slide apart to reveal the empty electronics bay. **F** lifts the sofa bed, port lounger or aft bench to get at the locker underneath. Close the lid before sitting. On the upper Blackwater, the aft bench holds the boathook and safety kit. The other lockers and electronics bay start empty.
 
 To reach the bow, stand in the open cockpit and press **Space**. Walk along the centre tread between the solar panels, then down the steps over the windscreen. Return to the aft edge of the roof and press **Space** to climb down. Your footing follows this route automatically. Hold **right mouse** for binoculars and scroll for 2–10× magnification. **Tab** restores the outside driving view.
 
 Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above the starboard laptop shelf follows the boat on a north-up crop of the main chart. The orange marker shows heading. The helm reads heading, speed over ground, under-keel clearance and battery charge. The two light strips show motor demand and remaining charge. The worn laptop and media panel are props for now. The sofa is a fixed berth. The power model still assumes 400 Wp of solar regardless of panel layout.
+
+## Two hats adrift
+
+Dot and Jean have lost their wedding hats. This optional errand runs on the upper Blackwater, starting near Hythe Quay. You can keep sailing as usual.
+
+1. Press **Tab** to board and **E** to leave the helm. Walk forward into the cabin. Aim at the paper on the sill below the front window and press **E** to read it. Press **E** again to put it down.
+2. Turn to the screen above the laptop and press **E** to inspect the chart. Match bends and banks to the two pencilled circles. The digital chart shows your boat and track but leaves the sightings off. **M** still works anywhere.
+3. Go aft. Look down at the three-seat bench, **F** to lift it, **E** to take the hook, **F** to close. The coiled line, flare pistol and dressings are props. **Q** returns you to the wheel with your gear.
+4. Scan the water with the binoculars. Slow down, return to 1× with **T**, and line up a pass just to one side of a hat. Leave the helm, press **Space** and walk all the way to the bow. Release the binoculars and aim at the brim. When the green circle appears, press **E** to hook it. If you miss, turn round for another pass. The hats drift within their search areas.
+5. Walk aft, climb down and open the bench. **E** stows the hat and leaves the hook in hand. You can only carry one hat. Once both are safe, **E** again over the open locker returns the hook and completes the errand. To play again, read the paper and press **Enter**.
+
+The boat keeps moving while you read. **X** cuts power and **Q** gets you back to the wheel from the paper or the deck. Progress lasts for the current game session, including recovery and trips to the other trial areas.
 
 ## Buildings from the water
 
@@ -53,7 +65,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | 1 / 2 | Switch to Tollesbury Fleet / compressed Maldon while unpaused |
 | 3 / 4 / 5 | Upper Blackwater from Hythe Quay / Osea / Maylandsea |
 | Tab / L | First-person helm or outside / roof-off plan |
-| E / Q | Stand, sit or use cupboard / return to helm |
+| E / Q | Stand, sit, use a cupboard or interact with the note, plotter, hook or hat / return to helm |
 | WASD on foot | Walk relative to the direction of view |
 | Ctrl on foot | Toggle crouch |
 | Space on foot | Climb up from the cockpit or down from the aft edge of the roof |
@@ -89,6 +101,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --path game --script tests/hat_run_test.gd` for the paper, plotter, two moving intercepts, storage, replay and a day of tidal drift.
 
 Run `godot --headless --path game --script tests/aboard_test.gd` to check walking under power, crouching, the route over the roof, the cameras, electronics bay, seats and lockers, binoculars and return to the helm.
 
