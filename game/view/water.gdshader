@@ -32,6 +32,8 @@ void fragment(){
     vec2 offset = p-boat;
     vec2 local = vec2(dot(offset,f),dot(offset,vec2(-f.y,f.x)));
     if (local.x > -.81 && local.x < 2.04 && abs(local.y) < .946) discard;
+    // Narrow extension for the recessed forward electronics bay.
+    if (local.x >= 2.04 && local.x < 2.30 && abs(local.y) < .47) discard;
     float bed = bottom_at(p);
     float h = max(0.,world.y-bed);
     vec2 q = p-drift;

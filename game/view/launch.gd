@@ -1,41 +1,17 @@
 ## Aquarius. Metres from the waterline amidships. Bow -Z, starboard +X.
 ## Keep the shell, removable cabin top and moving furniture separate.
-extends Node3D
+extends "res://view/fitout.gd"
 
-const IVORY = "e5d9b8"
-const WHITE = "f5ebd2"
-const GREEN = "729f57"
-const NAVY = "173346"
-const RUBBER = "15282e"
-const CHROME = "a8b7b1"
-const HONEY = "c48a50"
-const WOOD = "956242"
-const SOLE = "a87854"
-const TRIM = "513c33"
-const SEAT = "386464"
-const PIPING = "c9c09f"
-const GLASS = "325c70"
-const PV = "1c364e"
-const AMBER = "d99036"
-const CABIN_FLOOR = -.30
-const DECK = .36
 # Z, half beam at the gunwale, height, longitudinal setback under the bow.
 const STATIONS = [
     [-3.78,.055,1.16,1.02],[-3.49,.43,1.1,.76],[-3.04,.76,1.02,.49],
     [-2.37,1.04,.92,.26],[-1.58,1.19,.84,.11],[-.55,1.265,.77,.03],
     [.64,1.28,.72,0.],[2.18,1.235,.68,0.],[3.23,1.135,.67,-.08],[3.50,.98,.69,-.16]
 ]
-var body := SurfaceTool.new()
-var top := SurfaceTool.new()
-var glass := SurfaceTool.new()
-var geometry := body
-var canopy := Node3D.new()
-var wheel := Node3D.new()
-var lids := {}
-var instruments := Label3D.new()
-var repeater := Label3D.new()
+var gauges: Array[MultiMesh] = []
 
 func _ready():
+    finish.shader = preload("res://view/trim.gdshader")
     canopy.name = "CabinTop"
     add_child(canopy)
     for batch in [body,top,glass]: batch.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -45,66 +21,6 @@ func _ready():
     bake(body,self,"HullAndInterior")
     bake(top,canopy,"Coachroof")
     bake(glass,canopy,"Windows",true)
-
-func bake(batch: SurfaceTool, parent: Node3D, title: String, clear:=false):
-    var node := MeshInstance3D.new()
-    node.name = title
-    batch.index()
-    node.mesh = batch.commit()
-    var mat := StandardMaterial3D.new()
-    mat.vertex_color_use_as_albedo = true
-    mat.vertex_color_is_srgb = true
-    mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-    mat.roughness = .63
-    if clear:
-        mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-        mat.albedo_color.a = .34
-        mat.roughness = .17
-        node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    node.material_override = mat
-    parent.add_child(node)
-
-func tri(a: Vector3,b: Vector3,c: Vector3,colour: String):
-    var n := (c-a).cross(b-a)
-    if n.length_squared()<1e-12: return
-    geometry.set_normal(n.normalized())
-    geometry.set_color(Color(colour))
-    for p in [a,b,c]: geometry.add_vertex(p)
-
-func quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,colour: String):
-    tri(a,b,c,colour)
-    tri(a,c,d,colour)
-
-# Extrude a convex ring. A small corner cut keeps the upholstery angular.
-func slab(p: Vector3,size: Vector3,colour: String,cut:=0.,turn:=Basis.IDENTITY):
-    var s := size*.5
-    var r := minf(cut,minf(s.x,s.z))
-    var ring := [Vector3(-s.x+r,0,-s.z),Vector3(s.x-r,0,-s.z),Vector3(s.x,0,-s.z+r),
-        Vector3(s.x,0,s.z-r),Vector3(s.x-r,0,s.z),Vector3(-s.x+r,0,s.z),
-        Vector3(-s.x,0,s.z-r),Vector3(-s.x,0,-s.z+r)]
-    var u := turn.y*s.y
-    for i in 8:
-        var a: Vector3 = p+turn*ring[i]
-        var b: Vector3 = p+turn*ring[(i+1)%8]
-        if a==b: continue
-        quad(a-u,a+u,b+u,b-u,colour)
-        tri(p+u,a+u,b+u,colour)
-        tri(p-u,b-u,a-u,colour)
-
-func bar(a: Vector3,b: Vector3,width: float,colour: String):
-    slab((a+b)*.5,Vector3(width,a.distance_to(b),width),colour,0.,
-        Basis(Quaternion(Vector3.UP,a.direction_to(b))))
-
-func text_plate(label: Label3D,p: Vector3,yaw: float,words: String,scale_m: float,colour: String):
-    label.position = p
-    label.rotation.y = yaw
-    label.text = words
-    label.pixel_size = scale_m
-    label.font_size = 60
-    label.modulate = Color(colour)
-    label.outline_size = 0
-    label.double_sided = false
-    add_child(label)
 
 func chine(st: Array,side: float) -> PackedVector3Array:
     var z: float = st[0]
@@ -163,12 +79,33 @@ func hull():
             bar(pos,pos+Vector3(0,.18,-.08),.044,NAVY)
         text_plate(Label3D.new(),Vector3(side*1.093,.825,1.91),side*PI/2,"A Q U A R I U S",.00179,NAVY)
     bar(Vector3(-.115,1.74,-3.92),Vector3(.115,1.74,-3.92),.032,CHROME)
-    # Flush array on the foredeck follows its rake.
-    solar(Vector3(0,1.025,-2.84),1.19,.84,.147,6,4)
+    for side in [-1,1]:
+        solar(Vector3(side*.422,1.025,-2.84),.354,.84,.147,2,4)
+        # Quarter vents, amber running lights and fairleads.
+        for i in 5:
+            var a := Vector3(side*(1.041-i*.009),.746,2.53+i*.076)
+            bar(a,a+Vector3(0,.136,-.047),.032,GRAPHITE)
+        slab(Vector3(.702*side,.763,3.492),Vector3(.324,.079,.029),GRAPHITE,.012)
+        for i in 7:
+            slab(Vector3(side*(.582+i*.04),.763,3.51),Vector3(.033,.043,.016),SIGNAL,.005)
+        for z in [-2.65,2.27]:
+            var p := Vector3(side*(.819 if z<0 else 1.134),.977 if z<0 else .69,z)
+            slab(p,Vector3(.065,.023,.194),STEEL,.018)
+            for dz in [-.045,.045]: slab(p+Vector3(0,.028,dz),Vector3(.036,.046,.028),CHROME)
+            tube(p+Vector3(0,.05,-.119),p+Vector3(0,.05,.119),.017,CHROME)
+    tread(Vector3(0,1.035,-2.91),.423,1.14,.147,10)
     slab(Vector3(0,.769,3.363),Vector3(1.86,.315,.248),IVORY,.08)
     text_plate(Label3D.new(),Vector3(0,.363,3.48),0,"A Q U A R I U S",.0032,WHITE)
     slab(Vector3(0,.108,3.58),Vector3(1.94,.093,.39),NAVY,.12)
     slab(Vector3(0,.164,3.59),Vector3(1.86,.036,.33),SOLE,.09)
+
+func tread(p: Vector3,w: float,d: float,rake: float,count: int):
+    var t := Basis(Vector3.RIGHT,rake)
+    slab(p,Vector3(w,.044,d),RUBBER,.048,t)
+    for i in count:
+        var q := p+t*Vector3(0,.025,((i+.5)/count-.5)*d)
+        slab(q,Vector3(w-.068,.009,d/count*.76),SLATE,.012,t)
+        if i%3==0: slab(q+t.x*(w*.5-.061)+t.y*.006,Vector3(.028,.004,.01),AMBER,0.,t)
 
 func solar(p: Vector3,w: float,d: float,rake: float,cols: int,rows: int):
     var t := Basis(Vector3.RIGHT,rake)
@@ -184,31 +121,7 @@ func solar(p: Vector3,w: float,d: float,rake: float,cols: int,rows: int):
             quad(q-x-z,q+x-z,q+x+z,q-x+z,PV if (i+j)%3 else "233e5c")
 
 func cabin():
-    # The lower tub remains visible in the cutaway.
-    slab(Vector3(0,CABIN_FLOOR-.03,-.744),Vector3(1.59,.06,2.295),TRIM)
-    slab(Vector3(0,CABIN_FLOOR+.006,-.74),Vector3(.86,.012,2.19),SOLE)
-    slab(Vector3(0,.297,-1.905),Vector3(1.67,1.24,.12),IVORY)
-    slab(Vector3(0,.881,-2.13),Vector3(1.706,.082,.506),IVORY)
-    for side in [-1,1]:
-        slab(Vector3(side*.884,.31,-.669),Vector3(.076,1.22,2.443),IVORY)
-        slab(Vector3(side*.687,.31,.504),Vector3(.535,1.22,.109),IVORY)
-        slab(Vector3(side*.72,.94,.51),Vector3(.641,.66,.13),IVORY)
-    for i in 3:
-        slab(Vector3(0,-.215+i*.22,.458+.182*i),Vector3(.855,.23,.19),TRIM)
-        slab(Vector3(0,-.095+i*.22,.458+.182*i),Vector3(.85,.026,.196),SOLE)
-    # Port settee, long enough to lie along. The whole bunk top lifts.
-    locker("Sofa",Vector3(-.607,-.104,-.697),Vector3(.626,.394,2.096),false)
-    slab(Vector3(-.86,.39,-.692),Vector3(.138,.52,2.08),SEAT,.06,Basis(Vector3.BACK,.11))
-    # Starboard sideboard below the entertainment screen.
-    for i in 2:
-        var z := -.565+i*.63
-        cabinet("Cupboard"+str(i),z)
-    slab(Vector3(.715,.513,-.253),Vector3(.545,.056,1.327),HONEY,.042)
-    slab(Vector3(.815,.831,-.287),Vector3(.077,.515,.927),RUBBER,.026)
-    slab(Vector3(.772,.831,-.287),Vector3(.013,.45,.86),NAVY)
-    text_plate(Label3D.new(),Vector3(.763,.83,-.287),-PI/2,"A Q U A R I U S",.00176,IVORY)
-    slab(Vector3(0,.475,-1.811),Vector3(.763,.445,.09),RUBBER,.022)
-    text_plate(repeater,Vector3(0,.475,-1.758),0,"",.00141,"a3edcb")
+    saloon()
     geometry = top
     # Wraparound screen and two side lights between swept pillars.
     for side in [-1,1]:
@@ -250,85 +163,146 @@ func cabin():
     # Flat central roof with a shallow rake and twin panel strips.
     var tilt := Basis(Vector3.RIGHT,-.038)
     slab(Vector3(0,1.515,-.492),Vector3(2.012,.106,2.276),IVORY,.167,tilt)
+    tread(Vector3(0,1.594,-.49),.49,2.25,-.038,19)
+    # A narrow raised bridge carries the foot loads over the glass.
+    for i in 4:
+        var q := Vector3(0,1.048+i*.147,-2.279+i*.202)
+        slab(q,Vector3(.319,.067,.216),GRAPHITE,.024)
+        slab(q+Vector3(0,.036,.071),Vector3(.283,.014,.048),STEEL,.007)
     for side in [-1,1]:
-        solar(Vector3(.456*side,1.594,-.548),.863,2.023,-.038,4,10)
-    geometry = body
-
-func hinge(key: String,p: Vector3) -> Node3D:
-    var pivot := Node3D.new()
-    pivot.name = key
-    pivot.position = p
-    add_child(pivot)
-    lids[key] = pivot
-    geometry = SurfaceTool.new()
-    geometry.begin(Mesh.PRIMITIVE_TRIANGLES)
-    return pivot
-
-func locker(key: String,p: Vector3,s: Vector3,athwart: bool):
-    var half := s*.5
-    slab(p-Vector3.UP*(half.y-.019),Vector3(s.x,.038,s.z),TRIM)
-    for sign_x in [-1,1]:
-        slab(p+Vector3(sign_x*(half.x-.017),0,0),Vector3(.034,s.y,s.z),WOOD)
-        slab(p+Vector3(0,0,sign_x*(half.z-.017)),Vector3(s.x,s.y,.034),WOOD)
-    var offset := Vector3(0,0,-half.z) if athwart else Vector3(half.x,0,0)
-    var pivot := hinge(key,p+Vector3.UP*half.y-offset)
-    slab(offset+Vector3.UP*.021,Vector3(s.x,.042,s.z),PIPING,.038)
-    var pieces := 3 if athwart else 2
-    for j in pieces:
-        var t := (j+.5)/pieces-.5
-        var cushion := Vector3(s.x/pieces-.013,.141,s.z) if athwart else Vector3(s.x,.141,s.z/pieces-.012)
-        slab(offset+Vector3(0,.11,0)+(Vector3(s.x*t,0,0) if athwart else Vector3(0,0,s.z*t)),cushion,SEAT,.044)
-    slab(offset*1.93+Vector3.UP*.024,Vector3(.136,.052,.12),HONEY,.012)
-    if not athwart:
-        slab(offset+Vector3(.027,.25,-.87),Vector3(.53,.15,.30),IVORY,.064,Basis(Vector3.RIGHT,.20))
-    bake(geometry,pivot,"Cushions")
-    geometry = body
-
-func cabinet(key: String,z: float):
-    slab(Vector3(.848,.09,z),Vector3(.027,.76,.58),WOOD)
-    for sign_z in [-1,1]:
-        slab(Vector3(.654,.09,z+sign_z*.293),Vector3(.34,.76,.022),WOOD)
-    for y in [-.27,.096,.46]: slab(Vector3(.65,y,z),Vector3(.36,.029,.59),HONEY)
-    var pivot := hinge(key,Vector3(.462,-.246,z))
-    slab(Vector3(0,.343,0),Vector3(.031,.689,.56),WOOD,.012)
-    slab(Vector3(-.024,.578,0),Vector3(.044,.045,.192),HONEY,.016)
-    bake(geometry,pivot,"Door")
+        solar(Vector3(.589*side,1.594,-.548),.629,2.023,-.038,3,10)
+        bar(Vector3(side*.127,.951,-2.386),Vector3(side*.127,1.521,-1.564),.052,NAVY)
+        var a := Vector3(side*.322,1.653,.699)
+        var b := Vector3(side*.322,1.719,.077)
+        tube(a,b,.018,CHROME)
+        tube(b,b-Vector3.UP*.146,.018,CHROME)
+        tube(a,Vector3(.465*side,1.493,.602),.02,CHROME)
+        tube(Vector3(.465*side,1.493,.602),Vector3(.465*side,1.046,.602),.02,CHROME)
+        slab(Vector3(side*.481,.822,.641),Vector3(.146,.061,.157),GRAPHITE,.016)
+        for j in 3:
+            slab(Vector3(side*.481,.855,.598+.046*j),Vector3(.115,.009,.021),STEEL)
+        slab(Vector3(side*.684,1.549,.589),Vector3(.431,.074,.099),NAVY,.034)
+        for j in 4:
+            slab(Vector3(side*(.554+j*.074),1.55,.642),Vector3(.052,.017,.008),LIGHT)
     geometry = body
 
 func cockpit():
-    slab(Vector3(0,.288,2.104),Vector3(2.082,.144,2.449),SOLE,.14)
+    slab(Vector3(0,.288,2.104),Vector3(2.082,.144,2.449),TRIM,.14)
+    planks(Vector3(0,.364,1.796),1.98,1.84,21)
     for side in [-1,1]:
         slab(Vector3(side*.743,.29,.723),Vector3(.632,.14,.376),SOLE)
         slab(Vector3(side*.84,.883,3.211),Vector3(.13,.25,.24),IVORY,.037)
+        bar(Vector3(.958*side,.65,2.031),Vector3(.891*side,.65,2.814),.082,WOOD)
+        bar(Vector3(.914*side,.639,2.031),Vector3(.846*side,.639,2.814),.012,LIGHT)
     locker("Bench",Vector3(0,.497,2.936),Vector3(1.83,.276,.576),true)
-    slab(Vector3(0,.863,3.249),Vector3(1.873,.365,.136),SEAT,.067)
+    for i in 3:
+        pad(Vector3((i-1)*.61,.906,3.256),Vector3(.604,.134,.42),SEAT,Basis(Vector3.RIGHT,-1.46),true)
     solar(Vector3(0,.944,3.411),1.72,.18,0.,9,1)
-    # A low port lounger and a higher bucket seat at the helm.
-    slab(Vector3(-.776,.502,1.387),Vector3(.521,.299,1.472),IVORY,.05)
-    slab(Vector3(-.773,.68,1.39),Vector3(.566,.152,1.491),PIPING,.076)
-    slab(Vector3(-.994,.858,1.397),Vector3(.104,.413,1.469),SEAT,.046)
-    slab(Vector3(-.776,.832,.736),Vector3(.522,.386,.133),SEAT,.056)
-    slab(Vector3(.719,.672,1.729),Vector3(.24,.628,.27),NAVY,.054)
-    slab(Vector3(.719,.973,1.707),Vector3(.6,.11,.599),IVORY,.084)
-    slab(Vector3(.719,1.081,1.712),Vector3(.55,.132,.551),SEAT,.082)
-    slab(Vector3(.719,1.301,1.964),Vector3(.575,.54,.126),PIPING,.061,Basis(Vector3.RIGHT,.16))
-    slab(Vector3(.719,1.31,1.926),Vector3(.493,.45,.135),SEAT,.059,Basis(Vector3.RIGHT,.16))
-    # Compact binnacle above the companionway shoulder.
-    slab(Vector3(.734,.918,.702),Vector3(.617,.755,.294),IVORY,.061)
-    slab(Vector3(.735,1.29,.809),Vector3(.618,.226,.397),NAVY,.056)
-    slab(Vector3(.719,1.5,.768),Vector3(.595,.265,.108),RUBBER,.024)
-    text_plate(instruments,Vector3(.719,1.5,.827),0,"",.00099,"9cf7cd")
-    bar(Vector3(.719,1.249,.918),Vector3(.719,1.307,1.084),.074,CHROME)
+    locker("Lounger",Vector3(-.776,.49,1.387),Vector3(.521,.26,1.472),false)
+    for i in 2:
+        pad(Vector3(-.994,.868,1.02+i*.735),Vector3(.402,.131,.724),SEAT,Basis(Vector3.BACK,-1.43),true)
+    pad(Vector3(-.776,.884,.736),Vector3(.522,.137,.431),SADDLE,Basis(Vector3.RIGHT,1.45),true)
+    bucket_seat()
+    dashboard()
+
+func bucket_seat():
+    var base := Vector3(.719,.381,1.729)
+    slab(base,Vector3(.424,.037,.418),STEEL,.075)
+    tube(base,base+Vector3.UP*.57,.095,GRAPHITE)
+    for h in [.036,.086,.424,.502]:
+        tube(base+Vector3.UP*h,base+Vector3.UP*(h+.035),.103,CHROME)
+    var rake := Basis(Vector3.RIGHT,-1.405)
+    slab(Vector3(.719,.967,1.707),Vector3(.605,.127,.599),GRAPHITE,.084)
+    pad(Vector3(.719,1.076,1.703),Vector3(.541,.141,.535),SEAT,Basis.IDENTITY,true)
+    pad(Vector3(.719,1.348,1.997),Vector3(.557,.158,.706),GRAPHITE,rake)
+    pad(Vector3(.719,1.353,1.925),Vector3(.486,.142,.621),SEAT,rake,true)
+    for side in [-1,1]:
+        pad(Vector3(.719+side*.237,1.147,1.712),Vector3(.10,.156,.504),SEAT,Basis.IDENTITY,true)
+        pad(Vector3(.719+side*.214,1.368,1.853),Vector3(.116,.158,.459),SEAT,rake,true)
+        tube(Vector3(.719+side*.102,1.593,1.99),Vector3(.719+side*.102,1.756,2.021),.013,CHROME)
+    for j in 6:
+        pad(Vector3(.719,1.145,1.493+.058*j),Vector3(.347,.031,.056),SADDLE)
+        pad(Vector3(.719,1.204+.069*j,1.818+.011*j),Vector3(.328,.046,.067),SADDLE,rake)
+    pad(Vector3(.719,1.756,2.016),Vector3(.423,.175,.211),SEAT,rake,true)
+    for i in 3:
+        slab(Vector3(.676+i*.041,1.356,2.087),Vector3(.024,.104,.008),AMBER,0.,
+            Basis(Vector3.RIGHT,.165)*Basis(Vector3.BACK,-.36))
+
+func dashboard():
+    slab(Vector3(.734,.836,.706),Vector3(.617,.943,.311),IVORY,.061)
+    slab(Vector3(.735,1.252,.803),Vector3(.646,.232,.403),GRAPHITE,.056)
+    slab(Vector3(.735,1.368,.803),Vector3(.622,.032,.391),WOOD,.056)
+    for j in 5:
+        slab(Vector3(.727,.745+j*.041,.871),Vector3(.287,.016,.026),SLATE,.009)
+    for j in 2:
+        slab(Vector3(.713,.439+j*.16,1.011-j*.077),Vector3(.466,.042,.158),GRAPHITE,.026)
+        for k in 3: slab(Vector3(.713,.463+j*.16,.966-j*.077+.043*k),Vector3(.372,.009,.023),STEEL)
+    # Instrument binnacle, angled towards the seated eye.
+    var dash := Transform3D(Basis(Vector3.RIGHT,-.32),Vector3(.718,1.494,.771))
+    var face := dash.basis*Basis(Vector3.RIGHT,PI/2)
+    pad(dash.origin,Vector3(.617,.17,.291),RUBBER,face)
+    slab(dash*Vector3(0,0,.086),Vector3(.561,.228,.009),"0c161a",.004,dash.basis)
+    text_plate(instruments,dash*Vector3(0,.006,.094),0,"",.00092,"ffbc68")
+    instruments.basis = dash.basis
+    legend(dash*Vector3(0,.096,.095),"C O U R S E                  S O G",.011,PALE,dash.basis)
+    legend(dash*Vector3(0,-.089,.095),"K E E L                   C E L L S",.011,PALE,dash.basis)
+    # Paired LED ladders for motor demand and battery charge.
+    for side in [-1,1]:
+        var strip := MultiMesh.new()
+        strip.transform_format = MultiMesh.TRANSFORM_3D
+        strip.use_colors = true
+        strip.instance_count = 8
+        var lens := BoxMesh.new()
+        lens.size = Vector3(.026,.012,.002)
+        var glow := StandardMaterial3D.new()
+        glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        glow.vertex_color_use_as_albedo = true
+        lens.material = glow
+        strip.mesh = lens
+        for j in 8:
+            var pos := dash*Vector3(side*.247,j*.024-.084,.095)
+            slab(pos,Vector3(.026,.012,.006),SLATE,0.,dash.basis)
+            var warning := j>=6 if side<0 else j<2
+            strip.set_instance_color(j,Color(SIGNAL if warning else LIGHT))
+            strip.set_instance_transform(j,Transform3D(dash.basis,pos+dash.basis.z*.004))
+        var leds := MultiMeshInstance3D.new()
+        leds.multimesh = strip
+        leds.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(leds)
+        gauges.append(strip)
+    for j in 4:
+        slab(Vector3(.468,.98+j*.052,.882),Vector3(.056,.044,.045),RUBBER,.007)
+        slab(Vector3(.468,.99+j*.052,.906),Vector3(.034,.008,.005),SIGNAL if j==2 else PALE)
+    # Mechanical throttle quadrant linked to the lever setting.
+    slab(Vector3(.999,1.168,1.202),Vector3(.142,.179,.371),GRAPHITE,.045)
+    slab(Vector3(.999,1.26,1.202),Vector3(.034,.008,.287),INSET,.003)
+    for i in 9:
+        slab(Vector3(.959,1.26,1.08+.03*i),Vector3(.017,.009,.006),SIGNAL if i==4 else STEEL)
+    throttle.position = Vector3(.999,1.253,1.202)
+    add_child(throttle)
+    geometry = SurfaceTool.new()
+    geometry.begin(Mesh.PRIMITIVE_TRIANGLES)
+    slab(Vector3(0,.079,0),Vector3(.021,.158,.044),STEEL,.006)
+    pad(Vector3(0,.167,0),Vector3(.086,.064,.11),RUBBER)
+    slab(Vector3(0,.199,0),Vector3(.052,.005,.023),SIGNAL,.002)
+    bake(geometry,throttle,"Power")
+    geometry = body
+    tube(Vector3(.719,1.249,.918),Vector3(.719,1.307,1.084),.046,CHROME)
     wheel.position = Vector3(.719,1.307,1.084)
     add_child(wheel)
     geometry = SurfaceTool.new()
     geometry.begin(Mesh.PRIMITIVE_TRIANGLES)
-    for i in 24:
-        var a := Vector3.RIGHT.rotated(Vector3.BACK,i*TAU/24.)*.193
-        var b := Vector3.RIGHT.rotated(Vector3.BACK,(i+1)*TAU/24.)*.193
-        bar(a,b,.031,RUBBER)
-        if i%8==2: bar(Vector3.ZERO,a,.028,CHROME)
-    slab(Vector3.ZERO,Vector3(.074,.074,.05),HONEY,.013)
+    for i in 36:
+        var a := Vector3.RIGHT.rotated(Vector3.BACK,i*TAU/36.)*.193
+        var b := Vector3.RIGHT.rotated(Vector3.BACK,(i+1)*TAU/36.)*.193
+        tube(a,b,.017,AMBER if i in [8,9] else RUBBER)
+        if i in [1,17,27]:
+            bar(Vector3.ZERO,a,.036,STEEL)
+            for j in 3:
+                var q := a*(.45+.156*j)
+                tube(q,q+Vector3.BACK*.02,.009,INSET)
+    tube(Vector3.ZERO,Vector3.BACK*.037,.056,GRAPHITE)
+    tube(Vector3.BACK*.037,Vector3.BACK*.042,.034,HONEY)
     bake(geometry,wheel,"Rim")
     geometry = body
 
@@ -338,5 +312,12 @@ func display(craft):
     var line := "%03d°    %.1f kn\n%.2f m    %d%%" % [heading,speed,craft.clearance,roundi(100.*craft.wh/craft.CAPACITY)]
     if line!=instruments.text:
         instruments.text = line
-        repeater.text = line
+    var origin := Vector2.ZERO if regional else Vector2(-500,-330)
+    var size := Vector2(12000,8000) if regional else Vector2(1400,700)
+    plotter.set_shader_parameter("centre",(craft.position-origin)/size)
+    plotter.set_shader_parameter("extent",(Vector2(1560,780) if regional else Vector2(660,330))/size)
+    plotter.set_shader_parameter("heading",craft.bow())
     wheel.rotation.z = -craft.helm*1.9
+    throttle.rotation.x = -craft.lever*.64
+    gauges[0].visible_instance_count = clampi(ceili(craft.motor*8./craft.MAX_W),0,8)
+    gauges[1].visible_instance_count = clampi(ceili(craft.wh*8./craft.CAPACITY),0,8)

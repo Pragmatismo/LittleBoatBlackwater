@@ -30,7 +30,7 @@ func _ready():
     hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
     layer.add_child(hud)
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    hud.create_chart()
+    setup_chart()
 
 func visit(town: bool, berth: int = -1):
     hud.map_zoom=1.
@@ -62,7 +62,13 @@ func visit(town: bool, berth: int = -1):
     track.clear()
     complete = false
     remaining = 0.
+    setup_chart()
+
+func setup_chart():
     hud.create_chart()
+    if view.aboard.available:
+        view.boat.regional = water.regional
+        view.boat.plotter.set_shader_parameter("chart",hud.chart)
 
 func say(s: String):
     message = s
@@ -144,6 +150,8 @@ func _unhandled_input(e):
             mouse_mode()
     if crew.first_person() and not (hud.help or hud.large_chart):
         match e.keycode:
+            KEY_CTRL: crew.toggle_crouch()
+            KEY_SPACE: crew.climb()
             KEY_E: crew.use()
             KEY_Q: crew.change(crew.HELM)
     if e.keycode==KEY_F and not crew.driving():

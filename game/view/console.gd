@@ -81,9 +81,10 @@ func deck_notes():
         [-.61,.26,-.89,"Sofa bed  ·  locker"],
         [.705,.56,.01,"Cupboards"],
         [.78,.97,-.56,"Media screen"],
-        [.08,.56,-1.84,"Pilot display"],
+        [-.08,.56,-1.84,"Electronics bay"],
+        [.62,.52,-1.335,"Chart + laptop"],
         [.71,1.41,1.13,"Helm"],
-        [-.77,.74,1.53,"Lounger"],
+        [-.77,.74,1.53,"Lounger  ·  locker"],
         [.47,.79,2.98,"Aft seat  ·  locker"]
     ]:
         var p := cam.unproject_position(hull.global_transform*Vector3(item[0],item[1],item[2]))
@@ -134,7 +135,12 @@ func onboard():
     var controls := "Q   Helm     X   Cut power" if not crew.driving() else ("Space   Cast off" if b.moored else "WASD   Drive     X   Cut power")
     if crew.driving() and not b.moored and trial.nearby_berth()>=0: controls = "Space   Tie up"
     var message: String = crew.prompt()+"      /      "+controls+"      /      Tab   Outside"
-    if not crew.binoculars: message+="      /      Hold RMB   Binoculars"
+    if crew.mode==crew.WALK and not crew.binoculars:
+        message = crew.prompt()
+        if crew.can_climb(): message += "    /    Space   "+("Climb down" if crew.topside else "Climb roof")
+        if crew.climb_time==0.: message += "    /    Ctrl   "+("Stand" if crew.crouched else "Crouch")
+        message += "    /    "+controls
+    elif not crew.binoculars: message+="      /      Hold RMB   Binoculars"
     var span := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+44.
     card(centre.x-span*.5,size.y-61,span,39)
     middle(size.y-35,message,15,INK)
@@ -237,8 +243,9 @@ func _draw():
             "3    Hythe     4    Osea     5    Maylandsea    /    Restart at berth",
             "Tab    Board or leave    •    L    Deck plan    •    Q    Return to helm",
             "E    Get up, sit or use cupboard    •    WASD    Walk after getting up",
-            "F    Cushion locker while walking    •    Hold RMB + wheel    Binoculars"]
-        for i in lines.size(): middle(size.y/2-194+i*31,lines[i],16)
+            "F    Cushion locker while walking    •    Hold RMB + wheel    Binoculars",
+            "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof"]
+        for i in lines.size(): middle(size.y/2-194+i*29,lines[i],16)
         middle(size.y/2+242,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)

@@ -18,9 +18,11 @@ Press **L** for a labelled deck plan with the cabin roof lifted away. Press **L*
 
 From the helm, cast off with **Space**, hold **W** briefly and release. Press **E** to stand. Use the mouse to look around and **WASD** to walk down the middle of the cockpit and into the cabin. The camera ducks under the roof. The throttle stays where you left it and the wheel springs back to centre. Current and turning momentum still affect the boat. **Q** takes you straight back to the wheel. **X** cuts power from anywhere.
 
-Look at a cushion or cupboard until the dot turns green. **E** sits down, stands up or operates a cupboard. **F** lifts the sofa bed or aft seat for storage. Close a locker before sitting. Hold **right mouse** for binoculars and scroll for 2–10× magnification. **Tab** restores the outside driving view.
+On foot, tap **Ctrl** to crouch or stand. Look at a cushion or cupboard until the dot turns green. **E** sits down, stands up or opens and closes a cupboard. The paired doors straight ahead slide apart to reveal the empty electronics bay. **F** lifts the sofa bed, port lounger or aft bench to get at the locker underneath. Close the lid before sitting. All five storage spaces and the bay start empty.
 
-This is a layout study. The approximately 7.3 × 2.56 m hull has an open starboard helm and a dropped cabin sole. Walking is limited to the cockpit and cabin. The pilot screens repeat heading, speed over ground, under-keel clearance and battery charge. The entertainment panel is a placeholder, lockers are empty and the sofa is a fixed berth. Solar coverage is visual while the power model retains its original 400 Wp assumption.
+To reach the bow, stand in the open cockpit and press **Space**. Walk along the centre tread between the solar panels, then down the steps over the windscreen. Return to the aft edge of the roof and press **Space** to climb down. Your footing follows this route automatically. Hold **right mouse** for binoculars and scroll for 2–10× magnification. **Tab** restores the outside driving view.
+
+Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above the starboard laptop shelf follows the boat on a north-up crop of the main chart. The orange marker shows heading. The helm reads heading, speed over ground, under-keel clearance and battery charge. The two light strips show motor demand and remaining charge. The worn laptop and media panel are props for now. The sofa is a fixed berth. The power model still assumes 400 Wp of solar regardless of panel layout.
 
 ## Buildings from the water
 
@@ -53,13 +55,15 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | Tab / L | First-person helm or outside / roof-off plan |
 | E / Q | Stand, sit or use cupboard / return to helm |
 | WASD on foot | Walk relative to the direction of view |
+| Ctrl on foot | Toggle crouch |
+| Space on foot | Climb up from the cockpit or down from the aft edge of the roof |
 | Hold right mouse / wheel aboard | Binoculars / magnification |
 | F on foot | Open or close the locker under the cushion in view |
 | B | Switch between Shore lock (default) and Boat lock |
 | W / S or up / down | Increase or decrease retained throttle through neutral to astern |
 | A / D or left / right | Steer, with spring return and reversed response astern |
 | X | Neutral |
-| Space | Cast off or tie up |
+| Space at helm or outside | Cast off or tie up |
 | T | Cycle 1×, 4× and 12×. The throttle lever still takes real time to move |
 | F at helm or outside | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
 | R | Return to the berth, keeping time and charge and resetting the course |
@@ -72,7 +76,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 - **drive.gd** integrates position and yaw at 60 Hz, including water-relative drag, lateral slip, thrust, shallow-water resistance and a spring-centred helm. Higher time scales repeat the small step. The provisional test values are 1,120 kg, 0.70 m draught, 3 kW input, 5.12 kWh storage, 400 Wp solar, 1 kW shore supply and 28 W background load. These are tuning assumptions. Speed, battery and clearance have no real-world validation. The simple flat-bottom contact check uses a centre sample. Touching a bank cuts the throttle. Falling water can strand the boat. Buoys and scenery are illustrative, with contact only for bed, pontoon area and trial boundary.
 - At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The trial starts at 07:45, replaying a regional gauge proxy from 11 December 2026 with the final hour blended back to midnight. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. Solar is an illustrative clear-day curve from 06:00 to 18:00. The sky is fixed morning light. No weather or night lighting yet.
 - **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The Tollesbury origin is British National Grid E 597090, N 211410. Fleet elevations are metres ODN.
-- **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and Aquarius. **view/launch.gd** builds the shell and furnishings. **view/aboard.gd** uses boat-local coordinates for the viewpoint, walking limits and interaction targets. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake sources and the water cut below the cabin sole are sized for Aquarius. Hull appearance, motion at the surface and horizontal handling are independent.
+- **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and Aquarius. **view/launch.gd** builds the shell, cockpit and roof. **view/fitout.gd** builds the furniture, bay and chart station with mesh helpers from **view/joinery.gd**. **view/aboard.gd** uses boat-local coordinates for the viewpoint, walking limits and interaction targets. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake sources and the water cut below the cabin sole are sized for Aquarius. Hull appearance, motion at the surface and horizontal handling are independent.
 - **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.
 
 ## Water and wake
@@ -86,7 +90,7 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 
 ## Checks
 
-Run `godot --headless --path game --script tests/aboard_test.gd` to check walking under power, both cameras, the seats and lockers, binoculars and return to the helm.
+Run `godot --headless --path game --script tests/aboard_test.gd` to check walking under power, crouching, the route over the roof, the cameras, electronics bay, seats and lockers, binoculars and return to the helm.
 
 Run `godot --headless --path game --script tests/buildings_test.gd` to check footprint rotation, regional batches, the Heybridge sign and registration for reflection clipping.
 
