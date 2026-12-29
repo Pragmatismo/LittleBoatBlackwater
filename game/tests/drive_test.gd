@@ -16,7 +16,7 @@ func _initialize():
     var dt := 1.0/60
     b.berth(a)
     var e := b.wh
-    b.energy(1800,270)
+    b.energy(1800,0.)
     verify(absf(b.wh-e-451.98)<.01,"shore charging")
     b.wh = 4000
     b.moored = false

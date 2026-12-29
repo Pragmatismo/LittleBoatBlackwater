@@ -108,6 +108,7 @@ func onboard():
     var spot: String = trial.water.margin.area(b.position) if trial.water.regional else ("Maldon" if trial.water.maldon else "Fleet")
     var interaction: String = trial.errand.action(trial.view,trial.water) if trial.kit else ""
     if trial.companion.in_view(crew): interaction = "Read the Blackwater companion"
+    if trial.pad and trial.pad.in_view(crew): interaction = "Read the daily calendar"
     var status := "Helm" if crew.driving() else "Aboard"
     if crew.binoculars:
         # Binocular field stop with a thin central reticle.
@@ -172,6 +173,13 @@ func _draw():
     if not chart: return
     var b = trial.craft
     var a = trial.water
+    if trial.pad and trial.pad.reading:
+        var width := minf(size.x-68,(size.y-108)*660./840.)
+        var page := Vector2(width,width*840./660.)
+        draw_rect(Rect2(Vector2.ZERO,size),Color("0a1f27da"))
+        draw_texture_rect(trial.pad.page.get_texture(),Rect2((size-page)*.5,page),false)
+        middle(size.y-24,"E   Put down     /     Q   Helm     /     X   Cut power",16,INK)
+        return
     if trial.kit and trial.errand.reading:
         var width := minf(size.x-90,(size.y-116)*1200./830.)
         var sheet := Vector2(width,width*830./1200.)
@@ -283,7 +291,7 @@ func _draw():
             "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof",
             "E    Read note, take hook, catch hat at bow or stow aft"]
         for i in lines.size(): middle(size.y/2-194+i*28,lines[i],16)
-        middle(size.y/2+242,"P   Resume" if trial.paused else "H   Close notes",16,MINT)
+        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     F2   Date & light",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)
 const TOP_LEFT := Vector2(250,0)

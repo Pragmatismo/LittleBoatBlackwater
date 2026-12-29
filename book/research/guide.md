@@ -821,3 +821,17 @@ Local evidence · Chigborough (1500), Basin walk (presence)
 Proposed AI · mass · tide rule independent · routine walk probe perch · occasional murmurate. Also fly, rest, preen and roost. Other actions off.
 
 [Common starling (Sturnus vulgaris) breeding male Marken.jpg](https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/starling.webp)
+
+## Daylight · The shape of a year
+
+The last of the light
+
+On a June evening at the Hythe, watch the masts across the water. Long after the Sun has gone, the rigging still shows against the western sky. By December you can lose that fine line before tea.
+
+The Earth’s tilt gives us a longer arc of sunshine in summer. Read down a column from midnight. At dusk the Sun’s centre reaches 6° below the horizon at the end of civil twilight, 12° at the end of nautical twilight and 18° at the end of astronomical twilight.
+
+Near midsummer at Maldon it never gets that far. Follow the blue bands round to morning.
+
+The player chart shows each UK civil day, sunrise and sunset, civil, nautical and astronomical twilight, night and calculated longest and shortest daylight. The steps reflect UK clock changes. The marker follows the date or pointer.
+
+[Calculation and limitations](../../game/almanac/README.md) · [US Naval Observatory definitions](https://aa.usno.navy.mil/faq/RST_defs) · [UK clock changes](https://www.gov.uk/when-do-the-clocks-change) · [Independent June check](https://www.timeanddate.com/sun/@2643160?month=6&year=2026)

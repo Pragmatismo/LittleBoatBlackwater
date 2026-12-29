@@ -1,0 +1,158 @@
+## F2 developer tools. Previewing a date never moves the boat or consumes time.
+extends Control
+const A = preload("res://almanac/sky.gd")
+var save_path := "user://almanac.cfg"
+const INK := Color("f8f5df")
+const GOLD := Color("f6c477")
+const MINT := Color("93dbc9")
+const PANEL := Color("102e35")
+const SIZE := Vector2(844,572)
+var trial
+var wall: int
+var second := false
+var selected := 0
+var buttons := []
+var hint := ""
+
+func _ready():
+    hide()
+    mouse_filter = MOUSE_FILTER_IGNORE
+
+func edit():
+    var c = trial.water.clock
+    wall = c.utc+c.zone-c.utc%60
+    second = c.zone==0 and A.from_wall(wall)!=wall
+    hint = "Replay complete. Select a new start." if c.ended else ""
+    show()
+    trial.mouse_mode()
+    queue_redraw()
+
+func close():
+    hide()
+    trial.mouse_mode()
+
+func bump(step: int):
+    var d := Time.get_datetime_dict_from_unix_time(wall)
+    if selected==0: wall += step*A.DAY
+    elif selected==1 or selected==2:
+        var index: int = d.year*12+d.month-1+step*(1 if selected==1 else 12)
+        var y := index/12
+        var m := index%12+1
+        wall = A.stamp(y,m,mini(d.day,A.last_day(y,m)))+wall%A.DAY
+    else: wall += step*(3600 if selected==3 else 60)
+    wall = clampi(wall,A.stamp(2000,1,1),A.stamp(2100,1,1)-60)
+    second = false
+    hint = ""
+
+func save_slot():
+    var c = trial.water.clock
+    var cfg := ConfigFile.new()
+    cfg.set_value("watch","time",[c.utc,c.fraction,c.replay_start,trial.craft.wh])
+    hint = "Current clock and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
+
+func restore_slot():
+    var cfg := ConfigFile.new()
+    if cfg.load(save_path)!=OK:
+        hint = "No saved clock yet."
+        return
+    var state = cfg.get_value("watch","time",[])
+    if not state is Array or state.size()!=4 or state[0]<state[2] or state[0]>=state[2]+trial.water.clock.SPAN:
+        hint = "No usable time in this slot."
+        return
+    trial.water.clock.restore(state[0],state[2],state[1])
+    trial.craft.wh = clampf(state[3],0.,trial.craft.CAPACITY)
+    trial.sync_date()
+    close()
+
+func perform(id: int):
+    match id:
+        10: wall = A.stamp(2026,6,21)+615*60
+        11: wall = A.stamp(2026,12,11)+15*3600+45*60
+        12: wall = A.stamp(2026,12,11)+23*3600+55*60
+        13: second = not second
+        14: save_slot()
+        15: restore_slot()
+        16: close()
+        17:
+            # Applying an unchanged minute mustn't rewind a multi-day replay.
+            var at := A.from_wall(wall,second)
+            var c = trial.water.clock
+            if c.ended or at!=c.utc-c.utc%60:
+                trial.set_scenario_time(at)
+            close()
+        _:
+            selected = id/2
+            bump(1 if id%2==0 else -1)
+    if id in [10,11,12]:
+        second = false
+        hint = ""
+    queue_redraw()
+
+func scale_to_fit() -> float:
+    return minf(1.,minf(size.x/SIZE.x,size.y/SIZE.y))
+
+func handle(e):
+    if e is InputEventKey and e.pressed:
+        match e.keycode:
+            KEY_ESCAPE, KEY_F2:
+                if not e.echo: close()
+            KEY_LEFT: selected = posmod(selected-1,5)
+            KEY_RIGHT, KEY_TAB: selected = (selected+1)%5
+            KEY_UP: bump(1)
+            KEY_DOWN: bump(-1)
+            KEY_ENTER,KEY_KP_ENTER: perform(17)
+        queue_redraw()
+    if e is InputEventMouseButton and e.pressed:
+        var p: Vector2 = (e.position-size*.5)/scale_to_fit()+SIZE*.5
+        if e.button_index==MOUSE_BUTTON_LEFT:
+            for item in buttons:
+                if item[0].has_point(p):
+                    perform(item[1])
+                    break
+        elif e.button_index in [MOUSE_BUTTON_WHEEL_DOWN,MOUSE_BUTTON_WHEEL_UP]:
+            if p.y>92 and p.y<217: selected = clampi(int((p.x-43)/152),0,4)
+            bump(1 if e.button_index==MOUSE_BUTTON_WHEEL_UP else -1)
+        queue_redraw()
+
+func label(x,y,w,value,pt:=16,ink:=INK):
+    draw_string(ThemeDB.fallback_font,Vector2(x,y),value,HORIZONTAL_ALIGNMENT_CENTER,w,pt,ink)
+
+func button(x,y,w,h,value,id,accent:=false):
+    var rect := Rect2(x,y,w,h)
+    draw_rect(rect,GOLD if accent else Color("23484d"))
+    buttons.append([rect,id])
+    label(x,y+h*.5+6,w,value,16,PANEL if accent else INK)
+
+func _draw():
+    buttons.clear()
+    var c = trial.water.clock
+    var utc := A.from_wall(wall,second)
+    var d := Time.get_datetime_dict_from_unix_time(wall)
+    var stamp := A.civil(utc)
+    draw_rect(Rect2(Vector2.ZERO,size),Color("05131bc5"))
+    draw_set_transform((size-SIZE*scale_to_fit())*.5,0.,Vector2.ONE*scale_to_fit())
+    draw_rect(Rect2(Vector2.ZERO,SIZE),PANEL)
+    draw_rect(Rect2(9,9,826,554),Color("43666a"),false,1.)
+    label(0,44,844,"Developer options    /    Date & light",25,GOLD)
+    label(0,75,844,"UK local time     ·     Arrow keys or wheel to adjust     ·     Enter to apply",16,MINT)
+    for i in 5:
+        var x := 43+152*i
+        button(x,93,146,30,"+",i*2)
+        label(x,158,146,[str(d.day),A.MONTHS[d.month-1],str(d.year),"%02d h"%d.hour,"%02d min"%d.minute][i],21,GOLD if i==selected else INK)
+        button(x,177,146,30,"−",i*2+1)
+        if i==selected: draw_rect(Rect2(x,93,146,114),GOLD,false,1.5)
+    var sky := A.sun(utc,c.site)
+    var status := "%s   %02d:%02d %s     /     %s UTC     /     Sun %+.1f°"%[A.WEEK[stamp.weekday],stamp.hour,stamp.minute,stamp.zone,A.hm((utc%86400)/60.),sky.altitude]
+    label(0,241,844,status,17)
+    if A.from_wall(wall)!=A.from_wall(wall,true):
+        button(222,253,400,31,"Repeated hour   ·   Switch GMT / BST",13)
+    else:
+        var explanation := "Harwich observations   ·   11–24 December 2026" if utc>=c.start and utc<c.start+c.SPAN else "Shifted replay   ·   Tide starts on 11 Dec 2026 at the chosen day’s midnight"
+        if stamp.hour!=d.hour: explanation = "UK clocks go forward. The missing hour will advance to 02:%02d."%d.minute
+        label(0,271,844,explanation,16,MINT)
+    for j in 3: button(43+j*254,299,248,39,["June bird trial","December dusk","Before midnight"][j],10+j)
+    draw_line(Vector2(43,358),Vector2(798,358),Color("476266"))
+    label(0,388,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
+    label(0,417,844,"E71439   ·   %s   /   Clouds decorative   /   Wind unavailable"%c.source(),15,MINT)
+    label(0,455,844,hint if hint else "One save slot for the running clock, replay and battery. Boat position stays put.",15,GOLD)
+    for i in 4: button(43+i*191,481,184,46,["Save clock","Restore","Cancel","Apply date"][i],14+i,i==3)

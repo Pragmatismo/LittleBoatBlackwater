@@ -50,7 +50,13 @@ func tick(water,dt: float,scale_factor: float):
         var v: Vector2 = water.flow(p)+Vector2.from_angle(elapsed*.013+i)*.054
         var limit := maxf(19.,drift[i].length()-.32*seconds)
         var offset: Vector2 = (drift[i]+(v-drift[i]*.014)*seconds).limit_length(limit)
-        if water.depth(CENTRES[i]+offset)>1.03: drift[i] = offset
+        # On a spring ebb, move back into the channel before the edge dries.
+        # The deepest strip at Heybridge can itself have only 0.704 m.
+        # Never change the simulated bed to guarantee a passage.
+        if water.depth(CENTRES[i])<1.48 or water.depth(p)<1.08:
+            drift[i] = drift[i].move_toward(Vector2.ZERO,seconds*.20)
+        elif water.depth(CENTRES[i]+offset)>1.03:
+            drift[i] = offset
 
 # Deflect a missed hat around the chine instead of letting the hull swallow
 # it. Allow a short excursion beyond the eddy, then drift back naturally.

@@ -70,7 +70,7 @@ func exposed(eye: Vector3,at: Vector3) -> bool:
 func observe(b,at: Vector3) -> Dictionary:
     return {"individual":b.identity,"species":b.key,"name":b.data.name,
         "action":b.action,"caption":b.data.verbs[b.action],"page":int(b.data.page),
-        "month":6,"minute":reach.water.minutes,"position":at,
+        "month":reach.water.clock.date.month,"utc":reach.water.clock.utc,"minute":reach.water.minutes,"position":at,
         "place":reach.water.margin.area(Vector2(at.x,at.z))}
 
 func update(view,elapsed: float):

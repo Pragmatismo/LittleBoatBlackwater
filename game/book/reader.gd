@@ -21,6 +21,11 @@ var credits := false
 var studying := false
 var last_seen := ""
 var pointer := Vector2(-1,-1)
+var clock = preload("res://almanac/clock.gd").new()
+var annual := preload("res://book/daylight.gd").new()
+
+func almanac_page() -> int:
+    return FIRST_BIRD+book.birds.size()
 
 func _ready():
     hide()
@@ -31,6 +36,7 @@ func _ready():
         var mark = saved.get_value("book","mark","")
         for i in book.birds.size():
             if book.birds[i].id==mark: spread = FIRST_BIRD+i
+        if mark=="daylight": spread = almanac_page()
         if mark in ["home","hook_page","season","calendar"]: spread = ["home","hook_page","season","calendar"].find(mark)
 
 func in_view(crew) -> bool:
@@ -49,7 +55,9 @@ func close_book():
     hide()
     plate = null
     var cfg := ConfigFile.new()
-    var mark: String = book.birds[spread-FIRST_BIRD].id if spread>=FIRST_BIRD else ["home","hook_page","season","calendar"][spread]
+    var mark := "daylight"
+    if spread!=almanac_page():
+        mark = book.birds[spread-FIRST_BIRD].id if spread>=FIRST_BIRD else ["home","hook_page","season","calendar"][spread]
     cfg.set_value("book","mark",mark)
     cfg.save("user://companion.cfg")
 
@@ -60,11 +68,11 @@ func last_sighting():
             return
 
 func go(page: int, notes:=false):
-    spread = clampi(page,0,FIRST_BIRD+book.birds.size()-1)
+    spread = clampi(page,0,almanac_page())
     credits = false
     plate = null
     studying = false
-    if spread>=FIRST_BIRD:
+    if spread>=FIRST_BIRD and spread<almanac_page():
         var row: Dictionary = book.birds[spread-FIRST_BIRD]
         studying = notes and row.has("observations")
         var path: String = "res://book/"+("june/" if studying else "plates/")+row.id+".webp"
@@ -86,6 +94,7 @@ func handle(e) -> bool:
             KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
             KEY_HOME: go(0)
             KEY_C: go(3)
+            KEY_D: go(almanac_page())
             KEY_G: last_sighting()
             KEY_B: go(spread,not studying)
     if e is InputEventMouse:
@@ -166,7 +175,7 @@ func _draw():
         line(681+i,28,681+i,705,shade)
     for side in 2:
         var x := 83+638*side
-        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)],14,TEAL,556)
+        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else "I I I    /    D A Y L I G H T" if spread==almanac_page() else ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)],14,TEAL,556)
         line(x,83,x+556,83)
         line(x,659,x+556,659)
         label_at(x,688,str(1+spread*2+side),19,INK,556)
@@ -174,9 +183,10 @@ func _draw():
     elif spread==1: equipment()
     elif spread==2: season()
     elif spread==3: calendar()
+    elif spread==almanac_page(): annual.draw(self)
     else: species(book.birds[spread-FIRST_BIRD])
     for nav in [[43,128,"‹   Previous",maxi(0,spread-1)],[180,125,"Contents",0],[316,156,"C   Calendar",3],[1024,146,"E   Close",-1],[1180,137,"Next   ›",spread+1]]:
-        if nav[3]>=FIRST_BIRD+book.birds.size(): continue
+        if nav[3]>almanac_page(): continue
         var over := button(Rect2(nav[0],737,nav[1],38),nav[3])
         small(nav[0],763,nav[2],18,GOLD if over else PAPER,nav[1])
     if last_seen.is_empty():
@@ -200,7 +210,11 @@ func front():
         small(743,y+7,["I","II"][i],19,RUST)
         label_at(800,y+10,["Aboard   ·   The boathook","Birds   ·   A year on the river"][i],28,TEAL)
         label_at(1200,y+10,str(i*2+3),25,RUST)
-    small(739,628,"Choose a chapter or turn the pages with the arrow keys.",16)
+    line(738,581,1254,581)
+    button(Rect2(730,582,534,67),almanac_page())
+    small(743,621,"III",19,RUST)
+    label_at(800,624,"Daylight   ·   A year of sunsets",28,TEAL)
+    label_at(1200,624,str(almanac_page()*2+1),25,RUST)
 
 func landscape():
     # A small colour woodcut. Slivers of paper show through the water.

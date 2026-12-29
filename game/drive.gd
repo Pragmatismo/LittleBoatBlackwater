@@ -58,9 +58,9 @@ func stop():
 func can_moor() -> bool:
     return position.distance_to(home)<10 and velocity.length()<0.65
 
-func energy(seconds: float, minutes: float):
+func energy(seconds: float, sun_fraction: float):
     # Clear-day illustration, no weather, latitude or panel attitude model yet.
-    solar = PANEL_W*0.82*maxf(0,sin(PI*(minutes-360.0)/720.0))
+    solar = PANEL_W*.82*clampf(sun_fraction,0.,1.)
     var load := HOTEL_W+motor
     var supply := solar+(SHORE_W if moored else 0.0)
     net = (supply-load)*(0.93 if supply>load else 1.0)
@@ -76,7 +76,7 @@ func tick(dt: float, steer: float, throttle: float, water):
     if moored or clearance<0:
         stop()
         grounded = not moored
-        energy(dt,water.minutes)
+        energy(dt,water.clock.sun.power)
         return
     grounded = false
     helm = move_toward(helm,steer,dt*2.25)
@@ -84,7 +84,7 @@ func tick(dt: float, steer: float, throttle: float, water):
     if wh<=0:
         lever = 0
     motor = minf(absf(lever)*MAX_W,wh*3600.0/maxf(dt,.001))
-    energy(dt,water.minutes)
+    energy(dt,water.clock.sun.power)
     var f := bow()
     var side := Vector2(-f.y,f.x)
     var relative := velocity-current

@@ -5,6 +5,10 @@ const Marsh = preload("res://view/marsh.gdshader")
 const SkyShader = preload("res://view/sky.gdshader")
 const Reflection = preload("res://view/reflection.gd")
 var lake_material: ShaderMaterial
+var sun_light := DirectionalLight3D.new()
+var air := Environment.new()
+var sky_paint := ShaderMaterial.new()
+var lit_at := -1
 var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
@@ -85,10 +89,10 @@ func setup(channel, craft, route, proxy: PackedScene):
 
 func lighting():
     var env := WorldEnvironment.new()
-    var e := Environment.new()
+    var e := air
     e.background_mode = Environment.BG_SKY
     e.sky = Sky.new()
-    var sky_material := ShaderMaterial.new()
+    var sky_material := sky_paint
     sky_material.shader = SkyShader
     sky_material.set_shader_parameter("grain",grain)
     e.sky.sky_material = sky_material
@@ -103,14 +107,13 @@ func lighting():
     e.fog_sun_scatter = .035
     env.environment = e
     add_child(env)
-    var light := DirectionalLight3D.new()
+    var light := sun_light
     light.light_color = Color("ffedcb")
     light.light_energy = .66 if water.maldon else .83
     light.light_specular = .23
     light.shadow_enabled = true
     light.directional_shadow_max_distance = 145
     add_child(light)
-    light.look_at(Vector3(-.5,-.87,.83) if water.maldon or water.regional else Vector3(-.9,-.76,.36))
     camera.current = true
 
 func landscape():
@@ -315,7 +318,27 @@ func shore():
             prop(Vector3(p.x,h+1,p.y),Vector3(.38,3.9,.38),"514637")
             prop(Vector3(p.x,h+size*.53+1.2,p.y),Vector3(size*.73,size,size*.78),["576431","526646","738047"][i%5%3],Vector3(.2,.1,.11),false,true)
 
+func daylight():
+    if lit_at==water.clock.utc: return
+    lit_at = water.clock.utc
+    var direction: Vector3 = water.clock.sun.direction
+    var day := smoothstep(-.15,.24,direction.y)
+    var direct := smoothstep(-.009,.23,direction.y)
+    var dusk := smoothstep(-.18,0.,direction.y)*(1.-smoothstep(0.,.3,direction.y))
+    sun_light.look_at(-direction)
+    sun_light.light_color = Color("ff9453").lerp(Color("ffedcb"),smoothstep(.03,.55,direction.y))
+    sun_light.light_energy = (.66 if water.maldon else .83)*direct
+    sun_light.visible = direct>0.
+    air.ambient_light_color = Color("7799d1").lerp(Color("c6d6de"),day)
+    air.ambient_light_energy = lerpf(.17,.51,day)
+    air.fog_light_color = Color("233454").lerp(Color("d9ded5"),day).lerp(Color("de8561"),.46*dusk)
+    air.fog_light_energy = lerpf(.76,1.03,day)
+    for mat in [sky_paint,ground,surface]:
+        mat.set_shader_parameter("sun_dir",direction)
+    if lake_material: lake_material.set_shader_parameter("daylight",day)
+
 func refresh(delta: float,elapsed: float):
+    daylight()
     clock += delta
     if lake_material: lake_material.set_shader_parameter("clock",clock)
     strand.foliage.set_shader_parameter("clock",clock)

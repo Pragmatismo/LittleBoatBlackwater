@@ -4,13 +4,19 @@ Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` 
 
 ## Start at Hythe Quay
 
-The game opens on the continuous upper Blackwater at 10:15 on a rising tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
+The game opens on the continuous upper Blackwater at 10:15 BST on 21 June 2026 on a rising, replayed tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
 
 **M** opens the chart. Wheel zooms towards the pointer and right drag pans. Hover to see the British National Grid position and simulated depth. The white frame marks the sailing limits. The chart shows relief throughout the tide, so some of the flats can be underwater. The boat keeps moving with the chart open. The bottom strip gives the current area when driving.
 
 **3**, **4** and **5** restart the trip at Hythe Quay, Osea or Blackwater Marina at Maylandsea respectively. The clock and battery carry over. You can also sail to any of the other pontoons and tie up with Space. **R** recovers to the last selected or visited berth. Use **T** for the longer stretches. Try around 40% throttle to give the battery more range.
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
+
+## Date and daylight
+
+Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
+
+**F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The tide uses Harwich observations from 11–24 December 2026. Other dates shift the same recording to the selected day. The June birds are still present for testing.
 
 ## Aboard Aquarius
 
@@ -96,7 +102,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 ## What drives the scene
 
 - **drive.gd** integrates position and yaw at 60 Hz, including water-relative drag, lateral slip, thrust, shallow-water resistance and a spring-centred helm. Higher time scales repeat the small step. The provisional test values are 1,120 kg, 0.70 m draught, 3 kW input, 5.12 kWh storage, 400 Wp solar, 1 kW shore supply and 28 W background load. These are tuning assumptions. Speed, battery and clearance have no real-world validation. The simple flat-bottom contact check uses a centre sample. Touching a bank cuts the throttle. Falling water can strand the boat. Buoys and scenery are illustrative, with contact only for bed, pontoon area and trial boundary.
-- At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The trial starts at 07:45, replaying a regional gauge proxy from 11 December 2026 with the final hour blended back to midnight. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. Solar is an illustrative clear-day curve from 06:00 to 18:00. The sky is fixed morning light. No weather or night lighting yet.
+- At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The stand-alone trial starts at 07:45 and uses the shared Harwich replay. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. The Sun drives lighting and a clear-sky estimate of solar power. Weather remains decorative.
 - **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The Tollesbury origin is British National Grid E 597090, N 211410. Fleet elevations are metres ODN.
 - **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and Aquarius. **view/launch.gd** builds the shell, cockpit and roof. **view/fitout.gd** builds the furniture, bay and chart station with mesh helpers from **view/joinery.gd**. **view/aboard.gd** uses boat-local coordinates for the viewpoint, walking limits and interaction targets. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake sources and the water cut below the cabin sole are sized for Aquarius. Hull appearance, motion at the surface and horizontal handling are independent.
 - **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.

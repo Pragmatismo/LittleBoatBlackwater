@@ -89,6 +89,15 @@ def build():
                               f"[Behaviour source]({item['reference']}) · {item['scope']}",
                               f"[Game study](../../game/book/june/{key}.webp)"])
                 notes.extend(f"**{verbs[k].capitalize()}** — {v}" for k,v in item['notes'].items())
+    light = chapters['daylight']
+    notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],
+                  "The player chart shows each UK civil day, sunrise and sunset, civil, nautical and "
+                  "astronomical twilight, night and calculated longest and shortest daylight. "
+                  "The steps reflect UK clock changes. The marker follows the date or pointer.",
+                  "[Calculation and limitations](../../game/almanac/README.md) · "
+                  "[US Naval Observatory definitions](https://aa.usno.navy.mil/faq/RST_defs) · "
+                  "[UK clock changes](https://www.gov.uk/when-do-the-clocks-change) · "
+                  "[Independent June check](https://www.timeanddate.com/sun/@2643160?month=6&year=2026)"])
     assert profiles.keys() == sources.keys() == tides.keys()
     for s in local.values():
         assert set(s['mentions']).union(s.get('counts',{})) <= profiles.keys()

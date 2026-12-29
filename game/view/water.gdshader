@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 #include "res://view/bed.gdshaderinc"
+uniform vec3 sun_dir;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 #include "res://view/swell.gdshaderinc"
 uniform sampler2D mirror : filter_linear, repeat_disable;
@@ -87,12 +88,12 @@ void fragment(){
     vec3 reflected = texture(mirror,clamp(coord,vec2(.002),vec2(.998))).rgb;
     float reflectance = (.16+.76*fresnel)*smoothstep(0.,.33,h);
     tint = mix(tint,reflected*vec3(.91,.99,1.0),reflectance);
-    vec3 light = normalize(vec3(.9,.29,-.36));
+    vec3 light = sun_dir;
     float spec = max(0.,dot(reflect(-look,normal),light));
     float path = pow(max(0.,dot(normalize(-look.xz+vec2(.0001)),normalize(light.xz))),22.);
     float sparkle = smoothstep(.696-.077*path,.754-.077*path,n);
     float glint = pow(spec,420.)*.71 + pow(spec,37.)*.11;
-    tint += vec3(1.,.86,.58)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
+    tint += vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
     tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail;
     // Let wet silt show through the last few centimetres around the banks.
     float shallows = 1.-smoothstep(.0,.16,h+.06*(b-.5));
@@ -113,5 +114,6 @@ void fragment(){
     tint *= 1.-.57*(1.-smoothstep(.62,1.44,length(local*vec2(.286,.755))));
     vec2 pier = abs(p-wharf)-vec2(11.,1.5);
     tint *= .64+.36*smoothstep(0.,1.4,length(max(pier,vec2(0.))));
-    ALBEDO = tint;
+    float day = smoothstep(-.16,.23,sun_dir.y);
+    ALBEDO = mix(tint*vec3(.15,.22,.36)+reflected*reflectance*.43,tint,day);
 }

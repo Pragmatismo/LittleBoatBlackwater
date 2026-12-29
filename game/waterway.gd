@@ -14,11 +14,19 @@ var maldon := false
 var margin
 var bed := PackedFloat32Array()
 var flows: Array[PackedVector2Array] = []
-var minutes := 465.0
+const Almanac = preload("res://almanac/clock.gd")
+var clock := Almanac.new()
+# Legacy trial scripts set a time of day on the current local date.
+var minutes: float:
+    get: return clock.local_minutes()
+    set(value):
+        var at := Almanac.SkyTime.from_wall(clock.date.midnight+roundi(value*60.))
+        clock.restore(at,clock.replay_start,0.)
 var level := 0.0
 var rate := 0.0
 
 func _init(at_maldon:=false,upper:=false):
+    minutes = 465.
     regional = upper
     if regional:
         margin = Region.new()
@@ -47,18 +55,25 @@ func _init(at_maldon:=false,upper:=false):
     advance(0)
 
 func height_at(m: float) -> float:
-    var k := clampf(m / 15.0,0,96)
-    var i := mini(95,floori(k))
-    return lerpf(Data.LEVELS[i],Data.LEVELS[i+1],k-i)
+    return clock.sample(Almanac.SkyTime.from_wall(clock.date.midnight+roundi(m*60.)))
 
 func advance(seconds: float):
-    minutes = fposmod(minutes+seconds/60.0,MINUTES)
-    # Fade the last hour into the opening sample for continuous trial days.
-    level = height_at(minutes)
-    rate = (height_at(minutes+7.5)-height_at(minutes-7.5))/900.0
-    if minutes>1380:
-        level = lerpf(height_at(1380),height_at(0),(minutes-1380)/60.0)
-        rate = (height_at(0)-height_at(1380))/3600.0
+    clock.advance(seconds)
+    var t := clock.utc+clock.fraction
+    level = clock.sample(t)
+    rate = clock.slope(t)
+
+# Non-mutating upper Blackwater query for mission planning and instruments.
+func state_at(at: int,position: Vector2) -> Dictionary:
+    var data := clock.state_at(at,Almanac.SkyTime.lat_lon(position))
+    data.current = null
+    if regional and data.level!=null and limits.has_point(position):
+        data.current = regional_flow(position,data.level-bottom(position),clock.slope(at))
+    return data
+
+func regional_flow(p: Vector2,d: float,slope: float) -> Vector2:
+    if d<.05: return Vector2.ZERO
+    return margin.ebb(p)*clampf(-slope*1700.,-.55,.55)*smoothstep(.05,1.4,d)
 
 func cell(p: Vector2) -> Vector2:
     return ((p-WEST_NORTH)/CELL).clamp(Vector2.ZERO,Vector2(79.9999,43.9999))
@@ -98,7 +113,7 @@ func flow(p: Vector2) -> Vector2:
     if depth(p)<0.05:
         return Vector2.ZERO
     if regional:
-        return margin.ebb(p)*clampf(-rate*1700.,-.55,.55)*smoothstep(.05,1.4,depth(p))
+        return regional_flow(p,depth(p),rate)
     if maldon:
         var direction := Vector2(-1,-smoothstep(100.,275.,-p.x)).normalized()
         return direction*clampf(rate*1650.,-.45,.45)*smoothstep(.05,1.4,depth(p))

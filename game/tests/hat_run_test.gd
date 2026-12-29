@@ -135,11 +135,17 @@ func run():
     key(KEY_ENTER)
     check(not job.finish and job.count()==0 and not job.hook and not job.reading,"Replay from note")
     var fresh = load("res://hat_run.gd").new()
-    for minute in 1440:
+    # Exercise the whole recording including the two low waters for which
+    # even the deepest part of this search area has less than 80 cm.
+    trial.set_scenario_time(trial.water.clock.start)
+    for minute in 14*1440:
         trial.water.advance(60)
         for step in 10: fresh.tick(trial.water,.5,12)
         for i in 2:
             var p: Vector2 = fresh.position(i)
-            check(p.distance_to(job.SIGHTINGS[i])<125 and trial.water.depth(p)>.8,"Lost or stranded hat")
+            var depth: float = trial.water.depth(p)
+            var channel: float = trial.water.depth(job.CENTRES[i])
+            check(p.distance_to(job.SIGHTINGS[i])<125,"Lost hat")
+            check(depth>trial.craft.DRAUGHT and (depth>.8 or depth>=channel),"Stranded hat")
     print("Hat errand failures ",failures)
     quit(failures)

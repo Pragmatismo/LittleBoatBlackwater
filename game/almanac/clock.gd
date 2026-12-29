@@ -1,0 +1,94 @@
+extends RefCounted
+const SkyTime = preload("res://almanac/sky.gd")
+const Gauge = preload("res://almanac/harwich.gd")
+const SPAN := 14*86400
+var start := Time.get_unix_time_from_datetime_string(Gauge.START)
+var utc: int
+var fraction := 0.
+var replay_start: int
+var date := {}
+var sun := {}
+var site := SkyTime.MALDON
+var zone := 0
+var sampled_utc := -1
+var ended := false
+signal day_changed(midnight: int)
+
+func _init():
+    set_date(SkyTime.from_wall(SkyTime.stamp(2026,6,21)+615*60))
+
+func set_date(at: int):
+    var day: int = SkyTime.civil(at).midnight
+    # Preserve the familiar 10:15 launch in June, with a clearly shifted tide.
+    var anchor := start if at>=start and at<start+SPAN else SkyTime.from_wall(day)
+    restore(at,anchor,0.)
+
+func restore(at: int,anchor: int,partial: float):
+    utc = at
+    fraction = partial
+    replay_start = anchor
+    sampled_utc = -1
+    advance(0.)
+
+func advance(seconds: float):
+    fraction += seconds
+    var whole := floori(fraction+.00000001)
+    utc += whole
+    fraction -= whole
+    ended = utc>=replay_start+SPAN
+    if ended:
+        utc = replay_start+SPAN
+        fraction = 0.
+    if utc!=sampled_utc:
+        var previous: int = date.get("midnight",-1)
+        date = SkyTime.civil(utc)
+        zone = 3600 if date.zone=="BST" else 0
+        sun = SkyTime.sun(utc,site)
+        sampled_utc = utc
+        if previous!=date.midnight: day_changed.emit(date.midnight)
+
+func local_minutes() -> float:
+    return (posmod(utc+zone,86400)+fraction)/60.
+
+func sample(at: float) -> float:
+    var x := clampf((at-replay_start)/Gauge.STEP,0.,Gauge.LEVELS.size()-1.)
+    var i := mini(floori(x),Gauge.LEVELS.size()-2)
+    return lerpf(Gauge.LEVELS[i],Gauge.LEVELS[i+1],x-i)
+
+func slope(at: float) -> float:
+    var lo := maxf(replay_start,at-450.)
+    var hi := minf(replay_start+SPAN,at+450.)
+    return (sample(hi)-sample(lo))/maxf(1.,hi-lo)
+
+func state_at(at: int,location: Vector2) -> Dictionary:
+    var inside := at>=replay_start and at<=replay_start+SPAN
+    return {"sun":SkyTime.sun(at,location),"moon":SkyTime.lunar(at,location),"utc":at,"site":location,
+        "level":sample(at) if inside else null,"wind":null,"cloud":null,
+        "source":source() if inside else "Outside replay"}
+
+func source() -> String:
+    return "Harwich   ·   shifted replay" if replay_start!=start else "Harwich   ·   gauge replay"
+
+func turns(midnight: int) -> Array:
+    var result := []
+    var first := SkyTime.from_wall(midnight)
+    var end := SkyTime.from_wall(midnight+86400)
+    var series := Gauge.LEVELS
+    # Keep the strongest extremum within three hours. Ignore small reversals
+    # in 15-minute means. A flat crest uses the first matching sample.
+    var candidates := []
+    for i in range(1,series.size()-1):
+        var high: bool = series[i]>series[i-1] and series[i]>=series[i+1]
+        var low: bool = series[i]<series[i-1] and series[i]<=series[i+1]
+        if not high and not low: continue
+        var peak := true
+        for j in range(maxi(0,i-12),mini(series.size(),i+13)):
+            if (high and series[j]>series[i]) or (low and series[j]<series[i]):
+                peak = false
+                break
+        if not peak: continue
+        var when := replay_start+i*Gauge.STEP
+        if candidates and when-candidates[-1].utc<3*3600: continue
+        candidates.append({"utc":when,"high":high,"level":series[i]})
+        if when>=first and when<end: result.append(candidates[-1])
+    return result

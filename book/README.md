@@ -2,9 +2,9 @@
 
 [Read the research edition](research/guide.md) · [Behaviour profiles](research/profiles.json) · [Species and plate sources](data/sources.json) · [Local records](data/local.json)
 
-On Aquarius, look down at the green volume on the starboard sideboard beneath the media screen. Press **E** to read. Time passes. **Q** returns to the wheel, **X** cuts power. **Home** opens the contents, **C** the calendar. Click a bird or turn pages with the wheel or arrows. **E** or **Esc** keeps your place. The first edition has no named author.
+On Aquarius, look down at the green volume on the starboard sideboard beneath the media screen. Press **E** to read. Time passes. **Q** returns to the wheel, **X** cuts power. **Home** opens the contents, **C** the bird calendar and **D** the daylight spread. Click a bird or turn pages with the wheel or arrows. **E** or **Esc** keeps your place. The first edition has no named author.
 
-[Find the book aboard](views/sideboard.png) · [Compare bills](views/bills.png) · [See the seasonal calendar](views/calendar.png)
+[Find the book aboard](views/cabin.webp) · [The daily calendar](views/leaf.webp) · [The shape of a year](views/daylight.png) · [Compare bills](views/bills.png) · [See the seasonal calendar](views/calendar.png)
 
 ![Three bills at low tide, shown in Godot](views/bills.png)
 

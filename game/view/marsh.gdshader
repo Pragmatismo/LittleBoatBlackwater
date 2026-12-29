@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 #include "res://view/bed.gdshaderinc"
+uniform vec3 sun_dir;
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D imprint : filter_linear_mipmap, repeat_disable;
 uniform float level;
@@ -80,13 +81,13 @@ void fragment(){
     vec3 ray = reflect(-look,n);
     float cloud = grain_at(ray.xz*.095/(max(.0,ray.y)+.15));
     vec3 sky = mix(vec3(.43,.64,.79),vec3(.92,.897,.827),.52*low_angle+.47*cloud);
-    float sun = max(0.,dot(ray,normalize(vec3(.9,.29,-.36))));
+    float sun = max(0.,dot(ray,sun_dir));
     float spec = pow(sun,96.)*.39+pow(sun,12.)*.16;
     float glimmer = mix(shine*(.18+.28*low_angle),.62+.36*low_angle,water);
     glimmer *= 1.-.47*smoothstep(.66,.995,contact.r);
     glimmer *= 1.-.52*contact.g;
     ALBEDO = soil*(1.-glimmer);
-    EMISSION = glimmer*(sky+spec*vec3(1.,.79,.48));
+    EMISSION = glimmer*(sky+spec*vec3(1.,.79,.48)*smoothstep(.0,.08,sun_dir.y))*mix(vec3(.11,.17,.32),vec3(1.),smoothstep(-.16,.23,sun_dir.y));
     NORMAL = normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
     ROUGHNESS = mix(.94,.31,max(shine,water));
     SPECULAR = .13;

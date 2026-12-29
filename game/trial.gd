@@ -11,6 +11,8 @@ var craft := Drive.new()
 var view := View.new()
 var hud := HelmConsole.new()
 var companion := preload("res://book/reader.gd").new()
+var options := preload("res://almanac/options.gd").new()
+var pad
 var gate := 0
 var time_scale := 1
 var paused := false
@@ -23,7 +25,7 @@ var track := PackedVector2Array()
 
 func _ready():
     craft.berth(water)
-    craft.energy(0,water.minutes)
+    craft.energy(0,water.clock.sun.power)
     add_child(view)
     view.setup(water,craft,route,boat_visual)
     var layer := CanvasLayer.new()
@@ -35,7 +37,24 @@ func _ready():
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     layer.add_child(companion)
     companion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    options.trial = self
+    layer.add_child(options)
+    options.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     setup_chart()
+
+# Mission starts and the developer panel share one date setter.
+func set_scenario_time(utc: int):
+    water.clock.set_date(utc)
+    sync_date()
+
+func sync_date():
+    water.advance(0.)
+    craft.tick(0.,0.,0.,water)
+    view.wake.clear()
+    view.lit_at = -1
+    if pad: pad.sync()
+    view.refresh(0.,0.)
+    hud.queue_redraw()
 
 func visit(town: bool, berth: int = -1):
     hud.map_zoom=1.
@@ -48,15 +67,15 @@ func visit(town: bool, berth: int = -1):
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     remove_child(old)
     old.queue_free()
-    var minutes := water.minutes
+    var clock := water.clock
     water = Waterway.new(town,berth>=0)
     if water.regional: water.margin.berth = berth
-    water.minutes = minutes
+    water.clock = clock
     water.advance(0)
     route = water.Town.ROUTE if town else ROUTE
     craft.berth(water)
     craft.contact = ""
-    craft.energy(0,minutes)
+    craft.energy(0,water.clock.sun.power)
     view = View.new()
     view.land_lock = old.land_lock
     view.grain = old.grain
@@ -69,7 +88,16 @@ func visit(town: bool, berth: int = -1):
     remaining = 0.
     setup_chart()
 
+func date_changed(_midnight):
+    if companion.visible: companion.queue_redraw()
+
 func setup_chart():
+    companion.clock = water.clock
+    if not water.clock.day_changed.is_connected(date_changed): water.clock.day_changed.connect(date_changed)
+    pad = null
+    if view.aboard.available and view.boat.has_method("bake"):
+        pad = preload("res://almanac/calendar.gd").new()
+        pad.fit(view.boat,water.clock)
     hud.create_chart()
     errand.reading = false
     kit = null
@@ -110,12 +138,26 @@ func mooring():
         say("Come within 10 m of the berth below 1.25 kn")
 
 func mouse_mode():
-    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help or errand.reading or companion.visible)
+    var capture: bool = view.aboard.first_person() and not (options.visible or (pad and pad.reading) or paused or hud.large_chart or hud.help or errand.reading or companion.visible)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
     if not capture: view.aboard.binoculars = false
 
 func _unhandled_input(e):
     var crew = view.aboard
+    if options.visible:
+        options.handle(e)
+        return
+    if e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F2:
+        options.edit()
+        return
+    if pad and pad.reading:
+        if e is InputEventKey and e.pressed and not e.echo:
+            if e.keycode==KEY_X: craft.lever = 0.
+            if e.keycode in [KEY_E,KEY_Q,KEY_ESCAPE]:
+                pad.reading = false
+                if e.keycode==KEY_Q: crew.change(crew.HELM)
+                mouse_mode()
+        return
     if companion.visible:
         if e is InputEventKey and e.pressed and e.keycode==KEY_X: craft.lever = 0.
         if companion.handle(e):
@@ -185,7 +227,10 @@ func _unhandled_input(e):
             KEY_CTRL: crew.toggle_crouch()
             KEY_SPACE: crew.climb()
             KEY_E:
-                if companion.in_view(crew):
+                if pad and pad.in_view(crew):
+                    pad.reading = true
+                    mouse_mode()
+                elif companion.in_view(crew):
                     hud.hide()
                     if view.wildlife: companion.last_seen = view.wildlife.last_seen
                     companion.open_book()
@@ -226,8 +271,13 @@ func _unhandled_input(e):
             if craft.moored or craft.grounded:
                 view.wake.clear()
                 for i in 30:
-                    water.advance(60)
-                    craft.tick(60 if craft.moored or water.depth(craft.position)<Drive.DRAUGHT else 0,0,0,water)
+                    if water.clock.ended: break
+                    var step := minf(60.,water.clock.replay_start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
+                    water.advance(step)
+                    if not craft.moored and water.depth(craft.position)>=Drive.DRAUGHT:
+                        craft.energy(step,water.clock.sun.power)
+                        craft.tick(0,0,0,water)
+                    else: craft.tick(step,0,0,water)
                     if not craft.moored and not craft.grounded: break
                 say("Waited at the berth" if craft.moored else "Waiting for water" if craft.grounded else "Afloat again")
             else: say("Wait while tied up or grounded")
@@ -245,17 +295,19 @@ func recover():
     say("Returned to the berth    /    Battery and time retained")
 
 func _physics_process(dt):
-    if paused: return
+    if paused or options.visible or water.clock.ended: return
     remaining -= dt
     var steer := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
     var throttle := float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))-float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
     var crew = view.aboard
     if kit: errand.tick(water,dt,time_scale)
     if not crew.driving():
-        if not (hud.large_chart or hud.help or errand.reading or companion.visible): crew.walk(Vector2(steer,-throttle),dt)
+        if not (hud.large_chart or hud.help or errand.reading or companion.visible or (pad and pad.reading)): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
+    if water.regional: water.clock.site = water.clock.SkyTime.lat_lon(craft.position)
     for i in time_scale:
+        if water.clock.ended: break
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
         view.wake.tick(dt,craft,water)
@@ -269,7 +321,9 @@ func _physics_process(dt):
                 say("Turn for home" if gate==5 else "Mark %d passed"%(gate if gate<5 else 10-gate))
 
 func _process(dt):
-    var elapsed: float = 0.0 if paused else dt
+    if pad: pad.sync()
+    if water.clock.ended and not options.visible: options.edit()
+    var elapsed: float = 0.0 if paused or options.visible or water.clock.ended else dt
     view.refresh(elapsed,elapsed*time_scale)
     if kit: kit.sync()
     hud.queue_redraw()
