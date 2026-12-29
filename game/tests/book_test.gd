@@ -25,6 +25,30 @@ func run():
     var crew = trial.view.aboard
     var reader = trial.companion
     var previous = reader.spread
+    var wildlife = trial.view.wildlife
+    crew.change(crew.WALK)
+    crew.topside = true
+    crew.feet = Vector2(0,-.6)
+    crew.power = 10.
+    crew.binoculars = true
+    trial._process(0.)
+    var egret
+    for b in wildlife.reach.birds:
+        if b.key=="egret" and b.flat().distance_to(trial.craft.position)<60.:
+            egret = b
+            break
+    check(egret!=null,"Hythe egret")
+    if egret:
+        var direction = crew.eye().direction_to(trial.view.boat.to_local(egret.pos))
+        crew.yaw = atan2(-direction.x,-direction.z)
+        crew.pitch = asin(direction.y)
+        trial._process(0.)
+        check(wildlife.sighting.get("species")=="egret","In glass")
+        check(wildlife.sighting.get("action")==egret.action,"Exact live action")
+        crew.binoculars = false
+        trial._process(0.)
+        check(wildlife.sighting.is_empty() and wildlife.last_seen=="egret","Keep last ID only")
+    crew.change(crew.OUTSIDE)
     key(KEY_TAB)
     key(KEY_SPACE)
     trial.craft.lever = .6
@@ -45,6 +69,8 @@ func run():
     var start = trial.water.minutes
     trial._physics_process(.05)
     check(trial.water.minutes!=start and trial.craft.lever>0.,"Cruise with book open")
+    key(KEY_G)
+    check(reader.studying and reader.book.birds[reader.spread-reader.FIRST_BIRD].id=="egret","Last sighting in book")
     key(KEY_HOME)
     key(KEY_RIGHT)
     check(reader.spread==1,"Equipment")
@@ -54,6 +80,17 @@ func run():
     for i in reader.book.birds.size():
         reader.go(reader.FIRST_BIRD+i)
         check(reader.plate!=null,reader.book.birds[i].id)
+        var row = reader.book.birds[i]
+        key(KEY_B)
+        check(reader.studying==wildlife.reach.species.has(row.id),"Only simulated birds have studies")
+        if reader.studying:
+            check(reader.plate!=null,"Model plate")
+            var data = wildlife.reach.species[row.id]
+            check(int(data.page)==reader.spread*2+1,"Matching page")
+            for caption in data.verbs.values():
+                check(row.observations.has(caption.left(1).to_upper()+caption.substr(1)),"Missing note "+caption)
+            key(KEY_B)
+            check(not reader.studying,"Return to photograph")
     key(KEY_M)
     check(not trial.hud.large_chart,"Reader owns input")
     key(KEY_X)

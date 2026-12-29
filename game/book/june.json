@@ -1,0 +1,76 @@
+{
+  "shelduck": {
+    "guild": "dabbling",
+    "density": 0.87,
+    "company": 2,
+    "min_depth": -0.04,
+    "max_depth": 0.53,
+    "speed": 0.38,
+    "flush": 11,
+    "cruise": 12,
+    "name": "Shelduck",
+    "page": 47,
+    "verbs": {
+      "sieve": "sifting mud",
+      "wade": "wading",
+      "swim": "swimming",
+      "fly": "in flight"
+    }
+  },
+  "tern": {
+    "guild": "aerial",
+    "density": 0.88,
+    "company": 1,
+    "min_depth": 0.65,
+    "max_depth": 30,
+    "speed": 7,
+    "flush": 6,
+    "cruise": 8,
+    "name": "Common tern",
+    "page": 59,
+    "verbs": {
+      "flypatrol": "patrolling the water",
+      "hover": "hovering",
+      "plunge": "plunge-diving",
+      "fly": "in flight"
+    }
+  },
+  "egret": {
+    "guild": "wader",
+    "density": 0.78,
+    "company": 1,
+    "min_depth": 0.01,
+    "max_depth": 0.16,
+    "speed": 0.21,
+    "flush": 14,
+    "cruise": 9,
+    "name": "Little egret",
+    "page": 65,
+    "verbs": {
+      "stalk": "stalking prey",
+      "watch": "keeping watch",
+      "stir": "stirring the shallows",
+      "strike": "striking at prey",
+      "fly": "in flight"
+    }
+  },
+  "cormorant": {
+    "guild": "diver",
+    "density": 0.56,
+    "company": 1,
+    "min_depth": 1.12,
+    "max_depth": 30,
+    "speed": 0.72,
+    "flush": 10,
+    "cruise": 13,
+    "name": "Cormorant",
+    "page": 67,
+    "verbs": {
+      "swim": "swimming",
+      "dive": "diving from the surface",
+      "perch": "perching",
+      "spread": "spreading its wings",
+      "fly": "in flight"
+    }
+  }
+}

@@ -119,6 +119,16 @@ func onboard():
         middle(size.y*.13,"%03d°"%bearing,18,INK)
         for side in [-1,1]:
             draw_line(centre+Vector2(side*5,0),centre+Vector2(side*31,0),NAVY,1.)
+        var birds = trial.view.wildlife
+        if birds and not birds.sighting.is_empty():
+            var note: Dictionary = birds.sighting
+            var caption := "%s   ·   %s" % [note.name,note.caption]
+            var detail := "%s    /    Companion p. %d" % [note.place,note.page]
+            var w := maxf(font.get_string_size(caption,0,-1,18).x,font.get_string_size(detail,0,-1,14).x)+46.
+            var y := minf(size.y*.76,size.y-135.)
+            card(centre.x-w*.5,y,w,60)
+            middle(y+24,caption,18,INK)
+            middle(y+46,detail,14,MINT)
     elif not crew.driving():
         draw_circle(centre,4,NAVY)
         draw_circle(centre,2.3,MINT if crew.focus()!="" or interaction!="" else INK)

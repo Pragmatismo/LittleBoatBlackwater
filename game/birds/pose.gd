@@ -1,0 +1,163 @@
+## Shared part batches. The same rig serves the field guide and live birds.
+extends RefCounted
+const Plumage = preload("res://birds/plumage.gd")
+const UP := Vector3.UP
+const Z := Vector3.BACK
+var rig
+var batches := {}
+var used := {}
+var frame: Transform3D
+var float_amount := 0.
+
+func _init(parent: Node, id: String, material: Material, limit: int):
+    rig = Plumage.new(id)
+    for part in rig.parts:
+        var inst := MultiMeshInstance3D.new()
+        var multi := MultiMesh.new()
+        multi.transform_format = MultiMesh.TRANSFORM_3D
+        multi.use_custom_data = true
+        multi.use_colors = true
+        multi.mesh = rig.parts[part]
+        multi.instance_count = limit*int({"leg":4,"neck":3,"joint":2,"arm":2,"hand":2,"foot":2}.get(part,1))
+        # Untinted MultiMesh instances otherwise multiply vertex ink by black on GL.
+        for i in multi.instance_count: multi.set_instance_color(i,Color.WHITE)
+        multi.visible_instance_count = 0
+        inst.multimesh = multi
+        inst.material_override = material
+        inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        inst.name = id+"_"+part
+        parent.add_child(inst)
+        batches[part] = multi
+        used[part] = 0
+
+func flush():
+    for id in batches:
+        var batch: MultiMesh = batches[id]
+        if used[id]!=batch.visible_instance_count: batch.visible_instance_count = used[id]
+        used[id] = 0
+
+func part(id: String,p:=Vector3.ZERO,axes:=Basis.IDENTITY):
+    var batch: MultiMesh = batches[id]
+    var i: int = used[id]
+    var transform := frame*Transform3D(axes,p)
+    batch.set_instance_transform(i,transform)
+    var shift := frame.origin-transform.origin
+    batch.set_instance_custom_data(i,Color(float_amount,shift.x,shift.z))
+    used[id] = i+1
+
+func link(id: String,a: Vector3,b: Vector3,r: float):
+    var along := b-a
+    if along.length_squared()<.000001: return
+    var side := along.cross(Z).normalized()*r
+    part(id,a,Basis(along,side,side.cross(along).normalized()*r))
+
+func neck(root: Vector3,knee: Vector3,tip: Vector3,r: float):
+    var midway := root.lerp(knee,.76)
+    var elbow := knee.lerp(tip,.28)
+    link("neck",root,midway,r*1.28)
+    link("neck",midway,elbow,r*1.09)
+    link("neck",elbow,tip,r)
+    part("joint",midway,Basis.IDENTITY.scaled(Vector3.ONE*r*1.22))
+    part("joint",elbow,Basis.IDENTITY.scaled(Vector3.ONE*r*1.04))
+
+func wings(beat: float,amount: float,angle: float,spread: bool):
+    if amount<.08:
+        part("folded")
+        return
+    var stroke := .15+sin(beat)*angle
+    if spread: stroke = .38+.04*sin(beat*.08)
+    for s in [-1.,1.]:
+        var mirror := Basis.IDENTITY.scaled(Vector3(1,1,s))
+        var upper := mirror*Basis(UP,-1.42*(1.-amount))*Basis(Vector3.RIGHT,-stroke*amount)
+        var wrist: Vector3 = rig.shoulder+upper*Vector3(0,0,rig.span*.52)
+        var fold := .52 if spread else .31+.34*cos(beat)
+        part("arm",rig.shoulder,upper)
+        part("hand",wrist,upper*Basis(Vector3.RIGHT,fold)*Basis(UP,-.28*(1.-amount)))
+
+func feet(b,air: float,phase: float):
+    var long_leg: bool = b.key=="egret"
+    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155}[b.key]
+    for side in [-1.,1.]:
+        var hip := Vector3(-.036,-.039,.033*side)
+        var toe := Vector3(-.018,-height+.006,hip.z)
+        if b.action in ["stalk","wade","sieve"]:
+            toe.x += .051*sin(phase)*side
+            toe.y += .033*maxf(0.,cos(phase)*side)
+        elif b.action=="stir" and side>0.:
+            toe += Vector3(.055+.022*sin(phase*5.),.018+.012*cos(phase*5.),.012)
+        var foot_angle := Basis.IDENTITY
+        if b.action in ["spread","perch"]:
+            foot_angle = Basis(Z,-.61)
+            toe = foot_angle*toe
+        var ankle := hip.lerp(toe,.46)-Vector3(.029,0,0)
+        var trail := Vector3(-height*(1.36 if long_leg else 1.),-.046,hip.z)
+        toe = toe.lerp(trail,air)
+        ankle = ankle.lerp(hip.lerp(trail,.5),air)
+        link("leg",hip,ankle,.009)
+        link("leg",ankle,toe,.006)
+        part("foot",toe,foot_angle*Basis(UP,PI*air))
+
+func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
+    var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
+    var air := 1. if airborne else 0.
+    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4}[b.key]+b.phase
+    var phase: float = time*6.+b.phase
+    var angle := .62
+    var pitch := 0.
+    var bank := 0.
+    var spread: bool = b.action=="spread"
+    var amount := air
+    if b.action=="flypatrol":
+        angle *= .26+.74*smoothstep(-.7,.23,sin(time*2.+b.phase))
+        bank = clampf(angle_difference(b.last_yaw,b.yaw)*-3.,-.52,.52)
+    if b.action=="hover": angle = .94
+    if b.action=="plunge":
+        pitch = -1.47*smoothstep(0.,.59,t)
+        amount = 1.-smoothstep(.05,.77,t)
+    if b.action=="fly" and b.key=="tern": pitch = .85*(1.-t)
+    if b.action=="dive": pitch = -.94*sin(PI*minf(1.,t*6.))+.64*smoothstep(.85,.98,t)*(1.-smoothstep(.98,1.,t))
+    if b.action in ["perch","spread"]: pitch = .61
+    if spread: amount = smoothstep(0.,.7,minf(t,1.-t)*b.duration)
+    if b.action=="fly" and b.key!="tern":
+        air = smoothstep(0.,.43,minf(t,1.-t)*b.duration)
+        amount = .18+.82*air
+        pitch = .16*cos(t*PI)
+    if airborne: at.y += .018*cos(beat)*air
+    frame = Transform3D(Basis(UP,-yaw)*Basis(Z,pitch)*Basis(Vector3.RIGHT,bank),at)
+    float_amount = 1. if b.action in ["swim","dive"] or (b.action=="sieve" and b.afloat) else 0.
+    part("body")
+    wings(beat,amount,angle,spread)
+    var aim := .07*sin(phase*.6)
+    var nod := 0.
+    var head := Vector3.ZERO
+    match b.key:
+        "tern":
+            head = Vector3(.106,.024,0.)
+            nod = -.76 if b.action=="hover" else (-.35 if b.action=="flypatrol" else 0.)
+        "shelduck":
+            var sieve := smoothstep(0.,.36,minf(t,1.-t)*b.duration) if b.action=="sieve" else 0.
+            aim += .72*sin(phase)*sieve
+            head = Vector3(.17,.178+.006*sin(phase),0).lerp(Vector3(.266,-.071,0),sieve)
+            head = head.lerp(Vector3(.278,.057,0),air)
+            head.z = -.083*sin(aim)
+            nod = -.91*sieve
+            neck(Vector3(.119,.042,0),head.lerp(Vector3(.116,.088,0),.47),head,.048)
+        "egret":
+            var jab := pow(sin(PI*t),4.) if b.action=="strike" else 0.
+            var tilt := .014*sin(phase*.42)
+            var crouch := .035 if b.action in ["watch","stir"] else 0.
+            head = Vector3(.203,.162+tilt-crouch,0).lerp(Vector3(.333,-.179,0),jab)
+            var bend := Vector3(.065,.156,0).lerp(Vector3(.213,-.079,0),jab)
+            head = head.lerp(Vector3(.188,.078,0),air)
+            bend = bend.lerp(Vector3(.073,.079,0),air)
+            neck(Vector3(.127,.005,0),bend,head,.029)
+            nod = lerpf(-.54-1.01*jab,-.1,air)
+        "cormorant":
+            var upright := 1. if spread or b.action=="perch" else 0.
+            head = Vector3(.239,.289+.012*sin(phase*.45),0).lerp(Vector3(.385,.064,0),air)
+            if b.action=="dive": head = head.lerp(Vector3(.37,.053,0),smoothstep(0.,.10,t)*(1.-smoothstep(.91,1.,t)))
+            neck(Vector3(.151,.022,0),head.lerp(Vector3(.135,.127,0),.64),head,.043)
+            nod = .13+aim-.61*upright
+    part("head",head,Basis(UP,aim)*Basis(Z,nod))
+    if b.key!="tern" and float_amount==0. and (detail or b.key=="egret"):
+        feet(b,air,phase)

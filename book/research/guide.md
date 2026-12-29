@@ -444,7 +444,7 @@ Proposed AI · flock · tide rule shelter · routine swim dabble upend · occasi
 
 ## Shelduck · *Tadorna tadorna*
 
-**In game · No**  |  Names · Common shelduck  |  Open mud and tidal gutters
+**In game · Yes**  |  Names · Common shelduck  |  Open mud and tidal gutters
 
 Calendar estimate · `333333212333`  |  UK guide · January to December
 
@@ -461,6 +461,20 @@ Local evidence · WeBS (presence), Heybridge (presence), BTO 296 (presence), Sou
 Proposed AI · flock · tide rule pool · routine sieve wade swim · occasional upend. Also fly, rest, preen and roost. Other actions off.
 
 [Common Shelduck (Tadorna tadorna) (26499348215).jpg](https://commons.wikimedia.org/wiki/File:Common_Shelduck_%28Tadorna_tadorna%29_%2826499348215%29.jpg) · Bernard DUPONT from FRANCE · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · [Game copy](../../game/book/plates/shelduck.webp)
+
+**June field notes · implemented actions**
+
+[Behaviour source](https://www.wwt.org.uk/uploads/documents/1332159491_pp121141Viainetal.pdf) · Viain et al., Wildfowl. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.
+
+[Game study](../../game/book/june/shelduck.webp)
+
+**Sifting mud** — Look for a red bill scything from side to side. Fine plates along its edges help strain small creatures from the mud.
+
+**Wading** — Watch the legs as the bird crosses wet mud to reach a fresh patch. The breast rides higher than it does afloat.
+
+**Swimming** — In a deeper gutter the legs disappear. Webbed feet paddle the bird along from one feeding place to the next.
+
+**In flight** — The white of the wings flashes as the bird lifts clear. A flight may take it to quieter water.
 
 ## Brent goose · *Branta bernicla*
 
@@ -564,7 +578,7 @@ Proposed AI · loose · tide rule channel · routine walk swim flypatrol · occa
 
 ## Common tern · *Sterna hirundo*
 
-**In game · No**  |  Names · Sea swallow  |  Open channel and fishing shallows
+**In game · Yes**  |  Names · Sea swallow  |  Open channel and fishing shallows
 
 Calendar estimate · `000233332000`  |  UK guide · April to September
 
@@ -581,6 +595,20 @@ Local evidence · Maylandsea (presence)
 Proposed AI · loose · tide rule channel · routine hover plunge flypatrol · occasional perch. Also fly, rest, preen and roost. Other actions off.
 
 [2014-05-18 Sterna hirundo, Killingworth Lake, Northumberland 04.jpg](https://commons.wikimedia.org/wiki/File:2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/tern.webp)
+
+**June field notes · implemented actions**
+
+[Behaviour source](https://birdwatchireland.ie/birds/common-tern/) · BirdWatch Ireland describes the brief hover and dive. See also Cornell Lab, Common Tern Life History, for foraging over water. A plunge is an attempt. No success is inferred.
+
+[Game study](../../game/book/june/tern.webp)
+
+**Patrolling the water** — The head angles down over the channel. A slow turn brings another strip of water under inspection for small fish.
+
+**Hovering** — The wings keep beating but the bird holds its place for a moment. From here it can pick out a fish and line up a dive.
+
+**Plunge-diving** — The bill goes first. The wings draw in and a moment later there is a splash. A tern can reach fish just below the surface this way.
+
+**In flight** — Out of the water, a burst of wingbeats regains height. A bird may soon be searching the same reach again.
 
 ## Little tern · *Sternula albifrons*
 
@@ -624,7 +652,7 @@ Proposed AI · single · tide rule pool · routine watch stalk strike · occasio
 
 ## Little egret · *Egretta garzetta*
 
-**In game · No**  |  Names · Little egret  |  Drainage channels and tidal pools
+**In game · Yes**  |  Names · Little egret  |  Drainage channels and tidal pools
 
 Calendar estimate · `222222233332`  |  UK guide · January to December
 
@@ -642,9 +670,25 @@ Proposed AI · loose · tide rule pool · routine stalk strike stir · occasiona
 
 [Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg](https://commons.wikimedia.org/wiki/File:Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg) · Shantanu Kuveskar · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/egret.webp)
 
+**June field notes · implemented actions**
+
+[Behaviour source](https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Egretta_garzetta%20-%20Little%20Egret.pdf) · UWI species account and feeding study https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART001259857 support active foraging and foot stirring. No local frequencies inferred.
+
+[Game study](../../game/book/june/egret.webp)
+
+**Stalking prey** — A slow step, then another. The head stays remarkably steady as the bird searches the shallows for prey.
+
+**Keeping watch** — Both feet stop. The bent neck holds the bill poised above the water, ready for a jab at anything that moves.
+
+**Stirring the shallows** — Watch one yellow foot tremble or rake the bottom. The movement can put a small fish or shrimp out of hiding.
+
+**Striking at prey** — The folded neck straightens in a sudden jab at prey. It can all be over by the time you have found the bird in the glass.
+
+**In flight** — The neck folds back and the legs trail behind. A few wingbeats can carry the bird across a deep creek to another pool.
+
 ## Cormorant · *Phalacrocorax carbo*
 
-**In game · No**  |  Names · Great cormorant  |  Deep channels and exposed posts
+**In game · Yes**  |  Names · Great cormorant  |  Deep channels and exposed posts
 
 Calendar estimate · `222222222222`  |  UK guide · January to December
 
@@ -661,6 +705,22 @@ Local evidence · BTO 296 (presence), Basin walk (presence)
 Proposed AI · loose · tide rule channel · routine swim dive spread perch · occasional flyline. Also fly, rest, preen and roost. Other actions off.
 
 [2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg](https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/cormorant.webp)
+
+**June field notes · implemented actions**
+
+[Behaviour source](https://birdwatchireland.ie/birds/cormorant/) · BirdWatch Ireland and The Wildlife Trusts cover the low swim, diving and extended wings. Drying is a likely function. Avoid inferring intention, previous catch or exact dive time.
+
+[Game study](../../game/book/june/cormorant.webp)
+
+**Swimming** — Look for a long neck and a slightly raised bill. A remarkably small amount of back shows as the bird paddles about in search of fish.
+
+**Diving from the surface** — The neck bends and the back rolls out of sight. The feet do the driving in an underwater pursuit. Allow for some distance travelled before the bird comes up.
+
+**Perching** — A stout post makes a dry resting place above the tide. Look for the tail hanging down behind the feet.
+
+**Spreading its wings** — Both wings open and stay there, sometimes with a little adjustment. This helps the feathers dry after fishing.
+
+**In flight** — A long, low shape on steady wingbeats can cover the distance between fishing grounds and a resting place.
 
 ## Great crested grebe · *Podiceps cristatus*
 

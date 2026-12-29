@@ -1000,7 +1000,7 @@
     "game_plate": null
   },
   "shelduck": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Open mud and tidal gutters",
     "group": "flock",
     "tide_rule": "pool",
@@ -1051,7 +1051,13 @@
       "Southey",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/shelduck.webp",
+    "live_actions": [
+      "sieve",
+      "wade",
+      "swim",
+      "fly"
+    ]
   },
   "brent": {
     "implemented": false,
@@ -1310,7 +1316,7 @@
     "game_plate": null
   },
   "tern": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Open channel and fishing shallows",
     "group": "loose",
     "tide_rule": "channel",
@@ -1357,7 +1363,13 @@
     "local_sources": [
       "Maylandsea"
     ],
-    "game_plate": null
+    "game_plate": "june/tern.webp",
+    "live_actions": [
+      "flypatrol",
+      "hover",
+      "plunge",
+      "fly"
+    ]
   },
   "littletern": {
     "implemented": false,
@@ -1462,7 +1474,7 @@
     "game_plate": null
   },
   "egret": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Drainage channels and tidal pools",
     "group": "loose",
     "tide_rule": "pool",
@@ -1511,10 +1523,17 @@
       "Heybridge",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/egret.webp",
+    "live_actions": [
+      "stalk",
+      "watch",
+      "stir",
+      "strike",
+      "fly"
+    ]
   },
   "cormorant": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Deep channels and exposed posts",
     "group": "loose",
     "tide_rule": "channel",
@@ -1562,7 +1581,14 @@
       "BTO 296",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/cormorant.webp",
+    "live_actions": [
+      "swim",
+      "dive",
+      "perch",
+      "spread",
+      "fly"
+    ]
   },
   "grebe": {
     "implemented": false,

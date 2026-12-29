@@ -1,1 +1,48 @@
-{}
+{
+  "shelduck": {
+    "reference": "https://www.wwt.org.uk/uploads/documents/1332159491_pp121141Viainetal.pdf",
+    "scope": "Viain et al., Wildfowl. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.",
+    "design": {"guild":"dabbling","density":0.87,"company":2,"min_depth":-0.04,"max_depth":0.53,"speed":0.38,"flush":11,"cruise":12},
+    "notes": {
+      "sieve":"Look for a red bill scything from side to side. Fine plates along its edges help strain small creatures from the mud.",
+      "wade":"Watch the legs as the bird crosses wet mud to reach a fresh patch. The breast rides higher than it does afloat.",
+      "swim":"In a deeper gutter the legs disappear. Webbed feet paddle the bird along from one feeding place to the next.",
+      "fly":"The white of the wings flashes as the bird lifts clear. A flight may take it to quieter water."
+    }
+  },
+  "tern": {
+    "reference": "https://birdwatchireland.ie/birds/common-tern/",
+    "scope": "BirdWatch Ireland describes the brief hover and dive. See also Cornell Lab, Common Tern Life History, for foraging over water. A plunge is an attempt. No success is inferred.",
+    "design": {"guild":"aerial","density":0.88,"company":1,"min_depth":0.65,"max_depth":30,"speed":7,"flush":6,"cruise":8},
+    "notes": {
+      "flypatrol":"The head angles down over the channel. A slow turn brings another strip of water under inspection for small fish.",
+      "hover":"The wings keep beating but the bird holds its place for a moment. From here it can pick out a fish and line up a dive.",
+      "plunge":"The bill goes first. The wings draw in and a moment later there is a splash. A tern can reach fish just below the surface this way.",
+      "fly":"Out of the water, a burst of wingbeats regains height. A bird may soon be searching the same reach again."
+    }
+  },
+  "cormorant": {
+    "reference": "https://birdwatchireland.ie/birds/cormorant/",
+    "scope": "BirdWatch Ireland and The Wildlife Trusts cover the low swim, diving and extended wings. Drying is a likely function. Avoid inferring intention, previous catch or exact dive time.",
+    "design": {"guild":"diver","density":0.56,"company":1,"min_depth":1.12,"max_depth":30,"speed":0.72,"flush":10,"cruise":13},
+    "notes": {
+      "swim":"Look for a long neck and a slightly raised bill. A remarkably small amount of back shows as the bird paddles about in search of fish.",
+      "dive":"The neck bends and the back rolls out of sight. The feet do the driving in an underwater pursuit. Allow for some distance travelled before the bird comes up.",
+      "perch":"A stout post makes a dry resting place above the tide. Look for the tail hanging down behind the feet.",
+      "spread":"Both wings open and stay there, sometimes with a little adjustment. This helps the feathers dry after fishing.",
+      "fly":"A long, low shape on steady wingbeats can cover the distance between fishing grounds and a resting place."
+    }
+  },
+  "egret": {
+    "reference": "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Egretta_garzetta%20-%20Little%20Egret.pdf",
+    "scope": "UWI species account and feeding study https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART001259857 support active foraging and foot stirring. No local frequencies inferred.",
+    "design": {"guild":"wader","density":0.78,"company":1,"min_depth":0.01,"max_depth":0.16,"speed":0.21,"flush":14,"cruise":9},
+    "notes": {
+      "stalk":"A slow step, then another. The head stays remarkably steady as the bird searches the shallows for prey.",
+      "watch":"Both feet stop. The bent neck holds the bill poised above the water, ready for a jab at anything that moves.",
+      "stir":"Watch one yellow foot tremble or rake the bottom. The movement can put a small fish or shrimp out of hiding.",
+      "strike":"The folded neck straightens in a sudden jab at prey. It can all be over by the time you have found the bird in the glass.",
+      "fly":"The neck folds back and the legs trail behind. A few wingbeats can carry the bird across a deep creek to another pool."
+    }
+  }
+}

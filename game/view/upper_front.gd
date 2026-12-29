@@ -13,7 +13,9 @@ func build(scene):
     for mesh in [land,afloat]: mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
     var db: Dictionary = v.water.margin.places
     buildings = Architecture.new(v)
-    for b in db.buildings: buildings.mapped(b)
+    for b in db.buildings:
+        buildings.mapped(b)
+        v.wildlife.screen(at(Vector2(b[0],b[1]),b[4]*.5),Vector3(b[2],b[4],b[3]),b[5])
     for a in db.trees: tree(a[0],a[1],rng.randf_range(6,15))
     var crowns: Array = JSON.parse_string(v.water.Region.unpack("crowns").get_string_from_utf8())
     for a in crowns: tree(a[0],a[1],a[2])
@@ -24,8 +26,10 @@ func build(scene):
             if a.x<900 or a.x>9730 or a.distance_to(b)>220:continue
             var mid := a.lerp(b,.5)
             v.prop(Vector3(mid.x,2.78,mid.y),Vector3(a.distance_to(b)+.1,.32,1.88),OAK,Vector3(0,-(b-a).angle(),0))
+            v.wildlife.screen(Vector3(mid.x,2.78,mid.y),Vector3(a.distance_to(b)+.1,.32,1.88),-(b-a).angle())
             for k in range(0,int(a.distance_to(b)),7):
                 var post := a+a.direction_to(b)*k
+                v.wildlife.reach.add_post(Vector3(post.x,3.14,post.y))
                 box(Vector3(post.x,.34,post.y),Vector3(.28,5.6,.28),TAR)
     for line in db.roads:
         for i in range(1,line.size()):

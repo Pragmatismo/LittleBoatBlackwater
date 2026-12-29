@@ -20,11 +20,19 @@ From the helm, cast off with **Space**, hold **W** briefly and release. Press **
 
 On foot, tap **Ctrl** to crouch or stand. Look at a cushion or cupboard until the dot turns green. **E** sits down, stands up or opens and closes a cupboard. The paired doors straight ahead slide apart to reveal the empty electronics bay. **F** lifts the sofa bed, port lounger or aft bench to get at the locker underneath. Close the lid before sitting. On the upper Blackwater, the aft bench holds the boathook and safety kit. The other lockers and electronics bay start empty.
 
-**The ship’s library** is on the starboard sideboard below the black media screen. Look down at the green hardback while standing in the aisle and press **E**. The boat keeps moving. Turn pages with the wheel or arrow keys, use **Home** for contents and **C** for the clickable bird calendar. **E** or **Esc** closes the book and keeps your place. **Q** goes straight to the helm and **X** cuts power. The birds are in the [companion and research notes](../book/) only at present.
+**The ship’s library** is on the starboard sideboard below the black media screen. Look down at the green hardback while standing in the aisle and press **E**. The boat keeps moving. Turn pages with the wheel or arrow keys, use **Home** for contents and **C** for the clickable bird calendar. **E** or **Esc** closes the book and keeps your place. **Q** goes straight to the helm and **X** cuts power. In the book, **G** takes you to the last species identified through the glass. **B** switches between the photograph and the illustrated behaviour notes for birds marked with a rust dot on the calendar.
 
 To reach the bow, stand in the open cockpit and press **Space**. Walk along the centre tread between the solar panels, then down the steps over the windscreen. Return to the aft edge of the roof and press **Space** to climb down. Your footing follows this route automatically. Hold **right mouse** for binoculars and scroll for 2–10× magnification. **Tab** restores the outside driving view.
 
 Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above the starboard laptop shelf follows the boat on a north-up crop of the main chart. The orange marker shows heading. The helm reads heading, speed over ground, under-keel clearance and battery charge. The two light strips show motor demand and remaining charge. The worn laptop and media panel are props for now. The sofa is a fixed berth. The power model still assumes 400 Wp of solar regardless of panel layout.
+
+## Birdwatching in June
+
+From the roof at Hythe, hold **right mouse** and scan the first strip of wet mud to the north-east. Try a wide view first, then use the wheel to zoom in. Centre a bird to see its name, activity, location and book page. The bearing and the location of Aquarius stay visible. The location on the sighting belongs to the bird.
+
+A little egret may pause for several seconds before striking. Look along the edge for shelduck, then above the channel for a common tern hanging in the air. Scan the piles towards the Chelmer for a dark cormorant with both wings out. Give them room. A close approach can send them elsewhere.
+
+[Wildlife system](birds/README.md) · [Companion and research notes](../book/)
 
 ## Two hats adrift
 

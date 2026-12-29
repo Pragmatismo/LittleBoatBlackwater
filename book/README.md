@@ -20,7 +20,7 @@ python3 book/build.py --check
 godot --headless --path game --script tests/book_test.gd
 ```
 
-Commit the regenerated [player pages](../game/book/pages.json), [research text](research/guide.md) and [AI records](research/profiles.json) together. The game reads only the pages and local plates. Players need neither Python nor a network connection. Check the contents, the two-page calendar, the longest passage and the credits visually after changes. The spread is laid out for the current 35 accounts. Split it before the rows get too small.
+Commit the regenerated [player pages](../game/book/pages.json), [research text](research/guide.md) and [AI records](research/profiles.json) together. The game reads the pages, local plates and [June cast](../game/book/june.json). Players need neither Python nor a network connection. Check the contents, the two-page calendar, the longest passage and the credits visually after changes. The spread is laid out for the current 35 accounts. Split it before the rows get too small.
 
 ## Evidence and editorial judgement
 
@@ -32,9 +32,29 @@ This first selection follows a boat from the Hythe, through the Heybridge and No
 * On review, follow each local reference and check the entire field account, including identification by sex, age, moult and season. Revisit the source image page, credit and licence. Record changed evidence in data, then correct prose, month grades and profiles deliberately. The build validates links between IDs and propagates copy. Scientific review is a human step.
 * [Photographs](../game/book/plates) are identification references from different places and seasons. Each local WebP is distributed under the matching licence in the credits, including share-alike where indicated. The original file page gives the full credit history. Conversion reduced size and removed metadata. These terms apply individually to the photographs. Some contributors request notification, notably Andreas Trepte. No photographers were contacted. For print, revisit the full-resolution original and its credit requirements.
 
-## Simulation decisions for a later build
+## June on the water
 
-All species presently have `implemented: false`. When a bird actually appears in the simulation, add its ID to [in_game.json](data/in_game.json) with a null value until an approved game portrait is available, then its path. Keep the field photograph alongside the future portrait. Authorship, missions, bird models, sound and the camera remain open work.
+In the regional trial, centre the binoculars on a bird and read the caption. In the book, **G** finds the last species seen during this trip. A rust dot on the calendar also leads to a species with field notes. **B** switches between the photograph and an illustration rendered from the actual game model, with a description for each live action.
+
+[Through the glass at Hythe Quay](views/tern.png) · [The egret’s field notes](views/egret.png)
+
+![A common tern over the Hythe](views/tern.png)
+
+[June records](data/in_game.json) link each source and its limits to the observation text. The separate `design` block contains game tuning. Depth in metres is positive underwater. Density is the chance to try a territory, company the maximum local group size, flush the disturbance radius in metres and the two speeds are in metres per simulated second. All of these, animation timing and the choices in the state machine are staging decisions. Do not use them as evidence for field accounts.
+
+For a new species, check the local and behavioural sources, calendar and proposed action keys. Supply a study pose, model, movement and all reachable captions. Add the species record, regenerate the study plates and build both editions. The builder checks June presence and allowed verbs. The live subset is listed in `live_actions`. The longer profiles remain proposals. Run the tests after adding any new case, and compare the live silhouettes against the photographs. The studies are made with a graphical Godot session from the repository root.
+
+```sh
+godot --path game --resolution 900x560 --script tests/bird_plates.gd
+python3 book/build.py
+python3 book/build.py --check
+godot --headless --path game --script tests/birds_test.gd
+godot --headless --path game --script tests/book_test.gd
+```
+
+## Behaviour design and future work
+
+See [the wildlife system](../game/birds/README.md) for population limits, movement, animation and the observation record. Photography, passengers and mass flocks remain future work.
 
 * [Actions](data/actions.json) give stable IDs and readable caption fragments. The first set of actions in each source row is routine, the set after the separator occasional. Resting, flying, preening and roosting are shared. Every other action is explicitly off for the prototype. Off says nothing about biological impossibility. A curlew can probe and preen, with plunge-diving off. A tern can plunge, with probing off. These are animation choices. Store future weights and render budgets separately from field evidence.
 * [Tide rules](data/tides.json) suggest destinations. Intersect those with habitat, actual exposed ground, water depth and allowed actions. A heron needs a shallow edge to strike, a cormorant enough water to dive, a kingfisher a suitable perch to watch from. Keep freshwater separate. Allow display in season, defer to a resting flock at high water and offer birds a retreat from disturbance. Group codes describe a typical shot, from a single bird or pair to loose parties, flocks and massed flight.

@@ -18,6 +18,8 @@ var spread := 0
 var buttons: Array = []
 var plate: Texture2D
 var credits := false
+var studying := false
+var last_seen := ""
 var pointer := Vector2(-1,-1)
 
 func _ready():
@@ -51,12 +53,21 @@ func close_book():
     cfg.set_value("book","mark",mark)
     cfg.save("user://companion.cfg")
 
-func go(page: int):
+func last_sighting():
+    for i in book.birds.size():
+        if book.birds[i].id==last_seen:
+            go(FIRST_BIRD+i,true)
+            return
+
+func go(page: int, notes:=false):
     spread = clampi(page,0,FIRST_BIRD+book.birds.size()-1)
     credits = false
     plate = null
+    studying = false
     if spread>=FIRST_BIRD:
-        var path: String = "res://book/plates/"+book.birds[spread-FIRST_BIRD].id+".webp"
+        var row: Dictionary = book.birds[spread-FIRST_BIRD]
+        studying = notes and row.has("observations")
+        var path: String = "res://book/"+("june/" if studying else "plates/")+row.id+".webp"
         if ResourceLoader.exists(path):
             plate = load(path)
         else:
@@ -75,6 +86,8 @@ func handle(e) -> bool:
             KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
             KEY_HOME: go(0)
             KEY_C: go(3)
+            KEY_G: last_sighting()
+            KEY_B: go(spread,not studying)
     if e is InputEventMouse:
         pointer = (e.position-size*.5)/factor()+SIZE*.5
         queue_redraw()
@@ -86,6 +99,8 @@ func handle(e) -> bool:
                     for pair in buttons:
                         if pair[0].has_point(pointer):
                             match pair[1]:
+                                -6: last_sighting()
+                                -5: go(spread,not studying)
                                 -1: return true
                                 -2: credits = not credits
                                 -3: OS.shell_open(book.birds[spread-FIRST_BIRD].photo.source)
@@ -164,7 +179,12 @@ func _draw():
         if nav[3]>=FIRST_BIRD+book.birds.size(): continue
         var over := button(Rect2(nav[0],737,nav[1],38),nav[3])
         small(nav[0],763,nav[2],18,GOLD if over else PAPER,nav[1])
-    small(471,763,"Time runs on    ·    Q   Helm    /    X   Cut power",17,GOLD,552)
+    if last_seen.is_empty():
+        small(471,763,"Time runs on    ·    Q   Helm    /    X   Cut power",17,GOLD,552)
+    else:
+        button(Rect2(479,737,213,38),-6)
+        small(479,763,"G   Last sighting",18,GOLD,213)
+        small(692,763,"Time runs on   ·   Q   Helm   /   X   Stop",15,PAPER,324)
 
 func front():
     label_at(85,159,"A Little Companion",39,TEAL,550)
@@ -264,9 +284,12 @@ func calendar():
             var y := 171+j*step
             button(Rect2(x-3,y-4,562,step),i+FIRST_BIRD)
             label_at(x,y+14,row.name,18 if serif.get_string_size(row.name,0,-1,20).x>190 else 20)
+            if row.has("observations"): draw_circle(Vector2(x+185,y+7),3.5,RUST)
             months(x+194,y,row.months,30,j==0)
         if side==0: legend_row(x,640)
-        else: small(x,640,"Compare along each row. Select a name to read its account.",16)
+        else:
+            draw_circle(Vector2(x+4,634),3.5,RUST)
+            small(x+16,640,"June field notes aboard Aquarius. Select a bird to read.",16)
 
 func species(row):
     var photo = row.photo
@@ -278,9 +301,23 @@ func species(row):
         var rect := Rect2(Vector2(361,379)-dim*.5,dim)
         draw_rect(rect.grow(5),RULE,false)
         draw_texture_rect(plate,rect,false)
+    if studying:
+        small(83,593,"June on the Blackwater   ·   In-game model",15,INK,556)
+        button(Rect2(122,605,478,41),-5)
+        small(83,630,"‹   B   Photograph & species account",17,TEAL,556)
+        label_at(735,142,"What to watch for",38)
+        var lines := PackedStringArray()
+        for action in row.observations:
+            lines.append(action+"  —  "+row.observations[action])
+        prose(735,190,525,"\n\n".join(lines),22,633)
+        return
     small(83,593,photo.author+"   ·   "+photo.license,15,INK,556)
-    button(Rect2(173,605,376,41),-2)
-    small(83,630,"Photograph & licence   ›" if not credits else "Return to field notes   ›",17,TEAL,556)
+    var width := 278 if row.has("observations") else 556
+    if width==278:
+        button(Rect2(83,605,278,41),-5)
+        small(83,630,"B   June field notes   ›",17,RUST,278)
+    button(Rect2(639-width,605,width,41),-2)
+    small(639-width,630,"Photograph & licence   ›" if not credits else "Return to account   ›",17,TEAL,width)
     if credits:
         label_at(737,147,"Photographic plate",39)
         var bottom := prose(737,202,514,photo.title,22)

@@ -1,0 +1,260 @@
+## Decision and movement state only. Local X is the direction of travel.
+extends RefCounted
+var home: Vector2i
+var leader # One-way link to a companion in the same cell.
+var identity: String
+var key: String
+var data: Dictionary
+var rng := RandomNumberGenerator.new()
+var action := ""
+var age := 0.
+var duration := 0.
+var phase := 0.
+var yaw := 0.
+var last_yaw := 0.
+var pos := Vector3.ZERO
+var previous := Vector3.ZERO
+var start_pos := Vector3.ZERO
+var goal := Vector3.ZERO
+var bend := Vector2.ZERO
+var post := Vector3.INF
+var return_to_post := false
+var flight_height := 0.
+var cooldown := 0.
+var dormant := false
+var ring := Vector3.INF
+var ring_time := 99.
+var ring_size := 1.
+var afloat := false
+
+func flat() -> Vector2:
+    return Vector2(pos.x,pos.z)
+
+func change(next: String, seconds: float):
+    assert(data.verbs.has(next),next)
+    action = next
+    age = 0.
+    duration = seconds
+    start_pos = pos
+
+func start(reach, id: String, at: Vector2, perch: Vector3):
+    key = id
+    data = reach.species[key]
+    rng.seed = hash(identity)
+    yaw = rng.randf_range(-PI,PI)
+    phase = rng.randf_range(0.,TAU)
+    pos = Vector3(at.x,reach.water.level,at.y)
+    post = perch
+    afloat = data.guild=="dabbling" and reach.depth(at)>.126
+    if post!=Vector3.INF:
+        pos = post+Vector3.UP*.23
+        change("spread",rng.randf_range(7.,29.))
+        age = rng.randf_range(1.,duration*.74)
+    elif data.guild=="aerial":
+        pos.y += rng.randf_range(3.5,6.)
+        patrol(reach)
+    else:
+        pos.y = surface(reach,at)
+        forage(reach)
+    previous = pos
+    last_yaw = yaw
+
+# Newly uncovered habitat receives arrivals from beyond the draw radius.
+func arrive(reach):
+    goal = pos
+    return_to_post = post!=Vector3.INF
+    var offset: Vector2 = flat()-reach.centre
+    var edge: Vector2 = reach.centre+Vector2.from_angle(offset.angle())*maxf(314.,offset.length()+30.)
+    yaw = edge.direction_to(flat()).angle()
+    last_yaw = yaw
+    var distance := edge.distance_to(flat())
+    pos = Vector3(edge.x,reach.water.level+12.,edge.y)
+    previous = pos
+    bend = Vector2.ZERO
+    flight_height = 4.
+    change("flypatrol" if data.guild=="aerial" else "fly",maxf(1.,distance/data.cruise))
+
+func surface(reach, p: Vector2) -> float:
+    var level: float = reach.water.level
+    match data.guild:
+        "wader": return reach.water.bottom(p)+.296
+        "dabbling": return maxf(level+.029,reach.water.bottom(p)+.155)
+        "diver": return level-.035
+    return level+4.
+
+func forage(reach):
+    var d: float = reach.depth(flat())
+    match data.guild:
+        "wader":
+            match action:
+                "stalk": change("watch",rng.randf_range(1.4,5.))
+                "watch":
+                    if rng.randf()<.58: change("stir",rng.randf_range(1.4,3.3))
+                    else: change("strike",.7)
+                "stir":
+                    if rng.randf()<.74: change("strike",.7)
+                    else: change("watch",2.)
+                _: change("stalk",rng.randf_range(2.,7.))
+        "dabbling":
+            if d<.21 and action!="sieve" and rng.randf()<.8:
+                change("sieve",rng.randf_range(2.,6.))
+            else: change("swim" if d>.126 else "wade",rng.randf_range(2.,5.))
+        "diver":
+            if action=="swim" and d>1.2:
+                change("dive",rng.randf_range(4.,10.))
+                splash(reach)
+            else: change("swim",rng.randf_range(4.,12.))
+
+func splash(reach, size:=1., offset:=0.):
+    var p := flat()+Vector2.from_angle(yaw)*offset
+    ring = Vector3(p.x,reach.water.level,p.y)
+    ring_time = 0.
+    ring_size = size
+
+func patrol(reach):
+    var p: Vector2 = reach.site(rng,Vector2(home)*reach.CELL,reach.CELL*.43,data,8.)
+    if p==Vector2.INF: p = flat()
+    var v := p-flat()
+    goal = Vector3(p.x,reach.water.level+rng.randf_range(2.6,5.6),p.y)
+    bend = Vector2.from_angle(yaw)*minf(22.,v.length()*.52)
+    change("flypatrol",maxf(1.,v.length()/data.speed))
+
+func depart(reach, disturbed: bool):
+    var destination := Vector2.INF
+    return_to_post = false
+    if post!=Vector3.INF and not disturbed and action=="swim":
+        var q := Vector2(post.x,post.z)
+        if q.distance_to(reach.centre)>data.flush+4 and post.y>reach.water.level+.3:
+            destination = q
+            return_to_post = true
+    if leader and leader.action=="fly" and not leader.dormant:
+        var near := Vector2(leader.goal.x,leader.goal.z)
+        var partner: Vector2 = reach.site(rng,near,3.,data,data.flush+4.)
+        if partner!=Vector2.INF and partner.distance_to(near)>.85: destination = partner
+    if destination==Vector2.INF:
+        for i in 4:
+            destination = reach.site(rng,Vector2(home)*reach.CELL,reach.CELL*.49,data,data.flush+12.)
+            if destination!=Vector2.INF and destination.distance_to(flat())>13: break
+    if destination==Vector2.INF:
+        # No usable patch remains at this tide. Leave the reach in flight.
+        destination = flat()+Vector2.from_angle((flat()-reach.centre).angle())*340.
+        dormant = true
+    goal = post+Vector3.UP*.23 if return_to_post else Vector3(destination.x,surface(reach,destination),destination.y)
+    var v := destination-flat()
+    bend = Vector2.from_angle(yaw)*minf(v.length()*.38,12.)
+    if disturbed: bend = (flat()-reach.centre).normalized()*minf(v.length()*.48,21.)
+    flight_height = minf(7.,v.length()*.135)
+    cooldown = 18.
+    change("fly",maxf(1.4,v.length()/data.cruise))
+
+func transit(reach,t: float):
+    var from := Vector2(start_pos.x,start_pos.z)
+    var to := Vector2(goal.x,goal.z)
+    var p := from.lerp(to,t)+bend*(2.*t*(1.-t))
+    var tangent := to-from+bend*(2.-4.*t)
+    yaw = lerp_angle(yaw,tangent.angle(),.52)
+    pos = Vector3(p.x,lerpf(start_pos.y,goal.y,t)+flight_height*sin(PI*t),p.y)
+    pos.y = maxf(pos.y,reach.water.bottom(p)+.33)
+    if t<1.: return
+    if dormant: return
+    if p.distance_to(reach.centre)<data.flush:
+        depart(reach,true)
+    elif return_to_post:
+        change("perch",rng.randf_range(2.,6.))
+    elif reach.suitable(p,data):
+        if data.guild=="diver": splash(reach)
+        forage(reach)
+    else: depart(reach,false)
+
+func fish_from_air(reach,t: float):
+    var level: float = reach.water.level
+    match action:
+        "flypatrol":
+            var p := Vector2(start_pos.x,start_pos.z).lerp(Vector2(goal.x,goal.z),t)+bend*(2.*t*(1.-t))
+            var v := p-flat()
+            if v.length_squared()>.0001: yaw = rotate_toward(yaw,v.angle(),.39)
+            pos = Vector3(p.x,lerpf(start_pos.y,goal.y,t)+.22*sin(phase+age*2.)*sin(PI*t),p.y)
+            pos.y = maxf(pos.y,reach.water.bottom(p)+2.)
+            if t>=1.:
+                if reach.suitable(p,data) and p.distance_to(reach.centre)>data.flush and rng.randf()<.72:
+                    change("hover",rng.randf_range(1.2,3.1))
+                else: patrol(reach)
+        "hover":
+            pos.y = start_pos.y+.08*sin(age*5.)
+            if flat().distance_to(reach.centre)<data.flush: patrol(reach)
+            elif t>=1.:
+                if rng.randf()<.8 and reach.suitable(flat(),data): change("plunge",.8)
+                else: patrol(reach)
+        "plunge":
+            pos.y = lerpf(start_pos.y,level-.15,t*t)
+            if t>=1.:
+                splash(reach)
+                change("fly",1.55)
+        "fly":
+            var p := Vector2(start_pos.x,start_pos.z)+Vector2.from_angle(yaw)*4.*t*t
+            pos = Vector3(p.x,level-.15+3.9*sin(t*1.4),p.y)
+            if t>=1.: patrol(reach)
+
+func think(reach, dt: float):
+    previous = pos
+    last_yaw = yaw
+    age += dt
+    ring_time += dt
+    cooldown -= dt
+    var t := minf(age/duration,1.)
+    if dormant and age>=duration+dt: return
+    if data.guild=="aerial":
+        fish_from_air(reach,t)
+        return
+    if action=="fly":
+        transit(reach,t)
+        return
+    var p := flat()
+    var close: bool = p.distance_to(reach.centre)<data.flush
+    if action in ["spread","perch"]:
+        if close or (action=="spread" and t>=1.): depart(reach,close)
+        elif t>=1.: change("spread",rng.randf_range(10.,32.))
+        return
+    if action!="dive" and (close or not reach.suitable(p,data)):
+        depart(reach,close)
+        return
+    var speed: float = data.speed
+    if action in ["watch","stir","strike"]: speed = 0.
+    if action=="sieve": speed *= .39
+    if action=="dive": speed *= 2.4
+    if speed>0.:
+        yaw += sin(phase+age*.84)*dt*.24
+        if leader and not leader.dormant:
+            var delta: Vector2 = leader.flat()-p
+            if delta.length()>3.:
+                yaw = rotate_toward(yaw,delta.angle(),dt*.86)
+                speed *= 1.24
+            elif delta.length()<.87:
+                yaw = rotate_toward(yaw,(-delta).angle(),dt*2.)
+        for turn in [0.,.65,-.65,1.5,-1.5,PI]:
+            var next := p+Vector2.from_angle(yaw+turn)*speed*dt
+            if next.distance_to(Vector2(home)*reach.CELL)>reach.CELL*.8: continue
+            if reach.suitable(next,data):
+                # Turn on the spot at a bank instead of snapping through 180°.
+                yaw += clampf(turn,-dt*2.6,dt*2.6)
+                if turn==0.: p = next
+                break
+    pos = Vector3(p.x,surface(reach,p),p.y)
+    var d: float = reach.depth(p)
+    # Contact rings stay put as the swimmer moves away. The egret's bill
+    # reaches the water halfway through the short strike animation.
+    if action=="strike" and age-dt<duration*.5 and t>=.5: splash(reach,.43,.33)
+    if action=="stir" and ring_time>.7: splash(reach,.24,.05)
+    if action=="swim" and ring_time>1.3: splash(reach,.5,-.15)
+    if action=="sieve" and d>.005 and ring_time>.85: splash(reach,.32,.29)
+    if action=="dive":
+        pos.y -= clampf(d-.24,0.,1.65)*smoothstep(.32,1.,maxf(0.,minf(age,duration-age)))
+        if t>=1.: splash(reach)
+    elif data.guild=="dabbling":
+        afloat = d>.126
+        if action=="sieve" and d>.22: duration = age
+        if action!="sieve": action = "swim" if d>.126 else "wade"
+    if age>=duration:
+        if post!=Vector3.INF and action=="swim" and cooldown<0. and rng.randf()<.42:
+            depart(reach,false)
+        else: forage(reach)

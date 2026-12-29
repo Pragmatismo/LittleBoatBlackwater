@@ -21,7 +21,7 @@ def build():
     sources = read('data/sources.json')
     local = read('data/local.json')
     verbs = read('data/actions.json')
-    profiles, pages = {}, []
+    profiles, pages, cast = {}, [], {}
     live = read('data/in_game.json')
     assert live.keys() <= sources.keys()
     tides = {}
@@ -60,9 +60,18 @@ def build():
             evidence = [n for n,v in local.items() if key in v.get('counts',{}) or key in v['mentions']]
             profiles[key] = dict(implemented=key in live, habitat=row['where'], group=social,
                                  tide_rule=tides[key],
-                                 actions=actions, local_sources=evidence, game_plate=live.get(key))
+                                 actions=actions, local_sources=evidence, game_plate=f"june/{key}.webp" if key in live else None)
             row['passage'] = row['passage'].replace('¶','\n\n')
             pages.append(dict(row, scientific=src['scientific'], photo=photo))
+            if key in live:
+                item = live[key]
+                assert all(actions[action] != 'off' for action in item['notes']), key
+                assert int(row['months'][5]) > 0
+                assert (GAME / 'june' / (key + '.webp')).is_file()
+                profiles[key]['live_actions'] = list(item['notes'])
+                pages[-1]['observations'] = {verbs[k].capitalize(): v for k, v in item['notes'].items()}
+                cast[key] = dict(item['design'], name=row['name'], page=9+2*(len(pages)-1),
+                                 verbs={k: verbs[k] for k in item['notes']})
             refs = [f"{n} ({local[n].get('counts',{}).get(key,'presence')})" for n in evidence]
             notes.extend([f"## {row['name']} · *{src['scientific']}*",
                           f"**In game · {'Yes' if key in live else 'No'}**  |  Names · {row['other']}  |  {row['where']}",
@@ -75,10 +84,16 @@ def build():
                           "Also fly, rest, preen and roost. Other actions off.",
                           f"[{photo['title']}]({photo['source']}) · {photo['author']} · "
                           f"[{photo['license']}]({photo['terms']}) · [Game copy](../../game/book/plates/{key}.webp)"])
+            if key in live:
+                notes.extend(['**June field notes · implemented actions**',
+                              f"[Behaviour source]({item['reference']}) · {item['scope']}",
+                              f"[Game study](../../game/book/june/{key}.webp)"])
+                notes.extend(f"**{verbs[k].capitalize()}** — {v}" for k,v in item['notes'].items())
     assert profiles.keys() == sources.keys() == tides.keys()
     for s in local.values():
         assert set(s['mentions']).union(s.get('counts',{})) <= profiles.keys()
-    return {GAME / 'pages.json': encode(dict(chapters, birds=pages)),
+    return {GAME / 'june.json': encode(cast),
+            GAME / 'pages.json': encode(dict(chapters, birds=pages)),
             ROOT / 'research/guide.md': '\n\n'.join(notes)+'\n',
             ROOT / 'research/profiles.json': encode(profiles)}
 

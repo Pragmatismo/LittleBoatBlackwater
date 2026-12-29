@@ -6,6 +6,7 @@ const SkyShader = preload("res://view/sky.gdshader")
 const Reflection = preload("res://view/reflection.gd")
 var lake_material: ShaderMaterial
 var strand := preload("res://view/strand.gd").new()
+var wildlife
 var reflection := Reflection.new()
 var wake := preload("res://view/wake.gd").new()
 var sea := MeshInstance3D.new()
@@ -55,6 +56,9 @@ func setup(channel, craft, route, proxy: PackedScene):
     reflection.install(self,surface)
     add_child(tide)
     if water.regional:
+        wildlife = preload("res://birds/wildlife.gd").new()
+        add_child(wildlife)
+        wildlife.install(self)
         preload("res://view/upper_front.gd").new().build(self)
         for i in 10: floats.append(Vector2(-500,-500))
     elif water.maldon:
@@ -366,3 +370,4 @@ func refresh(delta: float,elapsed: float):
             camera.rotate_object_local(Vector3.BACK,boat.rotation.z*.47*cos(orbit+arrival))
     aboard.update(boat,camera,launch,delta)
     reflection.follow(camera,water.level)
+    if wildlife: wildlife.update(self,elapsed)

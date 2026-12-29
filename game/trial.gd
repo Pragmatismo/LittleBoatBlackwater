@@ -187,6 +187,7 @@ func _unhandled_input(e):
             KEY_E:
                 if companion.in_view(crew):
                     hud.hide()
+                    if view.wildlife: companion.last_seen = view.wildlife.last_seen
                     companion.open_book()
                     mouse_mode()
                 elif kit and errand.plotter_in_view(crew):

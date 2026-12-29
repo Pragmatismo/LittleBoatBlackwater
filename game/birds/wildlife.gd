@@ -1,0 +1,121 @@
+extends Node3D
+const Reach = preload("res://birds/reach.gd")
+const Pose = preload("res://birds/pose.gd")
+var reach
+var models := {}
+var rings := MultiMesh.new()
+var sighting := {}
+var last_seen := ""
+var rendered := 0
+var screens := {}
+
+# The coast is a set of merged visual meshes without physics colliders.
+# Index coarse opaque volumes once, and only test cells crossed by a sightline.
+func screen(origin: Vector3, size: Vector3, yaw: float):
+    var transform := Transform3D(Basis(Vector3.UP,yaw),origin)
+    var box := AABB(-size*.5,size)
+    var bounds := transform*box
+    var low: Vector2i = reach.cell(Vector2(bounds.position.x,bounds.position.z))
+    var high: Vector2i = reach.cell(Vector2(bounds.end.x,bounds.end.z))
+    var volume := [transform.affine_inverse(),box,bounds]
+    for x in range(low.x,high.x+1):
+        for z in range(low.y,high.y+1):
+            var key := Vector2i(x,z)
+            if not screens.has(key): screens[key] = []
+            screens[key].append(volume)
+
+func water_material(view,shader: Shader) -> ShaderMaterial:
+    var mat := ShaderMaterial.new()
+    mat.shader = shader
+    mat.set_shader_parameter("wake_field",view.wake.viewport.get_texture())
+    mat.set_shader_parameter("wake_span",view.wake.SPAN)
+    view.buoy_paints.append(mat)
+    return mat
+
+func install(view):
+    reach = Reach.new(view.water)
+    var skin := water_material(view,preload("res://birds/feather.gdshader"))
+    for id in reach.species:
+        models[id] = Pose.new(self,id,skin,Reach.MAX_BIRDS)
+    var ripples := MultiMeshInstance3D.new()
+    rings.transform_format = MultiMesh.TRANSFORM_3D
+    rings.use_custom_data = true
+    rings.mesh = PlaneMesh.new()
+    rings.instance_count = Reach.MAX_BIRDS
+    rings.visible_instance_count = 0
+    ripples.multimesh = rings
+    ripples.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    ripples.material_override = water_material(view,preload("res://birds/rings.gdshader"))
+    add_child(ripples)
+
+func exposed(eye: Vector3,at: Vector3) -> bool:
+    var low: Vector2i = reach.cell(Vector2(minf(eye.x,at.x),minf(eye.z,at.z)))
+    var high: Vector2i = reach.cell(Vector2(maxf(eye.x,at.x),maxf(eye.z,at.z)))
+    for x in range(low.x,high.x+1):
+        for z in range(low.y,high.y+1):
+            var key := Vector2i(x,z)
+            if not screens.has(key): continue
+            for volume in screens[key]:
+                if volume[2].intersects_segment(eye,at)==null: continue
+                var inv: Transform3D = volume[0]
+                if volume[1].intersects_segment(inv*eye,inv*at)!=null: return false
+    var n := ceili(eye.distance_to(at))
+    for i in range(1,n):
+        var p := eye.lerp(at,float(i)/n)
+        var q := Vector2(p.x,p.z)
+        if reach.water.bottom(q)>p.y+.04: return false
+        if p.y<reach.water.level+.48 and reach.water.margin.blocks(q): return false
+    return true
+
+func observe(b,at: Vector3) -> Dictionary:
+    return {"individual":b.identity,"species":b.key,"name":b.data.name,
+        "action":b.action,"caption":b.data.verbs[b.action],"page":int(b.data.page),
+        "month":6,"minute":reach.water.minutes,"position":at,
+        "place":reach.water.margin.area(Vector2(at.x,at.z))}
+
+func update(view,elapsed: float):
+    reach.advance(elapsed,view.launch.position)
+    var cam: Camera3D = view.camera
+    var looking: bool = view.aboard.binoculars
+    var threshold := tan(deg_to_rad(cam.fov*.5))
+    var factor: float = reach.fraction/Reach.STEP
+    var closest := INF
+    var ring_count := 0
+    rendered = 0
+    sighting = {}
+    for b in reach.birds:
+        if b.dormant and b.age>=b.duration: continue
+        var p: Vector3 = b.previous.lerp(b.pos,factor)
+        var ray := p-cam.position
+        var dist := ray.length()
+        if dist>300. or dist<.1: continue
+        var progress: float = (b.ring_time+reach.fraction)/(1.9*sqrt(b.ring_size))
+        if progress<1.:
+            var radius: float = (.19+progress*1.18)*b.ring_size
+            rings.set_instance_transform(ring_count,Transform3D(Basis.IDENTITY.scaled(Vector3(radius,1,radius)),b.ring))
+            rings.set_instance_custom_data(ring_count,Color((1.-progress)*.8*sqrt(b.ring_size),0,0))
+            ring_count += 1
+        if p.y<view.water.level-.49: continue
+        var z := -ray.dot(cam.basis.z)
+        if z<0.: continue
+        var dx := ray.dot(cam.basis.x)
+        var dy := ray.dot(cam.basis.y)
+        if absf(dx)>z*threshold*2.6+1.: continue
+        # Keep birds just outside the frame for the planar reflection.
+        if absf(dy)>z*threshold+2.*absf(p.y-view.water.level)+1.: continue
+        var t := clampf((b.age-Reach.STEP+reach.fraction)/b.duration,0.,1.)
+        models[b.key].pose(b,p,lerp_angle(b.last_yaw,b.yaw,factor),reach.clock+reach.fraction,t,looking or dist<58.)
+        rendered += 1
+        if not looking or dist>view.aboard.power*32. or p.y<view.water.level-.095: continue
+        var miss := Vector2(dx,dy).length()
+        var score := miss/dist
+        if score>=closest or miss>.25+z*threshold*.067: continue
+        var local: Vector3 = view.boat.to_local(p)
+        var eye: Vector3 = view.aboard.eye()
+        if AABB(Vector3(-1.,1.52,-1.62),Vector3(2.,.09,2.1)).intersects_segment(eye,local)!=null: continue
+        if not exposed(cam.position,p+Vector3.UP*.085): continue
+        closest = score
+        sighting = observe(b,p)
+        last_seen = b.key
+    rings.visible_instance_count = ring_count
+    for rig in models.values(): rig.flush()
