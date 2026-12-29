@@ -1,0 +1,492 @@
+{
+  "knot": {
+    "scientific": "Calidris canutus",
+    "uk_window": "August to May",
+    "measurements": "Length: 23-25cm Wingspan: 59cm Weight: 140g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/knot",
+    "further_reading": "https://en.wikipedia.org/wiki/Red_knot",
+    "photo": {
+      "title": "Red Knot 1 - Boat Harbour.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Knot_1_-_Boat_Harbour.jpg",
+      "author": "JJ Harrison, www.jjharrison.com.au",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "dunlin": {
+    "scientific": "Calidris alpina",
+    "uk_window": "January to December",
+    "measurements": "Length: 16-22cm Wingspan: 40cm Weight: 48g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin",
+    "further_reading": "https://en.wikipedia.org/wiki/Dunlin",
+    "photo": {
+      "title": "Dunlin (Calidris alpina) non breeding Marken.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dunlin_%28Calidris_alpina%29_non_breeding_Marken.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "curlew": {
+    "scientific": "Numenius arquata",
+    "uk_window": "January to December",
+    "measurements": "Length: 50-60cm Wingspan: 90cm Weight: 770g-1kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew",
+    "further_reading": "https://en.wikipedia.org/wiki/Eurasian_curlew",
+    "photo": {
+      "title": "Eurasian Curlew.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "whimbrel": {
+    "scientific": "Numenius phaeopus",
+    "uk_window": "April to August",
+    "measurements": "Length: 40-46cm Wingspan: 82cm Weight: 430g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel",
+    "further_reading": "https://en.wikipedia.org/wiki/Eurasian_whimbrel",
+    "photo": {
+      "title": "Whimbrel Numenius phaeopus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "redshank": {
+    "scientific": "Tringa totanus",
+    "uk_window": "January to December",
+    "measurements": "Length: 27-29cm Wingspan: 62cm Weight: 110-130g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/redshank",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_redshank",
+    "photo": {
+      "title": "Common redshank (Tringa totanus) breeding Marken.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_redshank_%28Tringa_totanus%29_breeding_Marken.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "greenshank": {
+    "scientific": "Tringa nebularia",
+    "uk_window": "January to December",
+    "measurements": "Length: 30-35cm Wingspan: 69cm Weight: 190g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_greenshank",
+    "photo": {
+      "title": "Common-Greenshank.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Common-Greenshank.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "avocet": {
+    "scientific": "Recurvirostra avosetta",
+    "uk_window": "January to December",
+    "measurements": "Length: 42-46cm Wingspan: 78cm Weight: 280g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/avocet",
+    "further_reading": "https://en.wikipedia.org/wiki/Pied_avocet",
+    "photo": {
+      "title": "Pied Avocet Recurvirostra avosetta.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pied_Avocet_Recurvirostra_avosetta.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "oystercatcher": {
+    "scientific": "Haematopus ostralegus",
+    "uk_window": "January to December",
+    "measurements": "Length: 40-45cm Wingspan: 83cm Weight: 540g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/oystercatcher",
+    "further_reading": "https://en.wikipedia.org/wiki/Eurasian_oystercatcher",
+    "photo": {
+      "title": "Haematopus ostralegus He.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "lapwing": {
+    "scientific": "Vanellus vanellus",
+    "uk_window": "January to December",
+    "measurements": "Length: 28-31cm Wingspan: 84cm Weight: 230g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/lapwing",
+    "further_reading": "https://en.wikipedia.org/wiki/Northern_lapwing",
+    "photo": {
+      "title": "Northern-Lapwing-Vanellus-vanellus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern-Lapwing-Vanellus-vanellus.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "golden": {
+    "scientific": "Pluvialis apricaria",
+    "uk_window": "January to December",
+    "measurements": "Length: 26-29cm Wingspan: 72cm Weight: 220g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/golden-plover",
+    "further_reading": "https://en.wikipedia.org/wiki/European_golden_plover",
+    "photo": {
+      "title": "European golden plover (Pluvialis apricaria) female breeding Keflavik.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:European_golden_plover_%28Pluvialis_apricaria%29_female_breeding_Keflavik.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "grey": {
+    "scientific": "Pluvialis squatarola",
+    "uk_window": "July to April",
+    "measurements": "Length: 26-29cm Wingspan: 77cm Weight: 240g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/grey-plover",
+    "further_reading": "https://en.wikipedia.org/wiki/Grey_plover",
+    "photo": {
+      "title": "Grey Plover (Pluvialis squatarola) W IMG 6950.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grey_Plover_%28Pluvialis_squatarola%29_W_IMG_6950.jpg",
+      "author": "J.M.Garg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "ringed": {
+    "scientific": "Charadrius hiaticula",
+    "uk_window": "January to December",
+    "measurements": "Length: 18-20cm Wingspan: 52cm Weight: 64g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_ringed_plover",
+    "photo": {
+      "title": "Common ringed plover (Charadrius hiaticula) Oppdal.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_ringed_plover_%28Charadrius_hiaticula%29_Oppdal.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "blacktail": {
+    "scientific": "Limosa limosa",
+    "uk_window": "January to December",
+    "measurements": "Length: 36-44cm Wingspan: 76cm Weight: 280-340g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/black-tailed-godwit",
+    "further_reading": "https://en.wikipedia.org/wiki/Black-tailed_godwit",
+    "photo": {
+      "title": "Black-tailed Godwit Uferschnepfe.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit_Uferschnepfe.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "bartail": {
+    "scientific": "Limosa lapponica",
+    "uk_window": "July to April",
+    "measurements": "Length: 33-42cm Wingspan: 75cm Weight: 300-370g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/bar-tailed-godwit",
+    "further_reading": "https://en.wikipedia.org/wiki/Bar-tailed_godwit",
+    "photo": {
+      "title": "Bar-tailed Godwit.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "turnstone": {
+    "scientific": "Arenaria interpres",
+    "uk_window": "January to December",
+    "measurements": "Length: 21-24cm Wingspan: 54cm Weight: 120g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/turnstone",
+    "further_reading": "https://en.wikipedia.org/wiki/Ruddy_turnstone",
+    "photo": {
+      "title": "Ruddy turnstone (Arenaria interpres) Breeding Plumage Heislerville WMA, Cumberland County, New Jersey, USA.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg",
+      "author": "Chuck Homler / FocusOnWildlife.Me",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "mallard": {
+    "scientific": "Anas platyrhynchos",
+    "uk_window": "January to December",
+    "measurements": "Length: 55-62cm Wingspan: 90cm Weight: 970g-1.2kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/mallard",
+    "further_reading": "https://en.wikipedia.org/wiki/Mallard",
+    "photo": {
+      "title": "Anas platyrhynchos male female quadrat.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+      "author": "Richard Bartz",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "teal": {
+    "scientific": "Anas crecca",
+    "uk_window": "January to December",
+    "measurements": "Length: 34-38cm Wingspan: 61cm Weight: 330g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/teal",
+    "further_reading": "https://en.wikipedia.org/wiki/Eurasian_teal",
+    "photo": {
+      "title": "Eurasian teal (Anas crecca crecca) male Qingshui.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "wigeon": {
+    "scientific": "Mareca penelope",
+    "uk_window": "January to December",
+    "measurements": "Length: 43-48cm Wingspan: 80cm Weight: 650-800g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon",
+    "further_reading": "https://en.wikipedia.org/wiki/Eurasian_wigeon",
+    "photo": {
+      "title": "Eurasian wigeon in Sakai, Osaka, February 2016.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg",
+      "author": "Photo by Laitche",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "pintail": {
+    "scientific": "Anas acuta",
+    "uk_window": "January to December",
+    "measurements": "Length: 55-65cm Wingspan: 88cm Weight: 700-900g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail",
+    "further_reading": "https://en.wikipedia.org/wiki/Northern_pintail",
+    "photo": {
+      "title": "Northern Pintails (Male & Female) I IMG 0911.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+      "author": "J.M.Garg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "shelduck": {
+    "scientific": "Tadorna tadorna",
+    "uk_window": "January to December",
+    "measurements": "Length: 58-64cm Wingspan: 1.1m Weight: 1-1.2kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_shelduck",
+    "photo": {
+      "title": "Common Shelduck (Tadorna tadorna) (26499348215).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Shelduck_%28Tadorna_tadorna%29_%2826499348215%29.jpg",
+      "author": "Bernard DUPONT from FRANCE",
+      "license": "CC BY-SA 2.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  "brent": {
+    "scientific": "Branta bernicla",
+    "uk_window": "October to March",
+    "measurements": "Length: 55-60cm Wingspan: 1.5m Weight: 1.5kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/brent-goose",
+    "further_reading": "https://en.wikipedia.org/wiki/Brant_(goose)",
+    "photo": {
+      "title": "Branta bernicla bernicla - Brent Goose.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Branta_bernicla_bernicla_-_Brent_Goose.jpg",
+      "author": "Andreas Trepte, www.avi-fauna.info",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  "greylag": {
+    "scientific": "Anser anser",
+    "uk_window": "January to December",
+    "measurements": "Length: 76-89cm Wingspan: 1.6m Weight: 3-4kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/greylag-goose",
+    "further_reading": "https://en.wikipedia.org/wiki/Greylag_goose",
+    "photo": {
+      "title": "Greylag Goose - St James's Park, London - Nov 2006.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park%2C_London_-_Nov_2006.jpg",
+      "author": "Photo by DAVID ILIFF",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "swan": {
+    "scientific": "Cygnus olor",
+    "uk_window": "January to December",
+    "measurements": "Length: 1.5m Wingspan: 2.2m Weight: 9-11.5kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/mute-swan",
+    "further_reading": "https://en.wikipedia.org/wiki/Mute_swan",
+    "photo": {
+      "title": "CygneVaires.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
+      "author": "Sanchezn",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "blackhead": {
+    "scientific": "Chroicocephalus ridibundus",
+    "uk_window": "January to December",
+    "measurements": "Length: 35-38cm Wingspan: 100-110cm Weight: 200-400g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/black-headed-gull",
+    "further_reading": "https://en.wikipedia.org/wiki/Black-headed_gull",
+    "photo": {
+      "title": "Chroicocephalus ridibundus (summer).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_%28summer%29.jpg",
+      "author": "Hans Hillewaert",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "herring": {
+    "scientific": "Larus argentatus",
+    "uk_window": "January to December",
+    "measurements": "Length: 55-67cm Wingspan: 130-150cm Weight: 690-1440g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/herring-gull",
+    "further_reading": "https://en.wikipedia.org/wiki/European_herring_gull",
+    "photo": {
+      "title": "European herring gull vocalizing (00170).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:European_herring_gull_vocalizing_%2800170%29.jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "tern": {
+    "scientific": "Sterna hirundo",
+    "uk_window": "April to September",
+    "measurements": "Length: 31-35cm Wingspan: 77-98cm Weight: 90-150g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/common-tern",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_tern",
+    "photo": {
+      "title": "2014-05-18 Sterna hirundo, Killingworth Lake, Northumberland 04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg",
+      "author": "MPF",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "littletern": {
+    "scientific": "Sternula albifrons",
+    "uk_window": "April to September",
+    "measurements": "Length: 22-24cm Wingspan: 48-55cm Weight: 49-63g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern",
+    "further_reading": "https://en.wikipedia.org/wiki/Little_tern",
+    "photo": {
+      "title": "Крячок малий.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%8F%D1%87%D0%BE%D0%BA_%D0%BC%D0%B0%D0%BB%D0%B8%D0%B9.jpg",
+      "author": "PetroKaterynych",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "heron": {
+    "scientific": "Ardea cinerea",
+    "uk_window": "January to December",
+    "measurements": "Length: 94cm Wingspan: 1.8m Weight: 1.5kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/herons-egrets-spoonbill-and-crane/grey-heron",
+    "further_reading": "https://en.wikipedia.org/wiki/Grey_heron",
+    "photo": {
+      "title": "Il pescatore solitario.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg",
+      "author": "Giacomo Cimino",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "egret": {
+    "scientific": "Egretta garzetta",
+    "uk_window": "January to December",
+    "measurements": "Length: 60cm Wingspan: 92cm Weight: 450g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/herons-egrets-spoonbill-and-crane/little-egret",
+    "further_reading": "https://en.wikipedia.org/wiki/Little_egret",
+    "photo": {
+      "title": "Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg",
+      "author": "Shantanu Kuveskar",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "cormorant": {
+    "scientific": "Phalacrocorax carbo",
+    "uk_window": "January to December",
+    "measurements": "Length: 80-100cm Wingspan: 130-160cm Weight: 2-2.5kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/cormorant",
+    "further_reading": "https://en.wikipedia.org/wiki/Great_cormorant",
+    "photo": {
+      "title": "2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg",
+      "author": "MPF",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "grebe": {
+    "scientific": "Podiceps cristatus",
+    "uk_window": "January to December",
+    "measurements": "Length: 45-51cm Wingspan: 88cm Weight: up to 1.1kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/great-crested-grebe",
+    "further_reading": "https://en.wikipedia.org/wiki/Great_crested_grebe",
+    "photo": {
+      "title": "Podiceps cristatus 2 - Lake Dulverton.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg",
+      "author": "JJ Harrison, www.jjharrison.com.au",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "kingfisher": {
+    "scientific": "Alcedo atthis",
+    "uk_window": "January to December",
+    "measurements": "Length: 15-17cm Wingspan: 25cm Weight: 40g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/woodpeckers-cuckoo-kingfisher-and-waxwing/kingfisher",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_kingfisher",
+    "photo": {
+      "title": "Alcedo atthis -England-8 (cropped).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg",
+      "author": "Tony Wood",
+      "license": "CC BY 2.0",
+      "terms": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  "harrier": {
+    "scientific": "Circus aeruginosus",
+    "uk_window": "January to December",
+    "measurements": "Length: 48-55cm Wingspan: 1.2m Weight: 540-670g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/birds-prey/marsh-harrier",
+    "further_reading": "https://en.wikipedia.org/wiki/Western_marsh_harrier",
+    "photo": {
+      "title": "Männliche Rohrweihe im Flug 04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg",
+      "author": "Stephan Sprinz",
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "peregrine": {
+    "scientific": "Falco peregrinus",
+    "uk_window": "January to December",
+    "measurements": "Length: 40-54cm Wingspan: 1.2m Weight: 670g-1.1kg",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/birds-prey/peregrine-falcon",
+    "further_reading": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+    "photo": {
+      "title": "Falco peregrinus m Humber Bay Park Toronto.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
+      "author": "Mykola Swarnyk",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "starling": {
+    "scientific": "Sturnus vulgaris",
+    "uk_window": "January to December",
+    "measurements": "Length: 22cm Wingspan: 40cm Weight: 78g",
+    "species_account": "https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/starling",
+    "further_reading": "https://en.wikipedia.org/wiki/Common_starling",
+    "photo": {
+      "title": "Common starling (Sturnus vulgaris) breeding male Marken.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

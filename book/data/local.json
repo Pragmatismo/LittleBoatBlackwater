@@ -1,0 +1,176 @@
+{
+  "Northey": {
+    "url": "https://www.nationaltrust.org.uk/services/media/numbers-of-protected-birds-soar-to-new-record-after-overhead-power-lines-are-removed-on-remote-essex-island",
+    "context": "National Trust, 5 May 2023. Northey Island, January 2023. Counts after line removal. Brent refers to dark-bellied birds. Other species in the account need not share that count date.",
+    "mentions": [
+      "lapwing",
+      "curlew",
+      "avocet"
+    ],
+    "counts": {
+      "dunlin": 3875,
+      "brent": 1710
+    }
+  },
+  "WeBS": {
+    "url": "https://www.bto.org/sites/default/files/u18/downloads/publications/wituk200506_16.pdf",
+    "context": "BTO WeBS Blackwater Estuary low-tide winter means 2005/06, pp. 174–175. 2,379 ha surveyed, 42 species, mean 46,746 birds. Incomplete coverage including gaps around Osea and Goldhanger Creek. Brent here means dark-bellied. See distribution figures for shelduck and black-tailed godwit. Preserve inequalities and survey extent.",
+    "mentions": [
+      "shelduck",
+      "blacktail"
+    ],
+    "counts": {
+      "dunlin": ">10000",
+      "brent": ">1000",
+      "wigeon": ">1000",
+      "teal": ">1000",
+      "golden": ">1000",
+      "lapwing": ">1000",
+      "redshank": ">1000",
+      "knot": ">1000",
+      "greenshank": "single-figure mean",
+      "avocet": 212
+    }
+  },
+  "Maylandsea": {
+    "url": "https://www.birdingplaces.eu/en/birdingplaces/united-kingdom/maylandsea-to-mundon-stone-point",
+    "context": "Baz Willmott’s local field notes, sections 1–2 and 5–6. Marina pontoons, feeding at low water, saltmarsh, fields and terns off Mundon Stone Point. Qualitative evidence.",
+    "mentions": [
+      "turnstone",
+      "redshank",
+      "curlew",
+      "blacktail",
+      "oystercatcher",
+      "ringed",
+      "bartail",
+      "knot",
+      "dunlin",
+      "grey",
+      "greenshank",
+      "harrier",
+      "heron",
+      "egret",
+      "tern",
+      "littletern",
+      "brent"
+    ]
+  },
+  "Heybridge": {
+    "url": "https://www.birdingplaces.eu/en/birdingplaces/united-kingdom/haybridge-basin",
+    "context": "Heybridge Basin birding guide, nearby freshwater and tidal habitats. Qualitative evidence.",
+    "mentions": [
+      "mallard",
+      "teal",
+      "oystercatcher",
+      "redshank",
+      "curlew",
+      "lapwing",
+      "dunlin",
+      "golden",
+      "blacktail",
+      "heron",
+      "shelduck",
+      "grey",
+      "avocet",
+      "egret",
+      "turnstone",
+      "whimbrel",
+      "brent",
+      "harrier"
+    ]
+  },
+  "BTO 296": {
+    "url": "https://www.bto.org/sites/default/files/shared_documents/publications/research-reports/2002/rr296.pdf#page=82",
+    "context": "BTO Research Report 296, section 3.8.4. Historic Blackwater SPA winter evaluation. Includes Old Hall Marshes. Use for occurrence only.",
+    "mentions": [
+      "grebe",
+      "cormorant",
+      "brent",
+      "shelduck",
+      "wigeon",
+      "teal",
+      "pintail",
+      "avocet",
+      "ringed",
+      "grey",
+      "dunlin",
+      "blacktail",
+      "curlew",
+      "redshank",
+      "golden",
+      "lapwing"
+    ]
+  },
+  "Barge": {
+    "url": "https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72",
+    "context": "Simon Wood, Maldon Area, Essex Birding 138. 1 November 2020. Sightings from a barge on the river.",
+    "mentions": [],
+    "counts": {
+      "peregrine": 2,
+      "harrier": 2,
+      "avocet": 150
+    }
+  },
+  "Chigborough": {
+    "url": "https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72",
+    "context": "Simon Wood, Maldon Area, Essex Birding 138. 23 November 2020. Late afternoon murmuration at Chigborough. Treat flock size as an estimate.",
+    "mentions": [],
+    "counts": {
+      "starling": 1500
+    }
+  },
+  "Prom": {
+    "url": "https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72",
+    "context": "Simon Wood, Maldon Area, Essex Birding 138. 1 December 2020. Roost off Maldon Promenade Park.",
+    "mentions": [],
+    "counts": {
+      "golden": 800
+    }
+  },
+  "Southey": {
+    "url": "https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72",
+    "context": "Simon Wood, Maldon Area, Essex Birding 138. 2 December 2020. Promenade Park to Southey Creek walk. Avocets roosting off Dump Pool. Brent total includes one pale-bellied bird.",
+    "mentions": [],
+    "counts": {
+      "avocet": 250,
+      "brent": 700,
+      "golden": 400,
+      "grebe": 15,
+      "grey": 3,
+      "kingfisher": 1,
+      "harrier": 1,
+      "pintail": 20,
+      "shelduck": 700
+    }
+  },
+  "Basin walk": {
+    "url": "https://group.rspb.org.uk/southeastessex/news-blogs/news/trip-reports/",
+    "context": "RSPB South East Essex Local Group, 18 December 2022. Heybridge Basin trip list. One winter visit with 53 species in all. No individual totals inferred.",
+    "mentions": [
+      "grebe",
+      "cormorant",
+      "egret",
+      "heron",
+      "swan",
+      "greylag",
+      "brent",
+      "shelduck",
+      "wigeon",
+      "teal",
+      "mallard",
+      "pintail",
+      "avocet",
+      "golden",
+      "grey",
+      "lapwing",
+      "dunlin",
+      "blacktail",
+      "curlew",
+      "redshank",
+      "greenshank",
+      "blackhead",
+      "herring",
+      "starling"
+    ]
+  }
+}

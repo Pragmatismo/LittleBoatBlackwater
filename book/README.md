@@ -1,0 +1,42 @@
+# A Little Companion to the Blackwater
+
+[Read the research edition](research/guide.md) · [Behaviour profiles](research/profiles.json) · [Species and plate sources](data/sources.json) · [Local records](data/local.json)
+
+On Aquarius, look down at the green volume on the starboard sideboard beneath the media screen. Press **E** to read. Time passes. **Q** returns to the wheel, **X** cuts power. **Home** opens the contents, **C** the calendar. Click a bird or turn pages with the wheel or arrows. **E** or **Esc** keeps your place. The first edition has no named author.
+
+[Find the book aboard](views/sideboard.png) · [Compare bills](views/bills.png) · [See the seasonal calendar](views/calendar.png)
+
+![Three bills at low tide, shown in Godot](views/bills.png)
+
+## One set of copy, two editions
+
+Edit [chapters](player/chapters.json) and [field accounts](player/fields.psv). The fields file is UTF-8 with a header, a pipe between fields and ¶ for a paragraph break. Each permanent ID links a field account to evidence, a photograph, and proposed behaviour. Keep that ID when common names or taxonomy change. The title, illustrations, navigation and type are set in [the reader](../game/book/reader.gd).
+
+Run from the repository root with Python 3.9+ and Godot 4.
+
+```sh
+python3 book/build.py
+python3 book/build.py --check
+godot --headless --path game --script tests/book_test.gd
+```
+
+Commit the regenerated [player pages](../game/book/pages.json), [research text](research/guide.md) and [AI records](research/profiles.json) together. The game reads only the pages and local plates. Players need neither Python nor a network connection. Check the contents, the two-page calendar, the longest passage and the credits visually after changes. The spread is laid out for the current 35 accounts. Split it before the rows get too small.
+
+## Evidence and editorial judgement
+
+This first selection follows a boat from the Hythe, through the Heybridge and Northey waters towards Osea and the Lawling creeks. It includes birds visible beyond the sea wall, a few less predictable visitors and birds that make useful comparisons. Each entry has at least one local reference. The area covered and the strength of evidence differ. For example, a species listed once on a winter walk at Heybridge has much thinner support than a species covered by the estuary survey.
+
+* The Wildlife Trusts accounts give UK viewing windows and indicative dimensions. Preserve their units and ranges. They describe the species across Britain. The additional species pages are starting points for checking behaviour, plumage and names. For the knot check the name discussion and its cited dictionaries under [Red knot](https://en.wikipedia.org/wiki/Red_knot). The royal connection concerns the scientific name. The English call-name explanation remains tentative.
+* Local evidence is keyed by study or visit. The overview in the guide supplies date, geography, method and limitations for each reference. A barge sighting, an estimated murmuration, a winter mean and a count on the island each answer a different question. Never add them together or treat an estuary total as the size of a single flock. Blank means unverified here. Preserve greater-than bounds.
+* Calendar digits run January–December. They are editorial advice about looking for that species in suitable habitat, informed by the UK accounts, migration and local evidence. 0 unlikely, 1 occasional, 2 worth looking, 3 especially good. A 0 still allows a surprise. These ordinal judgements cannot give probabilities, numbers or a ranking across species. Local monthly WeBS series would improve them. Treat narrow shoulder months and accounts without local records as priorities for the next check.
+* On review, follow each local reference and check the entire field account, including identification by sex, age, moult and season. Revisit the source image page, credit and licence. Record changed evidence in data, then correct prose, month grades and profiles deliberately. The build validates links between IDs and propagates copy. Scientific review is a human step.
+* [Photographs](../game/book/plates) are identification references from different places and seasons. Each local WebP is distributed under the matching licence in the credits, including share-alike where indicated. The original file page gives the full credit history. Conversion reduced size and removed metadata. These terms apply individually to the photographs. Some contributors request notification, notably Andreas Trepte. No photographers were contacted. For print, revisit the full-resolution original and its credit requirements.
+
+## Simulation decisions for a later build
+
+All species presently have `implemented: false`. When a bird actually appears in the simulation, add its ID to [in_game.json](data/in_game.json) with a null value until an approved game portrait is available, then its path. Keep the field photograph alongside the future portrait. Authorship, missions, bird models, sound and the camera remain open work.
+
+* [Actions](data/actions.json) give stable IDs and readable caption fragments. The first set of actions in each source row is routine, the set after the separator occasional. Resting, flying, preening and roosting are shared. Every other action is explicitly off for the prototype. Off says nothing about biological impossibility. A curlew can probe and preen, with plunge-diving off. A tern can plunge, with probing off. These are animation choices. Store future weights and render budgets separately from field evidence.
+* [Tide rules](data/tides.json) suggest destinations. Intersect those with habitat, actual exposed ground, water depth and allowed actions. A heron needs a shallow edge to strike, a cormorant enough water to dive, a kingfisher a suitable perch to watch from. Keep freshwater separate. Allow display in season, defer to a resting flock at high water and offer birds a retreat from disturbance. Group codes describe a typical shot, from a single bird or pair to loose parties, flocks and massed flight.
+* For photography record the visible subject ID, current action, simulated timestamp and local area at shutter time. An example caption is “Curlew preening, Heybridge, June”. Resolve the action from the subject that was actually visible. A distant group may only support a flock label. Use the same observable event for passenger call-outs and telescope confirmations, with credit once per requested sighting. Check feasibility against the trip’s month, tide and route.
+* For massed flight, try a small set of moving neighbourhoods with lagged turns and individual offsets. Switch between distant instanced silhouettes, banking groups with flashing undersides and a few animated birds close to the glass. Keep flock membership stable across zoom changes. Distinguish wader flights between mud and roost from starling gatherings at dusk. Pan a few wing-noise sources with the moving groups and scale by distance and apparent density. Compare the impression against the dated records before choosing any budgets.

@@ -80,7 +80,7 @@ func deck_notes():
         [-.28,1.03,-2.86,"Foredeck solar"],
         [-.61,.26,-.89,"Sofa bed  ·  locker"],
         [.705,.56,.01,"Cupboards"],
-        [.78,.97,-.56,"Media screen"],
+        [.78,.97,-.56,"Screen  ·  book"],
         [-.08,.56,-1.84,"Electronics bay"],
         [.62,.52,-1.335,"Chart + laptop"],
         [.71,1.41,1.13,"Helm"],
@@ -107,6 +107,7 @@ func onboard():
     var centre := size*.5
     var spot: String = trial.water.margin.area(b.position) if trial.water.regional else ("Maldon" if trial.water.maldon else "Fleet")
     var interaction: String = trial.errand.action(trial.view,trial.water) if trial.kit else ""
+    if trial.companion.in_view(crew): interaction = "Read the Blackwater companion"
     var status := "Helm" if crew.driving() else "Aboard"
     if crew.binoculars:
         # Binocular field stop with a thin central reticle.

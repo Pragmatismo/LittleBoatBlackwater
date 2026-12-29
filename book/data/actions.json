@@ -1,0 +1,13 @@
+{
+  "rest":"resting", "preen":"preening", "fly":"in flight", "roost":"roosting",
+  "probe":"probing the ground", "peck":"pecking", "bank":"banking with the flock",
+  "wade":"wading", "chase":"chasing prey in the shallows", "sweep":"sweeping its bill",
+  "swim":"swimming", "hammer":"hammering a shell", "pry":"prising open a shell",
+  "walk":"walking", "run":"running", "display":"displaying", "flip":"turning over debris",
+  "dabble":"dabbling", "upend":"feeding tail up", "graze":"grazing", "sieve":"sifting mud",
+  "flyline":"flying in formation", "flypatrol":"patrolling the water", "dip":"dipping to feed",
+  "hover":"hovering", "plunge":"plunge-diving", "watch":"keeping watch", "stalk":"stalking prey",
+  "strike":"striking at prey", "stir":"stirring the shallows", "dive":"diving from the surface",
+  "spread":"spreading its wings", "perch":"perching", "quarter":"quartering the marsh",
+  "glide":"gliding", "pursue":"in pursuit", "stoop":"stooping", "murmurate":"in a murmuration"
+}

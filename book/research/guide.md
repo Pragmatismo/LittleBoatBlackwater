@@ -1,0 +1,763 @@
+# A Little Companion to the Blackwater
+
+Research edition · see [editorial notes](../README.md)
+
+The first time you go down to the water at Maldon, take a good look at the river. Then come back six hours later and see what has become of it.
+
+Where there was room to sail, there may now be room for several thousand birds to have their dinner.
+
+## Equipment · The boathook
+
+There is a small and troublesome distance, familiar to anybody who has ever been in a boat, between the very ends of the fingers and the thing one wants. It is surprising how often it amounts to about a foot.
+
+In London Museum there is a boathook from the sixteenth century. Look at the end away from the curve. There is a single hole for a rivet where the iron was fastened to its shaft. Someone had a very good reason for wanting the two to stay together.
+
+A loop of rope slips into the crook. Turn the pole a little and the straight nose can push a dinghy clear. Two quite opposite jobs, and no need to change ends.
+
+**In game · Yes, regional trial**
+
+F lifts the aft bench. Look inside and press E to take the hook.
+
+Space climbs the roof. Walk to the bow and lower the glass. Aim at the brim. When the green ring appears, press E.
+
+E stows a hat in the open locker. After the second, press E again to return the hook.
+
+[London Museum, iron boat hook](https://www.londonmuseum.org.uk/collections/v/object-36007/boat-hook/) supports the date, material and rivet hole. Shaft attachment is an interpretation. Illustration after game/view/salvage.gd. Check controls against game/trial.gd and game/hat_run.gd.
+
+## Birds · reading the calendar
+
+At Heybridge the sea wall makes a fine dividing line. On one side the lake can hold a little company of teal. On the other, a great stretch of feeding ground comes and goes twice a day. In spring, try picking a whimbrel out of the crowd.
+
+Start with the tide. At low water try the mud off Maylandsea. On the flood, follow the birds towards the last scraps of dry ground. Leave them plenty of room to rest.
+
+The calendar suggests when to look in suitable habitat. Compare months along one row. Even in its best month a peregrine can take some finding.
+
+Bill study · curlew — Down into the mud · oystercatcher — A wedge for shellfish · avocet — A sweep through the shallows
+
+January to December. 0 Unlikely · 1 Occasional · 2 Look for it · 3 Best months
+
+Photographs from Wikimedia Commons show real birds. Places and seasons vary.
+
+Resized, metadata removed and converted to WebP. Original licence retained.
+
+## Local evidence
+
+[Northey](https://www.nationaltrust.org.uk/services/media/numbers-of-protected-birds-soar-to-new-record-after-overhead-power-lines-are-removed-on-remote-essex-island) — National Trust, 5 May 2023. Northey Island, January 2023. Counts after line removal. Brent refers to dark-bellied birds. Other species in the account need not share that count date.
+
+[WeBS](https://www.bto.org/sites/default/files/u18/downloads/publications/wituk200506_16.pdf) — BTO WeBS Blackwater Estuary low-tide winter means 2005/06, pp. 174–175. 2,379 ha surveyed, 42 species, mean 46,746 birds. Incomplete coverage including gaps around Osea and Goldhanger Creek. Brent here means dark-bellied. See distribution figures for shelduck and black-tailed godwit. Preserve inequalities and survey extent.
+
+[Maylandsea](https://www.birdingplaces.eu/en/birdingplaces/united-kingdom/maylandsea-to-mundon-stone-point) — Baz Willmott’s local field notes, sections 1–2 and 5–6. Marina pontoons, feeding at low water, saltmarsh, fields and terns off Mundon Stone Point. Qualitative evidence.
+
+[Heybridge](https://www.birdingplaces.eu/en/birdingplaces/united-kingdom/haybridge-basin) — Heybridge Basin birding guide, nearby freshwater and tidal habitats. Qualitative evidence.
+
+[BTO 296](https://www.bto.org/sites/default/files/shared_documents/publications/research-reports/2002/rr296.pdf#page=82) — BTO Research Report 296, section 3.8.4. Historic Blackwater SPA winter evaluation. Includes Old Hall Marshes. Use for occurrence only.
+
+[Barge](https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72) — Simon Wood, Maldon Area, Essex Birding 138. 1 November 2020. Sightings from a barge on the river.
+
+[Chigborough](https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72) — Simon Wood, Maldon Area, Essex Birding 138. 23 November 2020. Late afternoon murmuration at Chigborough. Treat flock size as an estimate.
+
+[Prom](https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72) — Simon Wood, Maldon Area, Essex Birding 138. 1 December 2020. Roost off Maldon Promenade Park.
+
+[Southey](https://www.ebws.org.uk/sites/default/files/2025-05/Essex%20Birding%20Issue%20138.pdf#page=72) — Simon Wood, Maldon Area, Essex Birding 138. 2 December 2020. Promenade Park to Southey Creek walk. Avocets roosting off Dump Pool. Brent total includes one pale-bellied bird.
+
+[Basin walk](https://group.rspb.org.uk/southeastessex/news-blogs/news/trip-reports/) — RSPB South East Essex Local Group, 18 December 2022. Heybridge Basin trip list. One winter visit with 53 species in all. No individual totals inferred.
+
+## Knot · *Calidris canutus*
+
+**In game · No**  |  Names · Red knot  |  Open mud and sand
+
+Calendar estimate · `333210122333`  |  UK guide · August to May
+
+The tide has a rather better claim on this bird than the king. William Camden linked it with Canute in 1586, and the idea lives on in the scientific name. But ‘Knottys’ were already on record in 1452. Listen for a little grunt. The bird probably named itself.
+
+Watch a flock turn over the flats. A whole yard of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.
+
+Pewter and white in winter, with short greenish legs. Breeding birds turn brick-red below.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/knot) · Length: 23-25cm Wingspan: 59cm Weight: 140g · [Species background](https://en.wikipedia.org/wiki/Red_knot)
+
+Local evidence · WeBS (>1000), Maylandsea (presence)
+
+Proposed AI · mass · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Red Knot 1 - Boat Harbour.jpg](https://commons.wikimedia.org/wiki/File:Red_Knot_1_-_Boat_Harbour.jpg) · JJ Harrison, www.jjharrison.com.au · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/knot.webp)
+
+## Dunlin · *Calidris alpina*
+
+**In game · No**  |  Names · Dunlin  |  Soft mud, saltmarsh edge
+
+Calendar estimate · `333221122333`  |  UK guide · January to December
+
+At low water a party of dunlin can look like a patch of mud in a state of mild agitation. Put the glass on the front rank and watch the speed at which those bills go to work.
+
+In January 2023 the team on Northey counted 3,875. Try counting just the first ten, then move your imaginary frame along the shore. It gives you a new respect for the people with the clipboards.
+
+Look for a slight droop to the tip of the bill. Winter grey gives way to a rusty back and an inky summer belly.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin) · Length: 16-22cm Wingspan: 40cm Weight: 48g · [Species background](https://en.wikipedia.org/wiki/Dunlin)
+
+Local evidence · Northey (3875), WeBS (>10000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · mass · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Dunlin (Calidris alpina) non breeding Marken.jpg](https://commons.wikimedia.org/wiki/File:Dunlin_%28Calidris_alpina%29_non_breeding_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/dunlin.webp)
+
+## Curlew · *Numenius arquata*
+
+**In game · No**  |  Names · Eurasian curlew  |  Creek margins and wet pasture
+
+Calendar estimate · `333211233333`  |  UK guide · January to December
+
+You can lose sight of a curlew simply by looking away. The streaks that seemed so handsome through the glass dissolve completely among the spent stems of the marsh. Wait for the bill to move.
+
+That long instrument takes the search for worms well below the surface. Along the coast numbers build again from July, while most of us still have quite a lot of summer ahead.
+
+Streaked brown throughout the year. A long, unbroken curve of bill and a comparatively plain crown.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew) · Length: 50-60cm Wingspan: 90cm Weight: 770g-1kg · [Species background](https://en.wikipedia.org/wiki/Eurasian_curlew)
+
+Local evidence · Northey (presence), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule flat · routine probe peck · occasional wade. Also fly, rest, preen and roost. Other actions off.
+
+[Eurasian Curlew.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/curlew.webp)
+
+## Whimbrel · *Numenius phaeopus*
+
+**In game · No**  |  Names · Eurasian whimbrel  |  Passage along muddy creeks
+
+Calendar estimate · `000231220000`  |  UK guide · April to August
+
+A curlew seen a long way off is a small brown bird with a curved bill. So is a whimbrel seen rather nearer. Size can lead you a merry dance on open water. Try for a view of the top of the head.
+
+Spring passage offers a brief chance to find one among the crabs and shrimps of the foreshore. By summer the breeding birds have business on northern moors.
+
+A dark cap divided by a pale central stripe. Brown in both seasons, with a shorter bend of bill than a curlew.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel) · Length: 40-46cm Wingspan: 82cm Weight: 430g · [Species background](https://en.wikipedia.org/wiki/Eurasian_whimbrel)
+
+Local evidence · Heybridge (presence)
+
+Proposed AI · loose · tide rule flat · routine peck probe · occasional wade. Also fly, rest, preen and roost. Other actions off.
+
+[Whimbrel Numenius phaeopus.jpg](https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/whimbrel.webp)
+
+## Redshank · *Tringa totanus*
+
+**In game · No**  |  Names · Common redshank  |  Saltmarsh gutters and pools
+
+Calendar estimate · `332222233333`  |  UK guide · January to December
+
+A pool can have a redshank in it without having a single red leg in sight. Both may be under water. If the bird flies of its own accord, look for a broad white border opening along the backs of the wings.
+
+Follow the little gutters as the tide goes out. A bird working the newly exposed margin will often lead your eye to a second pool you had missed.
+
+Orange-red legs, a red base to the bill and a broad white trailing edge in flight. More heavily marked in summer.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/redshank) · Length: 27-29cm Wingspan: 62cm Weight: 110-130g · [Species background](https://en.wikipedia.org/wiki/Common_redshank)
+
+Local evidence · WeBS (>1000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule flat · routine peck probe wade · occasional perch. Also fly, rest, preen and roost. Other actions off.
+
+[Common redshank (Tringa totanus) breeding Marken.jpg](https://commons.wikimedia.org/wiki/File:Common_redshank_%28Tringa_totanus%29_breeding_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/redshank.webp)
+
+## Greenshank · *Tringa nebularia*
+
+**In game · No**  |  Names · Common greenshank  |  Shallow pools and creek mouths
+
+Calendar estimate · `111221233211`  |  UK guide · January to December
+
+Where a redshank appears to be picking its way through a puddle, a greenshank may be charging about in it. Small fish have a disconcerting habit of moving just as lunch seems assured.
+
+Look on passage, and take your time over a single pale bird. On the Blackwater the low-tide survey of 2005–06 returned a mean count in single figures.
+
+Pale grey-green legs and a faint upward tilt to the bill. Cleaner grey in winter, darker flecks in breeding dress.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank) · Length: 30-35cm Wingspan: 69cm Weight: 190g · [Species background](https://en.wikipedia.org/wiki/Common_greenshank)
+
+Local evidence · WeBS (single-figure mean), Maylandsea (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule pool · routine wade chase peck · occasional probe. Also fly, rest, preen and roost. Other actions off.
+
+[Common-Greenshank.jpg](https://commons.wikimedia.org/wiki/File:Common-Greenshank.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/greenshank.webp)
+
+## Avocet · *Recurvirostra avosetta*
+
+**In game · No**  |  Names · Pied avocet  |  Sheltered shallows and lagoons
+
+Calendar estimate · `333222222333`  |  UK guide · January to December
+
+Try tracing the movement with a finger. The tip travels in a shallow arc, reverses, and travels back again while the feet quietly advance the whole contraption. Small animals in the water meet the bill on the way.
+
+The Blackwater low-tide survey of 2005–06 averaged 212 avocets. Even a single one gives a very good demonstration of the principle.
+
+A black cap and sweeping ink marks on white throughout the year. Blue-grey legs, bill turned up at the end.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/avocet) · Length: 42-46cm Wingspan: 78cm Weight: 280g · [Species background](https://en.wikipedia.org/wiki/Pied_avocet)
+
+Local evidence · Northey (presence), WeBS (212), Heybridge (presence), BTO 296 (presence), Barge (150), Southey (250), Basin walk (presence)
+
+Proposed AI · flock · tide rule pool · routine sweep wade · occasional peck swim. Also fly, rest, preen and roost. Other actions off.
+
+[Pied Avocet Recurvirostra avosetta.jpg](https://commons.wikimedia.org/wiki/File:Pied_Avocet_Recurvirostra_avosetta.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/avocet.webp)
+
+## Oystercatcher · *Haematopus ostralegus*
+
+**In game · No**  |  Names · Eurasian oystercatcher  |  Shell banks and mussel beds
+
+Calendar estimate · `332222233333`  |  UK guide · January to December
+
+There are two schools of thought on the subject of opening a mussel. One is to get the blade between the valves and prise. The other is to give the shell a good hammering. Oystercatchers do both.
+
+A loud piping call can carry surprisingly well across the water. Look for a travelling line of white wing bars just above the surface.
+
+Black over white, with a vermilion bill. A small white collar appears on adults in winter.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/oystercatcher) · Length: 40-45cm Wingspan: 83cm Weight: 540g · [Species background](https://en.wikipedia.org/wiki/Eurasian_oystercatcher)
+
+Local evidence · Maylandsea (presence), Heybridge (presence)
+
+Proposed AI · flock · tide rule flat · routine hammer pry peck · occasional probe. Also fly, rest, preen and roost. Other actions off.
+
+[Haematopus ostralegus He.jpg](https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/oystercatcher.webp)
+
+## Lapwing · *Vanellus vanellus*
+
+**In game · No**  |  Names · Northern lapwing, peewit  |  Grazing marsh and damp fields
+
+Calendar estimate · `333221122333`  |  UK guide · January to December
+
+Set your glass on the field just behind the wall. At first the pattern is all black and white, like scraps of newspaper blown about the grass. In good light a settled bird acquires the colours of an oil slick.
+
+Watch the broad ends of the wings as a winter flock wheels. In spring the big companies break up and individual birds put on extraordinary tumbling displays.
+
+A fine crest and round-ended wings. Green and violet gloss up close, a whiter throat in winter.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/lapwing) · Length: 28-31cm Wingspan: 84cm Weight: 230g · [Species background](https://en.wikipedia.org/wiki/Northern_lapwing)
+
+Local evidence · Northey (presence), WeBS (>1000), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · mass · tide rule marsh · routine peck walk · occasional bank display. Also fly, rest, preen and roost. Other actions off.
+
+[Northern-Lapwing-Vanellus-vanellus.jpg](https://commons.wikimedia.org/wiki/File:Northern-Lapwing-Vanellus-vanellus.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/lapwing.webp)
+
+## Golden plover · *Pluvialis apricaria*
+
+**In game · No**  |  Names · European golden plover  |  Short pasture and upper flats
+
+Calendar estimate · `333210012333`  |  UK guide · January to December
+
+Look among the lapwings for a second flock sharing the same field. The golden plovers can all but disappear when the grass is the colour of straw. An entire company may become apparent at the turn of a wing.
+
+On the first day of December 2020 there were 800 roosting just off the Prom at Maldon. Imagine walking the length of the path without noticing them.
+
+Golden speckles on brown. Breeding adults can have a black face and belly edged in white. Much paler below in winter.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/golden-plover) · Length: 26-29cm Wingspan: 72cm Weight: 220g · [Species background](https://en.wikipedia.org/wiki/European_golden_plover)
+
+Local evidence · WeBS (>1000), Heybridge (presence), BTO 296 (presence), Prom (800), Southey (400), Basin walk (presence)
+
+Proposed AI · mass · tide rule marsh · routine peck run · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[European golden plover (Pluvialis apricaria) female breeding Keflavik.jpg](https://commons.wikimedia.org/wiki/File:European_golden_plover_%28Pluvialis_apricaria%29_female_breeding_Keflavik.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/golden.webp)
+
+## Grey plover · *Pluvialis squatarola*
+
+**In game · No**  |  Names · Black-bellied plover  |  Open sand and mud
+
+Calendar estimate · `333210122333`  |  UK guide · July to April
+
+There is a particular pleasure in following one grey plover across a great deal of empty mud. It takes a few quick steps, comes to a complete halt and examines the ground as though it had dropped something.
+
+If it takes wing, look underneath at the point where each wing joins the body. Those two black marks survive every change of costume.
+
+Silver-grey above a pale belly in winter. Breeding males have a black front. Black armpits in every season.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/grey-plover) · Length: 26-29cm Wingspan: 77cm Weight: 240g · [Species background](https://en.wikipedia.org/wiki/Grey_plover)
+
+Local evidence · Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Southey (3), Basin walk (presence)
+
+Proposed AI · loose · tide rule flat · routine run peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Grey Plover (Pluvialis squatarola) W IMG 6950.jpg](https://commons.wikimedia.org/wiki/File:Grey_Plover_%28Pluvialis_squatarola%29_W_IMG_6950.jpg) · J.M.Garg · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/grey.webp)
+
+## Ringed plover · *Charadrius hiaticula*
+
+**In game · No**  |  Names · Common ringed plover  |  Shingle, shell and sand
+
+Calendar estimate · `222232233222`  |  UK guide · January to December
+
+The shingle seems much too bare to hide anything. Then a pebble runs six inches, stops and dips its head. Once you have found the white collar it becomes much easier to follow the bird.
+
+Bare ground can be a nursery too. A quiet view from the boat leaves the little plovers in possession of their beach.
+
+A dark breast band and eye mask, orange legs and a black-tipped bill. The black softens towards brown in winter.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover) · Length: 18-20cm Wingspan: 52cm Weight: 64g · [Species background](https://en.wikipedia.org/wiki/Common_ringed_plover)
+
+Local evidence · Maylandsea (presence), BTO 296 (presence)
+
+Proposed AI · loose · tide rule flat · routine run peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Common ringed plover (Charadrius hiaticula) Oppdal.jpg](https://commons.wikimedia.org/wiki/File:Common_ringed_plover_%28Charadrius_hiaticula%29_Oppdal.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/ringed.webp)
+
+## Black-tailed godwit · *Limosa limosa*
+
+**In game · No**  |  Names · Black-tailed godwit  |  Soft mud and shallow lagoons
+
+Calendar estimate · `333222233333`  |  UK guide · January to December
+
+Watch several feed side by side. The water comes well up the legs and the bills go down like the needles of a row of sewing machines. Occasionally a whole head disappears.
+
+The name becomes much more useful in flight. Look beyond the white bars in the wings to the clean black band across the end of the tail.
+
+Grey in winter. Rusty head and chest in spring. Long straight bill, bold white wing stripe and black tail end.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/black-tailed-godwit) · Length: 36-44cm Wingspan: 76cm Weight: 280-340g · [Species background](https://en.wikipedia.org/wiki/Black-tailed_godwit)
+
+Local evidence · WeBS (presence), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · flock · tide rule flat · routine probe wade · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Black-tailed Godwit Uferschnepfe.jpg](https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit_Uferschnepfe.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/blacktail.webp)
+
+## Bar-tailed godwit · *Limosa lapponica*
+
+**In game · No**  |  Names · Bar-tailed godwit  |  Sandier open flats
+
+Calendar estimate · `332210122233`  |  UK guide · July to April
+
+At rest the tail is very little help. Start at the other end. There is a suggestion of an upward turn to the bill, as if the very last part had been drawn with a light hand.
+
+These godwits come from breeding grounds far to the north. Some spend the winter here in Britain. For others a stretch of estuary is a meal on a much longer journey.
+
+Streaky grey-brown in winter. Some spring males are red right down the belly. Bill slightly upturned, tail finely barred.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/bar-tailed-godwit) · Length: 33-42cm Wingspan: 75cm Weight: 300-370g · [Species background](https://en.wikipedia.org/wiki/Bar-tailed_godwit)
+
+Local evidence · Maylandsea (presence)
+
+Proposed AI · flock · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+
+[Bar-tailed Godwit.jpg](https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/bartail.webp)
+
+## Turnstone · *Arenaria interpres*
+
+**In game · No**  |  Names · Ruddy turnstone  |  Hard edges, wrack and shingle
+
+Calendar estimate · `332221122333`  |  UK guide · January to December
+
+There is a useful little world under the seaweed left by the last tide. A turnstone gets the end of its bill under the edge and turns the covering back with a flick. Wait for the dash to seize whatever has been uncovered.
+
+At Maylandsea, try the pontoons between the boats. There is more to a marina than meets the eye.
+
+Chestnut, black and white chequers in summer, a darker brown jacket in winter. Short orange legs.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/turnstone) · Length: 21-24cm Wingspan: 54cm Weight: 120g · [Species background](https://en.wikipedia.org/wiki/Ruddy_turnstone)
+
+Local evidence · Maylandsea (presence), Heybridge (presence)
+
+Proposed AI · loose · tide rule flat · routine flip peck run · occasional probe. Also fly, rest, preen and roost. Other actions off.
+
+[Ruddy turnstone (Arenaria interpres) Breeding Plumage Heislerville WMA, Cumberland County, New Jersey, USA.jpg](https://commons.wikimedia.org/wiki/File:Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg) · Chuck Homler / FocusOnWildlife.Me · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/turnstone.webp)
+
+## Mallard · *Anas platyrhynchos*
+
+**In game · No**  |  Names · Wild duck  |  Town water and quiet creeks
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+There comes a summer morning when the green heads seem to have gone out of the world. Look again at the ordinary brown ducks. Some of them are drakes in the quiet interval between one smart suit and the next.
+
+A mallard feeding tail up makes a useful depth gauge. At least you know how far a mallard can reach.
+
+The drake has a bottle-green head, white collar and curled tail feathers. In summer eclipse he looks much more like the mottled brown female.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/mallard) · Length: 55-62cm Wingspan: 90cm Weight: 970g-1.2kg · [Species background](https://en.wikipedia.org/wiki/Mallard)
+
+Local evidence · Heybridge (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule shelter · routine swim dabble upend · occasional graze. Also fly, rest, preen and roost. Other actions off.
+
+[Anas platyrhynchos male female quadrat.jpg](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg) · Richard Bartz · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/mallard.webp)
+
+## Teal · *Anas crecca*
+
+**In game · No**  |  Names · Eurasian teal, common teal  |  Sheltered shallows and flooded grass
+
+Calendar estimate · `333210012333`  |  UK guide · January to December
+
+A teal beside a mallard looks as if somebody has brought along a travelling edition of a duck. It is the smallest of our British ducks. Look well into the edges of a pool, particularly where the bank gives shelter.
+
+In winter quite a crowd can keep very quiet about its presence. Then a piping whistle gives the drakes away.
+
+A chestnut head crossed by green and a yellow patch under the tail mark the winter drake. Females and eclipse males are much browner.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/teal) · Length: 34-38cm Wingspan: 61cm Weight: 330g · [Species background](https://en.wikipedia.org/wiki/Eurasian_teal)
+
+Local evidence · WeBS (>1000), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · flock · tide rule shelter · routine swim dabble · occasional upend bank. Also fly, rest, preen and roost. Other actions off.
+
+[Eurasian teal (Anas crecca crecca) male Qingshui.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/teal.webp)
+
+## Wigeon · *Mareca penelope*
+
+**In game · No**  |  Names · Eurasian wigeon  |  Grazing marsh and sheltered water
+
+Calendar estimate · `333210001333`  |  UK guide · January to December
+
+Here is a duck for which a good bit of lawn is a considerable attraction. Find a grassy bank with an easy walk back to the water and look for a company cropping it with short bills.
+
+On a winter afternoon the little whistles may reach the boat before you have worked out which field to look in.
+
+A cream blaze down a chestnut forehead in the winter drake. The female is warm brown. Males lose much of their finery in eclipse.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon) · Length: 43-48cm Wingspan: 80cm Weight: 650-800g · [Species background](https://en.wikipedia.org/wiki/Eurasian_wigeon)
+
+Local evidence · WeBS (>1000), BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · flock · tide rule marsh · routine graze swim dabble · occasional walk. Also fly, rest, preen and roost. Other actions off.
+
+[Eurasian wigeon in Sakai, Osaka, February 2016.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg) · Photo by Laitche · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/wigeon.webp)
+
+## Pintail · *Anas acuta*
+
+**In game · No**  |  Names · Northern pintail  |  Quiet tidal pools and flooded marsh
+
+Calendar estimate · `332100001233`  |  UK guide · January to December
+
+Among a raft of sleeping ducks a pintail can be quite a puzzle. Wait for one to wake up and unroll its neck. There seems to be rather more bird than could possibly have fitted into the original parcel.
+
+On a December walk from the Prom to Southey Creek in 2020, one observer picked out twenty pintail. There were seven hundred shelduck on the same walk.
+
+Winter drake chocolate-headed, with a white stripe climbing the neck and long pointed tail pins. Brown females and eclipse drakes share the elegant outline.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail) · Length: 55-65cm Wingspan: 88cm Weight: 700-900g · [Species background](https://en.wikipedia.org/wiki/Northern_pintail)
+
+Local evidence · BTO 296 (presence), Southey (20), Basin walk (presence)
+
+Proposed AI · flock · tide rule shelter · routine swim dabble upend · occasional walk. Also fly, rest, preen and roost. Other actions off.
+
+[Northern Pintails (Male & Female) I IMG 0911.jpg](https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg) · J.M.Garg · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/pintail.webp)
+
+## Shelduck · *Tadorna tadorna*
+
+**In game · No**  |  Names · Common shelduck  |  Open mud and tidal gutters
+
+Calendar estimate · `333333212333`  |  UK guide · January to December
+
+On a wide reach a shelduck is a rather good landmark, until it moves. The white shows at a remarkable distance. Through the glass its great red bill is often down in the ooze, sorting a meal of minute animals out of the mud.
+
+The nesting arrangements are stranger still. A disused rabbit burrow can serve a duck very nicely.
+
+White with a broad chestnut belt, dark green head and red bill. The breeding male has a conspicuous knob at the base of the bill. Young birds are duller.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck) · Length: 58-64cm Wingspan: 1.1m Weight: 1-1.2kg · [Species background](https://en.wikipedia.org/wiki/Common_shelduck)
+
+Local evidence · WeBS (presence), Heybridge (presence), BTO 296 (presence), Southey (700), Basin walk (presence)
+
+Proposed AI · flock · tide rule pool · routine sieve wade swim · occasional upend. Also fly, rest, preen and roost. Other actions off.
+
+[Common Shelduck (Tadorna tadorna) (26499348215).jpg](https://commons.wikimedia.org/wiki/File:Common_Shelduck_%28Tadorna_tadorna%29_%2826499348215%29.jpg) · Bernard DUPONT from FRANCE · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · [Game copy](../../game/book/plates/shelduck.webp)
+
+## Brent goose · *Branta bernicla*
+
+**In game · No**  |  Names · Dark-bellied brent goose, brant  |  Saltmarsh, eelgrass and pasture
+
+Calendar estimate · `333110001333`  |  UK guide · October to March
+
+Watch where the geese go when they leave the saltings. At Northey the removal of overhead wires opened up fields the birds had been reluctant to use. In January 2023 the island team counted 1,710 dark-bellied brent geese.
+
+There is something rather wonderful about a traveller from Siberia having such decided views on the furniture of an Essex field.
+
+Black head and neck with a little broken white collar. The dark-bellied form has a dusky underside. Young birds have pale bars across the folded wing.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/brent-goose) · Length: 55-60cm Wingspan: 1.5m Weight: 1.5kg · [Species background](https://en.wikipedia.org/wiki/Brant_(goose))
+
+Local evidence · Northey (1710), WeBS (>1000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Southey (700), Basin walk (presence)
+
+Proposed AI · mass · tide rule marsh · routine graze swim · occasional dabble flyline. Also fly, rest, preen and roost. Other actions off.
+
+[Branta bernicla bernicla - Brent Goose.jpg](https://commons.wikimedia.org/wiki/File:Branta_bernicla_bernicla_-_Brent_Goose.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/brent.webp)
+
+## Greylag goose · *Anser anser*
+
+**In game · No**  |  Names · Greylag  |  Fields, lakes and river margins
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+On the grass, watch the division of labour. Several heads may be down at once while one long neck remains extended. Follow the direction of that bill for a moment. You may discover that the object of interest is you.
+
+Britain has both resident greylags and winter guests. A grey goose on a cold day need not have come very far.
+
+A heavy grey goose with a sturdy orange or pinkish bill and pink legs. Pale forewings catch the light in flight. Little seasonal change.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/greylag-goose) · Length: 76-89cm Wingspan: 1.6m Weight: 3-4kg · [Species background](https://en.wikipedia.org/wiki/Greylag_goose)
+
+Local evidence · Basin walk (presence)
+
+Proposed AI · flock · tide rule marsh · routine graze walk swim · occasional flyline. Also fly, rest, preen and roost. Other actions off.
+
+[Greylag Goose - St James's Park, London - Nov 2006.jpg](https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park%2C_London_-_Nov_2006.jpg) · Photo by DAVID ILIFF · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/greylag.webp)
+
+## Mute swan · *Cygnus olor*
+
+**In game · No**  |  Names · Mute swan  |  Canal, park water and sheltered reaches
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+The best moment to appreciate the length of a swan’s neck is just after the head goes under. The shoulders follow, then the tail rises, and the whole arrangement remains like that for a surprising time.
+
+If a pair flies overhead, listen. A bird with a reputation for silence makes a splendid rhythm with its wings.
+
+Adults white, with a black knob over an orange bill. Grey-brown cygnets gradually turn white. No dramatic seasonal change of dress.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/mute-swan) · Length: 1.5m Wingspan: 2.2m Weight: 9-11.5kg · [Species background](https://en.wikipedia.org/wiki/Mute_swan)
+
+Local evidence · Basin walk (presence)
+
+Proposed AI · pair · tide rule shelter · routine swim upend · occasional graze. Also fly, rest, preen and roost. Other actions off.
+
+[CygneVaires.jpg](https://commons.wikimedia.org/wiki/File:CygneVaires.jpg) · Sanchezn · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/swan.webp)
+
+## Black-headed gull · *Chroicocephalus ridibundus*
+
+**In game · No**  |  Names · Black-headed gull  |  Quays, tide lines and fields
+
+Calendar estimate · `333222233333`  |  UK guide · January to December
+
+For much of the year a black-headed gull has a white head. Even in spring, when the hood returns, a close look in sunshine reveals that it is brown.
+
+Watch a bird bank across the bow. The clean white leading edge of the outer wing is a better introduction to this gull than its thoroughly unreliable name.
+
+Chocolate hood in breeding dress. Winter leaves a dark ear spot on a white head. Young birds have brown markings in the wing.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/black-headed-gull) · Length: 35-38cm Wingspan: 100-110cm Weight: 200-400g · [Species background](https://en.wikipedia.org/wiki/Black-headed_gull)
+
+Local evidence · Basin walk (presence)
+
+Proposed AI · flock · tide rule channel · routine peck swim flypatrol · occasional dip walk. Also fly, rest, preen and roost. Other actions off.
+
+[Chroicocephalus ridibundus (summer).jpg](https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_%28summer%29.jpg) · Hans Hillewaert · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/blackhead.webp)
+
+## Herring gull · *Larus argentatus*
+
+**In game · No**  |  Names · European herring gull  |  Roofs, quays and open water
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+It is tempting to turn every different shade of brown gull on a roof into a separate species. A herring gull takes several years to acquire the clear grey and white of adulthood. One family party can provide quite enough variety.
+
+Start with the pink legs of an adult and work upwards. Leave the youngsters for a wet afternoon.
+
+Adults pale grey above, pink-legged, with black wing tips and a red spot on the bill. Winter often streaks the head. Young birds are mottled brown.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/herring-gull) · Length: 55-67cm Wingspan: 130-150cm Weight: 690-1440g · [Species background](https://en.wikipedia.org/wiki/European_herring_gull)
+
+Local evidence · Basin walk (presence)
+
+Proposed AI · loose · tide rule channel · routine walk swim flypatrol · occasional peck. Also fly, rest, preen and roost. Other actions off.
+
+[European herring gull vocalizing (00170).jpg](https://commons.wikimedia.org/wiki/File:European_herring_gull_vocalizing_%2800170%29.jpg) · Rhododendrites · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/herring.webp)
+
+## Common tern · *Sterna hirundo*
+
+**In game · No**  |  Names · Sea swallow  |  Open channel and fishing shallows
+
+Calendar estimate · `000233332000`  |  UK guide · April to September
+
+A tern can appear to be moving backwards. It has turned into the wind and is keeping its eye on one small piece of the river while your boat continues on its way. Then the wings close and the bird drops.
+
+If it comes up with a silver fish, see whether it eats it on the spot or carries it away.
+
+Summer black cap, forked tail and a red bill usually tipped in black. The forehead whitens and the bill darkens outside breeding dress.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/common-tern) · Length: 31-35cm Wingspan: 77-98cm Weight: 90-150g · [Species background](https://en.wikipedia.org/wiki/Common_tern)
+
+Local evidence · Maylandsea (presence)
+
+Proposed AI · loose · tide rule channel · routine hover plunge flypatrol · occasional perch. Also fly, rest, preen and roost. Other actions off.
+
+[2014-05-18 Sterna hirundo, Killingworth Lake, Northumberland 04.jpg](https://commons.wikimedia.org/wiki/File:2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/tern.webp)
+
+## Little tern · *Sternula albifrons*
+
+**In game · No**  |  Names · Little tern  |  Outer reaches and shingle shores
+
+Calendar estimate · `000122221000`  |  UK guide · April to September
+
+A summer bird to watch for off Mundon Stone Point. The little tern can hang over the shallows on rapidly beating wings, then fall like a dropped spoon.
+
+It is the smallest of our terns. Its summer home may be no more than a hollow among the stones of a beach. Stay well offshore and let the glass do the travelling.
+
+A white forehead even in summer, with a yellow bill tipped black. A darker bill and more white on the head in winter dress.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern) · Length: 22-24cm Wingspan: 48-55cm Weight: 49-63g · [Species background](https://en.wikipedia.org/wiki/Little_tern)
+
+Local evidence · Maylandsea (presence)
+
+Proposed AI · loose · tide rule channel · routine hover plunge flypatrol · occasional perch. Also fly, rest, preen and roost. Other actions off.
+
+[Крячок малий.jpg](https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%8F%D1%87%D0%BE%D0%BA_%D0%BC%D0%B0%D0%BB%D0%B8%D0%B9.jpg) · PetroKaterynych · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Game copy](../../game/book/plates/littletern.webp)
+
+## Grey heron · *Ardea cinerea*
+
+**In game · No**  |  Names · Grey heron  |  Creek bends and pool edges
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+A heron is an excellent test of patience. Choose one foot and wait for it to come out of the water. The toes fold, travel forward and spread again with scarcely a ripple. The speed is all kept in reserve for the front end.
+
+In flight it packs the neck away between the shoulders and lets the legs trail out behind.
+
+Grey cloak, pale head with a black stripe and trailing plumes in the adult. Young birds have a greyer crown. Little seasonal change.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/herons-egrets-spoonbill-and-crane/grey-heron) · Length: 94cm Wingspan: 1.8m Weight: 1.5kg · [Species background](https://en.wikipedia.org/wiki/Grey_heron)
+
+Local evidence · Maylandsea (presence), Heybridge (presence), Basin walk (presence)
+
+Proposed AI · single · tide rule pool · routine watch stalk strike · occasional perch. Also fly, rest, preen and roost. Other actions off.
+
+[Il pescatore solitario.jpg](https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg) · Giacomo Cimino · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/heron.webp)
+
+## Little egret · *Egretta garzetta*
+
+**In game · No**  |  Names · Little egret  |  Drainage channels and tidal pools
+
+Calendar estimate · `222222233332`  |  UK guide · January to December
+
+A white bird in a grey creek hardly needs finding. The difficulty is seeing what it is doing with its feet. Watch for a little trembling movement of one leg. It can stir small prey out of hiding, ready for the waiting bill.
+
+When the egret lifts off you get a brief, quite extravagant flash of yellow toes.
+
+White, with a fine black bill, black legs and yellow feet. Long ornamental plumes develop in breeding dress.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/herons-egrets-spoonbill-and-crane/little-egret) · Length: 60cm Wingspan: 92cm Weight: 450g · [Species background](https://en.wikipedia.org/wiki/Little_egret)
+
+Local evidence · Maylandsea (presence), Heybridge (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule pool · routine stalk strike stir · occasional watch perch. Also fly, rest, preen and roost. Other actions off.
+
+[Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg](https://commons.wikimedia.org/wiki/File:Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg) · Shantanu Kuveskar · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/egret.webp)
+
+## Cormorant · *Phalacrocorax carbo*
+
+**In game · No**  |  Names · Great cormorant  |  Deep channels and exposed posts
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+A cormorant swimming low in the water looks almost entirely composed of neck. Choose a point on the far bank above the place where it dives. Keep watching there and you stand an excellent chance of missing it coming up somewhere else.
+
+On a post the same bird appears to double in size when it stretches out its wings to dry.
+
+Dark with a hooked bill. Breeding adults show a white thigh patch. Immature birds can have remarkably pale bellies.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/cormorant) · Length: 80-100cm Wingspan: 130-160cm Weight: 2-2.5kg · [Species background](https://en.wikipedia.org/wiki/Great_cormorant)
+
+Local evidence · BTO 296 (presence), Basin walk (presence)
+
+Proposed AI · loose · tide rule channel · routine swim dive spread perch · occasional flyline. Also fly, rest, preen and roost. Other actions off.
+
+[2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg](https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/cormorant.webp)
+
+## Great crested grebe · *Podiceps cristatus*
+
+**In game · No**  |  Names · Great crested grebe  |  Lakes and quiet open water
+
+Calendar estimate · `332222222233`  |  UK guide · January to December
+
+On a still lake in spring two grebes may face one another and solemnly shake their splendid heads. In the more elaborate part of the courtship both dive for weed and rise breast to breast with the offerings in their bills.
+
+In winter look for a much plainer bird on sheltered water, slipping under in pursuit of fish.
+
+Dark twin crests and chestnut cheek frills in spring. Winter strips this back to a dark cap and very white cheeks.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/great-crested-grebe) · Length: 45-51cm Wingspan: 88cm Weight: up to 1.1kg · [Species background](https://en.wikipedia.org/wiki/Great_crested_grebe)
+
+Local evidence · BTO 296 (presence), Southey (15), Basin walk (presence)
+
+Proposed AI · pair · tide rule shelter · routine swim dive · occasional display. Also fly, rest, preen and roost. Other actions off.
+
+[Podiceps cristatus 2 - Lake Dulverton.jpg](https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg) · JJ Harrison, www.jjharrison.com.au · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/grebe.webp)
+
+## Kingfisher · *Alcedo atthis*
+
+**In game · No**  |  Names · Common kingfisher  |  Sheltered banks, ditches and canal
+
+Calendar estimate · `221111122222`  |  UK guide · January to December
+
+The first sighting is often a sound. A thin, high whistle goes past, followed by the realisation that the blue streak low over the water was a bird.
+
+Try looking ahead along the bank rather than following the streak. A bare twig over a quiet piece of water makes a useful fishing station. There may be time for a much longer look.
+
+Blue-green above, orange below. The female usually has orange on the lower bill. Young birds are duller. Little seasonal change.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/woodpeckers-cuckoo-kingfisher-and-waxwing/kingfisher) · Length: 15-17cm Wingspan: 25cm Weight: 40g · [Species background](https://en.wikipedia.org/wiki/Common_kingfisher)
+
+Local evidence · Southey (1)
+
+Proposed AI · single · tide rule shelter · routine perch watch plunge · occasional hover. Also fly, rest, preen and roost. Other actions off.
+
+[Alcedo atthis -England-8 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg) · Tony Wood · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Game copy](../../game/book/plates/kingfisher.webp)
+
+## Marsh harrier · *Circus aeruginosus*
+
+**In game · No**  |  Names · Western marsh harrier  |  Reedbeds and broad grazing marsh
+
+Calendar estimate · `222222222222`  |  UK guide · January to December
+
+Set the glass just above the reeds. A marsh harrier works low across the tops, turns and travels back over the next strip as if it had been given the job of measuring the marsh.
+
+Look for the shallow V of the wings. A dip behind the sea wall can make a very large bird disappear with astonishing completeness.
+
+Females are often deep brown with a cream crown. Adult males show grey panels and dark wing tips. Young birds are usually dark. Age matters more than season.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/birds-prey/marsh-harrier) · Length: 48-55cm Wingspan: 1.2m Weight: 540-670g · [Species background](https://en.wikipedia.org/wiki/Western_marsh_harrier)
+
+Local evidence · Maylandsea (presence), Heybridge (presence), Barge (2), Southey (1)
+
+Proposed AI · single · tide rule independent · routine quarter glide · occasional perch. Also fly, rest, preen and roost. Other actions off.
+
+[Männliche Rohrweihe im Flug 04.jpg](https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg) · Stephan Sprinz · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Game copy](../../game/book/plates/harrier.webp)
+
+## Peregrine · *Falco peregrinus*
+
+**In game · No**  |  Names · Peregrine falcon  |  Open sky above roosts and tall structures
+
+Calendar estimate · `222111122222`  |  UK guide · January to December
+
+A flock of waders rising in a hurry is a good reason to widen your field of view. Somewhere outside the flock there may be a single bird on quite a different course.
+
+On 1 November 2020 a watcher on a barge here saw two peregrines and two marsh harriers. There were 150 avocets to keep an eye on as well.
+
+Slate back, dark moustache and barred pale belly in adults. Juveniles are browner and streaked vertically. Similar through the seasons.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/birds-prey/peregrine-falcon) · Length: 40-54cm Wingspan: 1.2m Weight: 670g-1.1kg · [Species background](https://en.wikipedia.org/wiki/Peregrine_falcon)
+
+Local evidence · Barge (2)
+
+Proposed AI · single · tide rule independent · routine watch perch pursue · occasional stoop glide. Also fly, rest, preen and roost. Other actions off.
+
+[Falco peregrinus m Humber Bay Park Toronto.jpg](https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg) · Mykola Swarnyk · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/peregrine.webp)
+
+## Starling · *Sturnus vulgaris*
+
+**In game · No**  |  Names · Common starling  |  Pasture, rooftops and reed roosts
+
+Calendar estimate · `333222223333`  |  UK guide · January to December
+
+There is a neat trick to a starling’s spring clothes. Much of the change comes about through wear. Pale tips rub away to reveal the metallic colours beneath.
+
+Late one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn.
+
+Winter feathers have pale tips. As these wear away, the gloss of spring shows through. Young birds start out plain brown.
+
+[Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/starling) · Length: 22cm Wingspan: 40cm Weight: 78g · [Species background](https://en.wikipedia.org/wiki/Common_starling)
+
+Local evidence · Chigborough (1500), Basin walk (presence)
+
+Proposed AI · mass · tide rule independent · routine walk probe perch · occasional murmurate. Also fly, rest, preen and roost. Other actions off.
+
+[Common starling (Sturnus vulgaris) breeding male Marken.jpg](https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/starling.webp)

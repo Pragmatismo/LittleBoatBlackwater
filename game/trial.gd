@@ -10,6 +10,7 @@ var water := Waterway.new(false,true)
 var craft := Drive.new()
 var view := View.new()
 var hud := HelmConsole.new()
+var companion := preload("res://book/reader.gd").new()
 var gate := 0
 var time_scale := 1
 var paused := false
@@ -32,6 +33,8 @@ func _ready():
     hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
     layer.add_child(hud)
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    layer.add_child(companion)
+    companion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     setup_chart()
 
 func visit(town: bool, berth: int = -1):
@@ -107,12 +110,20 @@ func mooring():
         say("Come within 10 m of the berth below 1.25 kn")
 
 func mouse_mode():
-    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help or errand.reading)
+    var capture := view.aboard.first_person() and not (paused or hud.large_chart or hud.help or errand.reading or companion.visible)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
     if not capture: view.aboard.binoculars = false
 
 func _unhandled_input(e):
     var crew = view.aboard
+    if companion.visible:
+        if e is InputEventKey and e.pressed and e.keycode==KEY_X: craft.lever = 0.
+        if companion.handle(e):
+            companion.close_book()
+            hud.show()
+            if e is InputEventKey and e.keycode==KEY_Q: crew.change(crew.HELM)
+            mouse_mode()
+        return
     if errand.reading:
         if e is InputEventKey and e.pressed and not e.echo:
             errand.reading = false
@@ -174,7 +185,11 @@ func _unhandled_input(e):
             KEY_CTRL: crew.toggle_crouch()
             KEY_SPACE: crew.climb()
             KEY_E:
-                if kit and errand.plotter_in_view(crew):
+                if companion.in_view(crew):
+                    hud.hide()
+                    companion.open_book()
+                    mouse_mode()
+                elif kit and errand.plotter_in_view(crew):
                     hud.large_chart = true
                     hud.map_zoom = 2.
                     var span: Vector2 = hud.OVERVIEW/hud.map_zoom
@@ -236,7 +251,7 @@ func _physics_process(dt):
     var crew = view.aboard
     if kit: errand.tick(water,dt,time_scale)
     if not crew.driving():
-        if not (hud.large_chart or hud.help or errand.reading): crew.walk(Vector2(steer,-throttle),dt)
+        if not (hud.large_chart or hud.help or errand.reading or companion.visible): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
     for i in time_scale:

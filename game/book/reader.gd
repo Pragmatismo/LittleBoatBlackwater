@@ -1,0 +1,336 @@
+## One physical copy on the starboard sideboard. Time still passes aboard.
+extends Control
+
+const SIZE := Vector2(1360,780)
+const INK := Color("213532")
+const TEAL := Color("21605a")
+const RUST := Color("9c422c")
+const RULE := Color("bfaa83")
+const PAPER := Color("faf2dc")
+const GOLD := Color("edc381")
+const TONES := [Color("e7deca"), Color("c7ccae"), Color("77a394"), TEAL]
+const MONTHS := ["J","F","M","A","M","J","J","A","S","O","N","D"]
+const FIRST_BIRD := 4
+var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://book/pages.json"))
+var serif := SystemFont.new()
+var sans := ThemeDB.fallback_font
+var spread := 0
+var buttons: Array = []
+var plate: Texture2D
+var credits := false
+var pointer := Vector2(-1,-1)
+
+func _ready():
+    hide()
+    mouse_filter = MOUSE_FILTER_IGNORE
+    serif.font_names = PackedStringArray(["Georgia","Liberation Serif","Times New Roman","DejaVu Serif"])
+    var saved := ConfigFile.new()
+    if saved.load("user://companion.cfg")==OK:
+        var mark = saved.get_value("book","mark","")
+        for i in book.birds.size():
+            if book.birds[i].id==mark: spread = FIRST_BIRD+i
+        if mark in ["home","hook_page","season","calendar"]: spread = ["home","hook_page","season","calendar"].find(mark)
+
+func in_view(crew) -> bool:
+    if crew.mode!=crew.WALK or crew.topside or crew.binoculars or crew.climb_time>0.: return false
+    var ray: Vector3 = -crew.look().z
+    if ray.y>-.12 or crew.feet.y>.32: return false
+    var reach: float = (.60-crew.eye().y)/ray.y
+    var p: Vector3 = crew.eye()+ray*reach
+    return reach>0 and reach<1.45 and absf(p.x-.594)<.17 and absf(p.z+.25)<.236
+
+func open_book():
+    show()
+    go(spread)
+
+func close_book():
+    hide()
+    plate = null
+    var cfg := ConfigFile.new()
+    var mark: String = book.birds[spread-FIRST_BIRD].id if spread>=FIRST_BIRD else ["home","hook_page","season","calendar"][spread]
+    cfg.set_value("book","mark",mark)
+    cfg.save("user://companion.cfg")
+
+func go(page: int):
+    spread = clampi(page,0,FIRST_BIRD+book.birds.size()-1)
+    credits = false
+    plate = null
+    if spread>=FIRST_BIRD:
+        var path: String = "res://book/plates/"+book.birds[spread-FIRST_BIRD].id+".webp"
+        if ResourceLoader.exists(path):
+            plate = load(path)
+        else:
+            plate = ImageTexture.create_from_image(Image.load_from_file(path))
+    queue_redraw()
+
+func factor() -> float:
+    return minf(size.x/SIZE.x,size.y/SIZE.y)
+
+# True hands the player back to the simulation.
+func handle(e) -> bool:
+    if e is InputEventKey and e.pressed and not e.echo:
+        match e.keycode:
+            KEY_E, KEY_ESCAPE, KEY_Q: return true
+            KEY_LEFT, KEY_PAGEUP: go(spread-1)
+            KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
+            KEY_HOME: go(0)
+            KEY_C: go(3)
+    if e is InputEventMouse:
+        pointer = (e.position-size*.5)/factor()+SIZE*.5
+        queue_redraw()
+        if e is InputEventMouseButton and e.pressed:
+            match e.button_index:
+                MOUSE_BUTTON_WHEEL_DOWN: go(spread+1)
+                MOUSE_BUTTON_WHEEL_UP: go(spread-1)
+                MOUSE_BUTTON_LEFT:
+                    for pair in buttons:
+                        if pair[0].has_point(pointer):
+                            match pair[1]:
+                                -1: return true
+                                -2: credits = not credits
+                                -3: OS.shell_open(book.birds[spread-FIRST_BIRD].photo.source)
+                                -4: OS.shell_open(book.birds[spread-FIRST_BIRD].photo.terms)
+                                _: go(pair[1])
+                            break
+    return false
+
+func line(x,y,u,v,col:=RULE,w:=1.):
+    draw_line(Vector2(x,y),Vector2(u,v),col,w,true)
+
+func label_at(x,y,s,pt,col:=INK,width:=-1,font: Font=serif):
+    var align := HORIZONTAL_ALIGNMENT_CENTER if width>0 else HORIZONTAL_ALIGNMENT_LEFT
+    if width>0:
+        while pt>11 and font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x>width: pt -= 1
+    draw_string(font,Vector2(x,y),s,align,width,pt,col)
+
+func small(x,y,s,pt:=15,col:=TEAL,width:=-1):
+    label_at(x,y,s,pt,col,width,sans)
+
+# Fit the copy to its allotted space even when a platform substitutes fonts.
+func prose(x,y,w,s,pt:=25,limit:=642) -> float:
+    var rows := []
+    var bottom: float
+    while true:
+        rows.clear()
+        bottom = y
+        for paragraph in s.split("\n\n"):
+            var row := ""
+            for word in paragraph.split(" "):
+                var next: String = word if row=="" else row+" "+word
+                if serif.get_string_size(next,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x>w:
+                    rows.append([bottom,row])
+                    bottom += pt+7
+                    row = word
+                else: row = next
+            rows.append([bottom,row])
+            bottom += pt+24
+        if rows[-1][0]<=limit or pt<=14: break
+        pt -= 1
+    for row in rows: label_at(x,row[0],row[1],pt)
+    return bottom
+
+func button(rect: Rect2,target: int) -> bool:
+    buttons.append([rect,target])
+    var over := rect.has_point(pointer)
+    if over: draw_rect(rect,Color(0.75,0.49,0.19,.18))
+    return over
+
+func _draw():
+    buttons.clear()
+    draw_rect(Rect2(Vector2.ZERO,size),Color(.025,.07,.076,.71))
+    draw_set_transform((size-SIZE*factor())*.5,0.,Vector2.ONE*factor())
+    draw_rect(Rect2(25,19,1316,721),Color(0,0,0,.33))
+    draw_rect(Rect2(21,10,1318,720),Color("133f39"))
+    draw_rect(Rect2(28,16,1304,706),RULE,false,1.4)
+    for i in 6:
+        draw_rect(Rect2(43-i,28+i*2,1274+2*i,677),Color("c6b388") if i%2 else PAPER)
+    draw_rect(Rect2(43,28,1274,677),PAPER)
+    for i in 46:
+        var shade := Color(.24,.14,.04,.24*pow(1-i/46.,3))
+        line(680-i,28,680-i,705,shade)
+        line(681+i,28,681+i,705,shade)
+    for side in 2:
+        var x := 83+638*side
+        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)],14,TEAL,556)
+        line(x,83,x+556,83)
+        line(x,659,x+556,659)
+        label_at(x,688,str(1+spread*2+side),19,INK,556)
+    if spread==0: front()
+    elif spread==1: equipment()
+    elif spread==2: season()
+    elif spread==3: calendar()
+    else: species(book.birds[spread-FIRST_BIRD])
+    for nav in [[43,128,"‹   Previous",maxi(0,spread-1)],[180,125,"Contents",0],[316,156,"C   Calendar",3],[1024,146,"E   Close",-1],[1180,137,"Next   ›",spread+1]]:
+        if nav[3]>=FIRST_BIRD+book.birds.size(): continue
+        var over := button(Rect2(nav[0],737,nav[1],38),nav[3])
+        small(nav[0],763,nav[2],18,GOLD if over else PAPER,nav[1])
+    small(471,763,"Time runs on    ·    Q   Helm    /    X   Cut power",17,GOLD,552)
+
+func front():
+    label_at(85,159,"A Little Companion",39,TEAL,550)
+    label_at(85,220,"to the Blackwater",57,INK,550)
+    landscape()
+    small(85,619,"F R O M   T H E   H Y T H E   T O   T H E   S A L T I N G S",14,RUST,550)
+    label_at(738,153,"On leaving Maldon",42)
+    prose(738,206,517,book.intro,25,418)
+    for i in 2:
+        var y := 478+i*70
+        line(738,y-37,1254,y-37)
+        button(Rect2(730,y-35,534,67),i+1)
+        small(743,y+7,["I","II"][i],19,RUST)
+        label_at(800,y+10,["Aboard   ·   The boathook","Birds   ·   A year on the river"][i],28,TEAL)
+        label_at(1200,y+10,str(i*2+3),25,RUST)
+    small(739,628,"Choose a chapter or turn the pages with the arrow keys.",16)
+
+func landscape():
+    # A small colour woodcut. Slivers of paper show through the water.
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 991
+    draw_rect(Rect2(92,264,534,303),Color("e8d9b7"))
+    draw_circle(Vector2(468,359),57,Color("ce6e46"))
+    var pine := Color("43695e")
+    for i in 72:
+        var x := 98+i*7
+        var y := 421-19*sin(i*.08)-rng.randi_range(0,11)
+        draw_rect(Rect2(x,y,9,451-y),pine)
+        draw_circle(Vector2(x+4,y),6,pine)
+    for i in 12:
+        var x := 139+21*i
+        var y := 401-rng.randi_range(1,22)
+        draw_rect(Rect2(x,y,20,431-y),[PAPER,Color("c99c75"),RULE][i%3])
+        draw_colored_polygon([Vector2(x-1,y),Vector2(x+10,y-12),Vector2(x+21,y)],INK)
+        draw_rect(Rect2(x+6,y+5,4,8),TEAL)
+    draw_rect(Rect2(222,349,32,66),RUST)
+    draw_rect(Rect2(229,338,18,12),PAPER)
+    draw_colored_polygon([Vector2(226,338),Vector2(238,289),Vector2(250,338)],INK)
+    for x in [229,242]: draw_rect(Rect2(x,360,5,13),INK)
+    draw_rect(Rect2(92,430,534,137),Color("7ca8a1"))
+    for i in 110:
+        var x := rng.randf_range(93,590)
+        var y := rng.randf_range(432,564)
+        line(x,y,x+rng.randf_range(4,35),y,GOLD if absf(x-449)<45 else PAPER,rng.randf_range(.5,2.3))
+    draw_colored_polygon([Vector2(92,451),Vector2(266,463),Vector2(125,474),Vector2(381,493),Vector2(187,524),Vector2(389,567),Vector2(92,567)],TEAL)
+    for i in 90:
+        var x := rng.randf_range(93,255)
+        line(x,567,x+rng.randf_range(-1,11),rng.randf_range(521,545)+.12*(x-93),INK,2.)
+    for i in 16:
+        var x := rng.randf_range(320,585)
+        var y := 325+sin(i)*24+.2*(x-450)
+        var r := rng.randf_range(5,16)
+        draw_polyline([Vector2(x-r,y-3),Vector2(x-r*.5,y-4),Vector2(x,y),Vector2(x+r*.5,y-5),Vector2(x+r,y-6)],INK,1.7,true)
+    draw_rect(Rect2(86,258,546,315),RULE,false)
+
+func equipment():
+    label_at(96,148,book.hook.name,45)
+    # Fork, raised nose and collars follow the telescoping prop in salvage.gd.
+    line(109,231,606,231,INK,15.)
+    line(110,231,550,231,Color("98a9a5"),12.)
+    line(110,228,550,228,PAPER,2.)
+    line(109,231,219,231,Color("1c3340"),21.)
+    for x in range(116,212,5): line(x,222,x,240,TEAL,2.)
+    for x in [127,199,215,374,546]: line(x,220,x,242,Color("d67434"),8.)
+    draw_polyline([Vector2(586,231),Vector2(569,204),Vector2(538,197)],INK,10.,true)
+    small(109,273,"Rubber grip",15)
+    small(315,273,"Sliding shaft",15)
+    small(519,273,"Crook",15)
+    prose(96,334,520,book.hook.passage,23)
+    label_at(740,148,"A little extra reach",39)
+    prose(740,201,507,book.hook.detail,24,300)
+    draw_rect(Rect2(729,325,540,313),Color("e6e6ce"))
+    draw_rect(Rect2(735,331,528,301),RULE,false)
+    small(755,366,"O N   A Q U A R I U S     /     T H E   T W O   H A T S",15,RUST)
+    prose(755,402,476,book.hook.box,21,611)
+
+func months(x,y,s,dx,headers):
+    for m in 12:
+        if headers: small(x+m*dx,y-9,MONTHS[m],15,INK,dx)
+        draw_rect(Rect2(x+m*dx+1,y,dx-2,17),TONES[int(s[m])])
+
+func legend_row(x,y):
+    for n in 4:
+        draw_rect(Rect2(x+136*n,y-14,15,15),TONES[n])
+        small(x+21+136*n,y,book.legend[n],15,INK)
+
+func calendar():
+    var half := ceili(book.birds.size()*.5)
+    var step := minf(25.,456./half)
+    for side in 2:
+        var x := 83+638*side
+        label_at(x,129,["A year on the river","From pools to pasture"][side],34)
+        for j in half:
+            var i := side*half+j
+            if i>=book.birds.size(): break
+            var row = book.birds[i]
+            var y := 171+j*step
+            button(Rect2(x-3,y-4,562,step),i+FIRST_BIRD)
+            label_at(x,y+14,row.name,18 if serif.get_string_size(row.name,0,-1,20).x>190 else 20)
+            months(x+194,y,row.months,30,j==0)
+        if side==0: legend_row(x,640)
+        else: small(x,640,"Compare along each row. Select a name to read its account.",16)
+
+func species(row):
+    var photo = row.photo
+    label_at(83,143,row.name,43,INK,556)
+    label_at(83,178,row.scientific,24,RUST,556)
+    if plate:
+        var dim := plate.get_size()
+        dim *= minf(540./dim.x,356./dim.y)
+        var rect := Rect2(Vector2(361,379)-dim*.5,dim)
+        draw_rect(rect.grow(5),RULE,false)
+        draw_texture_rect(plate,rect,false)
+    small(83,593,photo.author+"   ·   "+photo.license,15,INK,556)
+    button(Rect2(173,605,376,41),-2)
+    small(83,630,"Photograph & licence   ›" if not credits else "Return to field notes   ›",17,TEAL,556)
+    if credits:
+        label_at(737,147,"Photographic plate",39)
+        var bottom := prose(737,202,514,photo.title,22)
+        prose(737,bottom+15,515,book.photo_note+"\n\n"+book.changes,22,477)
+        for i in 2:
+            button(Rect2(737,492+i*60,505,50),-3-i)
+            small(745,524+i*60,["Open source on Wikimedia Commons","Open licence   ·   "+photo.license][i],18)
+        return
+    small(735,130,row.where.to_upper(),17,RUST)
+    prose(735,179,526,row.passage,24,421)
+    line(735,443,1258,443)
+    small(735,473,"T H R O U G H   T H E   G L A S S",15,RUST)
+    prose(735,506,525,row.plumage,21,579)
+    months(735,624,row.months,43,true)
+
+func season():
+    label_at(95,148,"On either side of the wall",39)
+    prose(95,202,524,book.watch+"\n\n"+book.season,24,582)
+    button(Rect2(95,596,508,46),3)
+    small(98,626,"Turn to the seasonal calendar   ›",19,RUST)
+    label_at(738,148,"Three bills at low tide",39)
+    var shades := [Color("ac8f69"),INK,Color("e9e0ca")]
+    for i in 3:
+        var entry = book.bills[i]
+        var index := 0
+        for j in book.birds.size():
+            if book.birds[j].id==entry[0]: index = j
+        var y := 225+i*148
+        button(Rect2(732,y-56,537,131),FIRST_BIRD+index)
+        var feather: Color = shades[i]
+        var bill: Color = Color("d76131") if i==1 else INK
+        # Three profile studies. Trace the centre and taper the mandibles.
+        draw_colored_polygon([Vector2(758,y+51),Vector2(780,y-16),Vector2(830,y+4),Vector2(818,y+51)],feather)
+        draw_circle(Vector2(806,y-6),34,feather)
+        if i==2:
+            draw_arc(Vector2(806,y-6),23,PI*1.01,TAU,32,INK,22.,true)
+        for n in 10:
+            var px := 768+n*4
+            line(px,y+47,px+7,y+28+sin(n)*7,Color(.22,.16,.03,.32),1.6)
+        draw_circle(Vector2(816,y-10),5,GOLD if i==1 else PAPER)
+        draw_circle(Vector2(816,y-10),4,INK)
+        draw_circle(Vector2(817,y-11),1,PAPER)
+        var origin := Vector2(833,y-2)
+        var last := origin
+        for n in range(1,41):
+            var t := n/40.
+            var tip := origin+Vector2(t*[154,107,141][i],t*t*t*[42,2,-32][i]+t*6)
+            line(last.x,last.y,tip.x,tip.y,bill,lerpf(13.,6. if i==1 else 2.,sqrt(t)))
+            last = tip
+        label_at(1012,y-6,book.birds[index].name,27,TEAL)
+        prose(1012,y+24,246,entry[1],19)
+        line(738,y+76,1253,y+76)
+    small(738,635,"Profiles drawn to compare shape. Select a study to read on.",16)

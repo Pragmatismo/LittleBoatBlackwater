@@ -9,3 +9,9 @@ https://www.openstreetmap.org/copyright via Geofabrik, Essex.
 The derived map database in upper/ is available under ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 Source and rebuild instructions https://github.com/Pragmatismo/LittleBoatBlackwater/tree/main/coast/upper
+
+Ship’s library
+Each photograph in book/plates retains its own Creative Commons licence.
+Select Photograph & licence below any plate for the creator, changes,
+original file on Wikimedia Commons and licence. Full credits also in
+book/pages.json and https://github.com/Pragmatismo/LittleBoatBlackwater/tree/main/book/research

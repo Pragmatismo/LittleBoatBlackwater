@@ -1,0 +1,631 @@
+{
+  "title": "A Little Companion to the Blackwater",
+  "intro": "The first time you go down to the water at Maldon, take a good look at the river. Then come back six hours later and see what has become of it.\n\nWhere there was room to sail, there may now be room for several thousand birds to have their dinner.",
+  "season": "Start with the tide. At low water try the mud off Maylandsea. On the flood, follow the birds towards the last scraps of dry ground. Leave them plenty of room to rest.\n\nThe calendar suggests when to look in suitable habitat. Compare months along one row. Even in its best month a peregrine can take some finding.",
+  "hook": {
+    "name": "The boathook",
+    "passage": "There is a small and troublesome distance, familiar to anybody who has ever been in a boat, between the very ends of the fingers and the thing one wants. It is surprising how often it amounts to about a foot.\n\nIn London Museum there is a boathook from the sixteenth century. Look at the end away from the curve. There is a single hole for a rivet where the iron was fastened to its shaft. Someone had a very good reason for wanting the two to stay together.",
+    "detail": "A loop of rope slips into the crook. Turn the pole a little and the straight nose can push a dinghy clear. Two quite opposite jobs, and no need to change ends.",
+    "box": "F lifts the aft bench. Look inside and press E to take the hook.\n\nSpace climbs the roof. Walk to the bow and lower the glass. Aim at the brim. When the green ring appears, press E.\n\nE stows a hat in the open locker. After the second, press E again to return the hook."
+  },
+  "legend": [
+    "Unlikely",
+    "Occasional",
+    "Look for it",
+    "Best months"
+  ],
+  "photo_note": "Photographs from Wikimedia Commons show real birds. Places and seasons vary.",
+  "changes": "Resized, metadata removed and converted to WebP. Original licence retained.",
+  "watch": "At Heybridge the sea wall makes a fine dividing line. On one side the lake can hold a little company of teal. On the other, a great stretch of feeding ground comes and goes twice a day. In spring, try picking a whimbrel out of the crowd.",
+  "bills": [
+    [
+      "curlew",
+      "Down into the mud"
+    ],
+    [
+      "oystercatcher",
+      "A wedge for shellfish"
+    ],
+    [
+      "avocet",
+      "A sweep through the shallows"
+    ]
+  ],
+  "birds": [
+    {
+      "id": "knot",
+      "name": "Knot",
+      "other": "Red knot",
+      "months": "333210122333",
+      "where": "Open mud and sand",
+      "plumage": "Pewter and white in winter, with short greenish legs. Breeding birds turn brick-red below.",
+      "passage": "The tide has a rather better claim on this bird than the king. William Camden linked it with Canute in 1586, and the idea lives on in the scientific name. But ‘Knottys’ were already on record in 1452. Listen for a little grunt. The bird probably named itself.\n\nWatch a flock turn over the flats. A whole yard of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.",
+      "scientific": "Calidris canutus",
+      "photo": {
+        "title": "Red Knot 1 - Boat Harbour.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Red_Knot_1_-_Boat_Harbour.jpg",
+        "author": "JJ Harrison, www.jjharrison.com.au",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "dunlin",
+      "name": "Dunlin",
+      "other": "Dunlin",
+      "months": "333221122333",
+      "where": "Soft mud, saltmarsh edge",
+      "plumage": "Look for a slight droop to the tip of the bill. Winter grey gives way to a rusty back and an inky summer belly.",
+      "passage": "At low water a party of dunlin can look like a patch of mud in a state of mild agitation. Put the glass on the front rank and watch the speed at which those bills go to work.\n\nIn January 2023 the team on Northey counted 3,875. Try counting just the first ten, then move your imaginary frame along the shore. It gives you a new respect for the people with the clipboards.",
+      "scientific": "Calidris alpina",
+      "photo": {
+        "title": "Dunlin (Calidris alpina) non breeding Marken.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dunlin_%28Calidris_alpina%29_non_breeding_Marken.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "curlew",
+      "name": "Curlew",
+      "other": "Eurasian curlew",
+      "months": "333211233333",
+      "where": "Creek margins and wet pasture",
+      "plumage": "Streaked brown throughout the year. A long, unbroken curve of bill and a comparatively plain crown.",
+      "passage": "You can lose sight of a curlew simply by looking away. The streaks that seemed so handsome through the glass dissolve completely among the spent stems of the marsh. Wait for the bill to move.\n\nThat long instrument takes the search for worms well below the surface. Along the coast numbers build again from July, while most of us still have quite a lot of summer ahead.",
+      "scientific": "Numenius arquata",
+      "photo": {
+        "title": "Eurasian Curlew.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "whimbrel",
+      "name": "Whimbrel",
+      "other": "Eurasian whimbrel",
+      "months": "000231220000",
+      "where": "Passage along muddy creeks",
+      "plumage": "A dark cap divided by a pale central stripe. Brown in both seasons, with a shorter bend of bill than a curlew.",
+      "passage": "A curlew seen a long way off is a small brown bird with a curved bill. So is a whimbrel seen rather nearer. Size can lead you a merry dance on open water. Try for a view of the top of the head.\n\nSpring passage offers a brief chance to find one among the crabs and shrimps of the foreshore. By summer the breeding birds have business on northern moors.",
+      "scientific": "Numenius phaeopus",
+      "photo": {
+        "title": "Whimbrel Numenius phaeopus.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "redshank",
+      "name": "Redshank",
+      "other": "Common redshank",
+      "months": "332222233333",
+      "where": "Saltmarsh gutters and pools",
+      "plumage": "Orange-red legs, a red base to the bill and a broad white trailing edge in flight. More heavily marked in summer.",
+      "passage": "A pool can have a redshank in it without having a single red leg in sight. Both may be under water. If the bird flies of its own accord, look for a broad white border opening along the backs of the wings.\n\nFollow the little gutters as the tide goes out. A bird working the newly exposed margin will often lead your eye to a second pool you had missed.",
+      "scientific": "Tringa totanus",
+      "photo": {
+        "title": "Common redshank (Tringa totanus) breeding Marken.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_redshank_%28Tringa_totanus%29_breeding_Marken.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "greenshank",
+      "name": "Greenshank",
+      "other": "Common greenshank",
+      "months": "111221233211",
+      "where": "Shallow pools and creek mouths",
+      "plumage": "Pale grey-green legs and a faint upward tilt to the bill. Cleaner grey in winter, darker flecks in breeding dress.",
+      "passage": "Where a redshank appears to be picking its way through a puddle, a greenshank may be charging about in it. Small fish have a disconcerting habit of moving just as lunch seems assured.\n\nLook on passage, and take your time over a single pale bird. On the Blackwater the low-tide survey of 2005–06 returned a mean count in single figures.",
+      "scientific": "Tringa nebularia",
+      "photo": {
+        "title": "Common-Greenshank.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common-Greenshank.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "avocet",
+      "name": "Avocet",
+      "other": "Pied avocet",
+      "months": "333222222333",
+      "where": "Sheltered shallows and lagoons",
+      "plumage": "A black cap and sweeping ink marks on white throughout the year. Blue-grey legs, bill turned up at the end.",
+      "passage": "Try tracing the movement with a finger. The tip travels in a shallow arc, reverses, and travels back again while the feet quietly advance the whole contraption. Small animals in the water meet the bill on the way.\n\nThe Blackwater low-tide survey of 2005–06 averaged 212 avocets. Even a single one gives a very good demonstration of the principle.",
+      "scientific": "Recurvirostra avosetta",
+      "photo": {
+        "title": "Pied Avocet Recurvirostra avosetta.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Pied_Avocet_Recurvirostra_avosetta.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "oystercatcher",
+      "name": "Oystercatcher",
+      "other": "Eurasian oystercatcher",
+      "months": "332222233333",
+      "where": "Shell banks and mussel beds",
+      "plumage": "Black over white, with a vermilion bill. A small white collar appears on adults in winter.",
+      "passage": "There are two schools of thought on the subject of opening a mussel. One is to get the blade between the valves and prise. The other is to give the shell a good hammering. Oystercatchers do both.\n\nA loud piping call can carry surprisingly well across the water. Look for a travelling line of white wing bars just above the surface.",
+      "scientific": "Haematopus ostralegus",
+      "photo": {
+        "title": "Haematopus ostralegus He.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "lapwing",
+      "name": "Lapwing",
+      "other": "Northern lapwing, peewit",
+      "months": "333221122333",
+      "where": "Grazing marsh and damp fields",
+      "plumage": "A fine crest and round-ended wings. Green and violet gloss up close, a whiter throat in winter.",
+      "passage": "Set your glass on the field just behind the wall. At first the pattern is all black and white, like scraps of newspaper blown about the grass. In good light a settled bird acquires the colours of an oil slick.\n\nWatch the broad ends of the wings as a winter flock wheels. In spring the big companies break up and individual birds put on extraordinary tumbling displays.",
+      "scientific": "Vanellus vanellus",
+      "photo": {
+        "title": "Northern-Lapwing-Vanellus-vanellus.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern-Lapwing-Vanellus-vanellus.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "golden",
+      "name": "Golden plover",
+      "other": "European golden plover",
+      "months": "333210012333",
+      "where": "Short pasture and upper flats",
+      "plumage": "Golden speckles on brown. Breeding adults can have a black face and belly edged in white. Much paler below in winter.",
+      "passage": "Look among the lapwings for a second flock sharing the same field. The golden plovers can all but disappear when the grass is the colour of straw. An entire company may become apparent at the turn of a wing.\n\nOn the first day of December 2020 there were 800 roosting just off the Prom at Maldon. Imagine walking the length of the path without noticing them.",
+      "scientific": "Pluvialis apricaria",
+      "photo": {
+        "title": "European golden plover (Pluvialis apricaria) female breeding Keflavik.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:European_golden_plover_%28Pluvialis_apricaria%29_female_breeding_Keflavik.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "grey",
+      "name": "Grey plover",
+      "other": "Black-bellied plover",
+      "months": "333210122333",
+      "where": "Open sand and mud",
+      "plumage": "Silver-grey above a pale belly in winter. Breeding males have a black front. Black armpits in every season.",
+      "passage": "There is a particular pleasure in following one grey plover across a great deal of empty mud. It takes a few quick steps, comes to a complete halt and examines the ground as though it had dropped something.\n\nIf it takes wing, look underneath at the point where each wing joins the body. Those two black marks survive every change of costume.",
+      "scientific": "Pluvialis squatarola",
+      "photo": {
+        "title": "Grey Plover (Pluvialis squatarola) W IMG 6950.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Grey_Plover_%28Pluvialis_squatarola%29_W_IMG_6950.jpg",
+        "author": "J.M.Garg",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "ringed",
+      "name": "Ringed plover",
+      "other": "Common ringed plover",
+      "months": "222232233222",
+      "where": "Shingle, shell and sand",
+      "plumage": "A dark breast band and eye mask, orange legs and a black-tipped bill. The black softens towards brown in winter.",
+      "passage": "The shingle seems much too bare to hide anything. Then a pebble runs six inches, stops and dips its head. Once you have found the white collar it becomes much easier to follow the bird.\n\nBare ground can be a nursery too. A quiet view from the boat leaves the little plovers in possession of their beach.",
+      "scientific": "Charadrius hiaticula",
+      "photo": {
+        "title": "Common ringed plover (Charadrius hiaticula) Oppdal.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_ringed_plover_%28Charadrius_hiaticula%29_Oppdal.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "blacktail",
+      "name": "Black-tailed godwit",
+      "other": "Black-tailed godwit",
+      "months": "333222233333",
+      "where": "Soft mud and shallow lagoons",
+      "plumage": "Grey in winter. Rusty head and chest in spring. Long straight bill, bold white wing stripe and black tail end.",
+      "passage": "Watch several feed side by side. The water comes well up the legs and the bills go down like the needles of a row of sewing machines. Occasionally a whole head disappears.\n\nThe name becomes much more useful in flight. Look beyond the white bars in the wings to the clean black band across the end of the tail.",
+      "scientific": "Limosa limosa",
+      "photo": {
+        "title": "Black-tailed Godwit Uferschnepfe.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Black-tailed_Godwit_Uferschnepfe.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "bartail",
+      "name": "Bar-tailed godwit",
+      "other": "Bar-tailed godwit",
+      "months": "332210122233",
+      "where": "Sandier open flats",
+      "plumage": "Streaky grey-brown in winter. Some spring males are red right down the belly. Bill slightly upturned, tail finely barred.",
+      "passage": "At rest the tail is very little help. Start at the other end. There is a suggestion of an upward turn to the bill, as if the very last part had been drawn with a light hand.\n\nThese godwits come from breeding grounds far to the north. Some spend the winter here in Britain. For others a stretch of estuary is a meal on a much longer journey.",
+      "scientific": "Limosa lapponica",
+      "photo": {
+        "title": "Bar-tailed Godwit.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "turnstone",
+      "name": "Turnstone",
+      "other": "Ruddy turnstone",
+      "months": "332221122333",
+      "where": "Hard edges, wrack and shingle",
+      "plumage": "Chestnut, black and white chequers in summer, a darker brown jacket in winter. Short orange legs.",
+      "passage": "There is a useful little world under the seaweed left by the last tide. A turnstone gets the end of its bill under the edge and turns the covering back with a flick. Wait for the dash to seize whatever has been uncovered.\n\nAt Maylandsea, try the pontoons between the boats. There is more to a marina than meets the eye.",
+      "scientific": "Arenaria interpres",
+      "photo": {
+        "title": "Ruddy turnstone (Arenaria interpres) Breeding Plumage Heislerville WMA, Cumberland County, New Jersey, USA.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg",
+        "author": "Chuck Homler / FocusOnWildlife.Me",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "mallard",
+      "name": "Mallard",
+      "other": "Wild duck",
+      "months": "222222222222",
+      "where": "Town water and quiet creeks",
+      "plumage": "The drake has a bottle-green head, white collar and curled tail feathers. In summer eclipse he looks much more like the mottled brown female.",
+      "passage": "There comes a summer morning when the green heads seem to have gone out of the world. Look again at the ordinary brown ducks. Some of them are drakes in the quiet interval between one smart suit and the next.\n\nA mallard feeding tail up makes a useful depth gauge. At least you know how far a mallard can reach.",
+      "scientific": "Anas platyrhynchos",
+      "photo": {
+        "title": "Anas platyrhynchos male female quadrat.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+        "author": "Richard Bartz",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "other": "Eurasian teal, common teal",
+      "months": "333210012333",
+      "where": "Sheltered shallows and flooded grass",
+      "plumage": "A chestnut head crossed by green and a yellow patch under the tail mark the winter drake. Females and eclipse males are much browner.",
+      "passage": "A teal beside a mallard looks as if somebody has brought along a travelling edition of a duck. It is the smallest of our British ducks. Look well into the edges of a pool, particularly where the bank gives shelter.\n\nIn winter quite a crowd can keep very quiet about its presence. Then a piping whistle gives the drakes away.",
+      "scientific": "Anas crecca",
+      "photo": {
+        "title": "Eurasian teal (Anas crecca crecca) male Qingshui.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "wigeon",
+      "name": "Wigeon",
+      "other": "Eurasian wigeon",
+      "months": "333210001333",
+      "where": "Grazing marsh and sheltered water",
+      "plumage": "A cream blaze down a chestnut forehead in the winter drake. The female is warm brown. Males lose much of their finery in eclipse.",
+      "passage": "Here is a duck for which a good bit of lawn is a considerable attraction. Find a grassy bank with an easy walk back to the water and look for a company cropping it with short bills.\n\nOn a winter afternoon the little whistles may reach the boat before you have worked out which field to look in.",
+      "scientific": "Mareca penelope",
+      "photo": {
+        "title": "Eurasian wigeon in Sakai, Osaka, February 2016.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg",
+        "author": "Photo by Laitche",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "pintail",
+      "name": "Pintail",
+      "other": "Northern pintail",
+      "months": "332100001233",
+      "where": "Quiet tidal pools and flooded marsh",
+      "plumage": "Winter drake chocolate-headed, with a white stripe climbing the neck and long pointed tail pins. Brown females and eclipse drakes share the elegant outline.",
+      "passage": "Among a raft of sleeping ducks a pintail can be quite a puzzle. Wait for one to wake up and unroll its neck. There seems to be rather more bird than could possibly have fitted into the original parcel.\n\nOn a December walk from the Prom to Southey Creek in 2020, one observer picked out twenty pintail. There were seven hundred shelduck on the same walk.",
+      "scientific": "Anas acuta",
+      "photo": {
+        "title": "Northern Pintails (Male & Female) I IMG 0911.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+        "author": "J.M.Garg",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "shelduck",
+      "name": "Shelduck",
+      "other": "Common shelduck",
+      "months": "333333212333",
+      "where": "Open mud and tidal gutters",
+      "plumage": "White with a broad chestnut belt, dark green head and red bill. The breeding male has a conspicuous knob at the base of the bill. Young birds are duller.",
+      "passage": "On a wide reach a shelduck is a rather good landmark, until it moves. The white shows at a remarkable distance. Through the glass its great red bill is often down in the ooze, sorting a meal of minute animals out of the mud.\n\nThe nesting arrangements are stranger still. A disused rabbit burrow can serve a duck very nicely.",
+      "scientific": "Tadorna tadorna",
+      "photo": {
+        "title": "Common Shelduck (Tadorna tadorna) (26499348215).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Shelduck_%28Tadorna_tadorna%29_%2826499348215%29.jpg",
+        "author": "Bernard DUPONT from FRANCE",
+        "license": "CC BY-SA 2.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    },
+    {
+      "id": "brent",
+      "name": "Brent goose",
+      "other": "Dark-bellied brent goose, brant",
+      "months": "333110001333",
+      "where": "Saltmarsh, eelgrass and pasture",
+      "plumage": "Black head and neck with a little broken white collar. The dark-bellied form has a dusky underside. Young birds have pale bars across the folded wing.",
+      "passage": "Watch where the geese go when they leave the saltings. At Northey the removal of overhead wires opened up fields the birds had been reluctant to use. In January 2023 the island team counted 1,710 dark-bellied brent geese.\n\nThere is something rather wonderful about a traveller from Siberia having such decided views on the furniture of an Essex field.",
+      "scientific": "Branta bernicla",
+      "photo": {
+        "title": "Branta bernicla bernicla - Brent Goose.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Branta_bernicla_bernicla_-_Brent_Goose.jpg",
+        "author": "Andreas Trepte, www.avi-fauna.info",
+        "license": "CC BY-SA 2.5",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    },
+    {
+      "id": "greylag",
+      "name": "Greylag goose",
+      "other": "Greylag",
+      "months": "222222222222",
+      "where": "Fields, lakes and river margins",
+      "plumage": "A heavy grey goose with a sturdy orange or pinkish bill and pink legs. Pale forewings catch the light in flight. Little seasonal change.",
+      "passage": "On the grass, watch the division of labour. Several heads may be down at once while one long neck remains extended. Follow the direction of that bill for a moment. You may discover that the object of interest is you.\n\nBritain has both resident greylags and winter guests. A grey goose on a cold day need not have come very far.",
+      "scientific": "Anser anser",
+      "photo": {
+        "title": "Greylag Goose - St James's Park, London - Nov 2006.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park%2C_London_-_Nov_2006.jpg",
+        "author": "Photo by DAVID ILIFF",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "swan",
+      "name": "Mute swan",
+      "other": "Mute swan",
+      "months": "222222222222",
+      "where": "Canal, park water and sheltered reaches",
+      "plumage": "Adults white, with a black knob over an orange bill. Grey-brown cygnets gradually turn white. No dramatic seasonal change of dress.",
+      "passage": "The best moment to appreciate the length of a swan’s neck is just after the head goes under. The shoulders follow, then the tail rises, and the whole arrangement remains like that for a surprising time.\n\nIf a pair flies overhead, listen. A bird with a reputation for silence makes a splendid rhythm with its wings.",
+      "scientific": "Cygnus olor",
+      "photo": {
+        "title": "CygneVaires.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
+        "author": "Sanchezn",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "blackhead",
+      "name": "Black-headed gull",
+      "other": "Black-headed gull",
+      "months": "333222233333",
+      "where": "Quays, tide lines and fields",
+      "plumage": "Chocolate hood in breeding dress. Winter leaves a dark ear spot on a white head. Young birds have brown markings in the wing.",
+      "passage": "For much of the year a black-headed gull has a white head. Even in spring, when the hood returns, a close look in sunshine reveals that it is brown.\n\nWatch a bird bank across the bow. The clean white leading edge of the outer wing is a better introduction to this gull than its thoroughly unreliable name.",
+      "scientific": "Chroicocephalus ridibundus",
+      "photo": {
+        "title": "Chroicocephalus ridibundus (summer).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_%28summer%29.jpg",
+        "author": "Hans Hillewaert",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "herring",
+      "name": "Herring gull",
+      "other": "European herring gull",
+      "months": "222222222222",
+      "where": "Roofs, quays and open water",
+      "plumage": "Adults pale grey above, pink-legged, with black wing tips and a red spot on the bill. Winter often streaks the head. Young birds are mottled brown.",
+      "passage": "It is tempting to turn every different shade of brown gull on a roof into a separate species. A herring gull takes several years to acquire the clear grey and white of adulthood. One family party can provide quite enough variety.\n\nStart with the pink legs of an adult and work upwards. Leave the youngsters for a wet afternoon.",
+      "scientific": "Larus argentatus",
+      "photo": {
+        "title": "European herring gull vocalizing (00170).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:European_herring_gull_vocalizing_%2800170%29.jpg",
+        "author": "Rhododendrites",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "tern",
+      "name": "Common tern",
+      "other": "Sea swallow",
+      "months": "000233332000",
+      "where": "Open channel and fishing shallows",
+      "plumage": "Summer black cap, forked tail and a red bill usually tipped in black. The forehead whitens and the bill darkens outside breeding dress.",
+      "passage": "A tern can appear to be moving backwards. It has turned into the wind and is keeping its eye on one small piece of the river while your boat continues on its way. Then the wings close and the bird drops.\n\nIf it comes up with a silver fish, see whether it eats it on the spot or carries it away.",
+      "scientific": "Sterna hirundo",
+      "photo": {
+        "title": "2014-05-18 Sterna hirundo, Killingworth Lake, Northumberland 04.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg",
+        "author": "MPF",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "littletern",
+      "name": "Little tern",
+      "other": "Little tern",
+      "months": "000122221000",
+      "where": "Outer reaches and shingle shores",
+      "plumage": "A white forehead even in summer, with a yellow bill tipped black. A darker bill and more white on the head in winter dress.",
+      "passage": "A summer bird to watch for off Mundon Stone Point. The little tern can hang over the shallows on rapidly beating wings, then fall like a dropped spoon.\n\nIt is the smallest of our terns. Its summer home may be no more than a hollow among the stones of a beach. Stay well offshore and let the glass do the travelling.",
+      "scientific": "Sternula albifrons",
+      "photo": {
+        "title": "Крячок малий.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%8F%D1%87%D0%BE%D0%BA_%D0%BC%D0%B0%D0%BB%D0%B8%D0%B9.jpg",
+        "author": "PetroKaterynych",
+        "license": "CC BY 4.0",
+        "terms": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "id": "heron",
+      "name": "Grey heron",
+      "other": "Grey heron",
+      "months": "222222222222",
+      "where": "Creek bends and pool edges",
+      "plumage": "Grey cloak, pale head with a black stripe and trailing plumes in the adult. Young birds have a greyer crown. Little seasonal change.",
+      "passage": "A heron is an excellent test of patience. Choose one foot and wait for it to come out of the water. The toes fold, travel forward and spread again with scarcely a ripple. The speed is all kept in reserve for the front end.\n\nIn flight it packs the neck away between the shoulders and lets the legs trail out behind.",
+      "scientific": "Ardea cinerea",
+      "photo": {
+        "title": "Il pescatore solitario.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg",
+        "author": "Giacomo Cimino",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "egret",
+      "name": "Little egret",
+      "other": "Little egret",
+      "months": "222222233332",
+      "where": "Drainage channels and tidal pools",
+      "plumage": "White, with a fine black bill, black legs and yellow feet. Long ornamental plumes develop in breeding dress.",
+      "passage": "A white bird in a grey creek hardly needs finding. The difficulty is seeing what it is doing with its feet. Watch for a little trembling movement of one leg. It can stir small prey out of hiding, ready for the waiting bill.\n\nWhen the egret lifts off you get a brief, quite extravagant flash of yellow toes.",
+      "scientific": "Egretta garzetta",
+      "photo": {
+        "title": "Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg",
+        "author": "Shantanu Kuveskar",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "cormorant",
+      "name": "Cormorant",
+      "other": "Great cormorant",
+      "months": "222222222222",
+      "where": "Deep channels and exposed posts",
+      "plumage": "Dark with a hooked bill. Breeding adults show a white thigh patch. Immature birds can have remarkably pale bellies.",
+      "passage": "A cormorant swimming low in the water looks almost entirely composed of neck. Choose a point on the far bank above the place where it dives. Keep watching there and you stand an excellent chance of missing it coming up somewhere else.\n\nOn a post the same bird appears to double in size when it stretches out its wings to dry.",
+      "scientific": "Phalacrocorax carbo",
+      "photo": {
+        "title": "2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg",
+        "author": "MPF",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "grebe",
+      "name": "Great crested grebe",
+      "other": "Great crested grebe",
+      "months": "332222222233",
+      "where": "Lakes and quiet open water",
+      "plumage": "Dark twin crests and chestnut cheek frills in spring. Winter strips this back to a dark cap and very white cheeks.",
+      "passage": "On a still lake in spring two grebes may face one another and solemnly shake their splendid heads. In the more elaborate part of the courtship both dive for weed and rise breast to breast with the offerings in their bills.\n\nIn winter look for a much plainer bird on sheltered water, slipping under in pursuit of fish.",
+      "scientific": "Podiceps cristatus",
+      "photo": {
+        "title": "Podiceps cristatus 2 - Lake Dulverton.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg",
+        "author": "JJ Harrison, www.jjharrison.com.au",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "kingfisher",
+      "name": "Kingfisher",
+      "other": "Common kingfisher",
+      "months": "221111122222",
+      "where": "Sheltered banks, ditches and canal",
+      "plumage": "Blue-green above, orange below. The female usually has orange on the lower bill. Young birds are duller. Little seasonal change.",
+      "passage": "The first sighting is often a sound. A thin, high whistle goes past, followed by the realisation that the blue streak low over the water was a bird.\n\nTry looking ahead along the bank rather than following the streak. A bare twig over a quiet piece of water makes a useful fishing station. There may be time for a much longer look.",
+      "scientific": "Alcedo atthis",
+      "photo": {
+        "title": "Alcedo atthis -England-8 (cropped).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg",
+        "author": "Tony Wood",
+        "license": "CC BY 2.0",
+        "terms": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "id": "harrier",
+      "name": "Marsh harrier",
+      "other": "Western marsh harrier",
+      "months": "222222222222",
+      "where": "Reedbeds and broad grazing marsh",
+      "plumage": "Females are often deep brown with a cream crown. Adult males show grey panels and dark wing tips. Young birds are usually dark. Age matters more than season.",
+      "passage": "Set the glass just above the reeds. A marsh harrier works low across the tops, turns and travels back over the next strip as if it had been given the job of measuring the marsh.\n\nLook for the shallow V of the wings. A dip behind the sea wall can make a very large bird disappear with astonishing completeness.",
+      "scientific": "Circus aeruginosus",
+      "photo": {
+        "title": "Männliche Rohrweihe im Flug 04.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg",
+        "author": "Stephan Sprinz",
+        "license": "CC BY 4.0",
+        "terms": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "id": "peregrine",
+      "name": "Peregrine",
+      "other": "Peregrine falcon",
+      "months": "222111122222",
+      "where": "Open sky above roosts and tall structures",
+      "plumage": "Slate back, dark moustache and barred pale belly in adults. Juveniles are browner and streaked vertically. Similar through the seasons.",
+      "passage": "A flock of waders rising in a hurry is a good reason to widen your field of view. Somewhere outside the flock there may be a single bird on quite a different course.\n\nOn 1 November 2020 a watcher on a barge here saw two peregrines and two marsh harriers. There were 150 avocets to keep an eye on as well.",
+      "scientific": "Falco peregrinus",
+      "photo": {
+        "title": "Falco peregrinus m Humber Bay Park Toronto.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
+        "author": "Mykola Swarnyk",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "starling",
+      "name": "Starling",
+      "other": "Common starling",
+      "months": "333222223333",
+      "where": "Pasture, rooftops and reed roosts",
+      "plumage": "Winter feathers have pale tips. As these wear away, the gloss of spring shows through. Young birds start out plain brown.",
+      "passage": "There is a neat trick to a starling’s spring clothes. Much of the change comes about through wear. Pale tips rub away to reveal the metallic colours beneath.\n\nLate one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn.",
+      "scientific": "Sturnus vulgaris",
+      "photo": {
+        "title": "Common starling (Sturnus vulgaris) breeding male Marken.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ]
+}

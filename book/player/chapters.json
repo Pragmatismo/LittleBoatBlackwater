@@ -1,0 +1,34 @@
+{
+  "title": "A Little Companion to the Blackwater",
+  "intro": "The first time you go down to the water at Maldon, take a good look at the river. Then come back six hours later and see what has become of it.\n\nWhere there was room to sail, there may now be room for several thousand birds to have their dinner.",
+  "season": "Start with the tide. At low water try the mud off Maylandsea. On the flood, follow the birds towards the last scraps of dry ground. Leave them plenty of room to rest.\n\nThe calendar suggests when to look in suitable habitat. Compare months along one row. Even in its best month a peregrine can take some finding.",
+  "hook": {
+    "name": "The boathook",
+    "passage": "There is a small and troublesome distance, familiar to anybody who has ever been in a boat, between the very ends of the fingers and the thing one wants. It is surprising how often it amounts to about a foot.\n\nIn London Museum there is a boathook from the sixteenth century. Look at the end away from the curve. There is a single hole for a rivet where the iron was fastened to its shaft. Someone had a very good reason for wanting the two to stay together.",
+    "detail": "A loop of rope slips into the crook. Turn the pole a little and the straight nose can push a dinghy clear. Two quite opposite jobs, and no need to change ends.",
+    "box": "F lifts the aft bench. Look inside and press E to take the hook.\n\nSpace climbs the roof. Walk to the bow and lower the glass. Aim at the brim. When the green ring appears, press E.\n\nE stows a hat in the open locker. After the second, press E again to return the hook."
+  },
+  "legend": [
+    "Unlikely",
+    "Occasional",
+    "Look for it",
+    "Best months"
+  ],
+  "photo_note": "Photographs from Wikimedia Commons show real birds. Places and seasons vary.",
+  "changes": "Resized, metadata removed and converted to WebP. Original licence retained.",
+  "watch": "At Heybridge the sea wall makes a fine dividing line. On one side the lake can hold a little company of teal. On the other, a great stretch of feeding ground comes and goes twice a day. In spring, try picking a whimbrel out of the crowd.",
+  "bills": [
+    [
+      "curlew",
+      "Down into the mud"
+    ],
+    [
+      "oystercatcher",
+      "A wedge for shellfish"
+    ],
+    [
+      "avocet",
+      "A sweep through the shallows"
+    ]
+  ]
+}

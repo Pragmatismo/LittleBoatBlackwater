@@ -1,0 +1,38 @@
+{
+  "flat": {
+    "species": ["knot","dunlin","curlew","whimbrel","redshank","oystercatcher","grey","ringed","blacktail","bartail","turnstone"],
+    "ebb": "follow_exposed_feeding_edge",
+    "flood": "shift_upshore",
+    "high": "rest_on_safe_ground"
+  },
+  "pool": {
+    "species": ["avocet","greenshank","shelduck","heron","egret"],
+    "ebb": "find_shallow_gutter",
+    "flood": "follow_shallows",
+    "high": "move_to_pool_or_roost"
+  },
+  "marsh": {
+    "species": ["lapwing","golden","brent","wigeon","greylag"],
+    "ebb": "use_suitable_flat_or_field",
+    "flood": "use_field_or_margin",
+    "high": "rest_or_feed_above_tide"
+  },
+  "shelter": {
+    "species": ["mallard","teal","pintail","swan","grebe","kingfisher"],
+    "ebb": "prefer_sheltered_water",
+    "flood": "prefer_sheltered_water",
+    "high": "prefer_sheltered_water"
+  },
+  "channel": {
+    "species": ["blackhead","herring","tern","littletern","cormorant"],
+    "ebb": "search_channel_or_perch",
+    "flood": "search_channel_or_perch",
+    "high": "search_channel_or_perch"
+  },
+  "independent": {
+    "species": ["harrier","peregrine","starling"],
+    "ebb": "use_habitat",
+    "flood": "use_habitat",
+    "high": "use_habitat"
+  }
+}

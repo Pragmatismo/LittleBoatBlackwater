@@ -1,0 +1,95 @@
+"""Build both editions offline. Run with --check to detect stale outputs."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+GAME = ROOT.parent / 'game/book'
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding='utf8'))
+
+
+def encode(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=2) + '\n'
+
+
+def build():
+    chapters = read('player/chapters.json')
+    sources = read('data/sources.json')
+    local = read('data/local.json')
+    verbs = read('data/actions.json')
+    profiles, pages = {}, []
+    live = read('data/in_game.json')
+    assert live.keys() <= sources.keys()
+    tides = {}
+    for rule, entry in read('data/tides.json').items():
+        for bird in entry['species']:
+            assert bird not in tides, bird
+            tides[bird] = rule
+    hook = chapters['hook']
+    notes = ['# ' + chapters['title'], 'Research edition · see [editorial notes](../README.md)',
+             chapters['intro'], '## Equipment · ' + hook['name'], hook['passage'], hook['detail'],
+             '**In game · Yes, regional trial**', hook['box'],
+             '[London Museum, iron boat hook](https://www.londonmuseum.org.uk/collections/v/object-36007/boat-hook/) '
+             'supports the date, material and rivet hole. Shaft attachment is an interpretation. '
+             'Illustration after game/view/salvage.gd. Check controls against game/trial.gd and game/hat_run.gd.',
+             '## Birds · reading the calendar', chapters['watch'], chapters['season'],
+             'Bill study · ' + ' · '.join(key + ' — ' + label for key, label in chapters['bills']),
+             'January to December. ' + ' · '.join(f'{i} {s}' for i,s in enumerate(chapters['legend'])),
+             chapters['photo_note'], chapters['changes'], '## Local evidence']
+    for key, s in local.items():
+        notes.append(f"[{key}]({s['url']}) — {s['context']}")
+    with (ROOT / 'player/fields.psv').open(encoding='utf8') as file:
+        for row in csv.DictReader(file, delimiter='|'):
+            key = row['id']
+            assert key not in profiles and (GAME / 'plates' / (key + '.webp')).is_file(), key
+            months = row['months']
+            assert len(months) == 12 and set(months) <= set('0123'), key
+            src = sources[key]
+            photo = src['photo']
+            assert photo['terms'].startswith('https://creativecommons.org/licenses/')
+            main, _, extra = row.pop('actions').partition(';')
+            social = row.pop('social')
+            normal = main.split() + ['fly','rest','preen','roost']
+            assert set(normal + extra.split()) <= verbs.keys()
+            actions = {k: 'routine' if k in normal else 'occasional' if k in extra.split()
+                       else 'off' for k in verbs}
+            evidence = [n for n,v in local.items() if key in v.get('counts',{}) or key in v['mentions']]
+            profiles[key] = dict(implemented=key in live, habitat=row['where'], group=social,
+                                 tide_rule=tides[key],
+                                 actions=actions, local_sources=evidence, game_plate=live.get(key))
+            row['passage'] = row['passage'].replace('¶','\n\n')
+            pages.append(dict(row, scientific=src['scientific'], photo=photo))
+            refs = [f"{n} ({local[n].get('counts',{}).get(key,'presence')})" for n in evidence]
+            notes.extend([f"## {row['name']} · *{src['scientific']}*",
+                          f"**In game · {'Yes' if key in live else 'No'}**  |  Names · {row['other']}  |  {row['where']}",
+                          f"Calendar estimate · `{months}`  |  UK guide · {src['uk_window']}",
+                          row['passage'], row['plumage'],
+                          f"[Wildlife Trusts]({src['species_account']}) · {src['measurements']} · "
+                          f"[Species background]({src['further_reading']})",
+                          'Local evidence · ' + (', '.join(refs) or 'Habitat candidate. Local check needed.'),
+                          f"Proposed AI · {social} · tide rule {tides[key]} · routine {main} · occasional {extra}. "
+                          "Also fly, rest, preen and roost. Other actions off.",
+                          f"[{photo['title']}]({photo['source']}) · {photo['author']} · "
+                          f"[{photo['license']}]({photo['terms']}) · [Game copy](../../game/book/plates/{key}.webp)"])
+    assert profiles.keys() == sources.keys() == tides.keys()
+    for s in local.values():
+        assert set(s['mentions']).union(s.get('counts',{})) <= profiles.keys()
+    return {GAME / 'pages.json': encode(dict(chapters, birds=pages)),
+            ROOT / 'research/guide.md': '\n\n'.join(notes)+'\n',
+            ROOT / 'research/profiles.json': encode(profiles)}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    for path, body in build().items():
+        if args.check:
+            if not path.exists() or path.read_text(encoding='utf8') != body:
+                raise SystemExit(f'Rebuild {path}')
+        else:
+            path.write_text(body, encoding='utf8')

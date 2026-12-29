@@ -182,3 +182,24 @@ func saloon():
     slab(Vector3(.435,.522,-.253),Vector3(.026,.064,1.293),GRAPHITE,.012)
     forward_bay()
     workstation()
+    companion_volume()
+
+func companion_volume():
+    var p := Vector3(.594,.539,-.25)
+    var cloth := "124039"
+    var gilt := "efc976"
+    for y in [.005,.054]:
+        slab(p+Vector3.UP*y,Vector3(.25,.010,.342),cloth,.007)
+    slab(p+Vector3.UP*.03,Vector3(.241,.042,.331),"f3dfb0",.003)
+    slab(p+Vector3(0,.029,-.163),Vector3(.248,.053,.019),cloth,.005)
+    for sign_x in [-1,1]:
+        slab(p+Vector3(sign_x*.108,.059,0),Vector3(.002,.002,.283),gilt)
+        slab(p+Vector3(0,.059,sign_x*.141),Vector3(.218,.002,.002),gilt)
+        slab(p+Vector3(sign_x*.08,.03,-.169),Vector3(.008,.059,.01),gilt)
+    var up := Basis(Vector3.BACK,Vector3.RIGHT,Vector3.UP)
+    legend(p+Vector3(.042,.061,0),"A LITTLE COMPANION TO THE",.012,gilt,up)
+    legend(p+Vector3(.011,.061,0),"BLACKWATER",.026,gilt,up)
+    for j in 3:
+        for side in [-1,1]:
+            slab(p+Vector3(-.048-.009*j,.06,.018*side),Vector3(.003,.002,.04),gilt,0.,Basis(Vector3.UP,.26*side))
+    slab(p+Vector3(-.076,.043,.07),Vector3(.154,.002,.019),"b04728")
