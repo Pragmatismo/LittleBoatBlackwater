@@ -358,7 +358,7 @@ func _draw():
     if help or trial.paused:
         card(size.x/2-309,size.y/2-275,618,550,Color("102f38fc"))
         middle(size.y/2-231,"Paused" if trial.paused else "Helm notes",28,AMBER)
-        var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","B    Switch between land height and the rolling boat",
+        var lines := ["Space    Cast off or moor within 10 m below 1.25 kn","W / S    Set and hold throttle, through neutral into reverse","X    Cut power and coast     •     A / D    Turn under way","T    Cycle 1× / 4× / 12× / 24×     •     M    North-up chart","Right drag    Orbit     •     Wheel    Zoom     •     C    Centre","V    Overhead view     •     R    Recover to home berth","F    Wait up to 30 min when grounded or tied up","B    Switch between land height and the rolling boat",
             "1    Fleet trial     •     2    Maldon trial     •     3    Upper Blackwater",
             "3    Hythe     4    Osea     5    Maylandsea    /    Restart at berth",
             "Tab    Board or leave    •    L    Deck plan    •    Q    Return to helm",

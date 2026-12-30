@@ -118,7 +118,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | A / D or left / right | Steer, with spring return and reversed response astern |
 | X | Neutral |
 | Space at helm or outside | Cast off or tie up |
-| T | Cycle 1×, 4× and 12×. The throttle lever still takes real time to move |
+| T | Cycle 1×, 4×, 12× and 24×. The throttle lever still takes real time to move |
 | F at helm or outside | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
 | R | Return to the berth, keeping time and charge and resetting the course |
 | Right drag / wheel / C | Orbit, zoom, reset camera |

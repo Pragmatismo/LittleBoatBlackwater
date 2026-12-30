@@ -44,6 +44,15 @@ func run():
     var view = trial.view
     var boat = view.boat
     crew = view.aboard
+    for speed in [4,12,24,1]:
+        key(KEY_T)
+        check(trial.time_scale==speed,"T should select %d×"%speed)
+        if speed==24:
+            var clock = trial.water.clock
+            var start: float = clock.utc+clock.fraction
+            for frame in 60: trial._physics_process(1./60.)
+            check(absf(clock.utc+clock.fraction-start-24.)<.001,"One second at 24×")
+            view.refresh(1.,24.)
     key(KEY_L)
     view.refresh(0.,0.)
     check(not boat.canopy.visible and not crew.driving(),"Plan should expose the bunks")

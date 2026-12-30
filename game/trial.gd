@@ -15,6 +15,7 @@ var companion := preload("res://book/reader.gd").new()
 var options := preload("res://almanac/options.gd").new()
 var pad
 var gate := 0
+const TIME_SCALES := [1,4,12,24]
 var time_scale := 1
 var paused := false
 var complete := false
@@ -289,7 +290,7 @@ func _unhandled_input(e):
         KEY_SPACE:
             if crew.driving(): mooring()
         KEY_X: craft.lever = 0.0
-        KEY_T: time_scale = 4 if time_scale==1 else (12 if time_scale==4 else 1)
+        KEY_T: time_scale = TIME_SCALES[(TIME_SCALES.find(time_scale)+1)%TIME_SCALES.size()]
         KEY_F:
             if craft.moored or craft.grounded:
                 view.wake.clear()
