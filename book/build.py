@@ -124,6 +124,15 @@ def build():
                   "[Cefas · Blackwater, Appendix IX](https://www.cefas.co.uk/media/q3hjujn2/final-sanitary-survey-report-blackwater-2013.pdf) · "
                   "[Local evidence and model checks](../../lab/stream/README.md)",
                   "The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates."])
+    notes.append("## Reading the weather")
+    for title, passage in chapters["weather"]:
+        notes.extend(["### " + title, passage])
+    notes.extend(["[Met Office · Fronts](https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/weather-fronts) · "
+                  "[Cloud layers](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/mid-level-clouds) · "
+                  "[Rain and showers](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/rain-and-showers) · "
+                  "[Fog](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/fog)",
+                  "[Local climate, estimates and tests](../../lab/weather/README.md)",
+                  "The right page samples a generated atmosphere at fixed positions. The wording uses the simulated pressure trend, cloud sequence, rain and visibility. No measured forecast skill or real-world arrival time is implied."])
     notes.append("## Wind and leeway")
     for title, passage in chapters["wind"]:
         notes.extend(["### " + title, passage])

@@ -25,12 +25,13 @@ var trial
 var clock = preload("res://almanac/clock.gd").new()
 var tide_pages := preload("res://book/tide_pages.gd").new()
 var watch_pages := preload("res://book/watch_pages.gd").new()
+var weather_page := preload("res://book/weather_page.gd").new()
 var annual := preload("res://book/daylight.gd").new()
 
 func almanac_page() -> int:
     return FIRST_BIRD+book.birds.size()
 
-const MARKS := ["daylight","sky","moon","tides","log","streams","wind","methods"]
+const MARKS := ["daylight","sky","moon","tides","log","streams","weather","wind","methods"]
 
 func last_page() -> int:
     return almanac_page()+MARKS.size()-1
@@ -116,6 +117,7 @@ func handle(e) -> bool:
             KEY_HOME: go(0)
             KEY_C: go(3)
             KEY_T: go(spread+1 if spread in [tides_page(),tides_page()+1] else tides_page())
+            KEY_W: go(last_page()-2)
             KEY_I: go(last_page()-1)
             KEY_N: go(almanac_page()+1)
             KEY_D: go(almanac_page())
@@ -199,8 +201,9 @@ func _draw():
         line(681+i,28,681+i,705,shade)
     var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
     if spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
-    elif spread==last_page(): section = "V I I    /    H O W   W E   K N O W"
-    elif spread==last_page()-1: section = "V I    /    W I N D   &   L E E W A Y"
+    elif spread==last_page(): section = "V I I I    /    H O W   W E   K N O W"
+    elif spread==last_page()-1: section = "V I I    /    W I N D   &   L E E W A Y"
+    elif spread==last_page()-2: section = "V I    /    W E A T H E R"
     elif spread>=tides_page(): section = "V    /    T H E   T I D E S"
     elif spread>almanac_page(): section = "I V    /    T H E   N I G H T   W A T C H"
     for side in 2:
@@ -216,6 +219,7 @@ func _draw():
     elif spread==almanac_page(): annual.draw(self)
     elif spread==last_page(): tide_pages.sources(self)
     elif spread==last_page()-1: wind_page()
+    elif spread==last_page()-2: weather_page.draw(self)
     elif spread==tides_page(): tide_pages.fortnight(self)
     elif spread==tides_page()+1: tide_pages.live(self)
     elif spread==tides_page()+2: tide_pages.streams(self)
@@ -239,13 +243,13 @@ func front():
     small(85,619,"F R O M   T H E   H Y T H E   T O   T H E   S A L T I N G S",14,RUST,550)
     label_at(738,153,"On leaving Maldon",42)
     prose(738,198,517,book.intro,24,398)
-    var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()-1,last_page()]
+    var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()-2,last_page()-1,last_page()]
     for i in links.size():
-        var y := 419+i*35
+        var y := 412+i*31
         line(738,y-21,1254,y-21)
-        button(Rect2(730,y-20,534,34),links[i])
-        small(743,y+7,["I","II","III","IV","V","VI","VII"][i],18,RUST)
-        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north","The tides   ·   T for the river today","Wind   ·   I for the breeze aboard","How we know   ·   Sources & methods"][i],24,TEAL,376)
+        button(Rect2(730,y-20,534,30),links[i])
+        small(743,y+7,["I","II","III","IV","V","VI","VII","VIII"][i],18,RUST)
+        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north","The tides   ·   T for the river today","Weather   ·   W for the outlook","Wind   ·   I for the breeze aboard","How we know   ·   Sources & methods"][i],24,TEAL,376)
         label_at(1200,y+9,str(links[i]*2+1),24,RUST)
 
 func landscape():

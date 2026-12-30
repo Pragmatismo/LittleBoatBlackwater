@@ -27,7 +27,7 @@ var track := PackedVector2Array()
 func _ready():
     add_child(wind_sound)
     craft.berth(water)
-    craft.energy(0,water.clock.sun.power)
+    craft.energy(0,water.panel_fraction(craft.position))
     add_child(view)
     view.setup(water,craft,route,boat_visual)
     var layer := CanvasLayer.new()
@@ -48,6 +48,14 @@ func _ready():
 func set_scenario_time(utc: int):
     water.clock.set_date(utc)
     sync_date()
+
+# Weather-only edits keep the prop wash and the astronomical clock intact.
+func sync_weather():
+    craft.air=water.air(craft.position)
+    craft.energy(0.,water.panel_fraction(craft.position))
+    view.lit_at=-1
+    view.refresh(0.,0.)
+    hud.queue_redraw()
 
 func sync_date():
     water.advance(0.)
@@ -81,7 +89,7 @@ func visit(town: bool, berth: int = -1):
     route = water.Town.ROUTE if town else ROUTE
     craft.berth(water)
     craft.contact = ""
-    craft.energy(0,water.clock.sun.power)
+    craft.energy(0,water.panel_fraction(craft.position))
     view = View.new()
     view.land_lock = old.land_lock
     view.grain = old.grain
@@ -292,7 +300,7 @@ func _unhandled_input(e):
                         step = minf(step,water.clock.start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
                     water.advance(step)
                     if not craft.moored and water.depth(craft.position)>=Drive.DRAUGHT:
-                        craft.energy(step,water.clock.sun.power)
+                        craft.energy(step,water.panel_fraction(craft.position))
                         craft.tick(0,0,0,water)
                     else: craft.tick(step,0,0,water)
                     if not craft.moored and not craft.grounded: break

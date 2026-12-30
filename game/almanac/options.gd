@@ -6,7 +6,7 @@ const INK := Color("f8f5df")
 const GOLD := Color("f6c477")
 const MINT := Color("93dbc9")
 const PANEL := Color("102e35")
-const SIZE := Vector2(844,660)
+const SIZE := Vector2(844,748)
 var trial
 var wall: int
 var second := false
@@ -16,7 +16,11 @@ var hint := ""
 const Wind = preload("res://wind.gd")
 var direction := 0
 var knots := 0
-var gusts := false
+var gusts := true
+const Weather = Wind.Weather
+var pattern := Weather.SEASON
+var number := 308
+var restart := false
 
 func _ready():
     hide()
@@ -25,6 +29,9 @@ func _ready():
 func edit():
     var c = trial.water.clock
     var wind = trial.water.wind
+    pattern=wind.weather.mode
+    number=wind.weather.key
+    restart=false
     direction = roundi(wind.from_deg)
     knots = roundi(wind.speed*Wind.KNOTS)
     gusts = wind.variable
@@ -41,7 +48,14 @@ func close():
 
 func bump(step: int):
     var d := Time.get_datetime_dict_from_unix_time(wall)
+    if selected==8:
+        pattern=posmod(pattern+step,Weather.NAMES.size())
+        return
+    if selected==9:
+        number=posmod(number+step,10000)
+        return
     if selected>=5:
+        pattern=Weather.MANUAL
         if selected==5: direction=posmod(direction+step*15,360)
         if selected==6: knots=clampi(knots+step,0,24)
         if selected==7: gusts=not gusts
@@ -63,7 +77,8 @@ func save_slot():
     cfg.set_value("watch","time",[c.utc,c.fraction,c.replay_start,trial.craft.wh])
     var wind = trial.water.wind
     cfg.set_value("watch","wind",[wind.from_deg,wind.speed,wind.variable])
-    hint = "Current clock, wind and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
+    cfg.set_value("watch","weather",wind.weather.settings())
+    hint = "Current clock, weather and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
 
 func restore_slot():
     var cfg := ConfigFile.new()
@@ -77,6 +92,9 @@ func restore_slot():
     var wind = cfg.get_value("watch","wind",[])
     if wind is Array and wind.size()==3 and wind[0] is float and wind[1] is float and wind[2] is bool:
         trial.water.wind.configure(wind[0],wind[1],wind[2])
+    var wx = cfg.get_value("watch","weather",[])
+    if wx is Array and wx.size()==3 and wx[0] is int and wx[1] is int and wx[2] is int:
+        trial.water.wind.weather.set_pattern(wx[0],wx[1],wx[2])
     trial.water.clock.restore(state[0],state[2],state[1])
     trial.craft.wh = clampf(state[3],0.,trial.craft.CAPACITY)
     trial.sync_date()
@@ -99,6 +117,10 @@ func perform(id: int):
         22,23,24,25,26:
             selected = 5+(id-22)/2
             bump(-1 if id%2==0 else 1)
+        27,28,29,30:
+            selected=8+(id-27)/2
+            bump(-1 if id%2 else 1)
+        31: restart=not restart
         13: second = not second
         14: save_slot()
         15: restore_slot()
@@ -107,14 +129,22 @@ func perform(id: int):
             # Applying an unchanged minute mustn't rewind a multi-day replay.
             var at := A.from_wall(wall,second)
             var c = trial.water.clock
-            trial.water.wind.configure(direction,knots/Wind.KNOTS,gusts)
-            trial.craft.air=trial.water.air(trial.craft.position)
-            if c.ended or at!=c.utc-c.utc%60:
-                trial.set_scenario_time(at)
+            var wind=trial.water.wind
+            var wx=wind.weather
+            var change: bool = c.ended or at!=c.utc-c.utc%60
+            var anchor: int = at if change else c.utc
+            if pattern==wx.mode and number==wx.key and not restart: anchor=wx.start
+            var dirty: bool = wx.settings()!=[pattern,number,anchor] or pattern==Weather.MANUAL
+            wind.configure(direction,knots/Wind.KNOTS,gusts)
+            wx.set_pattern(pattern,number,anchor)
+            if change: trial.set_scenario_time(at)
+            elif dirty: trial.sync_weather()
             close()
         _:
             selected = id/2
             bump(1 if id%2==0 else -1)
+    if id in [18,19,20]: pattern=Weather.FAIR
+    if id==10: pattern=Weather.SEASON
     if id in [10,11,12,18,19,20]:
         second = false
         hint = ""
@@ -130,8 +160,8 @@ func handle(e):
                 if not e.echo: close()
             KEY_R:
                 if not e.echo: perform(21)
-            KEY_LEFT: selected = posmod(selected-1,8)
-            KEY_RIGHT, KEY_TAB: selected = (selected+1)%8
+            KEY_LEFT: selected = posmod(selected-1,10)
+            KEY_RIGHT, KEY_TAB: selected = (selected+1)%10
             KEY_UP: bump(1)
             KEY_DOWN: bump(-1)
             KEY_ENTER,KEY_KP_ENTER: perform(17)
@@ -146,6 +176,7 @@ func handle(e):
         elif e.button_index in [MOUSE_BUTTON_WHEEL_DOWN,MOUSE_BUTTON_WHEEL_UP]:
             if p.y>92 and p.y<217: selected = clampi(int((p.x-43)/152),0,4)
             elif p.y>=364 and p.y<=445: selected=clampi(int((p.x-43)/254),0,2)+5
+            elif p.y>=450 and p.y<505: selected=8 if p.x<410 else 9
             else: return
             bump(1 if e.button_index==MOUSE_BUTTON_WHEEL_UP else -1)
         queue_redraw()
@@ -168,8 +199,8 @@ func _draw():
     draw_rect(Rect2(Vector2.ZERO,size),Color("05131bc5"))
     draw_set_transform((size-SIZE*scale_to_fit())*.5,0.,Vector2.ONE*scale_to_fit())
     draw_rect(Rect2(Vector2.ZERO,SIZE),PANEL)
-    draw_rect(Rect2(9,9,826,642),Color("43666a"),false,1.)
-    label(0,44,844,"Developer options    /    Date, tide & wind",25,GOLD)
+    draw_rect(Rect2(9,9,826,730),Color("43666a"),false,1.)
+    label(0,44,844,"Developer options    /    Date, tide & weather",25,GOLD)
     label(0,75,844,"UK local time     ·     Arrow keys or wheel to adjust     ·     Enter to apply",16,MINT)
     for i in 5:
         var x := 43+152*i
@@ -192,7 +223,7 @@ func _draw():
     draw_line(Vector2(43,358),Vector2(798,358),Color("476266"))
     for i in 3:
         var x := 43+i*254
-        label(x,385,248,["WIND FROM   /   TRUE","OPEN WATER","CONDITIONS"][i],13,MINT)
+        label(x,385,248,["MANUAL   /   FROM","MANUAL   /   SPEED","MANUAL   /   CONDITIONS"][i],13,MINT)
         if i==2:
             button(x,395,248,37,"Gusts & bank shelter" if gusts else "Steady everywhere",26)
         else:
@@ -202,7 +233,18 @@ func _draw():
             label(x+44,421,160,("%s   %03d°"%[rose[roundi(direction/45.)%8],direction]) if i==0 else ("Calm" if knots==0 else "%d kn"%knots),20,INK)
         if selected==i+5: draw_rect(Rect2(x,395,248,37),GOLD,false,1.5)
     draw_line(Vector2(43,447),Vector2(798,447),Color("476266"))
-    label(0,477,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
-    label(0,506,844,"%s   /   Simulated wind   /   Clouds decorative"%c.source(),15,MINT)
-    label(0,544,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
-    for i in 4: button(43+i*191,570,184,46,["Save current","Restore","Cancel","Apply"][i],14+i,i==3)
+    button(43,459,40,35,"‹",27)
+    label(85,483,270,Weather.NAMES[pattern],19,GOLD if selected==8 else INK)
+    button(358,459,40,35,"›",28)
+    button(418,459,36,35,"−",29)
+    label(456,483,128,"Seed %04d"%number,16,GOLD if selected==9 else INK)
+    button(586,459,36,35,"+",30)
+    if pattern>Weather.SEASON:
+        button(640,459,154,35,"Restart on apply" if restart else "Restart trial",31,restart)
+    else: label(631,483,170,"W   Book weather",15,MINT)
+    label(0,522,844,Weather.NOTES[pattern],16,MINT)
+    label(0,565,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
+    var wx = trial.water.sky_at(c.utc,trial.craft.position)
+    label(0,594,844,"%s   /   %s   ·   %.1f hPa   ·   %.1f °C"%[c.source(),wx.sky,wx.pressure,wx.temperature],15,MINT)
+    label(0,632,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
+    for i in 4: button(43+i*191,658,184,46,["Save current","Restore","Cancel","Apply"][i],14+i,i==3)

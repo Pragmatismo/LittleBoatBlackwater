@@ -14,6 +14,7 @@ class Basin:
     var stream := Vector2.ZERO
     var breeze := Vector2.ZERO
     var water_depth := 3.
+    func panel_fraction(_p): return 0.
     func air(_p): return breeze
     func flow(_p): return stream
     func depth(_p): return water_depth

@@ -76,7 +76,10 @@ func install(view):
     material_override = paint
     custom_aabb = AABB(Vector3(-15000,-15000,-15000),Vector3.ONE*30000.)
 
-func update_sky(view):
+var transmission := 1.
+
+func update_sky(view,clear:=1.):
+    transmission=clear
     var clock = view.water.clock
     var site: Vector2 = clock.site
     var utc: int = clock.utc
@@ -93,7 +96,7 @@ func update_sky(view):
         var dir := frame*inertial[i]
         planets[i].direction = dir
         moving.append(Vector4(dir.x,dir.y,dir.z,planets[i].mag))
-    dark = 1.-smoothstep(-.25,-.025,clock.sun.direction.y)
+    dark = (1.-smoothstep(-.25,-.025,clock.sun.direction.y))*transmission
     visible = dark>0.
     strength = pow(moon.lit,2.6)*smoothstep(0.,.18,moon.direction.y)*sqrt(maxf(0.,moon.direction.y))*dark
     var town: Vector2 = Vector2(1230,2090)-view.launch.position
@@ -118,7 +121,7 @@ func limit(dir: Vector3,power: float) -> float:
     return 6.1-8.*(1.-dark)-city-glare-1.55*(1.-smoothstep(0.,.42,dir.y))+minf(1.7,power*.19)
 
 func identify(aim: Vector3,power: float) -> String:
-    if moon.is_empty() or aim.y<=.005: return ""
+    if transmission<.09 or moon.is_empty() or aim.y<=.005: return ""
     var reach := deg_to_rad(2.3/power)
     if moon.direction.y>0 and aim.angle_to(moon.direction)<moon.radius+reach and moon.lit>.006:
         return "Moon   ·   %s   ·   %d%% lit"%[A.PHASES[roundi(moon.phase*8)%8],roundi(100.*moon.lit)]

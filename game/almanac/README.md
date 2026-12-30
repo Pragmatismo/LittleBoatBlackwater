@@ -4,7 +4,7 @@
 
 Look to starboard as you step down into the cabin. Aim at the brass-topped pad beside the green book and press **E**. The paper changes at local midnight. **E** or **Esc** puts it down, **Q** returns to the helm and **X** cuts power. The boat keeps moving while you read.
 
-Open the green book and press **D** for the daylight spread. The red line starts on today. Move the pointer across the year for each day's sunrise and sunset, or move off the graph to return to today. **C** still opens the bird calendar.
+Open the green book and press **D** for the daylight spread. The red line starts on today. Move the pointer across the year for each day's sunrise and sunset, or move off the graph to return to today. **C** opens the bird calendar. **W** opens the [weather outlook](../../lab/weather/README.md) and **I** opens the wind spread.
 
 ## Try a winter evening
 
@@ -14,14 +14,14 @@ Open the green book and press **D** for the daylight spread. The red line starts
 
 F2 pauses the simulation. Use left and right to select a field and up and down, the wheel or the on-screen controls to change it. **Enter** applies the chosen UK date and time. **Esc** cancels. The preview handles leap days, advances missing spring times to the next hour and lets you choose either occurrence of a repeated autumn hour.
 
-Applying a different time sets the scene immediately at the boat's present location. Use **F** to simulate elapsed time and integrate charging and loads. **Save current** stores the running clock, replay anchor, applied wind settings and battery in a single local slot. **Restore** leaves the vessel and mission where they are.
+Applying a different time sets the scene immediately at the boat's present location. Use **F** to simulate elapsed time and integrate charging and loads. **Save current** stores the running clock, replay anchor, manual wind settings, weather pattern, seed, trial start UTC and battery in a single local slot. **Restore** leaves the vessel and mission where they are.
 
 ## One source of time
 
 - Mission starts call `trial.set_scenario_time(utc)` with Unix seconds. [The clock](clock.gd) holds whole UTC seconds and a fractional remainder. The physics loop advances it at 1×, 4× or 12×. [UK clock rules](https://www.gov.uk/when-do-the-clocks-change) are projected across the selectable years 2000–2099, independent of the computer's time zone. The day key is the local calendar date encoded at 00:00 as a number. Use `SkyTime.from_wall` to turn that key into a UTC instant.
 - [The calendar](calendar.gd) redraws its texture on date or replay changes. The front sheet has its own top-edge pivot, `TopBinding`, for future cutscenes. The printed Moon approximates the phase at local noon. The 14 log entries rotate daily.
-- [The waterway](../waterway.gd) provides `state_at(utc, position)` without advancing time. Use upper Blackwater coordinates in metres, +X grid east and +Z south. The [sky calculation](sky.gd) uses a local linear conversion about Hythe Quay (British National Grid 585788, 206860 → 51.729664° N, 0.688861° E). The Sun's azimuth is clockwise from true north in degrees. Scene vectors account for approximate grid convergence. See [the night watch](night/README.md) for lunar parallax, planets and the star catalogue. The wind field supplies simulated air velocity in grid m/s. See [wind trials](../../lab/wind/README.md). The cloud art is decorative.
-- The [daylight graph](../book/daylight.gd) uses the Hythe throughout. The boat samples the Sun at its location in the upper estuary. The first solar model uses 400 Wp × 0.82 × the positive sine of solar altitude. It assumes a horizontal panel and clear sky. The visible sunrise threshold includes a horizon allowance, so the panels can still show zero at first light.
+- [The waterway](../waterway.gd) provides `state_at(utc, position)` without advancing time. Use upper Blackwater coordinates in metres, +X grid east and +Z south. The [sky calculation](sky.gd) uses a local linear conversion about Hythe Quay (British National Grid 585788, 206860 → 51.729664° N, 0.688861° E). The Sun's azimuth is clockwise from true north in degrees. Scene vectors account for approximate grid convergence. See [the night watch](night/README.md) for lunar parallax, planets and the star catalogue. The wind field supplies simulated air velocity in grid m/s. See [wind trials](../../lab/wind/README.md). Cloud amount and illumination follow the atmosphere. The artwork still uses generic shapes.
+- The [daylight graph](../book/daylight.gd) uses the Hythe throughout. The boat samples the Sun at its location in the upper estuary. The first solar model uses 400 Wp × 0.82 × the positive sine of solar altitude × simulated light fraction. It assumes a horizontal panel. The visible sunrise threshold includes a horizon allowance, so the panels can still show zero at first light.
 
 ## What the tide times mean
 

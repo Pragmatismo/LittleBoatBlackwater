@@ -71,6 +71,12 @@ func run():
     var pool := Vector2(7774,402)
     check(w.bottom(pool)<1.92 and w.regional_flow(pool,1.92,.00025)==Vector2.ZERO,"Disconnected wet cell")
     check(w.regional_flow(w.margin.lock_outer,1.9,.00025)==Vector2.ZERO,"Closed lock")
+    # Isolate the tidal stream. A boat under a crosswind can still make
+    # appreciable way through the water with the motor stopped.
+    var weather: Array = w.wind.weather.settings()
+    w.wind.weather.set_pattern(w.Wind.Weather.MANUAL,308,0)
+    var speed: float = w.wind.speed
+    w.wind.speed=0.
     var launch := Craft.new()
     launch.berth(w)
     var home: Vector2 = launch.position
@@ -81,6 +87,8 @@ func run():
     var flood: Vector2=w.flow(SOUTH)
     for i in 1800: launch.tick(1./60.,0.,0.,w)
     check((launch.position-SOUTH).dot(flood)>2. and launch.stw<.15,"Drifting with motor off")
+    w.wind.speed=speed
+    w.wind.weather.set_pattern(weather[0],weather[1],weather[2])
     key(KEY_M)
     key(KEY_J)
     key(KEY_BRACKETRIGHT)

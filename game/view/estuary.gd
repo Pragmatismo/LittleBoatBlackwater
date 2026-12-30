@@ -334,7 +334,15 @@ func daylight():
     var day := smoothstep(-.15,.24,direction.y)
     var direct := smoothstep(-.009,.23,direction.y)
     var dusk := smoothstep(-.18,0.,direction.y)*(1.-smoothstep(0.,.3,direction.y))
-    watch.update_sky(self)
+    var wx: Dictionary = water.sky_at(lit_at,launch.position)
+    var clear := smoothstep(.025,.95,wx.direct)
+    var afterglow: float = dusk*wx.clearing
+    direct*=wx.direct
+    watch.update_sky(self,clear)
+    sky_paint.set_shader_parameter("cover",wx.cloud)
+    sky_paint.set_shader_parameter("transmission",wx.direct)
+    sky_paint.set_shader_parameter("clearing",wx.clearing)
+    surface.set_shader_parameter("sunlight",wx.direct)
     var silver := watch.strength
     sun_light.look_at(-direction)
     sun_light.light_color = Color("ff9453").lerp(Color("ffedcb"),smoothstep(.03,.55,direction.y))
@@ -346,9 +354,15 @@ func daylight():
         sun_light.light_color = Color("b0d0ff")
         sun_light.light_energy = .22*silver
     air.ambient_light_color = Color("7799d1").lerp(Color("c6d6de"),day)
-    air.ambient_light_energy = lerpf(.115+.14*silver,.51,day)
-    air.fog_light_color = Color("233454").lerp(Color("d9ded5"),day).lerp(Color("de8561"),.46*dusk)
-    air.fog_light_energy = lerpf(.55+.35*silver,1.03,day)
+    air.ambient_light_energy = lerpf(.095+.02*clear+.14*silver,.33+.18*sqrt(wx.solar),day)
+    # Preserve the painted aerial perspective in clear weather. Add haze
+    # relative to it, with a much shorter sight line inside the fog bank.
+    var baseline := .00102 if water.regional else (.00124 if water.maldon else .00197)
+    air.fog_density=baseline+maxf(0.,3./wx.visibility-.0002)
+    air.fog_sky_affect=.09+.78*wx.fog
+    air.fog_sun_scatter=.035*clear
+    air.fog_light_color = Color("233454").lerp(Color("d9ded5"),day).lerp(Color("de8561"),.46*dusk*clear+.34*afterglow)
+    air.fog_light_energy = lerpf(.55+.35*silver,.79+.24*sqrt(wx.solar),day)
     for mat in [sky_paint,ground,surface]:
         mat.set_shader_parameter("sun_dir",direction)
     if lake_material: lake_material.set_shader_parameter("daylight",day)

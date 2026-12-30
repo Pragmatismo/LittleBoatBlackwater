@@ -922,6 +922,30 @@ A stream setting east carries you east. Point the bow across it and pick out a t
 
 The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates.
 
+## Reading the weather
+
+### Reading the weather
+
+The first hint of rain may be a feather of ice cloud, miles above a sunny river. Look again an hour later. Has it spread into a fine white veil? Is the barometer falling? A single wisp tells us very little.
+
+### The sun behind ground glass
+
+At a warm front, warm air climbs gently over colder air. The veil of cirrostratus can give way to grey altostratus. The sun looks like a lamp behind frosted glass. Lower still, nimbostratus can bring hours of rain.
+
+### A window of blue
+
+A wedge of cold air can lift warm air abruptly. Watch for a sharp shower and a swing of the wind. Behind the front, blue gaps may open between great heaps of cloud. Each heap can have a shower of its own.
+
+### When Osea goes missing
+
+In spring the land can warm well ahead of the sea. Moist air drifting in over cold water may cool to its dew point. Tiny drops hang in the air. From a sunny quay you might watch the far shore disappear into fog.
+
+[Met Office · Fronts](https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/weather-fronts) · [Cloud layers](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/mid-level-clouds) · [Rain and showers](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/rain-and-showers) · [Fog](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/fog)
+
+[Local climate, estimates and tests](../../lab/weather/README.md)
+
+The right page samples a generated atmosphere at fixed positions. The wording uses the simulated pressure trend, cloud sequence, rain and visibility. No measured forecast skill or real-world arrival time is implied.
+
 ## Wind and leeway
 
 ### A ribbon at the bow
@@ -968,6 +992,6 @@ British Trust for Ornithology counts and National Trust reports from Northey giv
 
 ### Aboard Aquarius
 
-London Museum keeps the old iron hook. The one in the locker is ours. We tally the motor and cabin loads against the battery and estimate solar charging from the height of the Sun in a clear sky. Our winds follow Met Office naming. The gusts and the boat’s response are simulated.
+London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. The preview shows a possible voyage in this game.
 
 [Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

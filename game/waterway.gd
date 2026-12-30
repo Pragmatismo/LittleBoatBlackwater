@@ -22,6 +22,12 @@ var wind := Wind.new()
 func air(p: Vector2) -> Vector2:
     return wind.at(self,p,clock.utc+clock.fraction,level)
 
+func sky_at(at: int,p: Vector2) -> Dictionary:
+    return wind.weather.nearby(at,p if regional else Wind.Weather.ORIGIN+p)
+
+func panel_fraction(p: Vector2) -> float:
+    return clock.sun.power*sky_at(clock.utc,p).solar
+
 # Legacy trial scripts set a time of day on the current local date.
 var minutes: float:
     get: return clock.local_minutes()
@@ -72,8 +78,13 @@ func advance(seconds: float):
 # Non-mutating upper Blackwater query for mission planning and instruments.
 func state_at(at: int,position: Vector2) -> Dictionary:
     var data := clock.state_at(at,Almanac.SkyTime.lat_lon(position))
+    data.weather = null
     data.wind_source = null
     if data.level!=null and limits.has_point(position):
+        data.weather = sky_at(at,position).duplicate()
+        data.cloud = data.weather.cloud
+        data.weather.panel_fraction=data.sun.power*data.weather.solar
+        data.weather.trend=data.weather.pressure-sky_at(at-10800,position).pressure
         data.wind = wind.at(self,position,at,data.level)
         data.wind_source = "Simulated deck wind · m/s grid east, south"
     data.current = null

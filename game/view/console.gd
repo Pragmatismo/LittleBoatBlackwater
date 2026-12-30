@@ -367,7 +367,7 @@ func _draw():
             "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof",
             "E    Read note, take hook, catch hat at bow or stow aft"]
         for i in lines.size(): middle(size.y/2-194+i*28,lines[i],16)
-        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     I   Wind instruments     /     F2   Date & wind",16,MINT)
+        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     I   Wind instruments     /     F2   Date & weather",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)
 const TOP_LEFT := Vector2(250,0)

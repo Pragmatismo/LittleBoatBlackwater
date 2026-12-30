@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 #include "res://view/bed.gdshaderinc"
 uniform vec3 sun_dir;
+uniform float sunlight = 1.;
 uniform vec3 moon_dir;
 uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
@@ -124,7 +125,7 @@ void fragment(){
     float path = pow(max(0.,dot(normalize(-look.xz+vec2(.0001)),normalize(light.xz))),22.);
     float sparkle = smoothstep(.696-.077*path,.754-.077*path,n);
     float glint = pow(spec,420.)*.71 + pow(spec,37.)*.11;
-    tint += vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
+    tint += sunlight*vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
     tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail;
     // Let wet silt show through the last few centimetres around the banks.
     float shallows = 1.-smoothstep(.0,.16,h+.06*(b-.5));
@@ -159,5 +160,7 @@ void fragment(){
     shine += trail*(.032+.29*flakes)*(.35+.65*fresnel);
     vec3 night_water = tint*vec3(.12,.18,.30)+reflected*reflectance*.48;
     night_water += moon_power*(.27*tint+vec3(.74,.87,1.)*shine*smoothstep(.0,.22,h));
+    // Unshaded water needs its own response under the rain sheet.
+    tint *= mix(vec3(.60,.69,.77),vec3(1.),sunlight);
     ALBEDO = mix(night_water,tint,day);
 }

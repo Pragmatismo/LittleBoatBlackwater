@@ -22,15 +22,19 @@ Look up at the striped windsock on the forward end of the jetty and the spinning
 
 **I** opens a bow-up wind dial. Gold shows the direction the local wind blows from, mint the apparent wind aboard. The panel compares heading with track over ground in true bearings. The regular helm and chart use grid north. Leeway shows how far sideways Aquarius is moving through the water while making headway. Press **I** in the Companion for the live illustration.
 
-**F2** lets you set the wind from 0–24 kn and choose its origin in 15° steps. For a repeatable comparison choose **Steady everywhere**. The default is a 6 kn north-easterly with gusts and bank shelter. **Enter** applies changes, **Esc** discards them. [Try three experiments and see the model assumptions](../lab/wind/README.md).
+**F2** opens the weather controls. **Seasonal** uses the date and a repeatable seed. Choose **Warm front**, **Cold front**, **Occlusion**, **Sea fog**, **Clear spell** or **Force 9 trial** for a timed experiment. **Restart trial** re-anchors it when you apply. Otherwise changing the hour moves through the same system. See the [weather trials and measured references](../lab/weather/README.md).
+
+Open the green Companion and press **W**. Compare the last three hours with nine hours ahead. Move across the traces to read pressure, wind, cloud layers and rain at the boat, with separate rain bands for the Hythe and Osea. Try **Cold front** at the Hythe and wait four half-hour steps with **F** from the helm. The sky brightness, haze, sunlight on the water, night watch, wind and charging respond. The cloud shapes are still generic and rain shafts and wind waves come later.
+
+Changing a manual dial in **F2** selects **Manual wind**. Set the wind from 0–24 kn and choose its origin in 15° steps. For a repeatable comparison choose **Steady everywhere**. The manual dials start at a 6 kn north-easterly with gusts and bank shelter. **Enter** applies changes, **Esc** discards them. [Try three experiments and see the model assumptions](../lab/wind/README.md).
 
 ## Date, daylight and tides
 
 Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
 
-**F2** pauses for [date, light and wind options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
+**F2** pauses for [date, light and weather options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
 
-Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. Turn one more page for **How we know**.
+Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. The weather and wind spreads follow, then **How we know**.
 
 ## The night watch
 
@@ -116,7 +120,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | F at helm or outside | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
 | R | Return to the berth, keeping time and charge and resetting the course |
 | Right drag / wheel / C | Orbit, zoom, reset camera |
-| I / F2 | Wind dial / date, tide and wind controls |
+| I / F2 | Wind dial / date, tide and weather controls |
 | M / V | Large relief chart / overhead view |
 | H / P | Help / pause |
 
