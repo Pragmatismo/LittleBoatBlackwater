@@ -31,7 +31,7 @@ Use `water.state_at(utc, position)` for an upper-estuary instrument or mission. 
 | motion, band_motion | Background transport and representative frontal translation in grid m/s. Sample the field itself for curved boundaries. |
 | cloud, direct, diffuse, solar, clearing | Combined cover, transmitted beam, diffuse contribution, total horizontal light multiplier and a post-front clearing cue, all 0–1 |
 
-The [wind sampler](../wind/README.md) applies a trial factor of 0.84 from ten metres to deck, then gusts and terrain shelter. Existing flags, apparent wind, sound, hats and leeway use that air. The panel model multiplies its clear-sky output by the light fraction during sailing and waiting. The sky, Sun, water glint, Moon, telescope and haze respond to local conditions. Moving shadow patches across the ground, rain hitting the deck, spray, wind waves, storm surge and individual panel shading remain separate work. No simulated surge is added to measured water levels.
+The [wind sampler](../wind/README.md) applies a trial factor of 0.84 from ten metres to deck, then gusts and terrain shelter. Existing flags, apparent wind, sound, hats and leeway use that air. The panel model multiplies its clear-sky output by the light fraction during sailing and waiting. The sky, Sun, water glint, Moon, telescope and haze respond to local conditions. The [wind sea](../waves/README.md) uses the history of the mean wind. Moving shadow patches across the ground, rain hitting the deck, spray, storm surge and individual panel shading remain separate work. No simulated surge is added to measured water levels.
 
 ## Clouds over the river
 

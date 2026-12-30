@@ -23,7 +23,19 @@ static func reading(v: Vector2,site: Vector2) -> String:
     if v.length()<.05: return "Calm"
     return "%03d°T   %.1f kn"%[bearing(-v,site),v.length()*KNOTS]
 
-func configure(degrees_from: float,metres_per_second: float,gusts: bool):
+# Old manual settings apply BEFORE each edit. The first choice is a
+# developed sea. Restart the trial to discard prior wind directions.
+var sea_edits := []
+
+func configure(degrees_from: float,metres_per_second: float,gusts: bool,at: int=0):
+    if at==0 or weather.mode!=Weather.MANUAL:
+        sea_edits.clear()
+    elif speed!=metres_per_second or from_deg!=degrees_from:
+        while sea_edits and sea_edits.back()[0]>at: sea_edits.pop_back()
+        if not sea_edits or sea_edits.back()[0]!=at:
+            sea_edits.append([at,speed,from_deg])
+        while sea_edits.size()>64 or (sea_edits and sea_edits.front()[0]<at-7200):
+            sea_edits.pop_front()
     weather.set_pattern(Weather.MANUAL,weather.key,0)
     from_deg = fposmod(degrees_from,360.)
     speed = clampf(metres_per_second,0.,24./KNOTS)

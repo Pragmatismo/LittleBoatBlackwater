@@ -77,6 +77,7 @@ func save_slot():
     cfg.set_value("watch","time",[c.utc,c.fraction,c.replay_start,trial.craft.wh])
     var wind = trial.water.wind
     cfg.set_value("watch","wind",[wind.from_deg,wind.speed,wind.variable])
+    cfg.set_value("watch","sea_edits",wind.sea_edits)
     cfg.set_value("watch","weather",wind.weather.settings())
     hint = "Current clock, weather and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
 
@@ -92,6 +93,12 @@ func restore_slot():
     var wind = cfg.get_value("watch","wind",[])
     if wind is Array and wind.size()==3 and wind[0] is float and wind[1] is float and wind[2] is bool:
         trial.water.wind.configure(wind[0],wind[1],wind[2])
+    trial.water.wind.sea_edits.clear()
+    var edits = cfg.get_value("watch","sea_edits",[])
+    if edits is Array and edits.size()<=64:
+        for row in edits:
+            if row is Array and row.size()==3 and row[0] is int and row[1] is float and row[2] is float:
+                trial.water.wind.sea_edits.append(row)
     var wx = cfg.get_value("watch","weather",[])
     if wx is Array and wx.size()==3 and wx[0] is int and wx[1] is int and wx[2] is int:
         trial.water.wind.weather.set_pattern(wx[0],wx[1],wx[2])
@@ -135,7 +142,11 @@ func perform(id: int):
             var anchor: int = at if change else c.utc
             if pattern==wx.mode and number==wx.key and not restart: anchor=wx.start
             var dirty: bool = wx.settings()!=[pattern,number,anchor] or pattern==Weather.MANUAL
-            wind.configure(direction,knots/Wind.KNOTS,gusts)
+            # A forward clock jump ages an existing manual wind shift.
+            # A new trial or a rewind starts with developed conditions.
+            var edit_time: int=at if change else c.utc
+            if pattern!=Weather.MANUAL or restart or edit_time<c.utc: edit_time=0
+            wind.configure(direction,knots/Wind.KNOTS,gusts,edit_time)
             wx.set_pattern(pattern,number,anchor)
             if change: trial.set_scenario_time(at)
             elif dirty: trial.sync_weather()

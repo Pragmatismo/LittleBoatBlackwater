@@ -210,7 +210,7 @@ func wind_panel(b,w):
     var site: Vector2 = Wind.SkyTime.lat_lon(b.position) if w.regional else Wind.SkyTime.MALDON
     var y := 149. if trial.view.aboard.first_person() else 123.
     var centre := Vector2(83,y+68)
-    card(22,y,332,151)
+    card(22,y,332,225)
     draw_arc(centre,46,0,TAU,60,LIGHT,1.3,true)
     for i in 12:
         var unit := Vector2.from_angle(i*TAU/12.)
@@ -235,6 +235,17 @@ func wind_panel(b,w):
     var drift := "—" if slip==null else ("%.1f°"%absf(slip))+(" port" if slip<-.05 else " starboard" if slip>.05 else "")
     txt(44,y+136,"I   Hide",13,LIGHT)
     txt(146,y+126,"Leeway   "+drift,15,LIGHT)
+    var sea: Dictionary=trial.view.wind_sea.state
+    draw_line(Vector2(39,y+149),Vector2(337,y+149),LIGHT,1.)
+    if sea.hs<.005:
+        txt(44,y+178,"WIND SEA    /    "+("Exposed bed" if sea.depth<=.05 else "Below 1 cm"),14,LIGHT)
+        return
+    txt(44,y+170,"WAVES TO   %03d°T       Fetch %.2f km"%[Wind.bearing(sea.towards,site),sea.fetch*.001],14,MINT)
+    txt(44,y+192,"Hs %.2f m     Period %.1f s     Length %.1f m"%[sea.hs,sea.period,sea.length],14,INK)
+    var relation := "Weak along-wave stream"
+    if absf(sea.along)>.06:
+        relation="Opposing stream" if sea.along<0. else "Following stream"
+    txt(44,y+213,"%s   %.2f kn"%[relation,absf(sea.along)*Wind.KNOTS],13,LIGHT)
 
 func _draw():
     if not chart: return

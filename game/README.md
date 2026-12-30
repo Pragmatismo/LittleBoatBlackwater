@@ -122,7 +122,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | F at helm or outside | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
 | R | Return to the berth, keeping time and charge and resetting the course |
 | Right drag / wheel / C | Orbit, zoom, reset camera |
-| I / F2 | Wind dial / date, tide and weather controls |
+| I / F2 | Wind and wave dial / date, tide and weather controls |
 | M / V | Large relief chart / overhead view |
 | H / P | Help / pause |
 
@@ -136,11 +136,15 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 
 ## Water and wake
 
+Press **I** for significant wave height (Hs), dominant travel direction, fetch, period, wavelength and the along-wave stream. Try the same steady easterly at the Hythe and Osea with **3** and **4**. Reverse it in F2 without restarting. The old waves take time to die away. [Three experiments, model assumptions and checks](../lab/waves/README.md).
+
+The [wind sea](waves.gd) samples the bed upwind and reconstructs recent wind history. The [surface](view/wind_sea.gd) carries the resulting crests through the moving viewpoint. The hull follows a filtered height and slope for now. Wave resistance and dynamic handling are separate work.
+
 Make a tight turn in the wide part of the channel, then cut power with X. Use V for the overhead view or hold the right mouse button to look astern. The boat should leave a curved line of churn between two pairs of outward-moving waves. Older water continues to drift and settle after the boat turns, idles or runs aground. P freezes the wake. Waiting with F and recovery with R clear it.
 
-- **view/wake.gd** emits packets every 0.125 simulated seconds from the shoulders, quarters and propeller. Their positions, travel directions, age and strength are independent of the launch. They drift with the local current, lose energy in the shallows and disappear on exposed ground. The jet changes direction in reverse. The longest-lived crests last 23 simulated seconds. The history advances at the physics time scale. Ambient chop and hull bob keep their original real-time pace.
+- **view/wake.gd** emits packets every 0.125 simulated seconds from the shoulders, quarters and propeller. Their positions, travel directions, age and strength are independent of the launch. They drift with the local current, lose energy in the shallows and disappear on exposed ground. The jet changes direction in reverse. The longest-lived crests last 23 simulated seconds. The history advances at the physics time scale. The wind sea follows simulation time too. Use 1× to judge the motion of short waves.
 - **view/stamp.gdshader** draws the packets additively into a 128 m square moving window. Red stores crests, green foam and blue churn. An empty field is cleared once and then left idle. The GPU cost is bounded by the texture size and a fixed stamp budget. The grid follows the launch, while samples retain their world coordinates.
-- **view/swell.gdshaderinc** supplies the water mesh and buoy motion with the same swell and wake heights. **view/water.gdshader** uses a denser mesh near the launch. It mixes depth colour, ripples, sun glints and foam with a reduced-resolution mirrored view from **view/reflection.gd**. Layer 2 is reserved for water and excluded from the reflected view. Keep future reflected scenery on layer 1.
+- **view/swell.gdshaderinc** supplies the water mesh and buoy motion with shared wind waves and wake heights. **view/water.gdshader** uses a denser mesh near the launch. It mixes depth colour, ripples, sun glints and foam with a reduced-resolution mirrored view from **view/reflection.gd**. Layer 2 is reserved for water and excluded from the reflected view. Keep future reflected scenery on layer 1.
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks

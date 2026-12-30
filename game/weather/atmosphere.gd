@@ -15,7 +15,7 @@ const NOTES := ["Wind dials control Aquarius. Clear air for comparison.",
     "A cold front crosses the Hythe in two hours. Showers follow.",
     "Two fronts meet over the estuary in three hours.",
     "Moist air moves inland over cold water. Check Osea first.",
-    "Severe gale in about three hours. Wind only, waves still to come."]
+    "Severe gale in about three hours. Watch the wind sea on I."]
 var mode := SEASON
 var key := 308
 var start := 0

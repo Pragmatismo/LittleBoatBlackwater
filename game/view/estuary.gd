@@ -14,6 +14,7 @@ var lit_at := -1
 var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
+var wind_sea := preload("res://view/wind_sea.gd").new()
 var wake := preload("res://view/wake.gd").new()
 var sea := MeshInstance3D.new()
 var materials: Array[ShaderMaterial] = []
@@ -414,17 +415,24 @@ func refresh(delta: float,elapsed: float):
     surface.set_shader_parameter("drift",drift)
     surface.set_shader_parameter("boat",p)
     surface.set_shader_parameter("course",launch.angle)
+    wind_sea.update(water,p)
+    wind_sea.bind(surface)
     wake.render(p)
     for mat in materials:
         mat.set_shader_parameter("waterline",water.level)
     for mat in buoy_paints:
+        wind_sea.bind(mat)
         mat.set_shader_parameter("clock",clock)
         mat.set_shader_parameter("wake_origin",p.round()-Vector2.ONE*wake.SPAN*.5)
     var rocking := 0.0 if launch.grounded else 1.0
     var height: float = max(water.level,water.bottom(p)+launch.DRAUGHT)
     var pos := Vector3(p.x,height,p.y)
-    boat.position = pos+Vector3.UP*.042*sin(clock*1.84)*rocking
-    boat.rotation = Vector3(.012*sin(clock*1.63)*rocking-.013*launch.stw,-launch.angle-PI/2,.023*sin(clock*1.41)*rocking+launch.yaw*.35)
+    var bow: Vector2=launch.bow()
+    var wave := wind_sea.sample(p,bow)*rocking
+    var slope := Vector2(wave.y,wave.z)
+    boat.position = pos+Vector3.UP*wave.x
+    boat.rotation = Vector3(clampf(slope.dot(bow),-.075,.075)-.013*launch.stw,
+        -launch.angle-PI/2,clampf(bow.cross(slope),-.09,.09)+launch.yaw*.35)
     heading = lerp_angle(heading,launch.angle,1-exp(-delta*4))
     # A fixed eye AND a fixed aim let the hull travel vertically through frame.
     # In boat mode use the same heave and a fraction of the roll, in camera space.

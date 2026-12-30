@@ -94,6 +94,16 @@ func state_at(at: int,position: Vector2) -> Dictionary:
         data.current_source = "Modelled tidal stream · m/s grid east, south"
     return data
 
+# Query separately so plotting the tidal stream does not trace wave rays.
+const Waves = preload("res://waves.gd")
+func sea_at(at: int,p: Vector2):
+    if not limits.has_point(p): return null
+    if clock.replay_start and (at<clock.start or at>clock.start+clock.SPAN): return null
+    var height := clock.sample(at)
+    var slope := clock.slope(at)
+    var current := regional_flow(p,height,slope) if regional else Vector2.ZERO
+    return Waves.sample(self,p,at,height,slope,current)
+
 func regional_flow(p: Vector2,height: float,slope: float) -> Vector2:
     if margin.lock_contact(p): return Vector2.ZERO
     return margin.stream.sample(p,height-bottom(p),height,slope)

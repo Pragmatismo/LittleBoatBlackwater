@@ -1,0 +1,56 @@
+# Wind over the shallows
+
+At the Hythe, an easterly runs out of water almost as soon as it starts. Off Osea the same wind has room to work. Press **I** and look at the difference. The upper dial tells you where the wind comes **from**. The lower reading tells you where the dominant waves travel **to**.
+
+## Three things to try
+
+1. Start on **14 June 2026 at 10:15 BST**. Set **F2 → Manual wind → 090° → 20 kn → Steady everywhere**. Use **Restart trial** and apply. Compare the moorings with **3**, **4** and **5**. Note the fetch, the stretch of open water behind the strongest train. An oblique reach can win over the ray pointing directly into the wind.
+2. At **4**, turn the wind to **270°** without restarting. Use **T** to advance at 24× for 12½ seconds, then return to 1×. Look for the old crests amongst the new ones. The dial gives the direction carrying most energy. It can switch before the first train dies away. Repeat with zero wind to watch the sea subside.
+3. Leave the wind alone. Wait in half-hour steps with **F** and compare the stream near the turn of the tide with the running tide. A following stream can carry crests past a fixed point faster. Entering a stronger opposing stream can also compress them. Two reaches with equal winds need not have the same wave steepness.
+
+**Hs** is the model's significant height, estimated as four times the standard deviation of surface elevation. An individual crest can be larger or smaller. **Period** is the time between crests in the strongest direction at a fixed point on shore. **Length** is their spacing. The last row gives only the stream component parallel to those waves. The readings exclude prop wash and the launch's wake.
+
+## Reproducible comparison
+
+These are game outputs for the first experiment at its starting instant. The trial dial specifies deck speed. Development uses its 10 m equivalent. All coordinates are metres east and south of the local grid origin.
+
+| Point | Grid | Hs | Period | Wavelength | Dominant fetch |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Hythe berth | 1788, 2140 | 0.041 m | 0.73 s | 0.86 m | 40 m |
+| Osea berth | 7600, 3228 | 0.319 m | 2.22 s | 9.01 m | 4552 m |
+| South of Osea | 7600, 3600 | 0.228 m | 1.74 s | 6.45 m | 1376 m |
+| Osea north channel | 7400, 1540 | 0.360 m | 2.41 s | 10.38 m | 4596 m |
+| Maylandsea berth | 6335, 6340 | 0.067 m | 1.03 s | 1.73 m | 136 m |
+
+At the south point, switching from 090° to 270° at the starting instant leaves 83% of the variance travelling west after a minute, 44% after five minutes and 8% after twenty. These are checks on the chosen memory model. There is no local wave buoy calibration here.
+
+## Where the numbers come from
+
+- [Young and Verhagen, 1996, equations 25–30](https://ic-coast.com/tools/wind-waves/) give the steady fetch and depth relationship for variance and peak frequency. The original Lake George observations are for a fairly uniform shallow lake. Applying them to short creeks, changing depths and a severe gale is extrapolation. Compare the UK [estuary modelling report, Annex E](https://assets.publishing.service.gov.uk/media/602e4b09e90e0709e9050da4/Development_of_estuary_morphological_models__Annex_E_Hybrid_modelling_of_managed_realignment___Project_Record.pdf#page=83).
+- The [SWAN technical reference](https://swem-scholarly-storage.s3.amazonaws.com/hypoxia_2023/rutgers_roms20200313rev1013/Waves/SWAN/Docs/swantech.pdf#page=17) describes wave action, intrinsic frequency and group velocity. [The Rock Manual, chapter 4](https://kennisbank-waterbouw.tudelft.nl/DesignCodes/rockmanual/BWchapter%204.pdf#page=77) covers waves meeting currents. The game solves a one-dimensional transformation for each direction. It does not run SWAN.
+
+## What the game approximates
+
+[The sampler](../../game/waves.gd) reconstructs conditions at a location independently of the route taken there. The following choices are simulation assumptions.
+
+- Twenty-four fixed bearings share the energy of each wind observation with normalised cosine-to-the-sixteenth weights. Each active ray samples the bathymetry every four metres in the upper Blackwater, stopping at a dry bank, the lock or the edge of the terrain. Narrow structures can be missed. Depth is averaged along the wet reach. The path must also have been wet at an estimated transit speed of 1.25 m/s, checked every 96 m. This avoids a long fetch appearing the moment a bar floods.
+- The forcing is local 10 m mean wind, used as a proxy for wind over the fetch. Manual deck wind is divided by the existing 0.84 factor. Gusts, apparent wind and momentary lee at the mast do not drive the full sea. Each direction integrates two hours of wind history with exponential energy weights. The time constant is half a fetch transit at the group speed for an 8 m/s reference wind, bounded to 20–1500 s. This memory rule is separate from the published steady curves. Exposed bed interrupts the history. The tide at the beginning of a gauge recording is held for missing prehistory.
+- First selection of manual wind supplies an established history. Subsequent changes split the history at the edit time. The F2 save slot retains up to 64 edits. Restarting, rewinding through F2 or selecting another pattern starts a fresh history. A forward time jump integrates the previous settings.
+- Each ray uses the stream at half fetch as a source estimate. The dispersion solver holds shore frequency fixed and finds the incoming root at the local depth and stream. Energy follows the ratio of intrinsic frequency to absolute group speed. Uniform drift changes the rate a crest passes the bank without changing its spacing. Rays that cannot propagate upstream drop out. Gain is capped at three and tapered near blocking.
+- Wave energy crossing a submerged bar is bounded by a significant height of 55% of the clearance. Waves can grow again over the remaining water. Combined height is limited by the same depth ratio and an approximate RMS slope of 0.13. There is no resolved breaker, refraction, diffraction, reflection off walls, offshore swell input, storm surge or wave feedback into the tide.
+- [The local surface](../../game/view/wind_sea.gd) refreshes after five simulated seconds or eight metres, smoothing changes over two seconds. Each direction splits its variance 80/20 between the main train and a shorter companion. Phase is carried between anchors in world space. The water mesh suppresses unresolved wavelengths and damps the shallows. Nearby floating objects share the modes. Distant water is an extension of the boat's local spectrum, so a distant creek needs its own sample for a quantitative comparison. Exact crest phases can change on a clock jump. At high speed short waves can appear to reverse through temporal aliasing. Judge individual crests at 1×.
+- The hull uses a filtered surface height and slope for a provisional visual pose. The motor, steering, clearance, grounding and energy calculations still use their existing models. This is a teaching simulation and cannot supply real passage predictions.
+
+## Checks and reuse
+
+Call `water.sea_at(utc, position)` for an independent sample. Outside the map or gauge recording it returns null. Dry water returns zero height. Each band includes variance in m², wave number in rad/m, shore angular frequency in rad/s and a grid travel vector. The live state is `view.wind_sea.state`. The separate call keeps bathymetry scans out of mass tidal-chart queries.
+
+Run from the repository root.
+
+```sh
+godot --headless --path game --script tests/waves_test.gd
+godot --headless --path game --script tests/wind_test.gd
+godot --headless --path game --script tests/wake_test.gd
+```
+
+The wave test checks the finite-depth curve, dispersion residuals, blocking, angular energy, shoal transmission, the real terrain, wind reversal, phase continuity and time jumps. It sweeps five positions every quarter-hour for six hours in each of three weather trials. The wind test exercises the F2 save slot. The wake test guards the independent packet history.

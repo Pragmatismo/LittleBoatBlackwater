@@ -21,6 +21,7 @@ uniform vec2 wharf;
 uniform float course;
 uniform vec2 floats[10];
 varying vec3 world;
+varying vec2 sea_slope;
 
 float noise_at(vec2 p){return texture(grain,p).r;}
 
@@ -39,7 +40,12 @@ void vertex(){
     vec2 p = floor(boat*4.)*.25 + 42.*grid + extent*grid*pow(abs(grid),vec2(7.));
     VERTEX.xz = p;
     float surface = MODEL_MATRIX[3].y;
-    VERTEX.y = wave_at(p);
+    float spacing=(42.+8.*extent*pow(max(abs(grid.x),abs(grid.y)),7.))/180.;
+    vec3 waves=wind_sea(p,spacing);
+    float depth=max(0.,surface-bottom_at(p));
+    waves*=smoothstep(.04,.39,depth);
+    VERTEX.y = clamp(waves.x,-.48*depth,.48*depth)+wake_height(p);
+    sea_slope=waves.yz;
     world = vec3(p.x,surface+VERTEX.y,p.y);
 }
 
@@ -89,8 +95,7 @@ void fragment(){
                      texture(wake_field,wake+step_uv.yx).r-texture(wake_field,wake-step_uv.yx).r)*mask_field(wake);
     float foam_noise = noise_at(q*.16+vec2(.019,-.034)*clock+.038*b);
     vec2 ripples = vec2(a+b-1.,b-c);
-    vec2 slope = ripples*.23 + lift*.66 + vec2(.03,.018)*cos(dot(p,vec2(.78,.36))+clock*1.48)
-               + vec2(-.012,.036)*cos(dot(p,vec2(-.51,1.6))+clock*2.03);
+    vec2 slope = ripples*.23 + lift*.66 + sea_slope;
     slope += field.b*(vec2(foam_noise,n)-.5)*.45;
     // Small, broken concentric ripples where waves meet the mooring buoys.
     float ring = 0.;
