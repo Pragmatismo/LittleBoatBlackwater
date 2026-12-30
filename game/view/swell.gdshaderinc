@@ -6,15 +6,30 @@ uniform int sea_count;
 uniform vec4 sea_modes[48];
 uniform vec2 sea_origin;
 
-vec3 wind_sea(vec2 p,float spacing){
+#ifdef SURFACE_FOAM
+uniform vec2 crest_lag[48];
+#endif
+
+vec3 wind_sea(vec2 p,float spacing,out vec3 compression){
+    compression=vec3(0.);
     vec3 result=vec3(0.);
     for(int i=0;i<48;i++){
         if(i>=sea_count) break;
         vec4 mode=sea_modes[i];
         float phase=dot(mode.xy,p-sea_origin)+mode.w;
         // Remove unresolved modes before the far mesh aliases them.
-        float a=mode.z*(1.-smoothstep(1.7,3.14,length(mode.xy)*spacing));
-        result+=a*vec3(sin(phase),mode.xy*cos(phase));
+        float k=length(mode.xy);
+        float a=mode.z*(1.-smoothstep(1.7,3.14,k*spacing));
+        vec2 wave=vec2(sin(phase),cos(phase));
+        result+=a*vec3(wave.x,mode.xy*wave.y);
+#ifdef SURFACE_FOAM
+        // Sample horizontal compression now and 0.2 and 0.4 seconds
+        // earlier, carrying the same dispersion and stream as the crest.
+        vec2 lag=crest_lag[i];
+        float prior=dot(wave,lag);
+        float older=2.*lag.x*prior-wave.x;
+        compression+=vec3(wave.x,prior,older)*k*a;
+#endif
     }
     return result;
 }
@@ -35,5 +50,6 @@ float wake_height(vec2 p){
     return field.r*.126 + field.b*.016*sin(p.x*6.+clock*5.);
 }
 float wave_at(vec2 p){
-    return wind_sea(p,0.).x+wake_height(p);
+    vec3 unused;
+    return wind_sea(p,0.,unused).x+wake_height(p);
 }

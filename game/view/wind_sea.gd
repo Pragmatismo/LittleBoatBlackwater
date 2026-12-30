@@ -6,6 +6,7 @@ const COUNT := Sea.SECTORS*2
 var state := {}
 var centres := PackedVector4Array()
 var target := PackedVector4Array()
+var crest_lag := PackedVector2Array()
 var packed := PackedVector4Array()
 var station := Vector2.ZERO
 var previous := Vector2.ZERO
@@ -18,6 +19,7 @@ func _init():
     centres.resize(COUNT)
     target.resize(COUNT)
     packed.resize(COUNT)
+    crest_lag.resize(COUNT)
 
 func project():
     target.fill(Vector4.ZERO)
@@ -67,6 +69,7 @@ func update(w,p: Vector2):
         centres[i]=wave
         if wave.z<.00005: continue
         packed[count]=Vector4(axis.x*wave.x,axis.y*wave.x,wave.z,wave.w)
+        crest_lag[count]=Vector2.from_angle(.2*wave.y)
         count+=1
     previous=p
     last=now

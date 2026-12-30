@@ -37,7 +37,7 @@ The [wind sampler](../wind/README.md) applies a trial factor of 0.84 from ten me
 
 At the Hythe choose **June bird trial** in F2, 14 June 2026 at 10:15 BST, seed 0308. Start each front separately at that time. Use **Restart trial** to anchor a new run. To jump ahead within that run, change the time alone. Try guessing which reach will get wet first, then check the two rain traces on **W** in the Companion.
 
-The following are offscreen GLES renders of the [sky shader](../../game/view/sky.gdshader) with the game's weather maps, noise and Sun directions. They isolate the sky above the Hythe. The scene adds the river, horizon, engine fog and reflections. Angles give approximate grid bearing and elevation at the centre of each view.
+The following are offscreen GLES renders of the [sky shader](../../game/view/sky.gdshader) with the game's weather maps, noise and Sun directions. They isolate the sky above the Hythe. The scene adds the river, horizon, atmospheric perspective and reflections. Angles give approximate grid bearing and elevation at the centre of each view.
 
 ### Warm front
 
@@ -69,7 +69,13 @@ The following are offscreen GLES renders of the [sky shader](../../game/view/sky
 
 The [shared shader](../../game/view/clouds.gdshaderinc) projects high ice and middle cloud onto two layers. Low clouds have volume. Rays step farther apart with distance and stop once the cloud blocks almost all the light. Lift deepens the towers. The low base uses the local estimate with a 320 m visual floor. Sea fog has its own haze. The outermost samples extend beyond the map. These choices keep the horizon affordable and make the outline of an individual cloud illustrative.
 
-The night watch samples the same layers as the sky. A CPU ray through the low cloud dims direct sunlight and moonlight and suppresses telescope labels behind dense cloud. The water reflects the sky and its glints respond to the light reaching the boat. Charging still uses the broader weather field. Distant rain is a curtain drawn against the sky and can be seen from dry air. Terrain in front of it stays visible according to local fog.
+The night watch samples the same layers as the sky. A CPU ray through the low cloud dims direct sunlight and moonlight and suppresses telescope labels behind dense cloud. The water reflects the sky and its glints respond to the light reaching the boat. Charging still uses the broader weather field. A crew in dry air can see a distant rain curtain below the clouds.
+
+## From the helm
+
+The [visibility shader](../../game/view/visibility.gdshader) reads the depth along each sight line in both the main and reflected views. It samples four points in the lower half of the weather map. Alpha encodes the square root of the extinction coefficient divided by 0.014 per metre. The local coefficient is 3 divided by the model visibility in metres, giving about 5% remaining contrast at that range in uniform air before artistic adjustments. The first few metres use local weather. A shallow layer, moving variation and a fade near the finite edge of the scene are visual choices. The nominal range in the book is therefore only an indication of how far you might pick out a boat. The telescope also limits bird labels to the nominal local range.
+
+The [horizon](../../game/view/horizon.gdshaderinc) uses the same shower positions and cloud motion in sky and haze. Foreground [rain](../../game/view/squalls.gd) uses a single batch of up to 11,000 drops, with a dry space inside the cabin. Relative rain velocity determines which panes catch the most beads. The nearby drops, window trails, wind ripples and impact rings use unaccelerated animation time and stop on pause. Their locations are decorative. Weather, wave phase and the strength of the rain follow the simulation clock. Individual streaks and impact rings are sampled independently.
 
 ## Repeating the checks
 

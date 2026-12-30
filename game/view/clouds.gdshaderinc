@@ -1,25 +1,13 @@
 // One world-space field for both eyes, the planar mirror and the night watch.
 // Map channels and repeating tile widths are paired with clouds.gd.
 uniform sampler3D vapour : filter_linear, repeat_enable;
-uniform sampler2D filaments : filter_linear_mipmap, repeat_enable;
-uniform sampler2D weather_map : filter_linear, repeat_disable;
-uniform vec2 low_shift;
 uniform float rise;
 uniform vec2 mid_shift;
 uniform vec2 high_shift;
-uniform vec2 station;
 uniform vec3 bases;
-uniform float map_scale;
 uniform bool no_deck;
 
-vec4 weather_at(vec2 km, float row) {
-    vec2 uv=clamp(.5+(station+km)*map_scale,vec2(.025),vec2(.975));
-    return textureLod(weather_map,vec2(uv.x,uv.y*.5+row),0.);
-}
-
-float fibre(vec2 uv) {
-    return textureLod(filaments,uv,0.).r;
-}
+#include "res://view/horizon.gdshaderinc"
 
 // Ice fibres are stretched and bent by shear. The gaps fill with a milky
 // veil as the warm boundary approaches. A separate sheet forms below it.

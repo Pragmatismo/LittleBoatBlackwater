@@ -14,6 +14,7 @@ var lit_at := -1
 var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
+var squalls := preload("res://view/squalls.gd").new()
 var wind_sea := preload("res://view/wind_sea.gd").new()
 var wake := preload("res://view/wake.gd").new()
 var sea := MeshInstance3D.new()
@@ -94,6 +95,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     camera.near = .18
     camera.far = 2360 if water.regional else 1550
     camera.fov = 53
+    squalls.install(self)
     refresh(0,0)
 
 func lighting():
@@ -107,12 +109,8 @@ func lighting():
     e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     e.ambient_light_color = Color("c6d6de")
     e.ambient_light_energy = .51
-    e.fog_enabled = true
-    e.fog_light_color = Color("d9ded5")
-    e.fog_light_energy = 1.03
-    e.fog_density = .00102 if water.regional else (.00124 if water.maldon else .00197)
-    e.fog_sky_affect = .09
-    e.fog_sun_scatter = .035
+    # The air column reads depth for both the main and reflected view.
+    e.fog_enabled = false
     env.environment = e
     add_child(env)
     var light := sun_light
@@ -335,10 +333,8 @@ func daylight():
     var direction: Vector3 = water.clock.sun.direction
     var day := smoothstep(-.15,.24,direction.y)
     var direct := smoothstep(-.009,.23,direction.y)
-    var dusk := smoothstep(-.18,0.,direction.y)*(1.-smoothstep(0.,.3,direction.y))
     var wx: Dictionary = water.sky_at(lit_at,launch.position)
     var clear := smoothstep(.025,.95,wx.direct)
-    var afterglow: float = dusk*wx.clearing
     var beam := 1.
     if direct>0.: beam=lerpf(.16,1.,clouds.through(direction))
     direct*=wx.direct*beam
@@ -359,14 +355,7 @@ func daylight():
         sun_light.light_energy = .22*silver
     air.ambient_light_color = Color("7799d1").lerp(Color("c6d6de"),day)
     air.ambient_light_energy = lerpf(.095+.02*clear+.14*silver,.33+.18*sqrt(wx.solar),day)
-    # Preserve the painted aerial perspective in clear weather. Add haze
-    # relative to it, with a much shorter sight line inside the fog bank.
-    var baseline := .00102 if water.regional else (.00124 if water.maldon else .00197)
-    air.fog_density=baseline+maxf(0.,3./wx.visibility-.0002)
-    air.fog_sky_affect=.09+.78*wx.fog
-    air.fog_sun_scatter=.035*clear
-    air.fog_light_color = Color("233454").lerp(Color("d9ded5"),day).lerp(Color("de8561"),.46*dusk*clear+.34*afterglow)
-    air.fog_light_energy = lerpf(.55+.35*silver,.79+.24*sqrt(wx.solar),day)
+    squalls.conditions(self,wx,day,silver)
     for mat in [sky_paint,ground,surface]:
         mat.set_shader_parameter("sun_dir",direction)
     if lake_material: lake_material.set_shader_parameter("daylight",day)
@@ -457,4 +446,5 @@ func refresh(delta: float,elapsed: float):
     aboard.update(boat,camera,launch,delta)
     signals.update(self,delta)
     reflection.follow(camera,water.level)
+    squalls.update(self,delta)
     if wildlife: wildlife.update(self,elapsed)

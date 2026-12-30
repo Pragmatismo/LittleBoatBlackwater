@@ -81,6 +81,7 @@ func update(view,elapsed: float):
     reach.advance(elapsed,view.launch.position)
     var cam: Camera3D = view.camera
     var looking: bool = view.aboard.binoculars
+    var glass_range := minf(view.aboard.power*32.,3./maxf(view.squalls.extinction,.0001))
     var threshold := tan(deg_to_rad(cam.fov*.5))
     var factor: float = reach.fraction/Reach.STEP
     var closest := INF
@@ -107,7 +108,7 @@ func update(view,elapsed: float):
             elif b.action=="swim" and b.since_surface<2.8 and -ray.dot(cam.basis.z)>.84*dist:
                 # Only signal a visible return near the last field of view.
                 # Never give a bearing for a bird still underwater.
-                if dist<=view.aboard.power*32. and exposed(cam.position,p+Vector3.UP*.18):
+                if dist<=glass_range and exposed(cam.position,p+Vector3.UP*.18):
                     var bearing := posmod(roundi(rad_to_deg(atan2(ray.x,-ray.z))),360)
                     surface_hint="Cormorant surfaced   ·   %03d°"%bearing
         if p.y<view.water.level-.49: continue
@@ -121,7 +122,7 @@ func update(view,elapsed: float):
         var t := clampf((b.age-Reach.STEP+reach.fraction)/b.duration,0.,1.)
         models[b.key].pose(b,p,lerp_angle(b.last_yaw,b.yaw,factor),reach.clock+reach.fraction,t,looking or dist<58.)
         rendered += 1
-        if not looking or dist>view.aboard.power*32. or p.y<view.water.level-.095: continue
+        if not looking or dist>glass_range or p.y<view.water.level-.095: continue
         var miss := Vector2(dx,dy).length()
         var score := miss/dist
         if score>=closest or miss>.25+z*threshold*.067: continue

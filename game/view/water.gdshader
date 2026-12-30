@@ -7,7 +7,9 @@ uniform float transmitted_light = 1.;
 uniform vec3 moon_dir;
 uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
+#define SURFACE_FOAM
 #include "res://view/swell.gdshaderinc"
+#include "res://view/surface_detail.gdshaderinc"
 uniform sampler2D mirror : filter_linear, repeat_disable;
 uniform float extent = 1610.;
 uniform vec2 drift;
@@ -22,6 +24,8 @@ uniform float course;
 uniform vec2 floats[10];
 varying vec3 world;
 varying vec2 sea_slope;
+varying vec3 crest;
+varying float displacement;
 
 float noise_at(vec2 p){return texture(grain,p).r;}
 
@@ -41,11 +45,14 @@ void vertex(){
     VERTEX.xz = p;
     float surface = MODEL_MATRIX[3].y;
     float spacing=(42.+8.*extent*pow(max(abs(grid.x),abs(grid.y)),7.))/180.;
-    vec3 waves=wind_sea(p,spacing);
+    vec3 steepness;
+    vec3 waves=wind_sea(p,spacing,steepness);
     float depth=max(0.,surface-bottom_at(p));
     waves*=smoothstep(.04,.39,depth);
     VERTEX.y = clamp(waves.x,-.48*depth,.48*depth)+wake_height(p);
     sea_slope=waves.yz;
+    crest=steepness*smoothstep(.035,.27,depth);
+    displacement=waves.x;
     world = vec3(p.x,surface+VERTEX.y,p.y);
 }
 
@@ -94,8 +101,27 @@ void fragment(){
     vec2 lift = vec2(texture(wake_field,wake+step_uv.xy).r-texture(wake_field,wake-step_uv.xy).r,
                      texture(wake_field,wake+step_uv.yx).r-texture(wake_field,wake-step_uv.yx).r)*mask_field(wake);
     float foam_noise = noise_at(q*.16+vec2(.019,-.034)*clock+.038*b);
-    vec2 ripples = vec2(a+b-1.,b-c);
-    vec2 slope = ripples*.23 + lift*.66 + sea_slope;
+    float speed=length(breeze);
+    vec2 downwind=breeze/max(speed,.05);
+    vec2 acrosswind=vec2(-downwind.y,downwind.x);
+    float chop=smoothstep(.1,9.,speed);
+    float gale=smoothstep(8.,21.,speed);
+    // A dark advancing catspaw and small ridges running across the wind.
+    // Move sample points with the wind rather than rotating a UV grid.
+    vec2 moving=p-wind_drift*.14;
+    float gust=noise_at(moving*.015+.024*vec2(c,a));
+    float rough=(.1+.76*chop+.30*gale)*(.64+.65*gust);
+    vec2 fine_uv=(p-wind_drift*.035)*.68+vec2(b,c)*.16;
+    float ridge=noise_at(fine_uv+acrosswind*.054)+noise_at(fine_uv-acrosswind*.054)-1.;
+    vec2 ripples=vec2(a+b-1.,b-c)*(.064+.18*rough);
+    ripples+=rough*downwind*(.24*ridge+.135*(a-.5))*mix(.55,1.,detail);
+    vec3 drops=vec3(0.);
+    if(rain>.025 && dist<26.){
+        drops=impact(p*2.87,clock*2.3,rain*.88)+impact(p*3.71+19.47,clock*3.1,rain*.71);
+        drops*=1.-smoothstep(8.,26.,dist);
+    }
+    vec2 slope=ripples+lift*.66+sea_slope+.115*drops.xy;
+    slope+=rain*vec2(foam_noise-.5,ridge)*.093;
     slope += field.b*(vec2(foam_noise,n)-.5)*.45;
     // Small, broken concentric ripples where waves meet the mooring buoys.
     float ring = 0.;
@@ -118,13 +144,19 @@ void fragment(){
     float coast = 1.-smoothstep(0.,.69,h);
     vec3 tint = mix(vec3(.25,.465,.386),vec3(.043,.221,.254),smoothstep(0.,3.2,h+.39*c));
     tint = mix(tint,vec3(.46,.381,.224),.56*coast);
-    tint += vec3(.16,.19,.17)*(n-.5);
+    // Muddy olive in the shallows, colder bottle green in the troughs.
+    tint=mix(tint,vec3(.189,.318,.304),(.29*gale+.23*rain)*smoothstep(.08,1.,h));
+    tint+=vec3(.125,.17,.153)*(n-.5);
+    tint+=vec3(.059,.132,.113)*clamp(crest.x*3.,-.39,.73);
+    tint+=vec3(.105,.156,.15)*smoothstep(.015,.17,displacement);
+    tint*=1.-.13*chop*smoothstep(.46,.74,gust);
     // Mirror the rippled sky and shore. Reduce distortion at contact edges.
     vec2 jitter = (VIEW_MATRIX*vec4(slope.x,0.,slope.y,0.)).xz;
     vec2 coord = vec2(SCREEN_UV.x,1.-SCREEN_UV.y);
     coord += vec2(jitter.x*.116,jitter.y*.33)*(mix(.52,1.,detail)*smoothstep(.0,.34,h));
     vec3 reflected = texture(mirror,clamp(coord,vec2(.002),vec2(.998))).rgb;
     float reflectance = (.16+.76*fresnel)*smoothstep(0.,.33,h);
+    reflectance*=1.-.20*rain-.095*gale;
     tint = mix(tint,reflected*vec3(.91,.99,1.0),reflectance);
     vec3 light = sun_dir;
     float spec = max(0.,dot(reflect(-look,normal),light));
@@ -132,7 +164,9 @@ void fragment(){
     float sparkle = smoothstep(.696-.077*path,.754-.077*path,n);
     float glint = pow(spec,420.)*.71 + pow(spec,37.)*.11;
     tint += sunlight*vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
-    tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail;
+    tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail*rough;
+    tint+=vec3(.55,.65,.69)*drops.z;
+    tint=mix(tint,reflected*.78+vec3(.075,.084,.088),.15*rain);
     // Let wet silt show through the last few centimetres around the banks.
     float shallows = 1.-smoothstep(.0,.16,h+.06*(b-.5));
     tint = mix(tint,vec3(.365,.349,.318)+.24*(a-.5)+.2*reflected,shallows*.68);
@@ -144,12 +178,24 @@ void fragment(){
     // Soft bubbles at the prop, a thin white cap and a darker back slope.
     float flecks = noise_at(q*.44+vec2(.019,.024)*clock+.067*vec2(b,a));
     float lace = .48*foam_noise+.31*flecks+.21*b;
+    // Steepening crests, shoal breaks and little islands of spent foam.
+    // Depth and steepness drive the break, wind shreds the remnant.
+    float windsea=smoothstep(.035,.22,significant);
+    float shoal=smoothstep(.23,.75,significant/max(.12,h))*smoothstep(.025,.17,h);
+    float limit=mix(.255,.097,gale)-.040*shoal;
+    float live=smoothstep(limit-.036,limit+.052,crest.x+.15*(lace-.5));
+    float spent=smoothstep(limit-.012,limit+.084,max(crest.y,crest.z*.91));
+    float brash=noise_at((p-wind_drift*.02)*.84+eddy*.15);
+    float torn=smoothstep(.39,.61,lace*.32+brash*.68+.18*ridge);
+    float breaking=windsea*(live*(.23+.77*torn)+spent*torn*.74);
+    breaking+=shoal*smoothstep(.052,.165,crest.x+displacement*.27)*torn;
     float cap = field.r*smoothstep(.416,.672,lace);
     float bubbles = field.g*smoothstep(.32,.69,lace+.086*field.g);
     float froth = clamp(1.01*bubbles+.43*cap+.225*field.b,0.,.94);
     tint += vec3(.092,.141,.122)*field.r + vec3(.095,.16,.18)*dot(lift,normalize(vec2(.81,-.42)));
     tint += max(0.,ring)*vec3(.17,.23,.21);
-    tint = mix(tint,vec3(.89,.972,.914),froth*smoothstep(.0,.18,h));
+    tint=mix(tint,vec3(.66,.805,.754),min(.94,breaking)*smoothstep(.018,.14,h));
+    tint=mix(tint,vec3(.93,.965,.91),min(.97,froth+.94*windsea*live*torn)*smoothstep(.0,.18,h));
     tint *= 1.-.57*(1.-smoothstep(.62,1.44,length(local*vec2(.286,.755))));
     vec2 pier = abs(p-wharf)-vec2(11.,1.5);
     tint *= .64+.36*smoothstep(0.,1.4,length(max(pier,vec2(0.))));

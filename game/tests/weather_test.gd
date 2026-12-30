@@ -92,12 +92,36 @@ func integration():
     check(w.start==t and c.utc==future and game.craft.solar<clear*.4,"Time jump into the rain")
     check(game.craft.air==preview.wind and game.water.level==preview.level,"Forecast matches passage")
     check(game.view.sun_light.light_energy<.1 and game.view.watch.transmission<.1,"Dull daylight")
+    var squalls=game.view.squalls
+    var drops=squalls.drops
+    var reflection=game.view.reflection.eye
+    check(not game.view.air.fog_enabled and (reflection.cull_mask & squalls.curtain.layers)!=0,"Same air in both cameras")
+    check(squalls.haze.get_shader_parameter("weather_map")==game.view.clouds.atlas,"Haze samples the cloud atlas")
+    check(squalls.haze.get_shader_parameter("station")==game.view.clouds.origin,"Haze and clouds share a viewpoint")
+    check(drops.visible and drops.multimesh.visible_instance_count>0 and (reflection.cull_mask & drops.layers)==0,"Rain only falls once")
+    check(game.view.surface.get_shader_parameter("rain")==squalls.rain,"Deck rain drives surface impacts")
+    var falling: Vector3=squalls.streaks.get_shader_parameter("fall")
+    check(falling.y<0. and Vector2(falling.x,falling.z).is_equal_approx(.78*game.craft.air),"Time jump uses destination wind")
+    game.view.aboard.mode=game.view.aboard.HELM
+    game.view.refresh(.05,0.)
+    check(squalls.windows.material_overlay==squalls.beads,"Wet glazing at helm")
+    game.view.aboard.binoculars=true
+    game.view.refresh(0.,0.)
+    check(squalls.windows.material_overlay==null,"Keep telescope clear")
+    game.view.aboard.binoculars=false
+    game.view.aboard.mode=game.view.aboard.OUTSIDE
+    var travel: Vector3=squalls.travel
+    game.view.refresh(0.,0.)
+    check(travel!=Vector3.ZERO and travel==squalls.travel,"Paused drops remain still")
+    for mat in [squalls.haze,squalls.streaks,squalls.beads,game.view.surface]:
+        check(mat.shader.get_shader_uniform_list().size()>0,"Weather shader compiles")
     menu.save_path="user://weather-%d.cfg"%Time.get_ticks_usec()
     menu.save_slot()
     menu.edit()
     menu.perform(31)
     menu.perform(17)
     check(w.start==future and game.craft.solar>clear*.7,"Restart at this hour")
+    check(not drops.visible and drops.multimesh.visible_instance_count==0,"Dry air retires the rain batch")
     menu.restore_slot()
     DirAccess.remove_absolute(ProjectSettings.globalize_path(menu.save_path))
     check(w.start==t and w.mode==Wx.WARM and w.field(future,p).rain>.4,"Resume inside the system")
@@ -122,7 +146,7 @@ func integration():
     menu.pattern=Wx.FRET
     menu.perform(17)
     game.set_scenario_time(future+7200)
-    check(game.view.air.fog_density>.01,"Fog reaches the scene")
+    check(game.view.squalls.extinction>.01,"Fog reaches the scene")
     menu.edit()
     menu.perform(19)
     menu.perform(17)

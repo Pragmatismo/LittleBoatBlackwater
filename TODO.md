@@ -70,7 +70,8 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Feed the same atmosphere into wind, light, haze, solar charging and telescope visibility. Show the pressure trend, model cloud layers, wind and three rain traces in the Companion.
 - [x] Render the model cloud layers with distinct shapes, base heights, opacity and motion. Try high streaks followed by a thickening veil, lowering layered cloud and prolonged rain ahead of a warm front. Try a sharper band of showers, gusts and broken skies with a cold front. Include fronts that weaken. A cloud is a clue, never a guarantee.
 - [x] Draw distant rain shafts and dim sunlight and moonlight when cloud crosses the sight line. [Sky studies](lab/weather/README.md#clouds-over-the-river).
-- [ ] Add moving cloud shadows across the landscape, rain on the water, wet decks and spatial fog banks to the existing local attenuation. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
+- [x] Share [atmospheric perspective](lab/weather/README.md#from-the-helm) between shoreline, sky and reflections. Drive nearby rain, wet windows and impact rings from the same weather.
+- [ ] Add moving cloud shadows across the landscape and wet decks. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
 - [ ] Replace the trial solar curve with direct and diffuse irradiance, Sun angle on each fitted panel, shading, temperature and system losses. Integrate watts into watt-hours. Compare overcast and clear June days, a December day and a night on shore power. Keep rated panel power distinct from energy collected.
 
 Reference · [Met Office guide to weather charts and fronts](https://www.metoffice.gov.uk/api/assets/file/factsheet_11-interpreting-weather-charts_2023pdf?prefix=assets)
@@ -81,7 +82,8 @@ Reference · [Met Office guide to weather charts and fronts](https://www.metoffi
 - [x] Test a wind from NE (045° true). Air moves towards SW (225° true). With no engine or current, a free boat should develop downwind drift. Heading, hull shape and exposed area affect leeway and yaw. Add a cross-current and compare the compass heading with the track over ground. A tied boat stays put.
 - [x] Add terrain shelter, moving gusts and [wind trials](lab/wind/README.md). Give each game jetty a windsock and cups, animate the flags and bow telltale, and show heading, track and leeway in the Companion. Include a steady mode in F2.
 - [x] Use [fetch and wind duration](lab/waves/README.md) for local chop and wave direction. Compare a sheltered creek with the open reach. Test steeper, shorter waves where current opposes waves. Keep the wake separate and the crests fixed to world bearings.
-- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell, wind-driven ripple detail and breaking crests. Test motion at the helm before coupling wave loads to the hull.
+- [x] Add wind-driven ripple detail, shallow breaks and a trail of torn foam on steep crests.
+- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell. Test motion at the helm before coupling wave loads to the hull.
 - [x] Use local wind for flags, hat drift and grass. Use apparent wind for the onboard ribbon and sound. Retest the hat errand in light winds.
 - [ ] Check rain, spray, moored hull motion and reflections against the same local wind. Allow different wind aloft. Check windage and turning rates against observations.
 

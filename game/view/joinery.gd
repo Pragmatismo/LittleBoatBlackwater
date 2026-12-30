@@ -38,6 +38,7 @@ func bake(batch: SurfaceTool, parent: Node3D, title: String, clear:=false):
         mat.vertex_color_is_srgb = true
         mat.cull_mode = BaseMaterial3D.CULL_DISABLED
         mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        mat.render_priority = 92 # Cabin glass in front of the air and precipitation.
         mat.albedo_color.a = .34
         mat.roughness = .17
         node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

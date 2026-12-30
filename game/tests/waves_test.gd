@@ -77,6 +77,14 @@ func _initialize():
     var energy := 0.
     for i in view.count: energy+=.5*pow(view.packed[i].z,2)
     check(absf(4.*sqrt(energy)-outer.hs)<.001,"Crest variance matches instrument")
+    var packed_index := 0
+    for wave in view.centres:
+        if wave.z<.00005: continue
+        var lag := view.crest_lag[packed_index]
+        var shifted := Vector2(sin(wave.w),cos(wave.w)).dot(lag)
+        check(absf(shifted-sin(wave.w+.2*wave.y))<.00001,"Foam follows the preceding crest")
+        packed_index+=1
+    check(packed_index==view.count and packed_index>0,"All active modes carry foam phase")
     view.update(w,SOUTH+Vector2.RIGHT)
     check(here.distance_to(view.sample(SOUTH))<.0001,"Moving the observer leaves crests in place")
     w.advance(.125)

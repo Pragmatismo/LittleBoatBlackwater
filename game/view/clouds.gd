@@ -75,14 +75,14 @@ func offsets(seconds: float,p: Vector2) -> Array:
     return result
 
 # The upper half of the texture stores three layers and convective lift.
-# The lower half carries rain, fog and veil development.
+# The lower half carries rain, fog, veil development and sqrt normalised extinction.
 func sample_row(wx,t: int,y: int,data: PackedColorArray):
     for x in SIDE:
         var p := CENTRE+(Vector2(x,y)-Vector2.ONE*(SIDE-1)*.5)*SPACING
         var a: Dictionary=wx.field(t,p)
         var j := y*SIDE+x
         data[j]=Color(a.cover.x,a.cover.y,a.ice,a.squall)
-        data[j+SIDE*SIDE]=Color(minf(1.,sqrt(a.rain*.125)),a.fog,a.veil,1.)
+        data[j+SIDE*SIDE]=Color(minf(1.,sqrt(a.rain*.125)),a.fog,a.veil,sqrt(3./(.014*a.visibility)))
 
 func fill(wx,t: int,rows: int) -> PackedColorArray:
     if not frames.has(t):

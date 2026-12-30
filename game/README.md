@@ -28,6 +28,10 @@ Open the green Companion and press **W**. Compare the last three hours with nine
 
 For a gentler change, start **Warm front** on the June morning. Look up towards the Sun for high, feathered streaks. As the veil spreads, the Sun loses its sharpness. A lower grey sheet follows. Compare the sky with the Companion again before the rain arrives. [Five sky studies and when to see them](../lab/weather/README.md#clouds-over-the-river).
 
+For the **Sea fog** trial, start at the Hythe on the June morning, seed 0308. Stay tied up and press **F** four times from the helm. Look past a nearby post towards the far bank. Watch the skyline and its reflection lose contrast together.
+
+For **Force 9 trial**, restart the weather, press **4** for Osea and wait six half-hours at the berth. Try **1×** under way. Compare the little ridges crossing the wind with the longer crests that still carry the imprint of the previous breeze. Look for foam breaking up behind the steeper ones. The rain slants past the windows. The windward glass catches more of it. Raising the telescope hides the close beads.
+
 Changing a manual dial in **F2** selects **Manual wind**. Set the wind from 0–24 kn and choose its origin in 15° steps. For a repeatable comparison choose **Steady everywhere**. The manual dials start at a 6 kn north-easterly with gusts and bank shelter. **Enter** applies changes, **Esc** discards them. [Try three experiments and see the model assumptions](../lab/wind/README.md).
 
 ## Date, daylight and tides
@@ -144,7 +148,7 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 
 - **view/wake.gd** emits packets every 0.125 simulated seconds from the shoulders, quarters and propeller. Their positions, travel directions, age and strength are independent of the launch. They drift with the local current, lose energy in the shallows and disappear on exposed ground. The jet changes direction in reverse. The longest-lived crests last 23 simulated seconds. The history advances at the physics time scale. The wind sea follows simulation time too. Use 1× to judge the motion of short waves.
 - **view/stamp.gdshader** draws the packets additively into a 128 m square moving window. Red stores crests, green foam and blue churn. An empty field is cleared once and then left idle. The GPU cost is bounded by the texture size and a fixed stamp budget. The grid follows the launch, while samples retain their world coordinates.
-- **view/swell.gdshaderinc** supplies the water mesh and buoy motion with shared wind waves and wake heights. **view/water.gdshader** uses a denser mesh near the launch. It mixes depth colour, ripples, sun glints and foam with a reduced-resolution mirrored view from **view/reflection.gd**. Layer 2 is reserved for water and excluded from the reflected view. Keep future reflected scenery on layer 1.
+- **view/swell.gdshaderinc** supplies the water mesh and buoy motion with shared wind waves and wake heights. **view/water.gdshader** uses a denser mesh near the launch. It mixes depth colour, ripples, sun glints and foam with a reduced-resolution mirrored view from **view/reflection.gd**. Layer 2 holds water and nearby rain, both excluded from the reflected view. Keep future reflected scenery on layer 1.
 - Wave propagation and shoreline damping are visual approximations. There is no feedback into vessel handling, the tide solver or the lab. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
