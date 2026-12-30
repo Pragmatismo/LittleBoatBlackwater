@@ -191,6 +191,9 @@ func _unhandled_input(e):
         hud.large_chart = false
         mouse_mode()
         return
+    if hud.large_chart and water.regional and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_G:
+        hud.toggle_survey()
+        return
     if hud.large_chart and water.regional and e is InputEventMouse:
         if e is InputEventMouseButton and e.pressed:
             if e.button_index==MOUSE_BUTTON_WHEEL_UP: hud.zoom_sheet(2.)

@@ -12,7 +12,13 @@ const BERTHS = [Vector2(1788,2140), Vector2(7600,3228), Vector2(6335,6340)]
 const HEADINGS = [1.29, -.15, -1.85]
 const OFFSETS = [Vector2(-5,0),Vector2(0,-5),Vector2(5,0)]
 const NAMES = ["Hythe Quay","Osea Island","Maylandsea"]
-const HYTHE = Rect2(1442,1762,1280,960)
+const HYTHE = Rect2(1442,1442,2240,1280)
+const DETAIL_COLS = 2241
+const DETAIL_ROWS = 1281
+var banks: Dictionary
+var sounding_mask: PackedByteArray
+var lock_outer: Vector2
+var lock_axis: Vector2
 var detail := PackedFloat32Array()
 var heights := PackedFloat32Array()
 var vectors := PackedVector2Array()
@@ -26,12 +32,26 @@ static func unpack(asset: String) -> PackedByteArray:
 func _init():
     for i in 5:
         heights.append_array(unpack("bed%d"%i).to_float32_array())
-    for i in 3:
+    for i in 6:
         detail.append_array(unpack("maldon%d"%i).to_float32_array())
     vectors = unpack("flow").to_vector2_array()
     places = JSON.parse_string(unpack("shore").get_string_from_utf8())
-    assert(detail.size()==1281*961)
+    banks = JSON.parse_string(unpack("banks").get_string_from_utf8())
+    sounding_mask = unpack("sounding_mask")
+    lock_outer = point(banks.lock[2])
+    lock_axis = point(banks.lock[0]).direction_to(lock_outer)
+    assert(sounding_mask.size()*8 == COLS*ROWS)
+    assert(detail.size()==DETAIL_COLS*DETAIL_ROWS)
     assert(heights.size()==COLS*ROWS and vectors.size()==600*400)
+
+static func point(pair: Array) -> Vector2:
+    return Vector2(pair[0],pair[1])
+
+# Provenance of the nearest four-metre cell. Depth itself is interpolated.
+func sounded(p: Vector2) -> bool:
+    if not Rect2(Vector2.ZERO,Vector2(COLS,ROWS)*STEP).has_point(p): return false
+    var i := floori(p.y/STEP)*COLS+floori(p.x/STEP)
+    return (sounding_mask[i >> 3] & (1 << (i & 7))) != 0
 
 func ebb(p: Vector2) -> Vector2:
     var q := p/20.
@@ -42,6 +62,7 @@ func ebb(p: Vector2) -> Vector2:
 func area(p: Vector2) -> String:
     var x := p.x
     var z := p.y
+    if p.distance_squared_to(lock_outer)<110.*110.: return "Heybridge  ·  Sea Lock"
     if x<1620 and z<1900: return "River Chelmer"
     if x<1850 and z<2060: return "Maldon  ·  Chelmer mouth"
     if x<1880 and z<2360: return "Maldon  ·  Hythe Quay"
@@ -74,7 +95,22 @@ func area(p: Vector2) -> String:
     if x<4750: return "Northey Island"
     return "River Blackwater"
 
+func lock_contact(p: Vector2) -> bool:
+    if Rect2(3150,2130,100,60).has_point(p):
+        var d := p-lock_outer
+        var along := d.dot(lock_axis)
+        var across := absf(d.cross(lock_axis))
+        # The hull centre must stay clear of the mitre and both quays.
+        if along<=3.65 and across<5.6: return true
+        if along<=6.25 and across>2.45 and across<6.2: return true
+        for arm in banks.arms:
+            for j in range(1,arm.size()):
+                var q := Geometry2D.get_closest_point_to_segment(p,point(arm[j-1]),point(arm[j]))
+                if p.distance_squared_to(q)<1.75*1.75: return true
+    return false
+
 func blocks(p: Vector2) -> bool:
+    if lock_contact(p): return true
     for i in BERTHS.size():
         var half := Vector2(7,2) if i==1 else Vector2(2,7)
         if Rect2(BERTHS[i]+OFFSETS[i]-half,half*2).has_point(p): return true

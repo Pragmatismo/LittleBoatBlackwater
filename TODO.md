@@ -31,9 +31,11 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 - [x] Show the Moon strip, highs and lows, changes in height and a live curve. End the book with sources, methods and limitations.
 - [x] Compare the Harwich calculation with a measured fortnight and check an entire game year. Record largest range, highest prediction and highest observation separately in [the lab](lab/tide/README.md).
 
-### Next · Decide whether to revise the map before 2B
+### Shoreline review before 2B
 
-Check bed levels and the connection between drying banks, the Osea road, upper channels and the branches towards Maylandsea at springs and neaps. Keep the current illustrative flow until that review.
+- [x] Map the opposite bank and Heybridge lock, trace defences, merge historical sonar where available and identify the source on the chart. [Survey sheet](coast/upper/shoreline.png)
+- [x] Check the two drying roads, the Basin and the Maylandsea branches at spring and neap high water in the simulation. Keep the current illustrative flow for now.
+- [ ] Seek independent ODN bed levels for the unsounded western and southern branches, especially Mundon Creek. Check real access windows and compare the bends and benches on FP 39 with field observations.
 
 - [x] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
 - [ ] Preserve the [Harwich E71439 station metadata](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) and [EA gauge documentation](https://environment.data.gov.uk/flood-monitoring/doc/tidegauge). Check vertical references against the terrain. Never mix chart datum heights with mAOD without a verified local conversion. Record missing samples and quality flags.

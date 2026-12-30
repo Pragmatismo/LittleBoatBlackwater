@@ -103,7 +103,7 @@ func tick(dt: float, steer: float, throttle: float, water):
     if not water.limits.has_point(candidate):
         contact = "Trial boundary"
     elif (water.maldon or water.regional) and water.margin.blocks(candidate):
-        contact = "Moored craft"
+        contact = "Heybridge Sea Lock" if water.regional and water.margin.lock_contact(candidate) else "Moored craft"
     elif not water.regional and not water.maldon and (PIER.grow(1.25).has_point(candidate) or Rect2(-263,5,5,50).has_point(candidate)):
         contact = "Pontoon"
     elif water.depth(candidate)<DRAUGHT:

@@ -82,7 +82,7 @@ func bottom(p: Vector2) -> float:
     if not Rect2(margin.START,margin.SIZE).has_point(p):
         return 5. if regional else grid_bottom(p)
     if regional and Region.HYTHE.has_point(p):
-        return sample_grid(margin.detail,1281,p-Region.HYTHE.position)
+        return sample_grid(margin.detail,Region.DETAIL_COLS,p-Region.HYTHE.position)
     var heights: PackedFloat32Array = margin.heights
     var cols: int = margin.COLS
     var q: Vector2 = (p-margin.START)/margin.STEP

@@ -120,7 +120,7 @@ def build():
     notes.append("## How we know")
     for title, passage in chapters["methods"]:
         notes.extend(["### " + title, passage])
-    notes.append("[Cartography](../../coast/upper/README.md) · [Energy and driving](../../game/README.md) · "
+    notes.append("[Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · "
                  "[Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)")
     assert profiles.keys() == sources.keys() == tides.keys()
     for s in local.values():

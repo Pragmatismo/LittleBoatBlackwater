@@ -1,6 +1,9 @@
 Little Boat in the Blackwater • Blackwater and Fleet driving trials
 Game simulation only. Do not use for navigation.
 Derived from the 1 m composite DTM and last-return DSM. © Environment Agency copyright and/or database right 2022. All rights reserved.
+Contains Environment Agency Multibeam Bathymetry (P_8485, 2012–13) and AIMS Spatial Flood Defences (2026).
+© Environment Agency copyright and/or database right 2026. All rights reserved.
+Contains OS data © Crown copyright and database right 2026.
 This uses Environment Agency tide gauge data from the real-time data API (Beta).
 Open Government Licence v3.0 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 

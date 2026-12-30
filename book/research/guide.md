@@ -904,7 +904,7 @@ The Moon strip uses local noon. The band joins successive predicted highs and lo
 
 ### The shape of the shore
 
-The bends come from OpenStreetMap and the Environment Agency’s laser surveys. Photographs helped us pick out the colour of the mud and the shape of Maldon’s skyline. We drew in channels where the surveys could see only water. A familiar bend is no guarantee of a familiar depth.
+OpenStreetMap traces the paths. Environment Agency lasers give us the banks, and off Osea sonar echoes reveal the bed. Elsewhere we estimate channel depths. Photographs gave us the colour of the mud and the skyline of Maldon.
 
 ### The tide in these pages
 
@@ -926,4 +926,4 @@ British Trust for Ornithology counts and National Trust reports from Northey giv
 
 London Museum keeps the old iron hook. The one in the locker is ours. We tally the motor and cabin loads against the battery and estimate solar charging from the height of the Sun in a clear sky. The boat has yet to meet a cloudy day on her electricity bill.
 
-[Cartography](../../coast/upper/README.md) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)
+[Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

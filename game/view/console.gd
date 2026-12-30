@@ -4,6 +4,18 @@ var trial
 var large_chart := false
 var help := false
 var chart: ImageTexture
+var coverage: ImageTexture
+var show_survey := false
+
+func toggle_survey():
+    if not coverage:
+        var data: PackedByteArray = trial.water.Region.unpack("coverage")
+        var img := Image.create_from_data(3000,2000,false,Image.FORMAT_LA8,data)
+        img.generate_mipmaps()
+        coverage = ImageTexture.create_from_image(img)
+    show_survey = not show_survey
+    queue_redraw()
+
 const NAVY = Color("102f38ee")
 const INK = Color("fffae7")
 const LIGHT = Color("afcfc8")
@@ -14,6 +26,8 @@ const MAP_ORIGIN = Vector2(-500,-330)
 var font := ThemeDB.fallback_font
 
 func create_chart():
+    show_survey = false
+    coverage = null
     if trial.water.regional:
         var img := Image.create_from_data(3000,2000,false,Image.FORMAT_RGB8,trial.water.Region.unpack("chart"))
         img.generate_mipmaps()
@@ -212,7 +226,8 @@ func _draw():
     if large_chart and a.regional and not help and not trial.paused:
         var span := minf(size.x-84,(size.y-108)*1.34)
         draw_rect(Rect2(Vector2.ZERO,size),Color("0b283db0"))
-        middle(30,"UPPER BLACKWATER      /      %s      •      M   Close chart"%a.margin.area(b.position),17)
+        var layer := "Mint   EA sonar 2012–13    •    G   Hide" if show_survey else "G   Show sonar coverage"
+        middle(30,"UPPER BLACKWATER    /    %s     •     %s     •     M   Close"%[a.margin.area(b.position),layer],16)
         chart_draw((size.x-span)*.5,(size.y-span/1.34)*.5,span)
         return
     var left := 24
@@ -319,7 +334,7 @@ func zoom_sheet(factor: float):
     if not sheet_rect.has_point(cursor): return
     var uv := (cursor-sheet_rect.position)/sheet_rect.size
     var anchor := map_start+OVERVIEW*uv/map_zoom
-    map_zoom = clampf(map_zoom*factor,1.,8.)
+    map_zoom = clampf(map_zoom*factor,1.,32.)
     map_start = anchor-OVERVIEW*uv/map_zoom
     pan_sheet(Vector2.ZERO)
 
@@ -335,6 +350,8 @@ func regional_chart(origin: Vector2, w: float):
     card(origin.x-7,origin.y-7,w+14,sheet.size.y+14)
     draw_texture_rect_region(chart,sheet,Rect2(start/4.,extent/4.))
     if large_chart:
+        if show_survey:
+            draw_texture_rect_region(coverage,sheet,Rect2(start/4.,extent/4.),Color("54ffdc"))
         sheet_rect = sheet
         var limits: Rect2 = trial.water.limits
         var edges := Rect2(origin+(limits.position-start)*k,limits.size*k)
@@ -353,8 +370,23 @@ func regional_chart(origin: Vector2, w: float):
             labels.append_array([[2080,2870,"Promenade Park"],[3040,3580,"Northey causeway"],
                 [7140,4070,"Mundon Stone Point"],[4590,1430,"Beach huts"]])
         if map_zoom>=4.:
-            labels.append_array([[1570,2060,"Hythe Quay"],[1870,2540,"Marine Lake"],
+            labels.append_array([[3223,2075,"Heybridge Sea Lock"],[1570,2060,"Hythe Quay"],[1870,2540,"Marine Lake"],
                 [2590,2320,"Byrhtnoth"],[2440,2660,"Maldon Yacht Club"]])
+        var nearest := 9.
+        var seat_id := ""
+        var seat_point := Vector2.ZERO
+        var cursor := get_local_mouse_position()
+        if map_zoom>=8.:
+            for bench in trial.water.margin.banks.benches:
+                var pin := origin+(Vector2(bench[1][0],bench[1][1])-start)*k
+                if sheet.grow_individual(-5,-5,-5,-32).has_point(pin):
+                    draw_circle(pin,4.5,NAVY)
+                    draw_circle(pin,2.8,AMBER)
+                    var gap := pin.distance_to(cursor)
+                    if gap<nearest:
+                        nearest=gap
+                        seat_id=bench[0]
+                        seat_point=Vector2(bench[1][0],bench[1][1])
         for l in labels:
             var t := origin+(Vector2(l[0],l[1])-start)*k
             var width := font.get_string_size(l[2],HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+15
@@ -362,18 +394,20 @@ func regional_chart(origin: Vector2, w: float):
             card(t.x-width*.5,t.y-11,width,22)
             txt(t.x-90,t.y+5,l[2],14,INK,HORIZONTAL_ALIGNMENT_CENTER,180)
         card(sheet.position.x,sheet.end.y-27,w,30)
-        txt(origin.x+14,sheet.end.y-7,"Brown   Sea banks     •     Sand   Flats     •     Grey   Buildings     /     Wheel   Zoom     •     Right drag   Pan",14)
-        txt(origin.x+10,sheet.end.y+31,"© OpenStreetMap contributors   •   EA LiDAR   •   Game terrain only",13)
-        var scale_m := 1000./map_zoom
+        txt(origin.x+14,sheet.end.y-7,"%d×    Brown  Defences   •   Cream  Paths   •   Gold  Benches (8×+)     /     Wheel  Zoom   •   Right drag  Pan"%int(map_zoom),13)
+        txt(origin.x+10,sheet.end.y+31,"© OpenStreetMap contributors   •   Environment Agency   •   Game only",13)
+        var scale_m := 1000./map_zoom if map_zoom<=8. else 800./map_zoom
         draw_line(sheet.end+Vector2(-k*scale_m-20,-12),sheet.end+Vector2(-20,-12),INK,3)
         txt(sheet.end.x-k*scale_m-72,sheet.end.y-7,"%d m"%scale_m,13)
-        var cursor := get_local_mouse_position()
         if sheet.has_point(cursor):
             var spot := start+(cursor-origin)/k
             var depth: float = trial.water.depth(spot)
             var probe := "E %d    N %d     •     "%[roundi(584000+spot.x),roundi(209000-spot.y)]
             probe += "Depth %.2f m"%depth if depth>0 else "Exposed"
-            txt(sheet.end.x-325,sheet.end.y+31,probe,14,AMBER,HORIZONTAL_ALIGNMENT_RIGHT,320)
+            probe += "   •   EA sonar 2012–13" if trial.water.margin.sounded(spot) else "   •   LiDAR / model"
+            if seat_id:
+                probe="Bench   •   OSM %s   •   E %d   N %d"%[seat_id,roundi(584000+seat_point.x),roundi(209000-seat_point.y)]
+            txt(sheet.end.x-460,sheet.end.y+31,probe,13,AMBER,HORIZONTAL_ALIGNMENT_RIGHT,455)
     var trail := PackedVector2Array()
     for spot in trial.track:
         var q: Vector2 = origin+(spot-start)*k

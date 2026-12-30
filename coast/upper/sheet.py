@@ -38,7 +38,7 @@ def frame(x,y,w,h,color,sw=3):
     a,b=xy(x,y)
     s.append(f'<rect x="{a}" y="{b}" width="{w*.192}" height="{h*.192}" stroke="{color}" stroke-width="{sw}" fill="none" stroke-dasharray="10 7"/>')
 frame(460,260,9290,6900,paper)
-frame(1442,1762,1280,960,warm,4)
+frame(1442,1442,2240,1280,warm,4)
 def place(label,x,y,u,v,num=None):
     a,b=xy(x,y)
     c,d=xy(u,v)
@@ -74,13 +74,13 @@ place('Blackwater Marina',6335,6340,4930,6830,5)
 place('Maylandsea',6670,6450,7300,6850)
 box(112,1066,648,393,paper,12)
 text(148,1119,'Reading the coast',31,navy,700,'start','Serif')
-for i,(color,label) in enumerate([('#70422a','Sea bank'),('#d7c6a1','Tidal flat'),('#414b49','Buildings'),('#a6b285','Saltmarsh'),('#205e70','Channel'),('#fff0c0','Causeway')]):
+for i,(color,label) in enumerate([('#926649','Defences'),('#d7c6a1','Tidal flat'),('#414b49','Buildings'),('#a6b285','Saltmarsh'),('#205e70','Channel'),('#fff0c0','Causeway')]):
     x=149+(i%3)*201
     y=1160+(i//3)*47
     box(x,y-19,28,22,color)
     text(x+38,y,label,21)
 line(149,1238,721,1238,'#cacbb3')
-text(149,1276,'Red frame    Maldon waterfront, 1 m terrain',22,navy,700)
+text(149,1276,'Red frame    Maldon &amp; Heybridge, 1 m terrain',22,navy,700)
 text(149,1316,'White frame    Sailing limit, 4 m regional terrain',21)
 text(149,1356,'Keys 3, 4 and 5 start a trip at the marked berths.',21)
 for i in range(4):box(150+i*96,1391,96,14,navy if i%2==0 else '#bfc3ad')
@@ -88,7 +88,7 @@ for i,n in enumerate(['0','1','2 km']):text(150+i*192,1431,n,19)
 text(688,1397,'N',20,navy,700,'middle')
 s.append(f'<path d="M688 1404 l-15 38 15 -10 15 10 z" fill="{navy}"/></g>')
 text(54,1576,'Landmarks and sea banks are approximate. Depths include modelled channels. The chart shows terrain at all tides.',24)
-text(54,1633,'© OpenStreetMap contributors  •  openstreetmap.org/copyright  •  ODbL     /     © Environment Agency 2022  •  OGL v3',20)
+text(54,1633,'© OpenStreetMap contributors  •  openstreetmap.org/copyright  •  ODbL     /     © Environment Agency  •  OGL v3',20)
 text(1964,1633,'GAME USE ONLY',21,warm,700,'end')
 s.append('</svg>')
 for path,w in [('Blackwater-Chart.png',2020),('proof.png',1100)]:

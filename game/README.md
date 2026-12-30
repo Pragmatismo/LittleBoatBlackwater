@@ -10,6 +10,8 @@ The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 o
 
 **3**, **4** and **5** restart the trip at Hythe Quay, Osea or Blackwater Marina at Maylandsea respectively. The clock and battery carry over. You can also sail to any of the other pontoons and tie up with Space. **R** recovers to the last selected or visited berth. Use **T** for the longer stretches. Try around 40% throttle to give the battery more range.
 
+On the expanded upper chart press **G** to highlight the 2012–13 sonar footprint. The pointer identifies sonar or LiDAR / model. Brown lines follow flood defences, cream lines follow paths. Zoom to 8× or closer to see gold bench dots. Hover over one to read its OpenStreetMap ID. Try following Footpath 39 on the opposite bank from the Prom to the two arms of Heybridge Sea Lock. The gates stay shut. [Field sheet and lock detail](../coast/upper/shoreline.png)
+
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
 
 ## Date, daylight and tides
@@ -131,6 +133,8 @@ Run `godot --headless --path game --script tests/hat_run_test.gd` for the paper,
 Run `godot --headless --path game --script tests/aboard_test.gd` to check walking under power, crouching, the route over the roof, the cameras, electronics bay, seats and lockers, binoculars and return to the helm.
 
 Run `godot --headless --path game --script tests/buildings_test.gd` to check footprint rotation, regional batches, the Heybridge sign and registration for reflection clipping.
+
+Run `godot --headless --path game --script tests/coast_test.gd` for bench and path positions, lock approaches, sonar controls, grid seams, chart layers and spring/neap access.
 
 Run `godot --headless --path game --script tests/upper_test.gd` to drive three continuous passages on the regional terrain, check the two drying roads, inspect secondary channels at high water and cast off from all three berths.
 

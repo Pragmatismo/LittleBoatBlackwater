@@ -54,11 +54,12 @@ func build(scene):
             box(mid+Vector3(sign_x*6,0,1.4).rotated(Vector3.UP,turn.y),Vector3(.24,7,.24),TAR)
             box(mid+Vector3(sign_x*6,3.6,1.4).rotated(Vector3.UP,turn.y),Vector3(.28,.22,.28),CREAM)
     buildings.queens_head(Vector3(1719,4.1,2150))
-    maldon(db)
+    maldon()
     holiday_shores(db)
+    preload("res://view/banks.gd").new().build(self)
     finish()
 
-func maldon(db: Dictionary):
+func maldon():
     church(at(Vector2(1688,2249),-1.2),false)
     church(at(Vector2(935,1934),-1.),true)
     barge(2130,"953e2f",1751)
@@ -95,22 +96,6 @@ func maldon(db: Dictionary):
             box(a+Vector3.UP*1.5,Vector3(.98,.19,.98),"b5a185")
         if i in [1,3,6,13,15,16]:
             tree(a.x-3,a.z,6.+sin(i)*2.)
-    for j in range(1,db.prom.size()):
-        var a := point(db.prom[j-1])
-        var b := point(db.prom[j])
-        var p := a.lerp(b,.5)
-        var turn := Vector3(0,-(b-a).angle(),0)
-        var h := maxf(3.15,v.water.bottom(p))
-        var base := Vector3(p.x,h,p.y)
-        v.prop(base-Vector3.UP*1.62,Vector3(a.distance_to(b)+.45,3.36,2.44),"817a69",turn)
-        v.prop(base+Vector3(0,.12,1.7),Vector3(a.distance_to(b)+.73,.26,5.7),"bba988",turn)
-        if j%6==0:
-            box(base+Vector3(0,.64,2),Vector3(1.95,.26,.65),OAK)
-            box(base+Vector3(0,1.,2.27),Vector3(1.95,.62,.12),OAK)
-            for side in [-1,1]:
-                var end := base+Vector3(side*.93,1.02,-.82)
-                rod(end,end-Vector3.UP,.09,IRON)
-                rod(end,end+Vector3(0,-2.68,-3.6),.09,IRON)
     statue(Vector3(2521,3.74,2516))
     lake(Vector3(1863,3.39,2409),61,44,false)
     lake(Vector3(2300,2.85,2479),46,11,true)

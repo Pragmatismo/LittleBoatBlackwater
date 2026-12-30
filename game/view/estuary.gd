@@ -125,7 +125,7 @@ func landscape():
     var fine := Image.create_from_data(m.COLS,m.ROWS,false,Image.FORMAT_RF,m.heights.to_byte_array())
     if water.regional:
         img = fine
-        fine = Image.create_from_data(1281,961,false,Image.FORMAT_RF,m.detail.to_byte_array())
+        fine = Image.create_from_data(m.DETAIL_COLS,m.DETAIL_ROWS,false,Image.FORMAT_RF,m.detail.to_byte_array())
     else:
         img = Image.create_from_data(81,45,false,Image.FORMAT_RF,water.bed.to_byte_array())
     var low := ImageTexture.create_from_image(img)
