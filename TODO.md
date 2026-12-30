@@ -34,14 +34,18 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 ### Shoreline review before 2B
 
 - [x] Map the opposite bank and Heybridge lock, trace defences, merge historical sonar where available and identify the source on the chart. [Survey sheet](coast/upper/shoreline.png)
-- [x] Check the two drying roads, the Basin and the Maylandsea branches at spring and neap high water in the simulation. Keep the current illustrative flow for now.
+- [x] Check the two drying roads, the Basin and the Maylandsea branches at spring and neap high water in the simulation.
 - [ ] Seek independent ODN bed levels for the unsounded western and southern branches, especially Mundon Creek. Check real access windows and compare the bends and benches on FP 39 with field observations.
 
 - [x] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
 - [ ] Preserve the [Harwich E71439 station metadata](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) and [EA gauge documentation](https://environment.data.gov.uk/flood-monitoring/doc/tidegauge). Check vertical references against the terrain. Never mix chart datum heights with mAOD without a verified local conversion. Record missing samples and quality flags.
 - [ ] Find licensed local predictions or constituents and independent checks for Maldon, Heybridge, Osea and the Lawling branch. Measure high and low water timing and height errors separately on held-out spring and neap days. Until then label the regional estimate as an Osea approximation. Avoid inventing a precise offset for every creek.
 - [ ] Add a separate weather contribution to astronomical runs only. Keep fresh downloads optional. Cache permitted data locally and save the dataset version. If a source is unavailable, make the fallback visible.
-- [ ] Extend [the channel model](coast/upper/README.md) gradually. Check flood and ebb direction, strength, local lag, shallow cut-offs and retained pools. Do not force slack water to coincide with high or low water. Make actual depth drive grounding, exposed mud, birds and causeway access together.
+### 2B · Tidal streams
+
+- [x] Compute [depth-dependent streams](lab/stream/README.md) from the finished bed. Check flood and ebb, spring and neap days, reversal lag, shallow cut-offs, disconnection, free drift and mooring. Compare water height with speed in the Companion and preview set and drift on the chart.
+- [ ] Validate set, speed and reversal time against independent local observations with position, date, time zone and sampling depth. Check recirculation near Marconi and the effect of river discharge above Heybridge.
+- [ ] Model local water levels and retained pools. Check that drying, reflooding, clearance, wake and wildlife continue to agree when different parts of the estuary have different levels.
 - [ ] Extend the live page with pressure and wind once available. Compare perigee, wind and pressure before explaining an unusually high water level.
 - [ ] Give the player a way to find annual extremes and compare them with observations over matching periods when available. A picture of the Moon alone cannot tell us whether the tide is coming in at Maldon.
 

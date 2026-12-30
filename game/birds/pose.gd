@@ -155,6 +155,8 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
         "cormorant":
             var upright := 1. if spread or b.action=="perch" else 0.
             head = Vector3(.239,.289+.012*sin(phase*.45),0).lerp(Vector3(.385,.064,0),air)
+            if b.action=="swim":
+                head += Vector3(-.065,.07,0)*(1.-smoothstep(.25,1.7,b.since_surface))
             if b.action=="dive": head = head.lerp(Vector3(.37,.053,0),smoothstep(0.,.10,t)*(1.-smoothstep(.91,1.,t)))
             neck(Vector3(.151,.022,0),head.lerp(Vector3(.135,.127,0),.64),head,.043)
             nod = .13+aim-.61*upright

@@ -896,9 +896,31 @@ Low pressure can lift the sea. Wind can pile water against the coast or draw it 
 
 Depth depends on the ground beneath us. A creek can go on emptying after the water outside has turned. Watch a scrap of weed by the pile to see which way the stream is running.
 
-The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and illustrative stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.
+The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.
 
 [Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · [Surges](https://ntslf.org/storm-surges/about-storm-surges) · [Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · [Data, credits, transfer and checks](../../lab/tide/README.md)
+
+## Tidal streams
+
+### The river under way
+
+A leaf caught against a pile at the Hythe has two journeys to make. It rides up the wood as the tide rises. Let it slip free and it takes the other journey, along the river.
+
+### A bend in the road
+
+The flood carries water into the estuary. The ebb carries it out. Follow the flood round the Prom and see how it turns to come up past the barges. One tide, two very different compass bearings.
+
+### A pause in the stream
+
+Watch the leaf as the water reaches its highest mark. Is it still travelling? Water takes time to fill the creeks and drain away. Slack water, the lull as the stream turns, can come at a different hour from high or low water.
+
+### Where the bow points
+
+A stream setting east carries you east. Point the bow across it and pick out a tree ahead. Now watch the tree slide to one side. To keep it ahead on your track, you may have to steer a little into the stream.
+
+[NOAA · Tidal currents](https://oceanservice.noaa.gov/education/tutorial_currents/02tidal1.html) · [Cefas · Blackwater, Appendix IX](https://www.cefas.co.uk/media/q3hjujn2/final-sanitary-survey-report-blackwater-2013.pdf) · [Local evidence and model checks](../../lab/stream/README.md)
+
+The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates.
 
 ## How we know
 
@@ -912,7 +934,7 @@ Long records from Harwich, analysed by the TICON-4 team, give us the rhythms of 
 
 ### A second opinion
 
-We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. The game carries one Osea estimate up every creek. Its times and heights are for Aquarius alone. Never use these pages for navigation.
+We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. We use one Osea height across the map. We model the stream from the shape of the bed and the tide. Never use these pages for navigation.
 
 ### The heavens
 

@@ -25,6 +25,7 @@ var dormant := false
 var ring := Vector3.INF
 var ring_time := 99.
 var ring_size := 1.
+var since_surface := 99.
 var afloat := false
 
 func flat() -> Vector2:
@@ -103,6 +104,10 @@ func forage(reach):
             if action=="swim" and d>1.2:
                 change("dive",rng.randf_range(4.,10.))
                 splash(reach)
+            elif action=="dive":
+                since_surface = 0.
+                splash(reach,1.6)
+                change("swim",rng.randf_range(7.,13.))
             else: change("swim",rng.randf_range(4.,12.))
 
 func splash(reach, size:=1., offset:=0.):
@@ -199,7 +204,11 @@ func think(reach, dt: float):
     previous = pos
     last_yaw = yaw
     age += dt
+    since_surface += dt
     ring_time += dt
+    if ring_time<2.5 and ring!=Vector3.INF:
+        var drift: Vector2 = reach.water.flow(Vector2(ring.x,ring.z))*dt
+        ring = Vector3(ring.x+drift.x,reach.water.level,ring.z+drift.y)
     cooldown -= dt
     var t := minf(age/duration,1.)
     if dormant and age>=duration+dt: return
@@ -239,17 +248,22 @@ func think(reach, dt: float):
                 yaw += clampf(turn,-dt*2.6,dt*2.6)
                 if turn==0.: p = next
                 break
+    # Propulsive speed is relative to water. A planted foot stays put.
+    if action in ["swim","dive"] or (action=="sieve" and afloat):
+        var carried: Vector2 = p+reach.water.flow(p)*dt
+        if carried.distance_to(Vector2(home)*reach.CELL)<reach.CELL*.8 and reach.suitable(carried,data): p=carried
     pos = Vector3(p.x,surface(reach,p),p.y)
     var d: float = reach.depth(p)
-    # Contact rings stay put as the swimmer moves away. The egret's bill
+    # Contact rings travel with the water. The egret's bill
     # reaches the water halfway through the short strike animation.
     if action=="strike" and age-dt<duration*.5 and t>=.5: splash(reach,.43,.33)
     if action=="stir" and ring_time>.7: splash(reach,.24,.05)
-    if action=="swim" and ring_time>1.3: splash(reach,.5,-.15)
+    if action=="swim" and ring_time>1.3 and since_surface>2.4: splash(reach,.5,-.15)
     if action=="sieve" and d>.005 and ring_time>.85: splash(reach,.32,.29)
     if action=="dive":
         pos.y -= clampf(d-.24,0.,1.65)*smoothstep(.32,1.,maxf(0.,minf(age,duration-age)))
-        if t>=1.: splash(reach)
+    elif action=="swim" and since_surface<1.2:
+        pos.y += .055*sin(PI*since_surface/1.2)
     elif data.guild=="dabbling":
         afloat = d>.126
         if action=="sieve" and d>.22: duration = age

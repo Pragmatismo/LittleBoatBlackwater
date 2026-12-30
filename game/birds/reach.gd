@@ -15,7 +15,7 @@ var tile := Vector2i(-999,-999)
 var fraction := 0.
 var clock := 0.
 var tide := INF
-var last_time := INF
+var last_time := INF # UTC seconds, continuous across local midnight
 var revisit := 0
 var territories := []
 
@@ -113,13 +113,13 @@ func refresh_cells():
 func advance(elapsed: float, observer: Vector2):
     centre = observer
     # Waiting at anchor or changing berth invalidates interpolated surfaces.
-    if absf(water.level-tide)>.1 or absf(water.minutes-last_time)>1.:
+    if absf(water.level-tide)>.1 or absf(water.clock.utc-last_time)>60.:
         active.clear()
         birds.clear()
         tile = Vector2i(-999,-999)
         fraction = 0.
     tide = water.level
-    last_time = water.minutes
+    last_time = water.clock.utc
     if cell(centre)!=tile: refresh_cells()
     # Bound catch-up after a long stall, including at 12x.
     fraction += minf(elapsed,1.2)

@@ -10,6 +10,8 @@ The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 o
 
 **3**, **4** and **5** restart the trip at Hythe Quay, Osea or Blackwater Marina at Maylandsea respectively. The clock and battery carry over. You can also sail to any of the other pontoons and tie up with Space. **R** recovers to the last selected or visited berth. Use **T** for the longer stretches. Try around 40% throttle to give the battery more range.
 
+Press **M** then **J** on the upper Blackwater to see the [tidal stream](../lab/stream/README.md). Arrows point where the water carries you. Hover to read depth, speed in knots and bearing clockwise from grid north. **[** and **]** move the preview in half hours up to twelve hours either way. **0** returns to live time. Previewing leaves the boat sailing in the present.
+
 On the expanded upper chart press **G** to highlight the 2012–13 sonar footprint. The pointer identifies sonar or LiDAR / model. Brown lines follow flood defences, cream lines follow paths. Zoom to 8× or closer to see gold bench dots. Hover over one to read its OpenStreetMap ID. Try following Footpath 39 on the opposite bank from the Prom to the two arms of Heybridge Sea Lock. The gates stay shut. [Field sheet and lock detail](../coast/upper/shoreline.png)
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
@@ -20,7 +22,7 @@ Look to your right as you enter the cabin and press **E** on the [daily calendar
 
 **F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
 
-Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. Turn one more page for **How we know**.
+Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. Turn one more page for **How we know**.
 
 ## The night watch
 

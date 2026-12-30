@@ -9,6 +9,11 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 uniform sampler2D mirror : filter_linear, repeat_disable;
 uniform float extent = 1610.;
 uniform vec2 drift;
+uniform sampler2D stream_lo : filter_linear, repeat_disable;
+uniform sampler2D stream_hi : filter_linear, repeat_disable;
+uniform sampler2D sill_map : filter_nearest, repeat_disable;
+uniform vec4 stream_mix;
+uniform float stream_level;
 uniform vec2 boat;
 uniform vec2 wharf;
 uniform float course;
@@ -16,6 +21,15 @@ uniform vec2 floats[10];
 varying vec3 world;
 
 float noise_at(vec2 p){return texture(grain,p).r;}
+
+vec2 stream_at(vec2 p,float bed){
+    vec2 uv = p / vec2(12000.,8000.);
+    vec4 gain = mix(texture(stream_lo,uv),texture(stream_hi,uv),stream_mix.x)*255.-128.;
+    vec2 v = gain.xy*stream_mix.y + gain.zw*stream_mix.z;
+    float sill = (texture(sill_map,uv).r*255.-52.)*.05;
+    v *= min(1.,1.45/max(.001,length(v)));
+    return v*smoothstep(-.05,.09,stream_level-sill)*smoothstep(.05,.42,stream_level-bed);
+}
 
 void vertex(){
     // Concentrate vertices around the launch. Keep all waves in world space.
@@ -47,6 +61,21 @@ void fragment(){
     float c = noise_at(q*vec2(.016,.012)+clock*.001);
     float a = noise_at(q*vec2(.074,.026)+clock*vec2(.009,.006)+c*.045);
     float b = noise_at(q*vec2(.133,.033)-clock*vec2(.016,.011)+a*.029);
+    // Crossfade two short, staggered advections to avoid long-term stretching
+    // at bends. Wind, hull waves and reflections keep their own coordinates.
+    float fleck = 0.;
+    if(regional && dist<240.){
+        vec2 velocity = stream_at(p,bed);
+        vec2 phase = fract(stream_mix.ww+vec2(0.,.5));
+        vec2 first = p - velocity*(phase.x-.5)*12.;
+        vec2 second = p - velocity*(phase.y-.5)*12.;
+        float blend = abs(2.*phase.x-1.);
+        float trace = mix(noise_at(first*.095),noise_at(second*.095),blend);
+        float grains = mix(noise_at(first*.89),noise_at(second*.89),blend);
+        float influence = (1.-smoothstep(100.,240.,dist))*smoothstep(.01,.35,length(velocity));
+        a = mix(a,trace,.33*influence);
+        fleck = smoothstep(.63,.79,trace)*smoothstep(.56,.73,grains)*influence;
+    }
     float n = a*.42+b*.3+c*.28;
     // Distort bubbles and breaking crests in water coordinates, never
     // in the hull's current frame. Avoid a ruler-straight edge to the foam.
@@ -104,6 +133,7 @@ void fragment(){
     float edge = 1.-smoothstep(.015,.065,abs(h-.078-.145*(a-.5)));
     float swash = smoothstep(.46,.68,b+.12*sin(h*29.-clock*2.7+c*4.));
     tint = mix(tint,vec3(.77,.82,.68),edge*(.21+.51*swash));
+    tint = mix(tint,vec3(.75,.86,.80),.38*fleck);
     // Soft bubbles at the prop, a thin white cap and a darker back slope.
     float flecks = noise_at(q*.44+vec2(.019,.024)*clock+.067*vec2(b,a));
     float lace = .48*foam_noise+.31*flecks+.21*b;

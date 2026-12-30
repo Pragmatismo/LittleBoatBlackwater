@@ -59,6 +59,7 @@ func sync_date():
 
 func visit(town: bool, berth: int = -1):
     hud.map_zoom=1.
+    hud.preview_minutes=0
     if water.regional and berth>=0:
         water.margin.berth = berth
         recover()
@@ -184,6 +185,7 @@ func _unhandled_input(e):
             KEY_M:
                 hud.large_chart = not hud.large_chart
                 hud.map_zoom = 1.
+                hud.preview_minutes = 0
         mouse_mode()
         return
     if paused: return
@@ -191,9 +193,11 @@ func _unhandled_input(e):
         hud.large_chart = false
         mouse_mode()
         return
-    if hud.large_chart and water.regional and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_G:
-        hud.toggle_survey()
-        return
+    if hud.large_chart and water.regional and e is InputEventKey and e.pressed and not e.echo:
+        if hud.stream_key(e.keycode): return
+        if e.keycode==KEY_G:
+            hud.toggle_survey()
+            return
     if hud.large_chart and water.regional and e is InputEventMouse:
         if e is InputEventMouseButton and e.pressed:
             if e.button_index==MOUSE_BUTTON_WHEEL_UP: hud.zoom_sheet(2.)
@@ -243,6 +247,7 @@ func _unhandled_input(e):
                 elif kit and errand.plotter_in_view(crew):
                     hud.large_chart = true
                     hud.map_zoom = 2.
+                    hud.preview_minutes = 0
                     var span: Vector2 = hud.OVERVIEW/hud.map_zoom
                     # Keep the whole western bend in frame near Hythe.
                     var centre := Vector2(maxf(3570.,craft.position.x),craft.position.y)

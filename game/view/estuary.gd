@@ -34,6 +34,8 @@ var land_lock := true
 var overhead := false
 var clock := 0.0
 var drift := Vector2.ZERO
+var stream_band := -1
+var stream_textures := {}
 var rng := RandomNumberGenerator.new()
 
 var arrival := .42
@@ -124,6 +126,8 @@ func landscape():
     var m = water.margin
     var fine := Image.create_from_data(m.COLS,m.ROWS,false,Image.FORMAT_RF,m.heights.to_byte_array())
     if water.regional:
+        var sill := Image.create_from_data(m.COLS,m.ROWS,false,Image.FORMAT_L8,m.stream.sill)
+        surface.set_shader_parameter("sill_map",ImageTexture.create_from_image(sill))
         img = fine
         fine = Image.create_from_data(m.DETAIL_COLS,m.DETAIL_ROWS,false,Image.FORMAT_RF,m.detail.to_byte_array())
     else:
@@ -346,12 +350,32 @@ func daylight():
         mat.set_shader_parameter("sun_dir",direction)
     if lake_material: lake_material.set_shader_parameter("daylight",day)
 
+# The GPU samples the same pair of packed response layers as the hull.
+# Retain the common one when the tide crosses a band.
+func tidal_surface():
+    var model = water.margin.stream
+    var stage := clampf((water.level+2.6)*2.5,0.,13.)
+    var band := mini(floori(stage),12)
+    if band!=stream_band:
+        stream_band=band
+        for i in stream_textures.keys():
+            if i<band or i>band+1: stream_textures.erase(i)
+        for i in [band,band+1]:
+            if not stream_textures.has(i):
+                var img := Image.create_from_data(model.COLS,model.ROWS,false,Image.FORMAT_RGBA8,model.response[i].to_byte_array())
+                stream_textures[i]=ImageTexture.create_from_image(img)
+            surface.set_shader_parameter("stream_lo" if i==band else "stream_hi",stream_textures[i])
+    var phase: float = (posmod(water.clock.utc,12)+water.clock.fraction)/12.
+    surface.set_shader_parameter("stream_mix",Vector4(stage-band,(water.level-model.ZERO)/512.,water.rate/(model.OMEGA*192.),phase))
+    surface.set_shader_parameter("stream_level",water.level)
+
 func refresh(delta: float,elapsed: float):
     daylight()
     clock += delta
     if lake_material: lake_material.set_shader_parameter("clock",clock)
     strand.foliage.set_shader_parameter("clock",clock)
-    drift += launch.current*elapsed
+    if water.regional: tidal_surface()
+    else: drift += launch.current*elapsed
     var p: Vector2 = launch.position
     if water.regional:
         strand.follow(self,p)

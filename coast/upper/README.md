@@ -28,7 +28,7 @@ The 4 m grid retains raised crests. The 1 m detail patch runs from local (1442,1
 
 Only a 4 m cell containing at least 32 of 64 valid soundings qualifies. We protect the two road crossings and land above 0.35 m ODN, average the accepted returns and round to 5 cm. The survey contributes 419,469 cells (6.71 km²), including 265,604 (4.25 km²) inside the sailing limits. The nearest surveyed correction tapers into the surrounding submerged estimates over 28 m. Only accepted cells carry the sonar flag. Interpolated depths near an edge can mix both sources.
 
-This is historical bed relief. Sediment moves. The survey covers portions of the channel off Osea and Goldhanger Creek. The Hythe, Heybridge and the upper branches around Maylandsea still rely on LiDAR and estimates. Laser returns over water can record the surface. The original bake cuts a fairway along mapped river lines and increases depth beneath low returns. Low fields behind raised banks stay dry through a connectivity mask. Currents still follow smoothed channel directions scaled by change in water level.
+This is historical bed relief. Sediment moves. The survey covers portions of the channel off Osea and Goldhanger Creek. The Hythe, Heybridge and the upper branches around Maylandsea still rely on LiDAR and estimates. Laser returns over water can record the surface. The original bake cuts a fairway along mapped river lines and increases depth beneath low returns. Low fields behind raised banks stay dry through a connectivity mask. The [stream model](../../lab/stream/README.md) uses this bed after all terrain passes. Channel guides have no direct influence on current direction.
 
 The game tests sample spring and neap conditions on 14 and 24 June 2026. Both roads flood and dry. The Mundon Creek test line is especially sensitive to bed errors. On 24 June the least simulated clearance at the higher high water is only 0.08 m. Prioritise independent depth checks there before tuning flow. These are tests of the simulated passages only.
 
@@ -51,10 +51,11 @@ python "$src/bake.py" "$root/game/upper"
 python "$src/detail.py" "$root/game/upper"
 python "$src/survey.py"
 python "$src/waterfront.py" "$root/game/upper"
+OPENBLAS_NUM_THREADS=1 python "$root/lab/stream/bake.py"
 python "$src/sheet.py" "$root/game/upper"
 python "$src/review.py" "$root/game/upper" "$src/shoreline.png"
 ```
 
 The two plotting scripts can also run independently on the shipped layers. The review sheet uses DejaVu fonts. For a fresh bake, always run bake.py and detail.py before waterfront.py. The last pass modifies bed strips and the relief image in place. Use a fresh directory for a newer survey or updated defences. The input URLs and grid transform are in [survey.py](survey.py).
 
-All game layers are gzip streams. Bed strips are 3000 × 400 little-endian float32, in north-to-south order. The six concatenated Maldon strips form a 2241 × 1281 float32 grid. Flow is 600 × 400 pairs of float32. Chart is 3000 × 2000 RGB8. Sounding_mask packs one bit per cell, least significant bit first. Coverage is a lazily loaded LA8 tint derived from those bits. Shore, banks and crowns contain UTF-8 JSON. Banks retains OSM IDs and EA asset IDs. Check gate positions, crossing ways, route order and changed bench IDs after refreshing source data. Run the coast and upper tests and inspect the chart.
+All game layers are gzip streams. Bed strips are 3000 × 400 little-endian float32, in north-to-south order. The six concatenated Maldon strips form a 2241 × 1281 float32 grid. Each of the fourteen stream layers is 750 × 500 RGBA8. Spill is 3000 × 2000 L8. Chart is 3000 × 2000 RGB8. Sounding_mask packs one bit per cell, least significant bit first. Coverage is a lazily loaded LA8 tint derived from those bits. Shore, banks and crowns contain UTF-8 JSON. Banks retains OSM IDs and EA asset IDs. Check gate positions, crossing ways, route order and changed bench IDs after refreshing source data. Run the coast and upper tests and inspect the chart.

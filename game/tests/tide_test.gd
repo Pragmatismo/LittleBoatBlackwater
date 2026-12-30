@@ -75,6 +75,10 @@ func run():
     await process_frame
     await process_frame
     check(r.tide_pages.second==c.utc,"Live log")
+    r.handle(key)
+    await process_frame
+    await process_frame
+    check(r.spread==r.tides_page()+2 and r.book.streams.size()==4,"Live stream page")
     trial.options.perform(21)
     check(c.replay_start==c.start and c.utc==c.start and trial.water.level==c.gauge(c.utc),"Explicit replay")
     await process_frame

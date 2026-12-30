@@ -6,7 +6,7 @@ This is an offline teaching model for a fictional boat. Keep it out of real navi
 
 1. **What would the sky lead us to expect?** Add many periodic contributions, each with its own strength and timing. Their interference produces spring and neap cycles, unequal successive tides and slower changes. The Moon strip uses the sky model at local noon. It never sets the water height.
 2. **What did the weather change?** A residual needs a measurement and prediction at the same place, instant and vertical reference. It also contains river effects and prediction and measurement errors. The game has no weather correction yet. F2 then R plays the Harwich observations in place of the astronomical surface. Never subtract Osea from Harwich or add a second surge to that recording.
-3. **What does that mean here?** The bed, boat draught and clearance vary independently of the survey zero. The current remains the existing illustrative flow. A change of water level is a vertical speed, never a measured stream. Local propagation, storage, slack and currents belong to the next stage.
+3. **What does that mean here?** The bed, boat draught and clearance vary independently of the survey zero. The upper Blackwater [stream model](../stream/README.md) uses both the estimated height and the rate of rise or fall to drive horizontal movement. The surface still shares one clock across the map. Local slack can differ from the turn of the tide.
 
 [National Tidal and Sea Level Facility](https://ntslf.org/tides/about-tides/tides-faq) · [Surges](https://ntslf.org/storm-surges/about-storm-surges) · [NOAA harmonic constituents](https://tidesandcurrents.noaa.gov/about_harmonic_constituents)
 

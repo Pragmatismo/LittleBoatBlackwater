@@ -67,13 +67,15 @@ func advance(seconds: float):
 func state_at(at: int,position: Vector2) -> Dictionary:
     var data := clock.state_at(at,Almanac.SkyTime.lat_lon(position))
     data.current = null
+    data.current_source = null
     if regional and data.level!=null and limits.has_point(position):
-        data.current = regional_flow(position,data.level-bottom(position),clock.slope(at))
+        data.current = regional_flow(position,data.level,clock.slope(at))
+        data.current_source = "Modelled tidal stream · m/s grid east, south"
     return data
 
-func regional_flow(p: Vector2,d: float,slope: float) -> Vector2:
-    if d<.05: return Vector2.ZERO
-    return margin.ebb(p)*clampf(-slope*1700.,-.55,.55)*smoothstep(.05,1.4,d)
+func regional_flow(p: Vector2,height: float,slope: float) -> Vector2:
+    if margin.lock_contact(p): return Vector2.ZERO
+    return margin.stream.sample(p,height-bottom(p),height,slope)
 
 func cell(p: Vector2) -> Vector2:
     return ((p-WEST_NORTH)/CELL).clamp(Vector2.ZERO,Vector2(79.9999,43.9999))
@@ -110,10 +112,8 @@ func vector_at(c: Vector2, field: PackedVector2Array) -> Vector2:
     return field[i].lerp(field[i+1],f.x).lerp(field[i+81].lerp(field[i+82],f.x),f.y)
 
 func flow(p: Vector2) -> Vector2:
-    if depth(p)<0.05:
-        return Vector2.ZERO
-    if regional:
-        return regional_flow(p,depth(p),rate)
+    if regional: return regional_flow(p,level,rate)
+    if depth(p)<0.05: return Vector2.ZERO
     if maldon:
         var direction := Vector2(-1,-smoothstep(100.,275.,-p.x)).normalized()
         return direction*clampf(rate*1650.,-.45,.45)*smoothstep(.05,1.4,depth(p))

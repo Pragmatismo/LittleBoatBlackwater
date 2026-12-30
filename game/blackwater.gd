@@ -21,7 +21,8 @@ var lock_outer: Vector2
 var lock_axis: Vector2
 var detail := PackedFloat32Array()
 var heights := PackedFloat32Array()
-var vectors := PackedVector2Array()
+const Stream = preload("res://stream.gd")
+var stream: Stream
 var places: Dictionary
 var berth := 0
 
@@ -34,7 +35,7 @@ func _init():
         heights.append_array(unpack("bed%d"%i).to_float32_array())
     for i in 6:
         detail.append_array(unpack("maldon%d"%i).to_float32_array())
-    vectors = unpack("flow").to_vector2_array()
+    stream = Stream.new(self)
     places = JSON.parse_string(unpack("shore").get_string_from_utf8())
     banks = JSON.parse_string(unpack("banks").get_string_from_utf8())
     sounding_mask = unpack("sounding_mask")
@@ -42,7 +43,7 @@ func _init():
     lock_axis = point(banks.lock[0]).direction_to(lock_outer)
     assert(sounding_mask.size()*8 == COLS*ROWS)
     assert(detail.size()==DETAIL_COLS*DETAIL_ROWS)
-    assert(heights.size()==COLS*ROWS and vectors.size()==600*400)
+    assert(heights.size()==COLS*ROWS)
 
 static func point(pair: Array) -> Vector2:
     return Vector2(pair[0],pair[1])
@@ -52,12 +53,6 @@ func sounded(p: Vector2) -> bool:
     if not Rect2(Vector2.ZERO,Vector2(COLS,ROWS)*STEP).has_point(p): return false
     var i := floori(p.y/STEP)*COLS+floori(p.x/STEP)
     return (sounding_mask[i >> 3] & (1 << (i & 7))) != 0
-
-func ebb(p: Vector2) -> Vector2:
-    var q := p/20.
-    var i := floori(q.y)*600+floori(q.x)
-    var f := q-q.floor()
-    return vectors[i].lerp(vectors[i+1],f.x).lerp(vectors[i+600].lerp(vectors[i+601],f.x),f.y)
 
 func area(p: Vector2) -> String:
     var x := p.x

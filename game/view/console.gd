@@ -27,6 +27,9 @@ var font := ThemeDB.fallback_font
 
 func create_chart():
     show_survey = false
+    show_stream = false
+    preview_minutes = 0
+    arrow_key.clear()
     coverage = null
     if trial.water.regional:
         var img := Image.create_from_data(3000,2000,false,Image.FORMAT_RGB8,trial.water.Region.unpack("chart"))
@@ -148,6 +151,10 @@ func onboard():
             card(centre.x-w*.5,y,w,60)
             middle(y+24,caption,18,INK)
             middle(y+46,detail,14,MINT)
+        elif birds and not birds.surface_hint.is_empty():
+            var y := minf(size.y*.79,size.y-118.)
+            card(centre.x-154,y-24,308,36)
+            middle(y, birds.surface_hint,17,MINT)
         elif crew.topside or crew.eye().z>.95:
             var sky_name: String = trial.view.watch.identify(ray,crew.power)
             if not sky_name.is_empty():
@@ -227,7 +234,13 @@ func _draw():
         var span := minf(size.x-84,(size.y-108)*1.34)
         draw_rect(Rect2(Vector2.ZERO,size),Color("0b283db0"))
         var layer := "Mint   EA sonar 2012–13    •    G   Hide" if show_survey else "G   Show sonar coverage"
-        middle(30,"UPPER BLACKWATER    /    %s     •     %s     •     M   Close"%[a.margin.area(b.position),layer],16)
+        if show_stream:
+            var stamp: int = a.clock.utc+preview_minutes*60
+            var civil: Dictionary = a.clock.SkyTime.civil(stamp)
+            var mode := "LIVE" if preview_minutes==0 else "PREVIEW  %+.1f h"%(preview_minutes/60.)
+            middle(30,"%s    %d %s   %02d:%02d %s    /    [  ]   Half hour     •     0   Now     •     J   Hide streams     •     M   Close"%[mode,civil.day,a.clock.SkyTime.MONTHS[civil.month-1].left(3),civil.hour,civil.minute,civil.zone],16,AMBER)
+        else:
+            middle(30,"%s     •     %s     •     J   Tidal streams     •     M   Close"%[a.margin.area(b.position),layer],16)
         chart_draw((size.x-span)*.5,(size.y-span/1.34)*.5,span)
         return
     var left := 24
@@ -295,7 +308,7 @@ func _draw():
             draw_rect(Rect2(xp,y+68,90,4),Color("597c79"))
             draw_line(Vector2(xp+36,y+70),Vector2(xp+36+b.lever*54,y+70),AMBER,5)
         if i==0: txt(xp,y+76,"Flow  %.2f kn"%(b.current.length()*b.KNOTS),13,LIGHT)
-        if i==1: txt(xp,y+76,"Set  %03d°"%(roundi(rad_to_deg(b.current.angle())+450)%360) if b.current.length()>.005 else "Slack",13,LIGHT)
+        if i==1: txt(xp,y+76,"Set  %03d°"%(roundi(rad_to_deg(b.current.angle())+450)%360) if b.current.length()>=.025 else "Near slack",13,LIGHT)
         if i==2: txt(xp,y+76,"Helm  %+d°"%roundi(b.helm*32),13,LIGHT)
     card(x+50,y+95,900,32)
     if a.regional:
@@ -338,6 +351,56 @@ func zoom_sheet(factor: float):
     map_start = anchor-OVERVIEW*uv/map_zoom
     pan_sheet(Vector2.ZERO)
 
+# Time relative to the live clock. Only the chart preview uses the offset.
+var show_stream := false
+var preview_minutes := 0
+var arrow_key := []
+var arrow_points := PackedVector2Array()
+var arrow_colours := PackedColorArray()
+
+func stream_key(code: Key) -> bool:
+    match code:
+        KEY_J:
+            show_stream=not show_stream
+            preview_minutes=0
+        KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_0:
+            if not show_stream: return false
+            var delta := -30 if code==KEY_BRACKETLEFT else 30
+            preview_minutes=0 if code==KEY_0 else clampi(preview_minutes+delta,-720,720)
+        _: return false
+    queue_redraw()
+    return true
+
+func arrows(sheet: Rect2,start: Vector2,k: float,level: float,rate: float,when: int):
+    var key := [sheet,start,map_zoom,when]
+    if arrow_key!=key:
+        arrow_key=key
+        arrow_points.clear()
+        arrow_colours.clear()
+        var gap := 400./map_zoom
+        var first := (start/gap).ceil()*gap
+        var bounds := sheet.grow_individual(-18,-18,-18,-46)
+        for j in 18:
+            for i in 24:
+                var p := first+Vector2(i,j)*gap
+                var at := sheet.position+(p-start)*k
+                if not bounds.has_point(at) or not trial.water.limits.has_point(p): continue
+                var v: Vector2 = trial.water.regional_flow(p,level,rate)
+                var speed := v.length()
+                if speed<.025: continue
+                var dir := v/speed
+                var arm := dir*minf(15.,4.+speed*10.)
+                var tip := at+arm
+                var shoulder := tip-dir*minf(7.,arm.length()*.82)
+                var across := dir.orthogonal()*3.8
+                var ink := INK.lerp(AMBER,smoothstep(.28,.87,speed))
+                for point in [at-arm,tip,tip,shoulder-across,tip,shoulder+across]:
+                    arrow_points.append(point)
+                for j_arm in 3: arrow_colours.append(ink)
+    if not arrow_points.is_empty():
+        draw_multiline(arrow_points,NAVY,4.,true)
+        draw_multiline_colors(arrow_points,arrow_colours,1.8,true)
+
 # Full coverage when open, a moving local window otherwise. Draw the
 # track in the same metre frame as the terrain, independent of zoom.
 func regional_chart(origin: Vector2, w: float):
@@ -361,6 +424,16 @@ func regional_chart(origin: Vector2, w: float):
         for y in [edges.position.y,edges.end.y]:
             if y>=origin.y and y<=sheet.end.y:
                 draw_line(Vector2(maxf(origin.x,edges.position.x),y),Vector2(minf(sheet.end.x,edges.end.x),y),INK,1.2)
+        var clock = trial.water.clock
+        var when: int = clock.utc+preview_minutes*60
+        var available: bool = not clock.replay_start or (when>=clock.start and when<=clock.start+clock.SPAN)
+        var height: float = trial.water.level
+        var rate: float = trial.water.rate
+        if show_stream and available:
+            if preview_minutes!=0:
+                height=clock.sample(when)
+                rate=clock.slope(when)
+            arrows(sheet,start,k,height,rate,when)
         var labels := [[1130,1200,"Chelmer"],[1180,2480,"Maldon"],[2680,1460,"Heybridge Basin"],
                 [4390,930,"Osea Leisure Park"],[3920,2670,"Northey"],[7100,610,"Goldhanger Creek"],
                 [5820,1750,"The Stumble"],[7430,2660,"Osea Island"],[8810,3250,"Marconi SC"],
@@ -376,7 +449,7 @@ func regional_chart(origin: Vector2, w: float):
         var seat_id := ""
         var seat_point := Vector2.ZERO
         var cursor := get_local_mouse_position()
-        if map_zoom>=8.:
+        if map_zoom>=8. and not show_stream:
             for bench in trial.water.margin.banks.benches:
                 var pin := origin+(Vector2(bench[1][0],bench[1][1])-start)*k
                 if sheet.grow_individual(-5,-5,-5,-32).has_point(pin):
@@ -394,17 +467,26 @@ func regional_chart(origin: Vector2, w: float):
             card(t.x-width*.5,t.y-11,width,22)
             txt(t.x-90,t.y+5,l[2],14,INK,HORIZONTAL_ALIGNMENT_CENTER,180)
         card(sheet.position.x,sheet.end.y-27,w,30)
-        txt(origin.x+14,sheet.end.y-7,"%d×    Brown  Defences   •   Cream  Paths   •   Gold  Benches (8×+)     /     Wheel  Zoom   •   Right drag  Pan"%int(map_zoom),13)
+        var legend := "%d×    Brown  Defences   •   Cream  Paths   •   Gold  Benches (8×+)     /     Wheel  Zoom   •   Right drag  Pan"%int(map_zoom)
+        if show_stream:
+            var trend := "Rising" if rate>0. else "Falling"
+            if absf(rate)<.000008: trend="Near turn"
+            legend="%s   %+.2f m AOD    •    Arrows follow the modelled stream    •    Longer = faster"%[trend,height] if available else "Outside the measured fortnight"
+        txt(origin.x+14,sheet.end.y-7,legend,13)
         txt(origin.x+10,sheet.end.y+31,"© OpenStreetMap contributors   •   Environment Agency   •   Game only",13)
         var scale_m := 1000./map_zoom if map_zoom<=8. else 800./map_zoom
         draw_line(sheet.end+Vector2(-k*scale_m-20,-12),sheet.end+Vector2(-20,-12),INK,3)
         txt(sheet.end.x-k*scale_m-72,sheet.end.y-7,"%d m"%scale_m,13)
         if sheet.has_point(cursor):
             var spot := start+(cursor-origin)/k
-            var depth: float = trial.water.depth(spot)
+            var depth: float = height-trial.water.bottom(spot)
             var probe := "E %d    N %d     •     "%[roundi(584000+spot.x),roundi(209000-spot.y)]
             probe += "Depth %.2f m"%depth if depth>0 else "Exposed"
             probe += "   •   EA sonar 2012–13" if trial.water.margin.sounded(spot) else "   •   LiDAR / model"
+            if show_stream:
+                var v: Vector2 = trial.water.regional_flow(spot,height,rate)
+                probe="Depth %.2f m    •    %s"%[depth,trial.water.Region.Stream.describe(v)] if depth>0 else "Exposed"
+                if not available: probe="No stream prediction"
             if seat_id:
                 probe="Bench   •   OSM %s   •   E %d   N %d"%[seat_id,roundi(584000+seat_point.x),roundi(209000-seat_point.y)]
             txt(sheet.end.x-460,sheet.end.y+31,probe,13,AMBER,HORIZONTAL_ALIGNMENT_RIGHT,455)

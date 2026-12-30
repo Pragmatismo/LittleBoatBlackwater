@@ -104,8 +104,7 @@ h=np.where(h>3,np.round(h*10)/10,np.round(h*20)/20)
 for i,strip in enumerate(np.split(h,5)):
     write(out,'bed%d'%i,strip.astype('<f4').tobytes())
 
-# Anchor the local chart, channel guides and tide direction field to the
-# same curves. Avoid extending OSM beyond the closing line offshore.
+# Chart guides only. Rebuild streams from the final bed after waterfront.py.
 routes['Basin approach']=[(3239,2156),(3270,2151),(3300,2147),(3320,2149),(3350,2168),(3370,2192),(3419,2226)]
 routes['Marina approach']=[(6537,5949),(6475,6022),(6400,6100),(6370,6170),(6340,6240),(6336,6300)]
 routes['Marconi']=[(8998,2801),(9110,2810),(9195,2850)]
@@ -113,18 +112,6 @@ routes['Marconi']=[(8998,2801),(9110,2810),(9195,2850)]
 for name,pts in routes.items():
     if name in ['Lawling Creek','Mundon Creek','Mayland Creek','Marina approach'] and pts[0][1]<pts[-1][1]:pts.reverse()
     if name=='Marconi':pts.reverse()
-flow=np.zeros((400,600,2),np.float32)
-for name,pts in routes.items():
-    for a,b in zip(pts,pts[1:]):
-        u=np.array(b)-a
-        length=np.linalg.norm(u)
-        if length<1:continue
-        for x,y in (np.linspace(a,b,2+int(length/8))/20).astype(int):
-            flow[y,x]=u/length
-idx=nd.distance_transform_edt(~flow.any(axis=2),return_distances=False,return_indices=True)
-flow=nd.gaussian_filter(flow[tuple(idx)],(1.35,1.35,0))
-write(out,'flow',(np.round(flow*128)/128).astype('<f4').tobytes())
-
 # Dense tree groups in mapped woods. Preserve open saltmarsh and fields.
 rng=np.random.default_rng(991)
 wood=(np.asarray(forests)>0)&(h>2.5)&(near<480)

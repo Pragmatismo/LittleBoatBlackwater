@@ -112,11 +112,18 @@ def build():
     notes.append("## Tides")
     for title, passage in chapters["tides"]:
         notes.extend(["### " + title, passage])
-    notes.extend(["The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and illustrative stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.",
+    notes.extend(["The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.",
                   "[Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · "
                   "[Surges](https://ntslf.org/storm-surges/about-storm-surges) · "
                   "[Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · "
                   "[Data, credits, transfer and checks](../../lab/tide/README.md)"])
+    notes.append("## Tidal streams")
+    for title, passage in chapters["streams"]:
+        notes.extend(["### " + title, passage])
+    notes.extend(["[NOAA · Tidal currents](https://oceanservice.noaa.gov/education/tutorial_currents/02tidal1.html) · "
+                  "[Cefas · Blackwater, Appendix IX](https://www.cefas.co.uk/media/q3hjujn2/final-sanitary-survey-report-blackwater-2013.pdf) · "
+                  "[Local evidence and model checks](../../lab/stream/README.md)",
+                  "The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates."])
     notes.append("## How we know")
     for title, passage in chapters["methods"]:
         notes.extend(["### " + title, passage])

@@ -84,6 +84,24 @@
       "Depth depends on the ground beneath us. A creek can go on emptying after the water outside has turned. Watch a scrap of weed by the pile to see which way the stream is running."
     ]
   ],
+  "streams": [
+    [
+      "The river under way",
+      "A leaf caught against a pile at the Hythe has two journeys to make. It rides up the wood as the tide rises. Let it slip free and it takes the other journey, along the river."
+    ],
+    [
+      "A bend in the road",
+      "The flood carries water into the estuary. The ebb carries it out. Follow the flood round the Prom and see how it turns to come up past the barges. One tide, two very different compass bearings."
+    ],
+    [
+      "A pause in the stream",
+      "Watch the leaf as the water reaches its highest mark. Is it still travelling? Water takes time to fill the creeks and drain away. Slack water, the lull as the stream turns, can come at a different hour from high or low water."
+    ],
+    [
+      "Where the bow points",
+      "A stream setting east carries you east. Point the bow across it and pick out a tree ahead. Now watch the tree slide to one side. To keep it ahead on your track, you may have to steer a little into the stream."
+    ]
+  ],
   "methods": [
     [
       "The shape of the shore",
@@ -95,7 +113,7 @@
     ],
     [
       "A second opinion",
-      "We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. The game carries one Osea estimate up every creek. Its times and heights are for Aquarius alone. Never use these pages for navigation."
+      "We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. We use one Osea height across the map. We model the stream from the shape of the bed and the tide. Never use these pages for navigation."
     ],
     [
       "The heavens",

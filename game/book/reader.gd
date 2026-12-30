@@ -30,7 +30,7 @@ var annual := preload("res://book/daylight.gd").new()
 func almanac_page() -> int:
     return FIRST_BIRD+book.birds.size()
 
-const MARKS := ["daylight","sky","moon","tides","log","methods"]
+const MARKS := ["daylight","sky","moon","tides","log","streams","methods"]
 
 func last_page() -> int:
     return almanac_page()+MARKS.size()-1
@@ -42,7 +42,7 @@ func moon_page() -> int:
     return almanac_page()+2
 
 func _process(_dt):
-    if visible and spread==tides_page()+1 and tide_pages.second!=clock.utc:
+    if visible and spread in [tides_page()+1,tides_page()+2] and tide_pages.second!=clock.utc:
         queue_redraw()
     if visible and spread==moon_page() and watch_pages.minute!=clock.utc/60:
         queue_redraw()
@@ -115,7 +115,7 @@ func handle(e) -> bool:
             KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
             KEY_HOME: go(0)
             KEY_C: go(3)
-            KEY_T: go(tides_page()+1 if spread==tides_page() else tides_page())
+            KEY_T: go(spread+1 if spread in [tides_page(),tides_page()+1] else tides_page())
             KEY_N: go(almanac_page()+1)
             KEY_D: go(almanac_page())
             KEY_G: last_sighting()
@@ -215,6 +215,7 @@ func _draw():
     elif spread==last_page(): tide_pages.sources(self)
     elif spread==tides_page(): tide_pages.fortnight(self)
     elif spread==tides_page()+1: tide_pages.live(self)
+    elif spread==tides_page()+2: tide_pages.streams(self)
     elif spread>almanac_page(): watch_pages.draw(self,spread==moon_page())
     else: species(book.birds[spread-FIRST_BIRD])
     for nav in [[43,128,"‹   Previous",maxi(0,spread-1)],[180,125,"Contents",0],[316,156,"C   Calendar",3],[1024,146,"E   Close",-1],[1180,137,"Next   ›",spread+1]]:

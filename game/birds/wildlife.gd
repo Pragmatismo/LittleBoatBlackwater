@@ -6,6 +6,10 @@ var models := {}
 var rings := MultiMesh.new()
 var sighting := {}
 var last_seen := ""
+var watched_diver
+var surface_hint := ""
+var watch_until := 0.
+
 var rendered := 0
 var screens := {}
 
@@ -83,6 +87,9 @@ func update(view,elapsed: float):
     var ring_count := 0
     rendered = 0
     sighting = {}
+    surface_hint = ""
+    if not looking or reach.clock>watch_until or not reach.birds.has(watched_diver):
+        watched_diver = null
     for b in reach.birds:
         if b.dormant and b.age>=b.duration: continue
         var p: Vector3 = b.previous.lerp(b.pos,factor)
@@ -95,6 +102,14 @@ func update(view,elapsed: float):
             rings.set_instance_transform(ring_count,Transform3D(Basis.IDENTITY.scaled(Vector3(radius,1,radius)),b.ring))
             rings.set_instance_custom_data(ring_count,Color((1.-progress)*.8*sqrt(b.ring_size),0,0))
             ring_count += 1
+        if b==watched_diver:
+            if b.action=="dive": watch_until=reach.clock+3.
+            elif b.action=="swim" and b.since_surface<2.8 and -ray.dot(cam.basis.z)>.84*dist:
+                # Only signal a visible return near the last field of view.
+                # Never give a bearing for a bird still underwater.
+                if dist<=view.aboard.power*32. and exposed(cam.position,p+Vector3.UP*.18):
+                    var bearing := posmod(roundi(rad_to_deg(atan2(ray.x,-ray.z))),360)
+                    surface_hint="Cormorant surfaced   ·   %03d°"%bearing
         if p.y<view.water.level-.49: continue
         var z := -ray.dot(cam.basis.z)
         if z<0.: continue
@@ -117,5 +132,8 @@ func update(view,elapsed: float):
         closest = score
         sighting = observe(b,p)
         last_seen = b.key
+        if b.key=="cormorant" and b.action in ["swim","dive"]:
+            watched_diver=b
+            watch_until=reach.clock+1.2
     rings.visible_instance_count = ring_count
     for rig in models.values(): rig.flush()

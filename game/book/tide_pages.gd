@@ -95,7 +95,7 @@ func live(r):
         location = water.margin.area(p) if water.regional else ("Maldon" if water.maldon else "Fleet")
         var clearance: float = water.depth(p)-r.trial.craft.DRAUGHT
         local = ("%.2f m under keel"%clearance if clearance>0 else "Keel on the bed")
-        local += "   ·   Model stream %.1f kn"%(water.flow(p).length()*r.trial.craft.KNOTS)
+        local += "   ·   "+water.Region.Stream.describe(water.flow(p))
     r.label_at(83,131,location,36,r.INK,554)
     var d: Dictionary = c.date
     r.small(83,166,"%s    ·    %02d:%02d %s"%[A.date_label(d),d.hour,d.minute,d.zone],19,r.RUST,554)
@@ -149,3 +149,67 @@ func sources(r):
             r.label_at(x,y,entry[0],26,r.TEAL)
             r.prose(x,y+28,540,entry[1],21,y+131)
             if i<2: r.line(x,y+143,x+537,y+143)
+
+# Two aligned traces with separate units. Each instant uses the same chart
+# position, even if Aquarius is moving as the player reads.
+func streams(r):
+    var c = r.clock
+    second=c.utc
+    for i in 4:
+        var item: Array = r.book.streams[i]
+        var y: int = [133,269,405,543][i]
+        r.label_at(85,y,item[0],36 if i==0 else 26,r.INK if i==0 else r.TEAL,544)
+        r.prose(89,y+30,537,item[1],21,y+103)
+    r.label_at(720,131,"Two journeys",39,r.INK,560)
+    if not r.trial or not r.trial.water.regional:
+        r.prose(753,225,488,"Open this page on the upper Blackwater to compare the height of the tide with the speed of the stream beneath Aquarius.")
+        return
+    var w = r.trial.water
+    var p: Vector2 = r.trial.craft.position
+    var bed: float = w.bottom(p)
+    r.small(723,163,w.margin.area(p)+"   ·   At this spot for twelve hours",17,r.TEAL,551)
+    var hover := Rect2(766,170,490,352).has_point(r.pointer)
+    var cursor := clampi(roundi((r.pointer.x-770.)/4.),0,120) if hover else 30
+    var when := second+(cursor-30)*360
+    var date := A.civil(when)
+    var stamp := "%d %s   %02d:%02d %s"%[date.day,A.MONTHS[date.month-1].left(3),date.hour,date.minute,date.zone]
+    var reading := "Outside replay"
+    r.draw_rect(Rect2(725,180,545,342),NIGHT)
+    r.small(746,205,"HEIGHT    /    m AOD",14,SEA)
+    r.small(746,357,"STREAM    /    knots",14,r.GOLD)
+    for i in 5:
+        var x:=770+120*i
+        r.line(x,218,x,484,Color("527175"))
+        r.small(x-25,509,["−3 h","Now","+3 h","+6 h","+9 h"][i],14,r.PAPER,50)
+    for mark in [-2,0,2]:
+        var y: int=272-mark*18
+        r.line(770,y,1250,y,Color("527175"))
+        r.small(732,y+5,str(mark),14,SEA,32)
+    for mark in 4:
+        var y:=483-mark*37
+        r.line(770,y,1250,y,Color("527175"))
+        r.small(732,y+5,str(mark),14,r.GOLD,32)
+    var prev_h := Vector2.INF
+    var prev_v := Vector2.INF
+    for i in 121:
+        var t := second+(i-30)*360
+        if c.replay_start and (t<c.start or t>c.start+c.SPAN): continue
+        var level: float=c.sample(t)
+        var v: Vector2=w.regional_flow(p,level,c.slope(t))
+        var x:=770.+4.*i
+        var h:=Vector2(x,272.-level*18.)
+        var speed:=Vector2(x,483.-v.length()*1.943844*37.)
+        if prev_h!=Vector2.INF: r.draw_line(prev_h,h,SEA,2.4,true)
+        prev_h=h
+        if level>bed:
+            if prev_v!=Vector2.INF: r.draw_line(prev_v,speed,r.GOLD,2.4,true)
+            prev_v=speed
+        else: prev_v=Vector2.INF
+        if i==cursor:
+            r.line(x,216,x,484,r.PAPER)
+            r.draw_circle(h,4.5,r.PAPER)
+            if level>bed: r.draw_circle(speed,4.5,r.PAPER)
+            reading="%+.2f m AOD   ·   "%level+(w.Region.Stream.describe(v) if level>bed else "Exposed")
+    r.small(722,551,stamp+"   /   "+reading,18,r.RUST,556)
+    r.prose(742,582,518,"Trace a crest down to the gold line. Has the stream turned yet? A gap in gold marks exposed ground. Point along the curves to read the figures.",21,620)
+    r.small(722,649,"Model only    ·    M then J on the chart shows the set",15,r.TEAL,556)
