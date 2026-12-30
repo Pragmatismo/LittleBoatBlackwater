@@ -203,6 +203,8 @@ func field(utc: int,p: Vector2) -> Dictionary:
         "dew_point":dew,"humidity":rh,"visibility":vis,"fog":fog,"rain":rain,
         "wind_from":fposmod(from_true,360.) if mode!=MANUAL else null,
         "wind_speed":mean_speed if mode!=MANUAL else null,"squall":uplift,
+        # Keep the warm veil distinct from ice blown off a thunderhead.
+        "ice":high,"veil":high*smoothstep(-5.45,-4.45,warm),
         "cloud":cloud,"cover":Vector3(bottom,middle,upper),
         "base":Vector3(maxf(30.,125.*spread),lerpf(3700.,1900.,sheet),7400.),
         "motion":transport,"layer_motion":[transport,transport*1.36,transport.rotated(-.18)*1.97],

@@ -15,6 +15,7 @@ const BELT := [25930,26311,26727]
 var stars: Array = JSON.parse_string(FileAccess.get_file_as_string("res://almanac/night/stars.json"))
 var bands := {}
 var vectors := PackedVector3Array()
+var clouds
 var paint := ShaderMaterial.new()
 var frame := Basis.IDENTITY
 var orbits := Orbits.new()
@@ -36,7 +37,7 @@ func install(view):
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     view.sky_paint.set_shader_parameter("lroc",texture_map())
     paint.shader = preload("res://almanac/night/stars.gdshader")
-    paint.set_shader_parameter("grain",view.grain)
+    clouds=view.clouds
     var points := PackedVector3Array()
     var corners := PackedVector2Array()
     var values := PackedVector2Array()
@@ -99,6 +100,7 @@ func update_sky(view,clear:=1.):
     dark = (1.-smoothstep(-.25,-.025,clock.sun.direction.y))*transmission
     visible = dark>0.
     strength = pow(moon.lit,2.6)*smoothstep(0.,.18,moon.direction.y)*sqrt(maxf(0.,moon.direction.y))*dark
+    if strength>0.: strength*=clouds.through(moon.direction)
     var town: Vector2 = Vector2(1230,2090)-view.launch.position
     glow = Vector3(town.normalized().x,town.normalized().y,1./(1.+pow(town.length()/2250.,2.))) if view.water.regional else Vector3.ZERO
     for material in [view.sky_paint,paint,view.surface,view.ground,view.lake_material]:
@@ -124,14 +126,17 @@ func identify(aim: Vector3,power: float) -> String:
     if transmission<.09 or moon.is_empty() or aim.y<=.005: return ""
     var reach := deg_to_rad(2.3/power)
     if moon.direction.y>0 and aim.angle_to(moon.direction)<moon.radius+reach and moon.lit>.006:
+        if clouds.through(moon.direction)<.12: return ""
         return "Moon   ·   %s   ·   %d%% lit"%[A.PHASES[roundi(moon.phase*8)%8],roundi(100.*moon.lit)]
     if dark<.07: return ""
     var cutoff := limit(aim,power)-.2
     var best := cos(reach)
+    var target := aim
     var label := ""
     for obj in planets:
         var dot := aim.dot(obj.direction)
         if dot>best and obj.mag<=cutoff and obj.direction.y>.005:
+            target=obj.direction
             label = obj.name+"   ·   Planet"
             best = dot
     var ray := frame.transposed()*aim
@@ -142,6 +147,7 @@ func identify(aim: Vector3,power: float) -> String:
             if dot<=best: continue
             var row: Array = stars[i]
             if row[3]>cutoff or (frame*vectors[i]).y<=.005: continue
+            target=frame*vectors[i]
             var hip := int(row[0])
             var group: String = GROUPS.get(row[6],row[6])
             if hip in BELT: group = "Orion’s Belt"
@@ -150,4 +156,5 @@ func identify(aim: Vector3,power: float) -> String:
             label = row[5] if row[5]!="" else "HIP %d"%hip
             if group!="": label += "   ·   "+group
             best = dot
+    if not label.is_empty() and clouds.through(target)<.12: return ""
     return label

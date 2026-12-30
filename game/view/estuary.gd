@@ -5,6 +5,7 @@ const Marsh = preload("res://view/marsh.gdshader")
 const SkyShader = preload("res://view/sky.gdshader")
 const Reflection = preload("res://view/reflection.gd")
 var lake_material: ShaderMaterial
+var clouds := preload("res://view/clouds.gd").new()
 var watch := preload("res://almanac/night/watch.gd").new()
 var sun_light := DirectionalLight3D.new()
 var air := Environment.new()
@@ -60,6 +61,7 @@ func setup(channel, craft, route, proxy: PackedScene):
         grain.height = 512
     lighting()
     watch.install(self)
+    clouds.install(self)
     landscape()
     wake.install(self,surface)
     reflection.install(self,surface)
@@ -100,7 +102,6 @@ func lighting():
     e.sky = Sky.new()
     var sky_material := sky_paint
     sky_material.shader = SkyShader
-    sky_material.set_shader_parameter("grain",grain)
     e.sky.sky_material = sky_material
     e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     e.ambient_light_color = Color("c6d6de")
@@ -337,12 +338,14 @@ func daylight():
     var wx: Dictionary = water.sky_at(lit_at,launch.position)
     var clear := smoothstep(.025,.95,wx.direct)
     var afterglow: float = dusk*wx.clearing
-    direct*=wx.direct
+    var beam := 1.
+    if direct>0.: beam=lerpf(.16,1.,clouds.through(direction))
+    direct*=wx.direct*beam
     watch.update_sky(self,clear)
-    sky_paint.set_shader_parameter("cover",wx.cloud)
     sky_paint.set_shader_parameter("transmission",wx.direct)
     sky_paint.set_shader_parameter("clearing",wx.clearing)
-    surface.set_shader_parameter("sunlight",wx.direct)
+    surface.set_shader_parameter("sunlight",wx.direct*beam)
+    surface.set_shader_parameter("transmitted_light",wx.direct)
     var silver := watch.strength
     sun_light.look_at(-direction)
     sun_light.light_color = Color("ff9453").lerp(Color("ffedcb"),smoothstep(.03,.55,direction.y))
@@ -387,6 +390,7 @@ func tidal_surface():
     surface.set_shader_parameter("stream_level",water.level)
 
 func refresh(delta: float,elapsed: float):
+    clouds.update(water,launch.position)
     daylight()
     clock += delta
     if lake_material: lake_material.set_shader_parameter("clock",clock)

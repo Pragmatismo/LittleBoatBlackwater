@@ -58,9 +58,9 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Build an offline star catalogue and planetary series with pinned data sources, licences and a reproducible Python exporter. Godot evaluates the sky without a runtime download.
 - [x] Share date and position across Sun, Moon, stars, planets, the glass and the book. Include lunar phase, parallax, apparent size, illuminated limb, rise and set. Keep geometric and apparent horizon conventions documented.
 - [x] Check the 15–16 November watch at 18:00, 22:00 and 02:00, the June comparison, the Plough pointers, Orion’s Belt, Polaris, planetary positions and objects below the horizon. Record sample errors in the sky notes.
-- [x] Separate visibility from position with twilight, magnitude, elevation, Moon glare, directional town glow and decorative cloud. Reflect moonlight from waves, the lake and wet mud.
+- [x] Separate visibility from position with twilight, magnitude, elevation, Moon glare, directional town glow and weather-driven cloud. Reflect moonlight from waves, the lake and wet mud.
 - [ ] Compare against a second independent ephemeris such as [USNO](https://aa.usno.navy.mil/data/api.html), particularly for planets where reference and game share series coefficients. Check atmospheric refraction, lunar limb times and stellar proper motion.
-- [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Add weather-driven cloud obscuration to both the view and the glass. Repeat the same watch from Maldon and Osea under clear and overcast skies.
+- [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Repeat the same watch from Maldon and Osea under clear and overcast skies.
 
 ## 4 · Weather the player can read
 
@@ -68,8 +68,9 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Use Shoeburyness monthly normals and the Leigh sea temperature cycle. Compare generated years with annual rainfall, wet days and wind. Keep the assumptions in the [weather lab](lab/weather/README.md).
 - [x] Make a small moving weather map. Give air masses moisture and temperature, fronts a path, width and speed. Derive local conditions as they pass. Allow fronts to catch up and occlude. Store the seed and evolving state. Keep historical replay separate from generated weather.
 - [x] Feed the same atmosphere into wind, light, haze, solar charging and telescope visibility. Show the pressure trend, model cloud layers, wind and three rain traces in the Companion.
-- [ ] Render the model cloud layers with distinct shapes, base heights, opacity and motion. Try high streaks followed by a thickening veil, lowering layered cloud and prolonged rain ahead of a warm front. Try a sharper band of showers, gusts and broken skies with a cold front. Include fronts that weaken. A cloud is a clue, never a guarantee.
-- [ ] Add cloud shadows, distant rain shafts, rain on the water, wet decks and spatial fog banks to the existing local attenuation. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
+- [x] Render the model cloud layers with distinct shapes, base heights, opacity and motion. Try high streaks followed by a thickening veil, lowering layered cloud and prolonged rain ahead of a warm front. Try a sharper band of showers, gusts and broken skies with a cold front. Include fronts that weaken. A cloud is a clue, never a guarantee.
+- [x] Draw distant rain shafts and dim sunlight and moonlight when cloud crosses the sight line. [Sky studies](lab/weather/README.md#clouds-over-the-river).
+- [ ] Add moving cloud shadows across the landscape, rain on the water, wet decks and spatial fog banks to the existing local attenuation. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
 - [ ] Replace the trial solar curve with direct and diffuse irradiance, Sun angle on each fitted panel, shading, temperature and system losses. Integrate watts into watt-hours. Compare overcast and clear June days, a December day and a night on shore power. Keep rated panel power distinct from energy collected.
 
 Reference · [Met Office guide to weather charts and fronts](https://www.metoffice.gov.uk/api/assets/file/factsheet_11-interpreting-weather-charts_2023pdf?prefix=assets)

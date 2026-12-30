@@ -27,10 +27,49 @@ Use `water.state_at(utc, position)` for an upper-estuary instrument or mission. 
 | rain, fog, visibility | mm/h, fog strength 0–1 and nominal visibility in m. Scene haze also depends on the existing camera and draw distance. |
 | wind_from, wind_speed, squall | True degrees from, nominal 10 m mean m/s, gust influence 0–1. Manual mode supplies deck wind directly and leaves the mean absent. |
 | cover, base, layer_motion | Low, middle and high fractions, estimated base heights in m and suggested layer velocities in grid m/s |
+| ice, veil | High streaks ahead of a front and the fraction thickening into a continuous veil, both 0–1 |
 | motion, band_motion | Background transport and representative frontal translation in grid m/s. Sample the field itself for curved boundaries. |
 | cloud, direct, diffuse, solar, clearing | Combined cover, transmitted beam, diffuse contribution, total horizontal light multiplier and a post-front clearing cue, all 0–1 |
 
-The [wind sampler](../wind/README.md) applies a trial factor of 0.84 from ten metres to deck, then gusts and terrain shelter. Existing flags, apparent wind, sound, hats and leeway use that air. The panel model multiplies its clear-sky output by the light fraction during sailing and waiting. The sky, Sun, water glint, Moon, telescope and haze respond to local conditions. Fine cloud shapes, cloud shadows, visible rain shafts, spray, wind waves, storm surge and individual panel shading remain separate work. No simulated surge is added to measured water levels.
+The [wind sampler](../wind/README.md) applies a trial factor of 0.84 from ten metres to deck, then gusts and terrain shelter. Existing flags, apparent wind, sound, hats and leeway use that air. The panel model multiplies its clear-sky output by the light fraction during sailing and waiting. The sky, Sun, water glint, Moon, telescope and haze respond to local conditions. Moving shadow patches across the ground, rain hitting the deck, spray, wind waves, storm surge and individual panel shading remain separate work. No simulated surge is added to measured water levels.
+
+## Clouds over the river
+
+At the Hythe choose **June bird trial** in F2, 14 June 2026 at 10:15 BST, seed 0308. Start each front separately at that time. Use **Restart trial** to anchor a new run. To jump ahead within that run, change the time alone. Try guessing which reach will get wet first, then check the two rain traces on **W** in the Companion.
+
+The following are offscreen GLES renders of the [sky shader](../../game/view/sky.gdshader) with the game's weather maps, noise and Sun directions. They isolate the sky above the Hythe. The scene adds the river, horizon, engine fog and reflections. Angles give approximate grid bearing and elevation at the centre of each view.
+
+### Warm front
+
+**10:15 BST · 125° · 35° up** — Look at the torn ends of the white streaks. There is still plenty of blue between them.
+
+![High cirrus at the start of the warm front](cirrus.webp)
+
+**13:15 BST · 132° · 19° up** — A broad sheet spreads below the high veil. Watch for the loss of contrast as the light softens.
+
+![Grey middle cloud beneath a milky veil](alto.webp)
+
+### Cold front
+
+**13:15 BST · 277° · 13° up** — The main line has passed the Hythe. A dark base still trails rain across part of the western sky.
+
+![Rain and brighter gaps behind the front](shower.webp)
+
+**14:15 BST · 240° · 20° up** — Sunlit tops, deep shade and a shower off in the distance share the same sky.
+
+![A distant shower below heaps of cumulus](break.webp)
+
+**20:51 BST · 301° · 15° up** — Look low in the north-west. The brightest edges are on the side facing the setting Sun.
+
+![Warm light through the breaks at dusk](dusk.webp)
+
+### What moves
+
+[Clouds](../../game/view/clouds.gd) samples a 42 km square every two simulated minutes at 2.1 km intervals. It interpolates the results once a simulated second and prepares the next map a row at a time. The large weather systems move independently of the fine texture. Three heights share an hourly wind history sampled near the centre of the map, with a small correction to wrap the repeating textures across UTC midnight. The clock and seed determine the result even after a jump.
+
+The [shared shader](../../game/view/clouds.gdshaderinc) projects high ice and middle cloud onto two layers. Low clouds have volume. Rays step farther apart with distance and stop once the cloud blocks almost all the light. Lift deepens the towers. The low base uses the local estimate with a 320 m visual floor. Sea fog has its own haze. The outermost samples extend beyond the map. These choices keep the horizon affordable and make the outline of an individual cloud illustrative.
+
+The night watch samples the same layers as the sky. A CPU ray through the low cloud dims direct sunlight and moonlight and suppresses telescope labels behind dense cloud. The water reflects the sky and its glints respond to the light reaching the boat. Charging still uses the broader weather field. Distant rain is a curtain drawn against the sky and can be seen from dry air. Terrain in front of it stays visible according to local fog.
 
 ## Repeating the checks
 
@@ -39,9 +78,10 @@ From the repository root run
 ```sh
 godot --headless --path game --script tests/weather_test.gd
 godot --headless --path game --script ../lab/weather/check.gd
+godot --headless --path game --script tests/clouds_test.gd
 ```
 
-The first checks passage order, fog direction, illumination, seasonal continuity, seed, date jumps, the book and restoring a trial. The second samples at 15-minute intervals at the Hythe. It sums UTC days and counts totals of at least 1 mm. Station reporting periods can differ. The first group informed tuning. The second uses fresh seeds and dates, including leap years.
+The first checks passage order, fog direction, illumination, seasonal continuity, seed, date jumps, the book and restoring a trial. The second samples at 15-minute intervals at the Hythe. The third checks cloud layers, drift, rewind, midnight, visibility and shared sky and star parameters. The climate check sums UTC days and counts totals of at least 1 mm. Station reporting periods can differ. The first group informed tuning. The second uses fresh seeds and dates, including leap years.
 
 | Sample | Annual mm | Wet days | Mean wind at 10 m, kn |
 | --- | ---: | ---: | ---: |

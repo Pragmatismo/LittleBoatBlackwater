@@ -7,7 +7,7 @@ uniform float moon_radius;
 uniform float moon_power;
 uniform float darkness;
 uniform vec3 town;
-uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
+#include "res://view/clouds.gdshaderinc"
 varying vec3 tint;
 void vertex(){
     vec3 dir = star_frame*VERTEX;
@@ -25,14 +25,27 @@ void vertex(){
     float contrast = smoothstep(-.2,.85,limit-mag)*smoothstep(.0,.25,darkness);
     float bright = clamp(1.18-.16*mag+.029*(zoom-1.),.16,1.45);
     float mask = smoothstep(.003,.065,dir.y)*smoothstep(moon_radius,moon_radius+.0007,distance(dir,moon_dir));
-    vec2 p = dir.xz/(max(dir.y,0.)+.042);
-    float wisps = .67*textureLod(grain,p*.042,0.).r+.33*textureLod(grain,p*.119,0.).r;
-    tint = COLOR.rgb*bright*mask*contrast*(1.-.59*smoothstep(.50,.68,wisps));
     vec3 view = mat3(VIEW_MATRIX)*dir;
     vec4 clip = PROJECTION_MATRIX*vec4(view*1350.,1.);
     float radius = (2.36+2.32*bright*bright+.11*(zoom-1.))*max(.88,VIEWPORT_SIZE.y/950.);
     clip.xy += UV*radius*2.*clip.w/VIEWPORT_SIZE;
     if (view.z>=0. || contrast*mask<.002) clip=vec4(2.,2.,0.,1.);
+    float through=1.;
+    if (abs(clip.x)<clip.w && abs(clip.y)<clip.w) {
+        vec2 sheets=layers(dir);
+        through=(1.-sheets.x)*(1.-sheets.y);
+        float t=cloud_start(dir.y);
+        float stop=cloud_stop(dir.y);
+        for(int i=0;i<48;i++){
+            if (no_deck || t>stop || through<.012) break;
+            float stride=t*(STEP_RATIO-1.);
+            vec3 sample_p=dir*(t+.5*stride);
+            vec4 field=weather_at(sample_p.xz,0.);
+            if(field.r>.06) through*=extinction(mass_at(sample_p,field),stride);
+            t+=stride;
+        }
+    }
+    tint = COLOR.rgb*bright*mask*contrast*through;
     POSITION = clip;
 }
 void fragment(){

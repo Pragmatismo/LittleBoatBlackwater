@@ -3,6 +3,7 @@ render_mode unshaded, cull_disabled;
 #include "res://view/bed.gdshaderinc"
 uniform vec3 sun_dir;
 uniform float sunlight = 1.;
+uniform float transmitted_light = 1.;
 uniform vec3 moon_dir;
 uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
@@ -161,6 +162,6 @@ void fragment(){
     vec3 night_water = tint*vec3(.12,.18,.30)+reflected*reflectance*.48;
     night_water += moon_power*(.27*tint+vec3(.74,.87,1.)*shine*smoothstep(.0,.22,h));
     // Unshaded water needs its own response under the rain sheet.
-    tint *= mix(vec3(.60,.69,.77),vec3(1.),sunlight);
+    tint *= mix(vec3(.60,.69,.77),vec3(1.),transmitted_light);
     ALBEDO = mix(night_water,tint,day);
 }
