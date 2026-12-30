@@ -56,7 +56,7 @@ func restore_slot():
         hint = "No saved clock yet."
         return
     var state = cfg.get_value("watch","time",[])
-    if not state is Array or state.size()!=4 or state[0]<state[2] or state[0]>=state[2]+trial.water.clock.SPAN:
+    if not state is Array or state.size()!=4 or (state[2]!=0 and (state[0]<state[2] or state[0]>=state[2]+trial.water.clock.SPAN)):
         hint = "No usable time in this slot."
         return
     trial.water.clock.restore(state[0],state[2],state[1])
@@ -66,12 +66,18 @@ func restore_slot():
 
 func perform(id: int):
     match id:
-        10: wall = A.stamp(2026,6,21)+615*60
+        10: wall = A.stamp(2026,6,14)+615*60
         11: wall = A.stamp(2026,12,11)+15*3600+45*60
         12: wall = A.stamp(2026,12,11)+23*3600+55*60
         18: wall = A.stamp(2026,11,15)+22*3600
         19: wall = A.stamp(2026,12,23)+17*3600+25*60
         20: wall = A.stamp(2026,12,9)+3600
+        21:
+            var clock = trial.water.clock
+            if clock.replay_start: clock.set_date(clock.utc)
+            else: clock.replay_gauge()
+            trial.sync_date()
+            close()
         13: second = not second
         14: save_slot()
         15: restore_slot()
@@ -99,6 +105,8 @@ func handle(e):
         match e.keycode:
             KEY_ESCAPE, KEY_F2:
                 if not e.echo: close()
+            KEY_R:
+                if not e.echo: perform(21)
             KEY_LEFT: selected = posmod(selected-1,5)
             KEY_RIGHT, KEY_TAB: selected = (selected+1)%5
             KEY_UP: bump(1)
@@ -136,7 +144,7 @@ func _draw():
     draw_set_transform((size-SIZE*scale_to_fit())*.5,0.,Vector2.ONE*scale_to_fit())
     draw_rect(Rect2(Vector2.ZERO,SIZE),PANEL)
     draw_rect(Rect2(9,9,826,554),Color("43666a"),false,1.)
-    label(0,44,844,"Developer options    /    Date & light",25,GOLD)
+    label(0,44,844,"Developer options    /    Date, light & tide",25,GOLD)
     label(0,75,844,"UK local time     ·     Arrow keys or wheel to adjust     ·     Enter to apply",16,MINT)
     for i in 5:
         var x := 43+152*i
@@ -150,7 +158,7 @@ func _draw():
     if A.from_wall(wall)!=A.from_wall(wall,true):
         button(222,253,400,31,"Repeated hour   ·   Switch GMT / BST",13)
     else:
-        var explanation := "Harwich observations   ·   11–24 December 2026" if utc>=c.start and utc<c.start+c.SPAN else "Shifted replay   ·   Tide starts on 11 Dec 2026 at the chosen day’s midnight"
+        var explanation := "Osea estimate   ·   %+.2f m AOD   ·   No weather correction"%c.tide.sample(utc)
         if stamp.hour!=d.hour: explanation = "UK clocks go forward. The missing hour will advance to 02:%02d."%d.minute
         label(0,271,844,explanation,16,MINT)
     for j in 3:
@@ -158,6 +166,6 @@ func _draw():
         button(43+j*254,322,248,29,["Orion rising","Moon over the river","Dark skies"][j],18+j)
     draw_line(Vector2(43,358),Vector2(798,358),Color("476266"))
     label(0,388,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
-    label(0,417,844,"E71439   ·   %s   /   Clouds decorative   /   Wind unavailable"%c.source(),15,MINT)
-    label(0,455,844,hint if hint else "One save slot for the running clock, replay and battery. Boat position stays put.",15,GOLD)
+    label(0,417,844,"%s   /   Clouds decorative   /   Wind unavailable"%c.source(),15,MINT)
+    label(0,455,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
     for i in 4: button(43+i*191,481,184,46,["Save clock","Restore","Cancel","Apply date"][i],14+i,i==3)

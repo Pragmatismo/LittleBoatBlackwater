@@ -137,7 +137,8 @@ func run():
     var fresh = load("res://hat_run.gd").new()
     # Exercise the whole recording including the two low waters for which
     # even the deepest part of this search area has less than 80 cm.
-    trial.set_scenario_time(trial.water.clock.start)
+    trial.water.clock.replay_gauge()
+    trial.sync_date()
     for minute in 14*1440:
         trial.water.advance(60)
         for step in 10: fresh.tick(trial.water,.5,12)

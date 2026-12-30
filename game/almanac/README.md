@@ -25,14 +25,16 @@ Applying a different time sets the scene immediately at the boat's present locat
 
 ## What the tide times mean
 
-The [Environment Agency Harwich gauge E71439](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) supplies a regional proxy. The [lab fixture](../../lab/README.md) covers 11 December 2026 00:00 UTC to 25 December 00:00 UTC. These are observed levels in metres AOD. The game interpolates the 1,345 quarter-hour samples continuously across midnight. The paper lists local highs and lows from sample extrema within three hours either side. A flat crest uses its first sample. The simulated current is a separate channel model in grid metres per second.
+The default is an [astronomical estimate for Osea](../../lab/tide/README.md) across the selected calendar. It uses one surface for all reaches and no weather adjustment. The daily sheet follows the active water source. In the book press **T** for seven days either side of today, with the Moon at local noon. Hover over 14 June 2026 to see why a day can have just three turns. The next high falls after midnight BST. Press **T** again for the live curve, current location, trend, next turn and under-keel clearance. The curve shows elapsed hours, even across a change of clocks.
 
-Starts on 11–24 December 2026 use the corresponding part of the recording. Other starts shift the beginning of the same record to local midnight on the selected day. The calendar labels this **Shifted game replay**. The Moon still follows the chosen date, so its phase can be unrelated to the replayed range. At the end of the data, time stops and F2 opens for another start. These times cannot predict tides at Maldon. Use only in the game.
+Select **F2** then **R** for the original recording. The [Environment Agency Harwich gauge E71439](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) supplies a regional proxy. The [lab fixture](../../lab/README.md) covers 11 December 2026 00:00 UTC to 25 December 00:00 UTC. These are observed levels in metres AOD. The game interpolates the 1,345 quarter-hour samples continuously across midnight. The paper lists local highs and lows from sample extrema within three hours either side. A flat crest uses its first sample. The simulated current is a separate channel model in grid metres per second.
+
+**F2** then **R** again returns to the astronomical surface at the current instant. A date change also leaves replay. Old saves with a shifted recording reopen at their saved date with astronomical tides. The Moon strip always shows the Osea prediction, even in gauge mode. The live curve labels the active source. At the end of the data, time stops and F2 opens for another start. These times cannot predict tides at Maldon. Use only in the game.
 
 Contains Environment Agency information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 ## Reproduce and check
 
-From the repository root, run `python3 lab/export_gauge.py` to regenerate the gauge file from the lab. Run `python3 book/build.py --check` and `godot --headless --path game --script tests/almanac_test.gd` to check the book and game.
+From the repository root, run `python3 lab/export_gauge.py` to regenerate the gauge file from the lab. Run `python3 book/build.py --check`, `godot --headless --path game --script tests/tide_test.gd` and `godot --headless --path game --script tests/almanac_test.gd` to check the book and game.
 
 The [US Naval Observatory solar approximation](https://aa.usno.navy.mil/faq/sun_approx) and [rise, set and twilight conventions](https://aa.usno.navy.mil/faq/RST_defs) explain the solar model. Compare with the [Maldon June 2026 tables](https://www.timeanddate.com/sun/@2643160?month=6&year=2026). Differences of a minute or two are expected. Trees, buildings, local refraction and the actual skyline can change what you see.

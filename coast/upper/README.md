@@ -6,7 +6,7 @@ The game uses metres east and south from British National Grid E584000 N209000, 
 
 * [Environment Agency composite terrain](https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc) and [last-return surface](https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178), both at 1 m. © Environment Agency copyright and/or database right 2022. All rights reserved. Used under [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The two mosaics can contain different survey dates. Later changes to the coast can be missing.
 * Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Essex extract from Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/essex.html). The derived spatial database distributed in [game/upper](../../game/upper) is available under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain [NOTICE.txt](../../game/NOTICE.txt) with distributions. The most recent extract will change over time.
-* Clock and water level come from the [existing gauge replay](../../lab/README.md). No correction for the time or range of the tide at individual creeks. No navigation use.
+* Water level follows the [Osea astronomical approximation](../../lab/tide/README.md). The original [gauge replay](../../lab/README.md) is optional. No correction for the time or range of the tide at individual creeks. No navigation use.
 
 ## Interpreting the result
 

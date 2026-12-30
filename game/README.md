@@ -4,7 +4,7 @@ Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` 
 
 ## Start at Hythe Quay
 
-The game opens on the continuous upper Blackwater at 10:15 BST on 21 June 2026 on a rising, replayed tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
+The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 on a rising astronomical tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
 
 **M** opens the chart. Wheel zooms towards the pointer and right drag pans. Hover to see the British National Grid position and simulated depth. The white frame marks the sailing limits. The chart shows relief throughout the tide, so some of the flats can be underwater. The boat keeps moving with the chart open. The bottom strip gives the current area when driving.
 
@@ -12,11 +12,13 @@ The game opens on the continuous upper Blackwater at 10:15 BST on 21 June 2026 o
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
 
-## Date and daylight
+## Date, daylight and tides
 
 Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
 
-**F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The tide uses Harwich observations from 11–24 December 2026. Other dates shift the same recording to the selected day. The June birds are still present for testing.
+**F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
+
+Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. Turn one more page for **How we know**.
 
 ## The night watch
 
@@ -74,7 +76,7 @@ Cast off from the east pontoon and head west. Keep Byrhtnoth on your left as you
 
 The [original design sheet](../coast/README.md) shows where the two short trials sit. Switching reaches starts a fresh trip at the other berth and keeps the clock, battery and camera lock. The intervening coast is a proposal. Maldon is compressed for the view from the water. Buildings, boats and the statue are scenery. Most props have no collision.
 
-**maldon.gd** shapes the banks and channel in local metres. Maldon uses the same tide replay as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
+**maldon.gd** shapes the banks and channel in local metres. Maldon uses the same astronomical tide as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
 
 ## A first run at Tollesbury (1)
 
@@ -108,7 +110,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 ## What drives the scene
 
 - **drive.gd** integrates position and yaw at 60 Hz, including water-relative drag, lateral slip, thrust, shallow-water resistance and a spring-centred helm. Higher time scales repeat the small step. The provisional test values are 1,120 kg, 0.70 m draught, 3 kW input, 5.12 kWh storage, 400 Wp solar, 1 kW shore supply and 28 W background load. These are tuning assumptions. Speed, battery and clearance have no real-world validation. The simple flat-bottom contact check uses a centre sample. Touching a bank cuts the throttle. Falling water can strand the boat. Buoys and scenery are illustrative, with contact only for bed, pontoon area and trial boundary.
-- At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The stand-alone trial starts at 07:45 and uses the shared Harwich replay. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. The Sun drives lighting and a clear-sky estimate of solar power. Weather remains decorative.
+- At Tollesbury, **waterway.gd** interpolates a 20 m grid in space and between 18 precomputed flow fields at 0.2 m intervals. The stand-alone trial starts at 08:35 and uses the shared Osea estimate. One water plane covers the crop, so the laboratory's isolated pools are not represented. The relief map shows bed heights, independent of tide. Flow is speed in knots and set is direction of travel clockwise from grid north. The Sun drives lighting and a clear-sky estimate of solar power. Weather remains decorative.
 - **trial.gd** owns controls and route progress. The scale is one metre per unit, +X east, +Z south, +Y up. The Tollesbury origin is British National Grid E 597090, N 211410. Fleet elevations are metres ODN.
 - **view/** owns the camera, shaders, scenery, floating pontoon, instrument display and Aquarius. **view/launch.gd** builds the shell, cockpit and roof. **view/fitout.gd** builds the furniture, bay and chart station with mesh helpers from **view/joinery.gd**. **view/aboard.gd** uses boat-local coordinates for the viewpoint, walking limits and interaction targets. Replace the root scene's **Boat Visual** PackedScene to try another boat. Centre it amidships with the waterline at Y = 0, bow facing −Z and no embedded camera or movement script. The wake sources and the water cut below the cabin sole are sized for Aquarius. Hull appearance, motion at the surface and horizontal handling are independent.
 - **bake.cjs** runs with Node 20+ from game/ to regenerate fleet.gd from the adjacent lab. The playable crop uses the lab's estimated underwater cuts, with a synthetic berth, shore detail and markers. See [the lab notes](../lab/README.md) for source, uncertainty and reuse terms. Keep [NOTICE.txt](NOTICE.txt) with distributed copies.
@@ -124,7 +126,7 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 
 ## Checks
 
-Run `godot --headless --path game --script tests/hat_run_test.gd` for the paper, plotter, two moving intercepts, storage, replay and a day of tidal drift.
+Run `godot --headless --path game --script tests/hat_run_test.gd` for the paper, plotter, two moving intercepts, storage, replay and a fortnight of tidal drift.
 
 Run `godot --headless --path game --script tests/aboard_test.gd` to check walking under power, crouching, the route over the roof, the cameras, electronics bay, seats and lockers, binoculars and return to the helm.
 
@@ -140,7 +142,7 @@ Run `godot --headless --path game --script tests/wake_test.gd` for the wake hist
 
 ## The intertidal banks
 
-At 07:45, look to starboard between the pontoon and the first red buoy. The twin lines of old timber mark the exposed mud. Wait at the berth with F to compare the same patch half an hour later. Try V over the next bend to see the water splitting round the tongues of marsh.
+At 08:35, look to starboard between the pontoon and the first red buoy. The twin lines of old timber mark the exposed mud. Wait at the berth with F to compare the same patch half an hour later. Try V over the next bend to see the water splitting round the tongues of marsh.
 
 - **intertidal.gd** builds a seeded 800 × 240 m strip at 0.625 m spacing. It adds raised shelves and branching creeks to the lab terrain and fades back to the original grid at the margins and in the deep fairway. The small channels are invented for the scene. The chart, depth reading, grounding check, shore mesh and water shader all sample this bed. Currents still come from the original 20 m flow fields.
 - **view/marsh.gdshader** shades wet silt, cut faces, shell drifts and turf. Exposed clay retains more sheen on a falling tide. The small silver pools use an angle-dependent sky approximation. They are surface detail with no extra navigable depth or drainage simulation.

@@ -1,0 +1,151 @@
+extends RefCounted
+const A = preload("res://almanac/sky.gd")
+const SEA := Color("c0d9cc")
+const NIGHT := Color("203c46")
+var second := -1
+var first_day := -1
+var strip := []
+var outline := PackedVector2Array()
+var selected := 0
+
+func disc(r,p: Vector2,age: float):
+    r.draw_circle(p,11,r.RULE)
+    r.draw_circle(p,10,NIGHT)
+    var k := cos(TAU*age)
+    for j in range(-9,10):
+        var w := sqrt(90.-j*j)
+        r.draw_line(p+Vector2(w*k if age<.5 else -w,j),p+Vector2(w if age<.5 else -w*k,j),r.PAPER,1.2)
+
+# The band encloses the high and low waters. Each day has equal width,
+# even at a change of clocks. Never splice a gauge record into this strip.
+func prepare(c):
+    var start: int = c.date.midnight-7*A.DAY
+    if start==first_day: return
+    first_day = start
+    strip.clear()
+    var previous := 0.
+    var highs := PackedVector2Array()
+    var lows := PackedVector2Array()
+    for i in range(-1,15):
+        var day := start+i*A.DAY
+        var a := A.from_wall(day)
+        var b := A.from_wall(day+A.DAY)
+        var events := []
+        for e in c.tide.turns(a,b):
+            var t := A.turn_time(e.utc)
+            events.append([e.high,"%02d:%02d %s"%[t.hour,t.minute,t.zone],e.level,absf(e.level-previous)])
+            previous = e.level
+            if i<0: continue
+            var p := Vector2(747.+34.*(i+float(e.utc-a)/(b-a)),302.-29.*e.level)
+            if e.high: highs.append(p)
+            else: lows.append(p)
+        if i>=0:
+            var noon := A.from_wall(day+43200)
+            strip.append([A.civil(noon),A.moon(noon),events])
+    lows.reverse()
+    outline = highs+lows
+
+func fortnight(r):
+    var text: Array = r.book.tides
+    r.label_at(84,132,text[0][0],40,r.INK,550)
+    r.prose(87,171,541,text[0][1],23,249)
+    for i in 3:
+        var y: int = [282,420,564][i]
+        r.label_at(87,y,text[i+1][0],26,r.TEAL)
+        r.prose(87,y+27,541,text[i+1][1],21,[390,535,641][i])
+    prepare(r.clock)
+    r.label_at(720,129,"The swing of the tide",38,r.INK,556)
+    r.small(720,159,"O S E A     /     A S T R O N O M I C A L   E S T I M A T E",14,r.TEAL,556)
+    selected = clampi(int((r.pointer.x-747.)/34.),0,14) if Rect2(747,166,510,247).has_point(r.pointer) else 7
+    r.draw_rect(Rect2(747+34*selected,167,34,247),Color("eddfbd"))
+    r.draw_colored_polygon(outline,SEA)
+    for j in [-2,0,2]:
+        var y: int = 302-j*29
+        r.line(747,y,1257,y,Color("91a999"),1.)
+        r.small(710,y+5,"%+d"%j if j else "0",14,r.TEAL,35)
+    for p in outline: r.draw_circle(p,2.2,r.TEAL)
+    for i in strip.size():
+        var x := 764+34*i
+        disc(r,Vector2(x,185),strip[i][1])
+        r.small(x-16,407,str(strip[i][0].day),16,r.RUST if i==7 else r.INK,32)
+    var row: Array = strip[selected]
+    r.small(721,438,A.date_label(row[0])+"    ·    "+A.PHASES[roundi(row[1]*8)%8],19,r.RUST,555)
+    r.line(734,449,1258,449)
+    for i in row[2].size():
+        var e: Array = row[2][i]
+        var y: int = 473+i*26
+        r.small(747,y,"HIGH" if e[0] else "LOW",15,r.TEAL)
+        r.small(820,y,e[1],16,r.INK)
+        r.small(942,y,"%+.2f m"%e[2],16,r.INK,99)
+        r.small(1053,y,("Rise" if e[0] else "Fall")+"  %.2f m"%e[3],16,r.TEAL,190)
+    r.small(721,601,"Point at a day   ·   Heights above Ordnance Datum",16,r.TEAL,555)
+    r.small(721,624,"Rise or fall since the previous turn   ·   Game only",15,r.INK,555)
+    r.small(721,646,"T    /    Turn to the live page",16,r.RUST,555)
+
+func live(r):
+    var c = r.clock
+    second = c.utc
+    var now: float = c.utc+c.fraction
+    var replay: bool = c.replay_start!=0
+    var location := "Blackwater"
+    var local := "No separate creek delay"
+    if r.trial:
+        var water = r.trial.water
+        var p: Vector2 = r.trial.craft.position
+        location = water.margin.area(p) if water.regional else ("Maldon" if water.maldon else "Fleet")
+        var clearance: float = water.depth(p)-r.trial.craft.DRAUGHT
+        local = ("%.2f m under keel"%clearance if clearance>0 else "Keel on the bed")
+        local += "   ·   Model stream %.1f kn"%(water.flow(p).length()*r.trial.craft.KNOTS)
+    r.label_at(83,131,location,36,r.INK,554)
+    var d: Dictionary = c.date
+    r.small(83,166,"%s    ·    %02d:%02d %s"%[A.date_label(d),d.hour,d.minute,d.zone],19,r.RUST,554)
+    var rate: float = c.slope(now)*3600.
+    var trend := "near the turn" if absf(rate)<.03 else ("rising" if rate>0. else "falling")
+    r.draw_rect(Rect2(87,191,545,244),NIGHT)
+    r.small(87,220,c.source(),17,r.PAPER,545)
+    for j in [-2,0,2]:
+        var y: int = 318-25*j
+        r.line(139,y,608,y,Color("567576"))
+        r.small(92,y+5,str(j),14,SEA,38)
+    # Three hours astern, nine ahead. Time here is elapsed, including on
+    # the nights when British clocks change. Leave missing replay data blank.
+    var line := PackedVector2Array()
+    for i in 145:
+        var at := now+(i-36)*300.
+        if replay and (at<c.start or at>c.start+c.SPAN): continue
+        line.append(Vector2(140.+i*3.25,318.-25.*c.sample(at)))
+    if line.size()>1: r.draw_polyline(line,SEA,2.5,true)
+    for i in 5:
+        var x := 140+i*117
+        r.small(x-32,415,["−3 h","Now","+3 h","+6 h","+9 h"][i],15,r.GOLD if i==1 else SEA,64)
+    r.line(257,239,257,390,r.GOLD)
+    r.draw_circle(Vector2(257,318.-25.*c.sample(now)),5,r.GOLD)
+    r.label_at(83,480,"%+.2f m AOD   ·   %s"%[c.sample(now),trend],32,r.INK,554)
+    r.small(83,513,"Change in height   %+.2f m per hour"%rate,18,r.TEAL,554)
+    var next: Dictionary = c.next_turn()
+    if next:
+        var when := A.turn_time(next.utc)
+        var turn := "High" if next.high else "Low"
+        r.small(83,540,"%s   ·   %d %s   %02d:%02d %s   ·   %+.2f m AOD"%[turn,when.day,A.MONTHS[when.month-1].left(3),when.hour,when.minute,when.zone,next.level],17,r.RUST,554)
+    r.prose(95,571,525,"The replay uses measured water at Harwich, weather and all. The opposite figure is a separate Osea estimate. Their difference cannot tell us the surge." if replay else "Follow the gold bead. Zero is a fixed survey level called Ordnance Datum. The river can fall below it and still have plenty of water under your keel. We use the same tide throughout the game.",22,628)
+    r.small(83,648,"Aboard Aquarius only    ·    Never for navigation",15,r.RUST,554)
+    var readings := ["Osea estimate   %+.2f m AOD"%c.tide.sample(now),
+        "Already in the gauge   ·   No separate value" if replay else "No weather adjustment yet",local]
+    for i in 3:
+        var y := 128+i*187
+        var item: Array = r.book.tides[4+i]
+        r.label_at(734,y,item[0],31,r.INK)
+        r.prose(734,y+36,524,item[1],22,y+104)
+        r.small(734,y+135,readings[i],18,r.RUST,526)
+        if i<2: r.line(734,y+150,1260,y+150)
+
+func sources(r):
+    for side in 2:
+        var x := 88+638*side
+        r.label_at(x,133,["How we know","Field notes & starlight"][side],37,r.INK,541)
+        for i in 3:
+            var y := 178+i*163
+            var entry: Array = r.book.methods[side*3+i]
+            r.label_at(x,y,entry[0],26,r.TEAL)
+            r.prose(x,y+28,540,entry[1],21,y+131)
+            if i<2: r.line(x,y+143,x+537,y+143)

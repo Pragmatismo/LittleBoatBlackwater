@@ -865,3 +865,65 @@ Come back to the same star on successive nights and watch its neighbours. The pl
 Finder charts use the catalogue alongside the game sky. The table gives grid bearings and geometric elevations at the boat, including objects below the horizon. Brightness, colour and skyglow are artistic. The telescope identifies points of light and does not resolve the surfaces of planets.
 
 [Data and limits](../../game/almanac/night/README.md) · [Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · [Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · [Star colours](https://science.nasa.gov/universe/stars/types/) · [Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · [Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · [Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)
+
+## Tides
+
+### A mark on a pile
+
+Choose a barnacle on one of the piles at the Hythe. Watch for the moment the last little cap of shell slips under. Come back tomorrow at the same hour and you may find your barnacle still high and dry.
+
+### The Moon’s day
+
+As the Earth turns, the Moon moves a little way round its orbit. It takes about another fifty minutes for our part of the world to catch up. Here we generally have two high waters in that longer day, roughly twelve hours and twenty-five minutes apart.
+
+### A fortnight in the mud
+
+At new and full Moon the tidal pulls of Sun and Moon work together. Look for a bigger rise and fall, a spring tide, often a day or two later. At either quarter the pulls partly oppose one another. The smaller tides are neaps. Watch the pale band opposite narrow and open again.
+
+### A spring in September
+
+Spring tides come all year. Some of the largest fall near the equinoxes, especially when the Moon comes close to Earth. The highest water and the greatest rise or fall can belong to quite different days.
+
+### The sky
+
+The pull varies across the Earth. The sea responds in a great travelling wave, shaped by the coast and the seabed. Moonlight alone tells us very little about the hour of high water here.
+
+### The weather
+
+Low pressure can lift the sea. Wind can pile water against the coast or draw it away. To find the extra height, compare a gauge with a prediction at the same place, time and zero.
+
+### The creek
+
+Depth depends on the ground beneath us. A creek can go on emptying after the water outside has turned. Watch a scrap of weed by the pile to see which way the stream is running.
+
+The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and illustrative stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.
+
+[Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · [Surges](https://ntslf.org/storm-surges/about-storm-surges) · [Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · [Data, credits, transfer and checks](../../lab/tide/README.md)
+
+## How we know
+
+### The shape of the shore
+
+The bends come from OpenStreetMap and the Environment Agency’s laser surveys. Photographs helped us pick out the colour of the mud and the shape of Maldon’s skyline. We drew in channels where the surveys could see only water. A familiar bend is no guarantee of a familiar depth.
+
+### The tide in these pages
+
+Long records from Harwich, analysed by the TICON-4 team, give us the rhythms of the sea. With UTide we bring those rhythms forward to the date on the cabin calendar. We adjusted the swing to published Osea levels from the Environment Agency and Cefas, and compared the timing with LocalTides.
+
+### A second opinion
+
+We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. The game carries one Osea estimate up every creek. Its times and heights are for Aquarius alone. Never use these pages for navigation.
+
+### The heavens
+
+Our daylight follows US Naval Observatory methods. D3-Celestial supplies the stars. Astronomy Engine helped us place the planets and check the Moon’s path. Look through the glass and the dark plains are drawn from NASA’s Lunar Reconnaissance Orbiter. Their gleam on the water is our own.
+
+### A season of birds
+
+British Trust for Ornithology counts and National Trust reports from Northey give us local evidence. The Wildlife Trusts helped with habits and plumage. Each photograph has its own credit. The calendar suggests where to begin looking. The handful of birds we animate is our choice.
+
+### Aboard Aquarius
+
+London Museum keeps the old iron hook. The one in the locker is ours. We tally the motor and cabin loads against the battery and estimate solar charging from the height of the Sun in a clear sky. The boat has yet to meet a cloudy day on her electricity bill.
+
+[Cartography](../../coast/upper/README.md) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

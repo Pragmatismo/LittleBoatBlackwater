@@ -89,7 +89,7 @@ func integration(stars: Dictionary):
     reader.handle(key)
     await process_frame
     await process_frame
-    check(reader.spread==reader.last_page() and reader.watch_pages.rows.size()==8,"Planet table")
+    check(reader.spread==reader.moon_page() and reader.watch_pages.rows.size()==8,"Planet table")
     var events: Dictionary = reader.watch_pages.crossings
     for name in ["rise","set"]:
         check(events.has(name),"Geometric crossing "+name)

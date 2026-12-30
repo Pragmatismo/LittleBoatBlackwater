@@ -12,7 +12,7 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 
 **First playable milestone.** Tie up on 11 December 2026, run through midnight into the 12th, watch the tide against a pile, see the Sun go down and check the panel output at dawn. Repeat at 1×, 4× and 12×. Keep the current June bird trial available separately until it has matching environmental data.
 
-**Stage one is playable.** See the [calendar and test notes](game/almanac/README.md). F2 selects the clock and replay. Read the daily sheet beside the book or press D inside the book to see the year. The Harwich gauge is a regional proxy. Its 14 days are shifted for other dates, including June. The wildlife roster stays in June, the sky has decorative clouds and the Moon on the calendar is an approximation. The save slot covers the clock, tide replay and battery.
+**Stages one and 2A are playable.** See the [calendar notes](game/almanac/README.md) and [astronomical tide checks](lab/tide/README.md). F2 selects the clock. F2 then R selects the optional Harwich gauge replay. Press D in the book for daylight, N for the night watch and T twice for the live tide page. The wildlife cast stays in June and the clouds are decorative. The save slot covers the clock, tide mode and battery.
 
 - [x] Introduce one simulation clock with a real UTC start instant, elapsed simulation time and explicit pause, wait, save and restore. Default to one simulated second per real second. Advance it once per simulation step in [trial.gd](game/trial.gd). Keep rendering smooth between samples.
 - [x] Display UK civil time using Europe/London, with GMT or BST where ambiguous. Keep UTC on source records. Test both clock changes, leap day, New Year, a long wait and a saved game opened on a computer set to another time zone. Make the repeated autumn hour unambiguous in the log.
@@ -25,13 +25,23 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 
 ## 2 · Give each tide a date and a place
 
-- [ ] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
+### 2A · Astronomical water level
+
+- [x] Use offline harmonics, the shared clock and one Osea transfer across the game. Keep the measured Harwich fortnight available separately. Leave the residual unset until comparable data exist.
+- [x] Show the Moon strip, highs and lows, changes in height and a live curve. End the book with sources, methods and limitations.
+- [x] Compare the Harwich calculation with a measured fortnight and check an entire game year. Record largest range, highest prediction and highest observation separately in [the lab](lab/tide/README.md).
+
+### Next · Decide whether to revise the map before 2B
+
+Check bed levels and the connection between drying banks, the Osea road, upper channels and the branches towards Maylandsea at springs and neaps. Keep the current illustrative flow until that review.
+
+- [x] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
 - [ ] Preserve the [Harwich E71439 station metadata](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) and [EA gauge documentation](https://environment.data.gov.uk/flood-monitoring/doc/tidegauge). Check vertical references against the terrain. Never mix chart datum heights with mAOD without a verified local conversion. Record missing samples and quality flags.
-- [ ] Find licensed local predictions or constituents and independent checks for Maldon, Heybridge, Osea and the Lawling branch. Measure high and low water timing and height errors separately on held-out spring and neap days. Until then call Harwich a regional proxy. Avoid inventing a precise offset for every creek.
-- [ ] Support historical replay and, later, a continuous calendar using validated harmonic predictions plus a separate weather contribution. Keep fresh downloads optional. Cache permitted data locally and save the dataset version. If a source is unavailable, make the fallback visible.
+- [ ] Find licensed local predictions or constituents and independent checks for Maldon, Heybridge, Osea and the Lawling branch. Measure high and low water timing and height errors separately on held-out spring and neap days. Until then label the regional estimate as an Osea approximation. Avoid inventing a precise offset for every creek.
+- [ ] Add a separate weather contribution to astronomical runs only. Keep fresh downloads optional. Cache permitted data locally and save the dataset version. If a source is unavailable, make the fallback visible.
 - [ ] Extend [the channel model](coast/upper/README.md) gradually. Check flood and ebb direction, strength, local lag, shallow cut-offs and retained pools. Do not force slack water to coincide with high or low water. Make actual depth drive grounding, exposed mud, birds and causeway access together.
-- [ ] Give the book a tide curve with a Moon strip above it. Mark successive highs and lows and their range. Around new and full Moon expect larger ranges, often after a local delay. Around the quarters expect smaller ranges. Springs occur throughout the year. Some of the bigger springs fall near the equinoxes. Compare perigee, wind and pressure before explaining an unusually high water level.
-- [ ] Test a fortnight, then a year. Find the largest predicted range, highest predicted high and highest observed water separately. Let the player discover whether they happened on the same day. A picture of the Moon alone cannot tell us whether the tide is coming in at Maldon.
+- [ ] Extend the live page with pressure and wind once available. Compare perigee, wind and pressure before explaining an unusually high water level.
+- [ ] Give the player a way to find annual extremes and compare them with observations over matching periods when available. A picture of the Moon alone cannot tell us whether the tide is coming in at Maldon.
 
 References · [National Tidal and Sea Level Facility, tides FAQ](https://ntslf.org/tides/about-tides/tides-faq) · [surges](https://ntslf.org/storm-surges/about-storm-surges) · [tidal levels](https://ntslf.org/tides/definitions)
 

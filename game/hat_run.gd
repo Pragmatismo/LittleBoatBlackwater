@@ -51,7 +51,7 @@ func tick(water,dt: float,scale_factor: float):
         var limit := maxf(19.,drift[i].length()-.32*seconds)
         var offset: Vector2 = (drift[i]+(v-drift[i]*.014)*seconds).limit_length(limit)
         # On a spring ebb, move back into the channel before the edge dries.
-        # The deepest strip at Heybridge can itself have only 0.704 m.
+        # Even the deepest strip at Heybridge can dry on a large spring.
         # Never change the simulated bed to guarantee a passage.
         if water.depth(CENTRES[i])<1.48 or water.depth(p)<1.08:
             drift[i] = drift[i].move_toward(Vector2.ZERO,seconds*.20)
@@ -115,7 +115,7 @@ func target(view,water) -> int:
     for i in 2:
         if stowed[i]: continue
         var p := position(i)
-        var brim := Vector3(p.x,water.level+.08,p.y)
+        var brim := Vector3(p.x,maxf(water.level,water.bottom(p))+.08,p.y)
         var local := hull.affine_inverse()*brim
         if local.z> -2.35 or (local.z> -3.79 and absf(local.x)<.16+(local.z+3.79)*.75): continue
         if grip.distance_to(brim)>REACH: continue
@@ -170,7 +170,7 @@ func use(view,water) -> bool:
         if pick<0: return false
         carrying = pick
         var p := position(carrying)
-        lift_from = Vector3(p.x,water.level+.07,p.y)
+        lift_from = Vector3(p.x,maxf(water.level,water.bottom(p))+.07,p.y)
         lift = LIFT_TIME
         tell(COLOURS[carrying]+" hat caught! Take it to the aft locker.")
     return true

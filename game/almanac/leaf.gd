@@ -68,21 +68,23 @@ func _draw():
     disc(Vector2(483,281),age)
     write_line(395,A.PHASES[roundi(age*8)%8],31,INK,335,294)
     rule(444)
-    write_line(484,"W A T E R    A T    H A R W I C H",22,RED,0,660,true)
+    write_line(484,"H A R W I C H    /    G A U G E" if clock.replay_start else "O S E A    /    T I D E    E S T I M A T E",22,RED,0,660,true)
     var turns: Array = clock.turns(d.midnight)
     if turns.is_empty(): write_line(568,"No further readings",34)
+    var change := A.offset(d.midnight)!=A.offset(d.midnight+43200)
     for i in turns.size():
         var t = turns[i]
-        var local := A.civil(t.utc)
+        var local := A.turn_time(t.utc)
         var w := 584./turns.size()
         var x := 38.+i*w
         write_line(529,"HIGH" if t.high else "LOW",21,INK,x,w,true)
         write_line(579,"%02d:%02d"%[local.hour,local.minute],43,INK,x,w)
+        if change: write_line(600,local.zone,16,INK,x,w,true)
         if i: draw_line(Vector2(x,507),Vector2(x,587),GOLD,1.3)
     var zone: String = d.zone
-    if A.offset(d.midnight)!=A.offset(d.midnight+43200): zone = "UK local time"
-    var mode := "Shifted game replay" if clock.start!=clock.replay_start else "Gauge replay"
-    write_line(624,"%s   ·   %s   ·   nearest 15 min"%[mode,zone],22,RED,29,602,true)
+    if change: zone = "UK local time"
+    var mode := "Gauge replay   ·   15 min samples" if clock.replay_start else "Astronomical   ·   Game only"
+    write_line(624,"%s   ·   %s"%[mode,zone],22,RED,29,602,true)
     rule(649)
     write_line(695,"F R O M    T H E    L O G",20,GOLD,0,660,true)
     var fact: String = FACTS[posmod(int(d.midnight/A.DAY),FACTS.size())]

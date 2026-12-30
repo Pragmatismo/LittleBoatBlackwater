@@ -52,12 +52,12 @@ func run():
     check(A.lat_lon(Vector2(9688,7040)).distance_to(Vector2(51.682989,.800391))<.0002,"Grid conversion")
     var dawn := A.sun(june+(summer[3]-60.)*60.)
     check(absf(dawn.altitude+.833)<.01 and absf(dawn.azimuth-49.)<1.,"Sunrise geometry")
-    c.set_date(c.start)
+    c.replay_gauge()
     var turns := c.turns(c.date.midnight)
     check(turns.size()==4 and turns[0].high and turns[0].utc==c.start+1800,"Flat crest")
     check(c.state_at(c.start-1,A.MALDON).level==null and c.utc==c.start,"Pure query outside coverage")
     for speed in [1,4,12]:
-        c.set_date(c.start+86399)
+        c.restore(c.start+86399,c.start,0.)
         for frame in int(60/speed):
             for sub in speed: c.advance(1./60.)
         check(c.date.day==12 and absf(c.sample(c.utc)-1.515)<.0001,"Recorded midnight at %dx"%speed)

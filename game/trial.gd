@@ -52,6 +52,7 @@ func sync_date():
     craft.tick(0.,0.,0.,water)
     view.wake.clear()
     view.lit_at = -1
+    if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
     view.refresh(0.,0.)
     hud.queue_redraw()
@@ -93,6 +94,7 @@ func date_changed(_midnight):
 
 func setup_chart():
     companion.clock = water.clock
+    companion.trial = self
     if not water.clock.day_changed.is_connected(date_changed): water.clock.day_changed.connect(date_changed)
     pad = null
     if view.aboard.available and view.boat.has_method("bake"):
@@ -272,7 +274,9 @@ func _unhandled_input(e):
                 view.wake.clear()
                 for i in 30:
                     if water.clock.ended: break
-                    var step := minf(60.,water.clock.replay_start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
+                    var step := 60.
+                    if water.clock.replay_start:
+                        step = minf(step,water.clock.start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
                     water.advance(step)
                     if not craft.moored and water.depth(craft.position)>=Drive.DRAUGHT:
                         craft.energy(step,water.clock.sun.power)
@@ -321,6 +325,7 @@ func _physics_process(dt):
                 say("Turn for home" if gate==5 else "Mark %d passed"%(gate if gate<5 else 10-gate))
 
 func _process(dt):
+    if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
     if water.clock.ended and not options.visible: options.edit()
     var elapsed: float = 0.0 if paused or options.visible or water.clock.ended else dt

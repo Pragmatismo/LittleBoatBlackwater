@@ -175,5 +175,5 @@ func sync():
         else:
             hat.material_override = wet
             var p: Vector2 = job.position(i)
-            hat.position = Vector3(p.x,view.water.level+.016,p.y)
+            hat.position = Vector3(p.x,maxf(view.water.level,view.water.bottom(p))+.016,p.y)
             hat.rotation = Vector3(.047*sin(view.clock*1.7+i),job.elapsed*.067+i,.051*cos(view.clock*1.53+i))

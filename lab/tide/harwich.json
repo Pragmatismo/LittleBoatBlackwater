@@ -1,0 +1,303 @@
+{
+  "name": "Harwich",
+  "country_code": "GB",
+  "country": "United Kingdom",
+  "continent": "Europe",
+  "latitude": 51.948,
+  "longitude": 1.292056,
+  "timezone": "Europe/London",
+  "source": {
+    "name": "TICON-4",
+    "url": "https://www.seanoe.org/data/00980/109129/",
+    "id": "harwich-har-gbr-bodc",
+    "published_harmonics": true
+  },
+  "license": {
+    "type": "cc-by-4.0",
+    "commercial_use": true,
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "disclaimers": "No obvious issues Mean datums use one continuous observation window of whole years. Short gaps may contain model-assisted inferred hourly heights. Datums use the shared Slackwater calculator.",
+  "datums": {
+    "MSL": 2.178,
+    "MHHW": 3.867,
+    "MHW": 3.787,
+    "MTL": 2.282,
+    "MLW": 0.777,
+    "MLLW": 0.637,
+    "HAT": 4.515,
+    "LAT": -0.027,
+    "MHWS": 3.862,
+    "MLWS": 0.494
+  },
+  "datums_source": "observed",
+  "harmonic_mean_range": 2.927,
+  "datum_frame": "gauge",
+  "datum_coverage": {
+    "months": 24,
+    "observed_hours": 17518,
+    "inferred_hours": 2
+  },
+  "chart_datum": "LAT",
+  "type": "reference",
+  "harmonic_constituents": [
+    {
+      "name": "M2",
+      "amplitude": 1.31757243,
+      "phase": 325.147475
+    },
+    {
+      "name": "N2",
+      "amplitude": 0.22478252,
+      "phase": 299.890529
+    },
+    {
+      "name": "S2",
+      "amplitude": 0.3659488,
+      "phase": 18.248918
+    },
+    {
+      "name": "K2",
+      "amplitude": 0.1066456,
+      "phase": 17.76682
+    },
+    {
+      "name": "2N2",
+      "amplitude": 0.02454345,
+      "phase": 273.62876
+    },
+    {
+      "name": "S1",
+      "amplitude": 0.0085077,
+      "phase": 306.868486
+    },
+    {
+      "name": "K1",
+      "amplitude": 0.10923262,
+      "phase": 354.215074
+    },
+    {
+      "name": "P1",
+      "amplitude": 0.04101228,
+      "phase": 336.778128
+    },
+    {
+      "name": "O1",
+      "amplitude": 0.12837265,
+      "phase": 176.344601
+    },
+    {
+      "name": "Q1",
+      "amplitude": 0.0430234,
+      "phase": 120.497318
+    },
+    {
+      "name": "M1",
+      "amplitude": 0.00106442,
+      "phase": 98.086333
+    },
+    {
+      "name": "M4",
+      "amplitude": 0.08363601,
+      "phase": 330.270075
+    },
+    {
+      "name": "MM",
+      "amplitude": 0.00467379,
+      "phase": 114.766989
+    },
+    {
+      "name": "MF",
+      "amplitude": 0.00973481,
+      "phase": 172.139701
+    },
+    {
+      "name": "SA",
+      "amplitude": 0.06400706,
+      "phase": 205.141476
+    },
+    {
+      "name": "SSA",
+      "amplitude": 0.01113696,
+      "phase": 107.351351
+    },
+    {
+      "name": "T2",
+      "amplitude": 0.01613351,
+      "phase": 2.000686
+    },
+    {
+      "name": "J1",
+      "amplitude": 0.0079658,
+      "phase": 95.371598
+    },
+    {
+      "name": "L2",
+      "amplitude": 0.08398848,
+      "phase": 342.213252
+    },
+    {
+      "name": "R2",
+      "amplitude": 0.00503418,
+      "phase": 78.22503
+    },
+    {
+      "name": "2Q1",
+      "amplitude": 0.00747893,
+      "phase": 80.470668
+    },
+    {
+      "name": "MSF",
+      "amplitude": 0.01289413,
+      "phase": 57.281467
+    },
+    {
+      "name": "MSQM",
+      "amplitude": 0.00186986,
+      "phase": 104.269664
+    },
+    {
+      "name": "EP2",
+      "amplitude": 0.01906462,
+      "phase": 53.168278
+    },
+    {
+      "name": "M3",
+      "amplitude": 0.01027495,
+      "phase": 40.436774
+    },
+    {
+      "name": "MU2",
+      "amplitude": 0.07909903,
+      "phase": 79.031568
+    },
+    {
+      "name": "MTM",
+      "amplitude": 0.00401222,
+      "phase": 297.986588
+    },
+    {
+      "name": "NU2",
+      "amplitude": 0.07025328,
+      "phase": 297.287192
+    },
+    {
+      "name": "LAMBDA2",
+      "amplitude": 0.03643549,
+      "phase": 333.367537
+    },
+    {
+      "name": "MN4",
+      "amplitude": 0.02590158,
+      "phase": 306.86237
+    },
+    {
+      "name": "MS4",
+      "amplitude": 0.05445493,
+      "phase": 44.146606
+    },
+    {
+      "name": "MKS2",
+      "amplitude": 0.00693889,
+      "phase": 114.475644
+    },
+    {
+      "name": "N4",
+      "amplitude": 0.00488998,
+      "phase": 286.06137
+    },
+    {
+      "name": "M6",
+      "amplitude": 0.06975241,
+      "phase": 280.194052
+    },
+    {
+      "name": "M8",
+      "amplitude": 0.01208218,
+      "phase": 300.490896
+    },
+    {
+      "name": "S4",
+      "amplitude": 0.00381195,
+      "phase": 162.112143
+    },
+    {
+      "name": "OO1",
+      "amplitude": 0.00623356,
+      "phase": 147.213144
+    },
+    {
+      "name": "S3",
+      "amplitude": 0.00026848,
+      "phase": 203.035446
+    },
+    {
+      "name": "MA2",
+      "amplitude": 0.02064781,
+      "phase": 287.121184
+    },
+    {
+      "name": "MB2",
+      "amplitude": 0.01407152,
+      "phase": 137.365313
+    },
+    {
+      "name": "T3",
+      "amplitude": 0.00136672,
+      "phase": 256.702942
+    },
+    {
+      "name": "R3",
+      "amplitude": 0.00851351,
+      "phase": 297.176739
+    },
+    {
+      "name": "RHO1",
+      "amplitude": 0.00896448,
+      "phase": 125.609473
+    },
+    {
+      "name": "SGM",
+      "amplitude": 0.00398774,
+      "phase": 305.963446
+    },
+    {
+      "name": "3L2",
+      "amplitude": 0.0095589,
+      "phase": 187.437351
+    },
+    {
+      "name": "3N2",
+      "amplitude": 0.0068628,
+      "phase": 10.840305
+    },
+    {
+      "name": "2SM2",
+      "amplitude": 0.02117024,
+      "phase": 235.051802
+    },
+    {
+      "name": "2MS6",
+      "amplitude": 0.0696856,
+      "phase": 329.827717
+    },
+    {
+      "name": "2MK5",
+      "amplitude": 0.00435807,
+      "phase": 67.633606
+    },
+    {
+      "name": "2MO5",
+      "amplitude": 0.00186884,
+      "phase": 331.104081
+    }
+  ],
+  "datum_epoch": {
+    "start": "2010-02-01",
+    "end": "2012-01-31"
+  },
+  "epoch": {
+    "start": "1954-01-02",
+    "end": "2025-05-31"
+  }
+}

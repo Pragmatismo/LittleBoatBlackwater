@@ -21,18 +21,30 @@ var credits := false
 var studying := false
 var last_seen := ""
 var pointer := Vector2(-1,-1)
+var trial
 var clock = preload("res://almanac/clock.gd").new()
+var tide_pages := preload("res://book/tide_pages.gd").new()
 var watch_pages := preload("res://book/watch_pages.gd").new()
 var annual := preload("res://book/daylight.gd").new()
 
 func almanac_page() -> int:
     return FIRST_BIRD+book.birds.size()
 
+const MARKS := ["daylight","sky","moon","tides","log","methods"]
+
 func last_page() -> int:
+    return almanac_page()+MARKS.size()-1
+
+func tides_page() -> int:
+    return almanac_page()+3
+
+func moon_page() -> int:
     return almanac_page()+2
 
 func _process(_dt):
-    if visible and spread==last_page() and watch_pages.minute!=clock.utc/60:
+    if visible and spread==tides_page()+1 and tide_pages.second!=clock.utc:
+        queue_redraw()
+    if visible and spread==moon_page() and watch_pages.minute!=clock.utc/60:
         queue_redraw()
 
 func _ready():
@@ -44,9 +56,7 @@ func _ready():
         var mark = saved.get_value("book","mark","")
         for i in book.birds.size():
             if book.birds[i].id==mark: spread = FIRST_BIRD+i
-        if mark=="sky": spread = almanac_page()+1
-        if mark=="moon": spread = last_page()
-        if mark=="daylight": spread = almanac_page()
+        if mark in MARKS: spread = almanac_page()+MARKS.find(mark)
         if mark in ["home","hook_page","season","calendar"]: spread = ["home","hook_page","season","calendar"].find(mark)
 
 func in_view(crew) -> bool:
@@ -66,8 +76,8 @@ func close_book():
     plate = null
     var cfg := ConfigFile.new()
     var mark := "daylight"
-    if spread>almanac_page(): mark = "moon" if spread==last_page() else "sky"
-    elif spread!=almanac_page():
+    if spread>=almanac_page(): mark = MARKS[spread-almanac_page()]
+    else:
         mark = book.birds[spread-FIRST_BIRD].id if spread>=FIRST_BIRD else ["home","hook_page","season","calendar"][spread]
     cfg.set_value("book","mark",mark)
     cfg.save("user://companion.cfg")
@@ -105,6 +115,7 @@ func handle(e) -> bool:
             KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
             KEY_HOME: go(0)
             KEY_C: go(3)
+            KEY_T: go(tides_page()+1 if spread==tides_page() else tides_page())
             KEY_N: go(almanac_page()+1)
             KEY_D: go(almanac_page())
             KEY_G: last_sighting()
@@ -185,9 +196,14 @@ func _draw():
         var shade := Color(.24,.14,.04,.24*pow(1-i/46.,3))
         line(680-i,28,680-i,705,shade)
         line(681+i,28,681+i,705,shade)
+    var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
+    if spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
+    elif spread==last_page(): section = "V I    /    H O W   W E   K N O W"
+    elif spread>=tides_page(): section = "V    /    T H E   T I D E S"
+    elif spread>almanac_page(): section = "I V    /    T H E   N I G H T   W A T C H"
     for side in 2:
         var x := 83+638*side
-        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else "I V    /    T H E   N I G H T   W A T C H" if spread>almanac_page() else "I I I    /    D A Y L I G H T" if spread==almanac_page() else ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)],14,TEAL,556)
+        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else section,14,TEAL,556)
         line(x,83,x+556,83)
         line(x,659,x+556,659)
         label_at(x,688,str(1+spread*2+side),19,INK,556)
@@ -196,7 +212,10 @@ func _draw():
     elif spread==2: season()
     elif spread==3: calendar()
     elif spread==almanac_page(): annual.draw(self)
-    elif spread>almanac_page(): watch_pages.draw(self,spread==last_page())
+    elif spread==last_page(): tide_pages.sources(self)
+    elif spread==tides_page(): tide_pages.fortnight(self)
+    elif spread==tides_page()+1: tide_pages.live(self)
+    elif spread>almanac_page(): watch_pages.draw(self,spread==moon_page())
     else: species(book.birds[spread-FIRST_BIRD])
     for nav in [[43,128,"‹   Previous",maxi(0,spread-1)],[180,125,"Contents",0],[316,156,"C   Calendar",3],[1024,146,"E   Close",-1],[1180,137,"Next   ›",spread+1]]:
         if nav[3]>last_page(): continue
@@ -216,13 +235,13 @@ func front():
     small(85,619,"F R O M   T H E   H Y T H E   T O   T H E   S A L T I N G S",14,RUST,550)
     label_at(738,153,"On leaving Maldon",42)
     prose(738,198,517,book.intro,24,398)
-    var links := [1,2,almanac_page(),almanac_page()+1]
-    for i in 4:
-        var y := 437+i*59
-        line(738,y-30,1254,y-30)
-        button(Rect2(730,y-29,534,58),links[i])
-        small(743,y+7,["I","II","III","IV"][i],18,RUST)
-        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north"][i],25,TEAL,365)
+    var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()]
+    for i in links.size():
+        var y := 430+i*40
+        line(738,y-21,1254,y-21)
+        button(Rect2(730,y-20,534,39),links[i])
+        small(743,y+7,["I","II","III","IV","V","VI"][i],18,RUST)
+        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north","The tides   ·   T for the river today","How we know   ·   Sources & methods"][i],24,TEAL,376)
         label_at(1200,y+9,str(links[i]*2+1),24,RUST)
 
 func landscape():

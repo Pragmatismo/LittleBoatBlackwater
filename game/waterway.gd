@@ -26,7 +26,7 @@ var level := 0.0
 var rate := 0.0
 
 func _init(at_maldon:=false,upper:=false):
-    minutes = 465.
+    minutes = 515.
     regional = upper
     if regional:
         margin = Region.new()

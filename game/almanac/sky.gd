@@ -42,6 +42,13 @@ static func civil(utc: int) -> Dictionary:
     date.midnight = stamp(date.year,date.month,date.day)
     return date
 
+# Keep a late turn printed on the day it belongs to. Round in UTC before
+# applying the civil offset so no clock-change gap is ever printed.
+static func turn_time(utc: int) -> Dictionary:
+    var exact := civil(utc)
+    var rounded := civil(utc+30)
+    return rounded if rounded.midnight==exact.midnight else exact
+
 static func hm(minutes: float) -> String:
     var n := posmod(roundi(minutes),1440)
     return "%02d:%02d"%[n/60,n%60]

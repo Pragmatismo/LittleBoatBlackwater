@@ -109,6 +109,19 @@ def build():
                   "[Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · "
                   "[Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · "
                   "[Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)"])
+    notes.append("## Tides")
+    for title, passage in chapters["tides"]:
+        notes.extend(["### " + title, passage])
+    notes.extend(["The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and illustrative stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.",
+                  "[Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · "
+                  "[Surges](https://ntslf.org/storm-surges/about-storm-surges) · "
+                  "[Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · "
+                  "[Data, credits, transfer and checks](../../lab/tide/README.md)"])
+    notes.append("## How we know")
+    for title, passage in chapters["methods"]:
+        notes.extend(["### " + title, passage])
+    notes.append("[Cartography](../../coast/upper/README.md) · [Energy and driving](../../game/README.md) · "
+                 "[Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)")
     assert profiles.keys() == sources.keys() == tides.keys()
     for s in local.values():
         assert set(s['mentions']).union(s.get('counts',{})) <= profiles.keys()
