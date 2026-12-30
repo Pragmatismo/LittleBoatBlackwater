@@ -6,13 +6,17 @@ const INK := Color("f8f5df")
 const GOLD := Color("f6c477")
 const MINT := Color("93dbc9")
 const PANEL := Color("102e35")
-const SIZE := Vector2(844,572)
+const SIZE := Vector2(844,660)
 var trial
 var wall: int
 var second := false
 var selected := 0
 var buttons := []
 var hint := ""
+const Wind = preload("res://wind.gd")
+var direction := 0
+var knots := 0
+var gusts := false
 
 func _ready():
     hide()
@@ -20,6 +24,10 @@ func _ready():
 
 func edit():
     var c = trial.water.clock
+    var wind = trial.water.wind
+    direction = roundi(wind.from_deg)
+    knots = roundi(wind.speed*Wind.KNOTS)
+    gusts = wind.variable
     wall = c.utc+c.zone-c.utc%60
     second = c.zone==0 and A.from_wall(wall)!=wall
     hint = "Replay complete. Select a new start." if c.ended else ""
@@ -33,6 +41,11 @@ func close():
 
 func bump(step: int):
     var d := Time.get_datetime_dict_from_unix_time(wall)
+    if selected>=5:
+        if selected==5: direction=posmod(direction+step*15,360)
+        if selected==6: knots=clampi(knots+step,0,24)
+        if selected==7: gusts=not gusts
+        return
     if selected==0: wall += step*A.DAY
     elif selected==1 or selected==2:
         var index: int = d.year*12+d.month-1+step*(1 if selected==1 else 12)
@@ -48,7 +61,9 @@ func save_slot():
     var c = trial.water.clock
     var cfg := ConfigFile.new()
     cfg.set_value("watch","time",[c.utc,c.fraction,c.replay_start,trial.craft.wh])
-    hint = "Current clock and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
+    var wind = trial.water.wind
+    cfg.set_value("watch","wind",[wind.from_deg,wind.speed,wind.variable])
+    hint = "Current clock, wind and battery saved." if cfg.save(save_path)==OK else "Could not save this clock."
 
 func restore_slot():
     var cfg := ConfigFile.new()
@@ -59,6 +74,9 @@ func restore_slot():
     if not state is Array or state.size()!=4 or (state[2]!=0 and (state[0]<state[2] or state[0]>=state[2]+trial.water.clock.SPAN)):
         hint = "No usable time in this slot."
         return
+    var wind = cfg.get_value("watch","wind",[])
+    if wind is Array and wind.size()==3 and wind[0] is float and wind[1] is float and wind[2] is bool:
+        trial.water.wind.configure(wind[0],wind[1],wind[2])
     trial.water.clock.restore(state[0],state[2],state[1])
     trial.craft.wh = clampf(state[3],0.,trial.craft.CAPACITY)
     trial.sync_date()
@@ -78,6 +96,9 @@ func perform(id: int):
             else: clock.replay_gauge()
             trial.sync_date()
             close()
+        22,23,24,25,26:
+            selected = 5+(id-22)/2
+            bump(-1 if id%2==0 else 1)
         13: second = not second
         14: save_slot()
         15: restore_slot()
@@ -86,6 +107,8 @@ func perform(id: int):
             # Applying an unchanged minute mustn't rewind a multi-day replay.
             var at := A.from_wall(wall,second)
             var c = trial.water.clock
+            trial.water.wind.configure(direction,knots/Wind.KNOTS,gusts)
+            trial.craft.air=trial.water.air(trial.craft.position)
             if c.ended or at!=c.utc-c.utc%60:
                 trial.set_scenario_time(at)
             close()
@@ -107,8 +130,8 @@ func handle(e):
                 if not e.echo: close()
             KEY_R:
                 if not e.echo: perform(21)
-            KEY_LEFT: selected = posmod(selected-1,5)
-            KEY_RIGHT, KEY_TAB: selected = (selected+1)%5
+            KEY_LEFT: selected = posmod(selected-1,8)
+            KEY_RIGHT, KEY_TAB: selected = (selected+1)%8
             KEY_UP: bump(1)
             KEY_DOWN: bump(-1)
             KEY_ENTER,KEY_KP_ENTER: perform(17)
@@ -122,6 +145,8 @@ func handle(e):
                     break
         elif e.button_index in [MOUSE_BUTTON_WHEEL_DOWN,MOUSE_BUTTON_WHEEL_UP]:
             if p.y>92 and p.y<217: selected = clampi(int((p.x-43)/152),0,4)
+            elif p.y>=364 and p.y<=445: selected=clampi(int((p.x-43)/254),0,2)+5
+            else: return
             bump(1 if e.button_index==MOUSE_BUTTON_WHEEL_UP else -1)
         queue_redraw()
 
@@ -143,8 +168,8 @@ func _draw():
     draw_rect(Rect2(Vector2.ZERO,size),Color("05131bc5"))
     draw_set_transform((size-SIZE*scale_to_fit())*.5,0.,Vector2.ONE*scale_to_fit())
     draw_rect(Rect2(Vector2.ZERO,SIZE),PANEL)
-    draw_rect(Rect2(9,9,826,554),Color("43666a"),false,1.)
-    label(0,44,844,"Developer options    /    Date, light & tide",25,GOLD)
+    draw_rect(Rect2(9,9,826,642),Color("43666a"),false,1.)
+    label(0,44,844,"Developer options    /    Date, tide & wind",25,GOLD)
     label(0,75,844,"UK local time     ·     Arrow keys or wheel to adjust     ·     Enter to apply",16,MINT)
     for i in 5:
         var x := 43+152*i
@@ -165,7 +190,19 @@ func _draw():
         button(43+j*254,289,248,29,["June bird trial","December dusk","Before midnight"][j],10+j)
         button(43+j*254,322,248,29,["Orion rising","Moon over the river","Dark skies"][j],18+j)
     draw_line(Vector2(43,358),Vector2(798,358),Color("476266"))
-    label(0,388,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
-    label(0,417,844,"%s   /   Clouds decorative   /   Wind unavailable"%c.source(),15,MINT)
-    label(0,455,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
-    for i in 4: button(43+i*191,481,184,46,["Save clock","Restore","Cancel","Apply date"][i],14+i,i==3)
+    for i in 3:
+        var x := 43+i*254
+        label(x,385,248,["WIND FROM   /   TRUE","OPEN WATER","CONDITIONS"][i],13,MINT)
+        if i==2:
+            button(x,395,248,37,"Gusts & bank shelter" if gusts else "Steady everywhere",26)
+        else:
+            button(x,395,44,37,"−",22+2*i)
+            button(x+204,395,44,37,"+",23+2*i)
+            var rose := ["N","NE","E","SE","S","SW","W","NW"]
+            label(x+44,421,160,("%s   %03d°"%[rose[roundi(direction/45.)%8],direction]) if i==0 else ("Calm" if knots==0 else "%d kn"%knots),20,INK)
+        if selected==i+5: draw_rect(Rect2(x,395,248,37),GOLD,false,1.5)
+    draw_line(Vector2(43,447),Vector2(798,447),Color("476266"))
+    label(0,477,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
+    label(0,506,844,"%s   /   Simulated wind   /   Clouds decorative"%c.source(),15,MINT)
+    label(0,544,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
+    for i in 4: button(43+i*191,570,184,46,["Save current","Restore","Cancel","Apply"][i],14+i,i==3)

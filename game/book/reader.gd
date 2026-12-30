@@ -30,7 +30,7 @@ var annual := preload("res://book/daylight.gd").new()
 func almanac_page() -> int:
     return FIRST_BIRD+book.birds.size()
 
-const MARKS := ["daylight","sky","moon","tides","log","streams","methods"]
+const MARKS := ["daylight","sky","moon","tides","log","streams","wind","methods"]
 
 func last_page() -> int:
     return almanac_page()+MARKS.size()-1
@@ -116,6 +116,7 @@ func handle(e) -> bool:
             KEY_HOME: go(0)
             KEY_C: go(3)
             KEY_T: go(spread+1 if spread in [tides_page(),tides_page()+1] else tides_page())
+            KEY_I: go(last_page()-1)
             KEY_N: go(almanac_page()+1)
             KEY_D: go(almanac_page())
             KEY_G: last_sighting()
@@ -198,7 +199,8 @@ func _draw():
         line(681+i,28,681+i,705,shade)
     var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
     if spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
-    elif spread==last_page(): section = "V I    /    H O W   W E   K N O W"
+    elif spread==last_page(): section = "V I I    /    H O W   W E   K N O W"
+    elif spread==last_page()-1: section = "V I    /    W I N D   &   L E E W A Y"
     elif spread>=tides_page(): section = "V    /    T H E   T I D E S"
     elif spread>almanac_page(): section = "I V    /    T H E   N I G H T   W A T C H"
     for side in 2:
@@ -213,6 +215,7 @@ func _draw():
     elif spread==3: calendar()
     elif spread==almanac_page(): annual.draw(self)
     elif spread==last_page(): tide_pages.sources(self)
+    elif spread==last_page()-1: wind_page()
     elif spread==tides_page(): tide_pages.fortnight(self)
     elif spread==tides_page()+1: tide_pages.live(self)
     elif spread==tides_page()+2: tide_pages.streams(self)
@@ -236,13 +239,13 @@ func front():
     small(85,619,"F R O M   T H E   H Y T H E   T O   T H E   S A L T I N G S",14,RUST,550)
     label_at(738,153,"On leaving Maldon",42)
     prose(738,198,517,book.intro,24,398)
-    var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()]
+    var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()-1,last_page()]
     for i in links.size():
-        var y := 430+i*40
+        var y := 419+i*35
         line(738,y-21,1254,y-21)
-        button(Rect2(730,y-20,534,39),links[i])
-        small(743,y+7,["I","II","III","IV","V","VI"][i],18,RUST)
-        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north","The tides   ·   T for the river today","How we know   ·   Sources & methods"][i],24,TEAL,376)
+        button(Rect2(730,y-20,534,34),links[i])
+        small(743,y+7,["I","II","III","IV","V","VI","VII"][i],18,RUST)
+        label_at(800,y+9,["Aboard   ·   The boathook","Birds   ·   A year on the river","Daylight   ·   A year of sunsets","The night watch   ·   Finding north","The tides   ·   T for the river today","Wind   ·   I for the breeze aboard","How we know   ·   Sources & methods"][i],24,TEAL,376)
         label_at(1200,y+9,str(links[i]*2+1),24,RUST)
 
 func landscape():
@@ -414,3 +417,50 @@ func season():
         prose(1012,y+24,246,entry[1],19)
         line(738,y+76,1253,y+76)
     small(738,635,"Profiles drawn to compare shape. Select a study to read on.",16)
+
+# Same bow-up convention as the optional repeater. Pointers mark the
+# quarter the breeze comes from. The hull remains at twelve o'clock.
+func wind_page():
+    for i in 4:
+        var item: Array = book.wind[i]
+        var y := 132+i*136
+        label_at(85,y,item[0],36 if i==0 else 26,INK if i==0 else TEAL,544)
+        prose(89,y+30,537,item[1],21,y+107)
+    label_at(720,132,"Which way is she going?",37,INK,560)
+    if not trial: return
+    var b=trial.craft
+    var w=trial.water
+    var site: Vector2 = w.Wind.SkyTime.lat_lon(b.position) if w.regional else w.Wind.SkyTime.MALDON
+    var hub := Vector2(989,322)
+    var heading: Vector2 = b.bow()
+    draw_circle(hub,128,Color("eae2ca"))
+    for radius in [89,119,128]:
+        draw_arc(hub,radius,0,TAU,112,TEAL,1.,true)
+    for j in 72:
+        var ray := Vector2.from_angle(j*TAU/72.)
+        draw_line(hub+ray*119.,hub+ray*(101. if j%9==0 else 111. if j%3==0 else 116.),TEAL,1.2,true)
+    small(910,182,"B O W",15,INK,158)
+    small(727,327,"PORT",15,RUST,116)
+    small(1123,327,"STARBOARD",15,TEAL,129)
+    var hull := PackedVector2Array()
+    for p in [Vector2(0,-58),Vector2(15,-28),Vector2(19,1),Vector2(17,49),Vector2(-17,49),Vector2(-19,1),Vector2(-15,-28)]:
+        hull.append(hub+p)
+    draw_colored_polygon(hull,TEAL)
+    draw_rect(Rect2(hub-Vector2(13,24),Vector2(26,42)),PAPER)
+    for j in 4: line(979,308+j*7,999,308+j*7,TEAL,3.)
+    for i in 2:
+        var air: Vector2 = b.air if i==0 else b.apparent
+        var ink := RUST if i==0 else TEAL
+        var left := 732+i*275
+        small(left,486,["LOCAL   /   FROM","ABOARD   /   FROM"][i],16,ink,255)
+        label_at(left,518,w.Wind.reading(air,site),25,ink,255)
+        if air.length()<.05: continue
+        var d := Vector2.UP.rotated(heading.angle_to(-air))
+        var tail := hub+d*(130. if i==0 else 93.)
+        draw_colored_polygon(PackedVector2Array([tail+d.orthogonal()*10.,tail-d.orthogonal()*10.,tail-d*31.]),ink)
+    line(741,540,1254,540)
+    var cog := "%03d°T"%w.Wind.bearing(b.velocity,site) if b.velocity.length()>.05 else "—"
+    var slip = b.leeway()
+    var lee := "—" if slip==null else "%.1f°"%absf(slip)+(" port" if slip<-.05 else " starboard" if slip>.05 else "")
+    small(728,573,"Heading %03d°T    ·    Track %s    ·    Leeway %s"%[w.Wind.bearing(heading,site),cog,lee],18,INK,536)
+    prose(737,610,518,"The pointers show where the air comes from. Close the book and press I for the same view at the wheel.",20,643)

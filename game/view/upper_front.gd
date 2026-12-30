@@ -50,6 +50,10 @@ func build(scene):
         var turn := Vector3(0,0 if i==1 else PI/2,0)
         v.prop(mid,Vector3(13,.42,3),TAR,turn,true)
         v.prop(mid+Vector3.UP*.25,Vector3(13.12,.13,3.1),"a68a67",turn,true)
+        var cap := mid+Vector3(0,3.71,1.4).rotated(Vector3.UP,turn.y)
+        var end := Vector3(6,0,0).rotated(Vector3.UP,turn.y)
+        if i==0: end = -end
+        v.signals.jetty(v,cap+end,cap-end)
         for sign_x in [-1,1]:
             box(mid+Vector3(sign_x*6,0,1.4).rotated(Vector3.UP,turn.y),Vector3(.24,7,.24),TAR)
             box(mid+Vector3(sign_x*6,3.6,1.4).rotated(Vector3.UP,turn.y),Vector3(.28,.22,.28),CREAM)

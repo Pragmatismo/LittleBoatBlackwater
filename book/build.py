@@ -124,6 +124,13 @@ def build():
                   "[Cefas · Blackwater, Appendix IX](https://www.cefas.co.uk/media/q3hjujn2/final-sanitary-survey-report-blackwater-2013.pdf) · "
                   "[Local evidence and model checks](../../lab/stream/README.md)",
                   "The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates."])
+    notes.append("## Wind and leeway")
+    for title, passage in chapters["wind"]:
+        notes.extend(["### " + title, passage])
+    notes.extend(["[Met Office · Wind direction and cups](https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind) · "
+                  "[NASA Glenn · Drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) · "
+                  "[Model, controls and checks](../../lab/wind/README.md)",
+                  "The live plate uses true bearings. The local wind is relative to land and the apparent wind subtracts velocity over ground. Leeway compares the bow with motion through water while making headway. The wind, bank shelter and drag coefficients are game estimates. The striped socks are qualitative cues."])
     notes.append("## How we know")
     for title, passage in chapters["methods"]:
         notes.extend(["### " + title, passage])

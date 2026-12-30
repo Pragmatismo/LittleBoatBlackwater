@@ -16,11 +16,19 @@ On the expanded upper chart press **G** to highlight the 2012–13 sonar footpri
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
 
+## A breeze at the Hythe
+
+Look up at the striped windsock on the forward end of the jetty and the spinning cups on the other post. The little flags on the barges show the breeze over the river. The orange ribbon on the port bow shows what you feel aboard. Try driving ahead in calm air to see why they can disagree.
+
+**I** opens a bow-up wind dial. Gold shows the direction the local wind blows from, mint the apparent wind aboard. The panel compares heading with track over ground in true bearings. The regular helm and chart use grid north. Leeway shows how far sideways Aquarius is moving through the water while making headway. Press **I** in the Companion for the live illustration.
+
+**F2** lets you set the wind from 0–24 kn and choose its origin in 15° steps. For a repeatable comparison choose **Steady everywhere**. The default is a 6 kn north-easterly with gusts and bank shelter. **Enter** applies changes, **Esc** discards them. [Try three experiments and see the model assumptions](../lab/wind/README.md).
+
 ## Date, daylight and tides
 
 Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
 
-**F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
+**F2** pauses for [date, light and wind options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
 
 Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. Turn one more page for **How we know**.
 
@@ -108,6 +116,7 @@ Approach the berth slowly. X cuts power and lets you coast. A little astern thru
 | F at helm or outside | While moored, wait 30 minutes and charge. While aground, wait up to 30 minutes or until afloat |
 | R | Return to the berth, keeping time and charge and resetting the course |
 | Right drag / wheel / C | Orbit, zoom, reset camera |
+| I / F2 | Wind dial / date, tide and wind controls |
 | M / V | Large relief chart / overhead view |
 | H / P | Help / pause |
 

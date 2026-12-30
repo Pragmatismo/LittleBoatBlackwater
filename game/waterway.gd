@@ -16,6 +16,12 @@ var bed := PackedFloat32Array()
 var flows: Array[PackedVector2Array] = []
 const Almanac = preload("res://almanac/clock.gd")
 var clock := Almanac.new()
+const Wind = preload("res://wind.gd")
+var wind := Wind.new()
+
+func air(p: Vector2) -> Vector2:
+    return wind.at(self,p,clock.utc+clock.fraction,level)
+
 # Legacy trial scripts set a time of day on the current local date.
 var minutes: float:
     get: return clock.local_minutes()
@@ -66,6 +72,10 @@ func advance(seconds: float):
 # Non-mutating upper Blackwater query for mission planning and instruments.
 func state_at(at: int,position: Vector2) -> Dictionary:
     var data := clock.state_at(at,Almanac.SkyTime.lat_lon(position))
+    data.wind_source = null
+    if data.level!=null and limits.has_point(position):
+        data.wind = wind.at(self,position,at,data.level)
+        data.wind_source = "Simulated deck wind · m/s grid east, south"
     data.current = null
     data.current_source = null
     if regional and data.level!=null and limits.has_point(position):

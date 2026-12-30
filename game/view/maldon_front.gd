@@ -32,6 +32,7 @@ func build(scene):
     box(Vector3(323,.21,34),Vector3(22,.47,3.9),TAR,true)
     for i in 73:
         box(Vector3(312.2+i*.3,.465,34),Vector3(.287,.1,3.9),["9e785a","936f50","a47a57"][i%3],true)
+    v.signals.jetty(v,Vector3(313,4.78,32.2),Vector3(333,4.78,32.2))
     for x in [313,333]:
         box(Vector3(x,1,32.2),Vector3(.25,7,.25),TAR)
         box(Vector3(x,4.6,32.2),Vector3(.28,.36,.28),CREAM)
@@ -201,7 +202,7 @@ func barge(z: float,paint: String,x:=-284.6):
         for side in [-1,1]:
             rod(peak,foot+Vector3(3.1*side,0,2),.072,TAR,true)
             rod(spar,p+Vector3(side*2,1.34,14),.07,TAR,true)
-        face(peak,peak-Vector3(0,1.34,0)*s,peak+Vector3(.48,-.66,3.5)*s,"c54d2e",true)
+        v.signals.burgee(v,peak-Vector3.UP*.68*s,3.35*s,j>0)
 
 func signboard(p: Vector3,words: String):
     box(p,Vector3(.22,1.32,10.6),"223936")
@@ -344,11 +345,12 @@ func clubhouse():
         rod(Vector3(176+i*5,3.2,96),Vector3(176+i*5,4.21,96),.075,CREAM)
     rod(Vector3(176,4.21,96),Vector3(196,4.21,96),.085,CREAM)
     rod(Vector3(184,6,92),Vector3(184,13,92),.12,CREAM)
-    face(Vector3(184,13,92),Vector3(184,11.63,92),Vector3(181,12.6,92.5),BRICK)
+    v.signals.burgee(v,offset+Vector3(184,12.35,92),3.0,true,false)
     for i in 7:
         var p := Vector3(144+i*.74,4.16,75+i*4)
         hull(p,3.6,1.72,.44,["bb5d3a",CREAM,GLASS][i%3],false)
         rod(p,p+Vector3(0,5.55,0),.09,CREAM)
+        v.signals.burgee(v,offset+p+Vector3.UP*5.34,.93,i%2==0,false)
     # An open, broken skeleton. The keel stays on the mud as the tide comes in.
 
 func wreck_at(wreck: Vector3):
@@ -367,5 +369,6 @@ func moorings():
     for p in [Vector3(211,0,-23),Vector3(55,0,-41),Vector3(-92,0,-37),Vector3(-186,0,-73)]:
         hull(p,8,2.7,.69,CREAM)
         box(p+Vector3(0,1.05,.21),Vector3(1.97,.85,3.13),GLASS,true)
+        v.signals.burgee(v,p+Vector3(0,10.7,0),1.32,p.x<0.)
         rod(p,p+Vector3(0,11,0),.12,CREAM,true)
         rod(p+Vector3(0,11,0),p+Vector3(0,.68,3.8),.039,IRON,true)

@@ -922,6 +922,28 @@ A stream setting east carries you east. Point the bow across it and pick out a t
 
 The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates.
 
+## Wind and leeway
+
+### A ribbon at the bow
+
+Before you cast off, look up at the barges. A north-easterly takes their little flags out towards the south-west. We name a wind for the quarter it comes from.
+
+### Two winds at the Hythe
+
+Now slip away. Your orange ribbon may swing round even as the flags hold steady. It feels the apparent wind, the air as it meets a moving boat. On a breathless morning you can make a breeze simply by going ahead.
+
+### Under the bank
+
+Watch the mouth of the striped sock. In a light air the tail sags. As the breeze freshens it lifts, and the three cups on the other post spin faster. A high bank to windward may give a little shelter.
+
+### Making leeway
+
+Pick a mast beyond the bow. A crosswind can slide the boat sideways through the water even with her nose held on that mast. The tide carries the water itself. Together they can take your track well wide of the mark.
+
+[Met Office · Wind direction and cups](https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind) · [NASA Glenn · Drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) · [Model, controls and checks](../../lab/wind/README.md)
+
+The live plate uses true bearings. The local wind is relative to land and the apparent wind subtracts velocity over ground. Leeway compares the bow with motion through water while making headway. The wind, bank shelter and drag coefficients are game estimates. The striped socks are qualitative cues.
+
 ## How we know
 
 ### The shape of the shore
@@ -946,6 +968,6 @@ British Trust for Ornithology counts and National Trust reports from Northey giv
 
 ### Aboard Aquarius
 
-London Museum keeps the old iron hook. The one in the locker is ours. We tally the motor and cabin loads against the battery and estimate solar charging from the height of the Sun in a clear sky. The boat has yet to meet a cloudy day on her electricity bill.
+London Museum keeps the old iron hook. The one in the locker is ours. We tally the motor and cabin loads against the battery and estimate solar charging from the height of the Sun in a clear sky. Our winds follow Met Office naming. The gusts and the boat’s response are simulated.
 
 [Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

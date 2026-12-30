@@ -20,6 +20,7 @@ var buoy_paints: Array[ShaderMaterial] = []
 var floats := PackedVector2Array()
 var surface := ShaderMaterial.new()
 var ground := ShaderMaterial.new()
+var signals := preload("res://view/wind_signals.gd").new()
 var tide := Node3D.new()
 var camera := Camera3D.new()
 var aboard := preload("res://view/aboard.gd").new()
@@ -85,6 +86,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     boat = proxy.instantiate()
     add_child(boat)
     aboard.available = boat.has_method("display") and boat.get("canopy")!=null
+    if aboard.available: signals.bow(boat)
     add_child(camera)
     camera.near = .18
     camera.far = 2360 if water.regional else 1550
@@ -249,6 +251,7 @@ func buoy(p: Vector2, paint: String):
     prop(spot+Vector3.UP*2.04,Vector3(.19,.16,.19),"ffe491",Vector3.ZERO,true,true,true)
 
 func wharf():
+    signals.jetty(self,Vector3(-250,3.63,4.16),Vector3(-255,3.63,4.16))
     for j in 84:
         prop(Vector3(-270.9+j*.26,.41,5.5),Vector3(.246,.21,3.0),["977355","a77f59","aa8765"][j%3],Vector3.ZERO,true)
     prop(Vector3(-260,.19,5.5),Vector3(22,.38,2.91),"413f36",Vector3.ZERO,true)
@@ -374,6 +377,7 @@ func refresh(delta: float,elapsed: float):
     clock += delta
     if lake_material: lake_material.set_shader_parameter("clock",clock)
     strand.foliage.set_shader_parameter("clock",clock)
+    strand.foliage.set_shader_parameter("breeze",launch.air)
     if water.regional: tidal_surface()
     else: drift += launch.current*elapsed
     var p: Vector2 = launch.position
@@ -425,5 +429,6 @@ func refresh(delta: float,elapsed: float):
         if not land_lock:
             camera.rotate_object_local(Vector3.BACK,boat.rotation.z*.47*cos(orbit+arrival))
     aboard.update(boat,camera,launch,delta)
+    signals.update(self,delta)
     reflection.follow(camera,water.level)
     if wildlife: wildlife.update(self,elapsed)

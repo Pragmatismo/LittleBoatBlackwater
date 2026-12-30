@@ -69,7 +69,7 @@ func run():
     trial.set_physics_process(false)
     var query = trial.water.state_at(trial.water.clock.utc,trial.craft.position)
     check(query.current.is_equal_approx(trial.craft.current),"Query and live current")
-    check(query.moon.direction.is_normalized() and query.wind==null,"Sky query and unavailable weather")
+    check(query.moon.direction.is_normalized() and query.wind==trial.craft.air and query.cloud==null,"Sky, wind and unavailable cloud")
     var crew = trial.view.aboard
     c = trial.water.clock
     crew.change(crew.WALK)

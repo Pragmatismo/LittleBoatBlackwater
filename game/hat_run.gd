@@ -47,7 +47,9 @@ func tick(water,dt: float,scale_factor: float):
     for i in 2:
         if stowed[i] or i==carrying: continue
         var p := position(i)
-        var v: Vector2 = water.flow(p)+Vector2.from_angle(elapsed*.013+i)*.054
+        # Small freeboard. A little windage relative to the moving water.
+        var stream: Vector2 = water.flow(p)
+        var v: Vector2 = stream+(water.air(p)-stream)*.022+Vector2.from_angle(elapsed*.013+i)*.022
         var limit := maxf(19.,drift[i].length()-.32*seconds)
         var offset: Vector2 = (drift[i]+(v-drift[i]*.014)*seconds).limit_length(limit)
         # On a spring ebb, move back into the channel before the edge dries.

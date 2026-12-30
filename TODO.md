@@ -74,10 +74,12 @@ Reference · [Met Office guide to weather charts and fronts](https://www.metoffi
 
 ## 5 · Make the wind felt at the helm
 
-- [ ] Store air and water velocities in metres per second. Report wind **from** true north clockwise and current **towards** its destination. Convert knots at the instrument boundary. Derive apparent wind from true air velocity minus boat velocity over ground. Compute hull drag relative to water.
-- [ ] Test a wind from NE (045° true). Air moves towards SW (225° true). With no engine or current, a free boat should develop downwind drift. Heading, hull shape and exposed area affect leeway and yaw. Add a cross-current and compare the compass heading with the track over ground. A tied boat stays put.
-- [ ] Add bank shelter and fetch, then wind duration, chop and wave direction. Compare a sheltered creek with the open reach. Test steeper, shorter waves where current opposes waves. Keep swell, wind ripples and Aquarius’s existing wake distinct. A course change must leave old wake and distant waves in place.
-- [ ] Check pennants, rain, spray, floating hats, moored boats, sound and reflections against the same local wind. Allow different wind aloft. Retest the hat errand in light winds before introducing difficult conditions.
+- [x] Store air and water velocities in metres per second. Report wind **from** true north clockwise and current **towards** its destination. Convert knots at the instrument boundary. Derive apparent wind from true air velocity minus boat velocity over ground. Compute hull drag relative to water.
+- [x] Test a wind from NE (045° true). Air moves towards SW (225° true). With no engine or current, a free boat should develop downwind drift. Heading, hull shape and exposed area affect leeway and yaw. Add a cross-current and compare the compass heading with the track over ground. A tied boat stays put.
+- [x] Add terrain shelter, moving gusts and [wind trials](lab/wind/README.md). Give each game jetty a windsock and cups, animate the flags and bow telltale, and show heading, track and leeway in the Companion. Include a steady mode in F2.
+- [ ] Use fetch and wind duration for chop and wave direction. Compare a sheltered creek with the open reach. Test steeper, shorter waves where current opposes waves. Keep swell, wind ripples and Aquarius’s existing wake distinct. A course change must leave old wake and distant waves in place.
+- [x] Use local wind for flags, hat drift and grass. Use apparent wind for the onboard ribbon and sound. Retest the hat errand in light winds.
+- [ ] Check rain, spray, moored hull motion and reflections against the same local wind. Allow different wind aloft. Check windage and turning rates against observations.
 
 Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind)
 

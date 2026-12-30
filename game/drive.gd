@@ -16,6 +16,16 @@ var home := HOME
 var position := HOME
 var velocity := Vector2.ZERO
 var current := Vector2.ZERO
+var air := Vector2.ZERO
+var apparent: Vector2:
+    get: return air-velocity
+# Effective areas (Cd × m²), estimated for the cabin and hull above water.
+const END_AREA := 2.45
+const BEAM_AREA := 8.2
+const AIR_DENSITY := 1.225
+const PRESSURE_ARM := .42 # exposed cabin forward of lateral resistance
+const YAW_INERTIA := MASS*(7.3*7.3+2.56*2.56)/12.
+
 var angle := 0.0
 var yaw := 0.0
 var helm := 0.0
@@ -46,6 +56,7 @@ func berth(water):
     grounded = false
     clearance = water.depth(position)-DRAUGHT
     current = water.flow(position)
+    air = water.air(position)
 
 func stop():
     velocity = Vector2.ZERO
@@ -69,8 +80,15 @@ func energy(seconds: float, sun_fraction: float):
     if seconds>0 and (wh==CAPACITY or wh==0):
         net = (wh-old)*3600/seconds
 
+# Signed angle from bow to track through the water. Only meaningful ahead.
+func leeway():
+    var through := velocity-current
+    if moored or grounded or through.dot(bow())<.20: return null
+    return rad_to_deg(bow().angle_to(through))
+
 func tick(dt: float, steer: float, throttle: float, water):
     current = water.flow(position)
+    air = water.air(position)
     clearance = water.depth(position)-DRAUGHT
     contact = ""
     if moored or clearance<0:
@@ -96,9 +114,16 @@ func tick(dt: float, steer: float, throttle: float, water):
     var resistance := along*(28+absf(along)*60+pow(absf(along),3)*6)*shallow
     var lateral := -across*(640+700*absf(across))
     var turn := helm*(0.103*along+0.053*thrust/940.0)
-    yaw += (turn-yaw)*(1-exp(-1.6*dt))
+    # Resolve air drag separately from underwater resistance. The bow
+    # pays off downwind. Flow past the hull damps that response under way.
+    var scale := .5*AIR_DENSITY*apparent.length()
+    var wind_along := scale*END_AREA*apparent.dot(f)
+    var wind_across := scale*BEAM_AREA*apparent.dot(side)
+    var yaw_damping := .78+.60*absf(along)
+    var wind_turn := wind_across*PRESSURE_ARM/(YAW_INERTIA*yaw_damping)
+    yaw += (turn+wind_turn-yaw)*(1-exp(-1.6*dt))
     angle = wrapf(angle+yaw*dt,-PI,PI)
-    velocity += (f*(thrust-resistance)+side*lateral)*dt/MASS
+    velocity += (f*(thrust-resistance+wind_along)+side*(lateral+wind_across))*dt/MASS
     var candidate := position+velocity*dt
     if not water.limits.has_point(candidate):
         contact = "Trial boundary"

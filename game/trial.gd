@@ -9,6 +9,7 @@ var route := ROUTE
 var water := Waterway.new(false,true)
 var craft := Drive.new()
 var view := View.new()
+var wind_sound := preload("res://view/wind_sound.gd").new()
 var hud := HelmConsole.new()
 var companion := preload("res://book/reader.gd").new()
 var options := preload("res://almanac/options.gd").new()
@@ -24,6 +25,7 @@ var kit
 var track := PackedVector2Array()
 
 func _ready():
+    add_child(wind_sound)
     craft.berth(water)
     craft.energy(0,water.clock.sun.power)
     add_child(view)
@@ -70,9 +72,11 @@ func visit(town: bool, berth: int = -1):
     remove_child(old)
     old.queue_free()
     var clock := water.clock
+    var wind := water.wind
     water = Waterway.new(town,berth>=0)
     if water.regional: water.margin.berth = berth
     water.clock = clock
+    water.wind = wind
     water.advance(0)
     route = water.Town.ROUTE if town else ROUTE
     craft.berth(water)
@@ -263,6 +267,7 @@ func _unhandled_input(e):
             else: crew.use(true)
         return
     match e.keycode:
+        KEY_I: hud.wind_visible = not hud.wind_visible
         KEY_B: view.land_lock = not view.land_lock
         KEY_V: view.overhead = not view.overhead
         KEY_C:
@@ -338,5 +343,6 @@ func _process(dt):
     if water.clock.ended and not options.visible: options.edit()
     var elapsed: float = 0.0 if paused or options.visible or water.clock.ended else dt
     view.refresh(elapsed,elapsed*time_scale)
+    wind_sound.listen(view,elapsed)
     if kit: kit.sync()
     hud.queue_redraw()

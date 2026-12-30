@@ -6,6 +6,9 @@ var help := false
 var chart: ImageTexture
 var coverage: ImageTexture
 var show_survey := false
+var wind_visible := false
+const Wind = preload("res://wind.gd")
+
 
 func toggle_survey():
     if not coverage:
@@ -201,6 +204,38 @@ func onboard():
     card(centre.x-span*.5,size.y-61,span,39)
     middle(size.y-35,message,15,INK)
 
+# Optional repeater. The chart and existing helm show grid bearings.
+# This panel compares everything in true bearings on a bow-up dial.
+func wind_panel(b,w):
+    var site: Vector2 = Wind.SkyTime.lat_lon(b.position) if w.regional else Wind.SkyTime.MALDON
+    var y := 149. if trial.view.aboard.first_person() else 123.
+    var centre := Vector2(83,y+68)
+    card(22,y,332,151)
+    draw_arc(centre,46,0,TAU,60,LIGHT,1.3,true)
+    for i in 12:
+        var unit := Vector2.from_angle(i*TAU/12.)
+        draw_line(centre+unit*39,centre+unit*45,LIGHT,1.5,true)
+    draw_colored_polygon(PackedVector2Array([centre+Vector2(0,-21),centre+Vector2(7,15),centre+Vector2(-7,15)]),INK)
+    var heading: Vector2 = b.bow()
+    for i in 2:
+        var air: Vector2 = b.air if i==0 else b.apparent
+        if air.length()<.05: continue
+        var d := Vector2.UP.rotated(heading.angle_to(-air))
+        var ink := AMBER if i==0 else MINT
+        var edge := centre+d*(52. if i==0 else 37.)
+        draw_colored_polygon(PackedVector2Array([edge+d.orthogonal()*5.,edge-d.orthogonal()*5.,edge-d*11.]),ink)
+    txt(146,y+24,"WIND FROM   /   TRUE",12,INK)
+    txt(146,y+48,"Local",14,AMBER)
+    txt(146,y+72,"Aboard",14,MINT)
+    txt(206,y+48,Wind.reading(b.air,site),14,AMBER)
+    txt(206,y+72,Wind.reading(b.apparent,site),14,MINT)
+    var cog := "%03d°T"%Wind.bearing(b.velocity,site) if b.velocity.length()>.05 else "—"
+    txt(146,y+97,"Bow %03d°T   Track %s"%[Wind.bearing(heading,site),cog],14,INK)
+    var slip = b.leeway()
+    var drift := "—" if slip==null else ("%.1f°"%absf(slip))+(" port" if slip<-.05 else " starboard" if slip>.05 else "")
+    txt(44,y+136,"I   Hide",13,LIGHT)
+    txt(146,y+126,"Leeway   "+drift,15,LIGHT)
+
 func _draw():
     if not chart: return
     var b = trial.craft
@@ -227,6 +262,8 @@ func _draw():
         if trial.view.aboard.mode==trial.view.aboard.PLAN:
             deck_notes()
             return
+        if wind_visible and not trial.view.aboard.binoculars:
+            wind_panel(b,a)
         if trial.view.aboard.first_person():
             onboard()
             return
@@ -314,7 +351,7 @@ func _draw():
     if a.regional:
         txt(x+70,y+117,"NOW IN",12,AMBER)
         txt(x+137,y+117,a.margin.area(b.position),16,INK)
-        txt(x+538,y+117,"Tab   Aboard    L   Layout    M   Chart    H   Controls",15,LIGHT)
+        txt(x+538,y+117,"Tab   Aboard    L   Layout    M   Chart    I   Wind    H   Help",15,LIGHT)
     else:
         middle(y+117,"Tab   Aboard    L   Layout    B   Camera    V   Overhead    M   Chart    T   Time    H   Controls",15)
     if large_chart and not a.regional: chart_draw(size.x/2-470,size.y/2-240,940)
@@ -330,7 +367,7 @@ func _draw():
             "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof",
             "E    Read note, take hook, catch hat at bow or stow aft"]
         for i in lines.size(): middle(size.y/2-194+i*28,lines[i],16)
-        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     F2   Date & light",16,MINT)
+        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     I   Wind instruments     /     F2   Date & wind",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)
 const TOP_LEFT := Vector2(250,0)
