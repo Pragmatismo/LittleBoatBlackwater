@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://view/bed.gdshaderinc"
 uniform vec3 sun_dir;
+uniform vec3 moon_dir;
+uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D imprint : filter_linear_mipmap, repeat_disable;
 uniform float level;
@@ -88,6 +90,8 @@ void fragment(){
     glimmer *= 1.-.52*contact.g;
     ALBEDO = soil*(1.-glimmer);
     EMISSION = glimmer*(sky+spec*vec3(1.,.79,.48)*smoothstep(.0,.08,sun_dir.y))*mix(vec3(.11,.17,.32),vec3(1.),smoothstep(-.16,.23,sun_dir.y));
+    float silver = pow(max(0.,dot(ray,moon_dir)),260.);
+    EMISSION += moon_power*glimmer*vec3(.64,.77,1.)*(.055+.67*silver);
     NORMAL = normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
     ROUGHNESS = mix(.94,.31,max(shine,water));
     SPECULAR = .13;

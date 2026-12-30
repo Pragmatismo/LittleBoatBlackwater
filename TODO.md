@@ -37,13 +37,14 @@ References · [National Tidal and Sea Level Facility, tides FAQ](https://ntslf.o
 
 ## 3 · Put a real sky over the boat
 
-- [ ] Prototype an offline Python almanac with [Skyfield](https://rhodesmill.org/skyfield/api-position.html), a pinned ephemeris and a bright-star catalogue cleared for redistribution. Generate compact data for Godot. Record time span, versions, attribution and interpolation error. No network requests or Python dependency while sailing.
-- [ ] Compute observer-relative Sun and Moon positions, sunrise, sunset, twilight, moonrise, moonset, illumination and waxing or waning. Orient the lit limb towards the Sun. Account for lunar parallax. Keep angular size believable through the glass. Define refraction consistently near the horizon.
-- [ ] Use catalogue positions and Earth rotation for star directions. Carry the catalogue epoch through the calculation. Transform into the local horizon frame and then the game world. A turn of the wheel, a rolling deck or a change of zoom must leave the sky fixed relative to the shore at a given moment.
-- [ ] Set up an independent comparison using [US Naval Observatory data](https://aa.usno.navy.mil/data/api.html). Save the exact coordinates, UTC, apparent/geometric convention and expected azimuth and altitude. Aim initially for less than 0.25° angular error above 10° elevation. Report near-horizon errors separately. This is a development target.
-- [ ] **Clear November watch.** At Hythe on 15 November 2026 at 18:00, 22:00 and 02:00 the following morning, check Polaris, Dubhe and Merak in the Plough / Big Dipper, and Orion’s belt. Check stars below the horizon too. Verify that the pointer stars lead towards Polaris. Compare the same clock time in June and the same sky from the moving boat.
-- [ ] Separate position from visibility. Start with visual magnitude, twilight, Moon glare, haze, horizon extinction and cloud opacity. Add direction-dependent skyglow from settlements, quays and the boat’s own lighting. Let dark adaptation recover slowly after looking at a bright screen.
-- [ ] Repeat the same night near Maldon and off Osea. Looking away from town should reveal fainter stars under suitably dark conditions. A thick cloud should hide bright stars too. Check reflections, shoreline silhouettes, instrument readability and preserving night vision at the helm.
+The [night watch](game/almanac/night/README.md) is playable. Use F2 for three evening and night presets and N in the book for the finder charts.
+
+- [x] Build an offline star catalogue and planetary series with pinned data sources, licences and a reproducible Python exporter. Godot evaluates the sky without a runtime download.
+- [x] Share date and position across Sun, Moon, stars, planets, the glass and the book. Include lunar phase, parallax, apparent size, illuminated limb, rise and set. Keep geometric and apparent horizon conventions documented.
+- [x] Check the 15–16 November watch at 18:00, 22:00 and 02:00, the June comparison, the Plough pointers, Orion’s Belt, Polaris, planetary positions and objects below the horizon. Record sample errors in the sky notes.
+- [x] Separate visibility from position with twilight, magnitude, elevation, Moon glare, directional town glow and decorative cloud. Reflect moonlight from waves, the lake and wet mud.
+- [ ] Compare against a second independent ephemeris such as [USNO](https://aa.usno.navy.mil/data/api.html), particularly for planets where reference and game share series coefficients. Check atmospheric refraction, lunar limb times and stellar proper motion.
+- [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Add weather-driven cloud obscuration to both the view and the glass. Repeat the same watch from Maldon and Osea under clear and overcast skies.
 
 ## 4 · Weather the player can read
 

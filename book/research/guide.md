@@ -835,3 +835,33 @@ Near midsummer at Maldon it never gets that far. Follow the blue bands round to 
 The player chart shows each UK civil day, sunrise and sunset, civil, nautical and astronomical twilight, night and calculated longest and shortest daylight. The steps reflect UK clock changes. The marker follows the date or pointer.
 
 [Calculation and limitations](../../game/almanac/README.md) · [US Naval Observatory definitions](https://aa.usno.navy.mil/faq/RST_defs) · [UK clock changes](https://www.gov.uk/when-do-the-clocks-change) · [Independent June check](https://www.timeanddate.com/sun/@2643160?month=6&year=2026)
+
+## The night watch
+
+### The pointers
+
+Find the four stars that make the bowl of the Plough. Draw a line from Merak through Dubhe, then carry on about five times the gap between them. The quiet star you come to is Polaris.
+
+Leave a mast lined up with it and watch the Plough turn. Polaris makes a tiny circle of its own, so close to the north celestial pole that it will hardly seem to stir. From Maldon it sits about 52° above the northern horizon.
+
+### Three in a row
+
+On a November evening look east for three stars climbing out of the haze. The boat may roll them all over the glass, but the spacing gives them away. This is Orion’s Belt.
+
+Follow the figure up to the warm orange of Betelgeuse, then across the Belt to ice-blue Rigel. The two colours tell you something about the stars themselves. Of the two, blue Rigel has the hotter surface.
+
+### The old Moon in her arms
+
+A few evenings after new Moon, look for a thin crescent in the west. Give your eyes a moment. Sometimes the whole round face comes out, as if the bright sliver were cradling a second, much older Moon.
+
+That faint light has had quite a journey. Sunlight falls on Earth, bounces out to the Moon and comes back again. From the dark part of the Moon you would see a nearly full Earth.
+
+Down on the Blackwater a hundred little mirrors flash and go out. Each ripple has only a moment at the right tilt to send moonlight your way.
+
+### Wanderers
+
+Come back to the same star on successive nights and watch its neighbours. The planets slowly change their places against the stars. Occasionally one appears to backtrack as we go round the Sun on a different orbit.
+
+Finder charts use the catalogue alongside the game sky. The table gives grid bearings and geometric elevations at the boat, including objects below the horizon. Brightness, colour and skyglow are artistic. The telescope identifies points of light and does not resolve the surfaces of planets.
+
+[Data and limits](../../game/almanac/night/README.md) · [Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · [Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · [Star colours](https://science.nasa.gov/universe/stars/types/) · [Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · [Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · [Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)

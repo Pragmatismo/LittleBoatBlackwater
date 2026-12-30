@@ -98,6 +98,17 @@ def build():
                   "[US Naval Observatory definitions](https://aa.usno.navy.mil/faq/RST_defs) · "
                   "[UK clock changes](https://www.gov.uk/when-do-the-clocks-change) · "
                   "[Independent June check](https://www.timeanddate.com/sun/@2643160?month=6&year=2026)"])
+    notes.append("## The night watch")
+    for title, passage in chapters['night']:
+        notes.extend(["### " + title, passage])
+    notes.extend(["Finder charts use the catalogue alongside the game sky. The table gives grid bearings and geometric elevations at the boat, including objects below the horizon. Brightness, colour and skyglow are artistic. The telescope identifies points of light and does not resolve the surfaces of planets.",
+                  "[Data and limits](../../game/almanac/night/README.md) · "
+                  "[Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · "
+                  "[Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · "
+                  "[Star colours](https://science.nasa.gov/universe/stars/types/) · "
+                  "[Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · "
+                  "[Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · "
+                  "[Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)"])
     assert profiles.keys() == sources.keys() == tides.keys()
     for s in local.values():
         assert set(s['mentions']).union(s.get('counts',{})) <= profiles.keys()

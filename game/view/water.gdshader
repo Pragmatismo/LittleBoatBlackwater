@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 #include "res://view/bed.gdshaderinc"
 uniform vec3 sun_dir;
+uniform vec3 moon_dir;
+uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 #include "res://view/swell.gdshaderinc"
 uniform sampler2D mirror : filter_linear, repeat_disable;
@@ -115,5 +117,17 @@ void fragment(){
     vec2 pier = abs(p-wharf)-vec2(11.,1.5);
     tint *= .64+.36*smoothstep(0.,1.4,length(max(pier,vec2(0.))));
     float day = smoothstep(-.16,.23,sun_dir.y);
-    ALBEDO = mix(tint*vec3(.15,.22,.36)+reflected*reflectance*.43,tint,day);
+    // Successive wave facets pick out the Moon. Keep the long path aligned
+    // with its bearing and let the wake break up the narrow silver core.
+    float error = length(reflect(-look,normal)-moon_dir);
+    vec2 across = vec2(-moon_dir.z,moon_dir.x);
+    float side = abs(dot(look.xz,across));
+    float alignment = max(0.,dot(-look.xz,moon_dir.xz));
+    float trail = exp(-side*side*170.)*alignment;
+    float flakes = smoothstep(.45,.67,n+.14*(foam_noise-.5));
+    float shine = 1.58*exp(-error*error*1050.)+.42*exp(-error*error*105.);
+    shine += trail*(.032+.29*flakes)*(.35+.65*fresnel);
+    vec3 night_water = tint*vec3(.12,.18,.30)+reflected*reflectance*.48;
+    night_water += moon_power*(.27*tint+vec3(.74,.87,1.)*shine*smoothstep(.0,.22,h));
+    ALBEDO = mix(night_water,tint,day);
 }

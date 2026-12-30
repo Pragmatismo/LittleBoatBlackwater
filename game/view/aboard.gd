@@ -105,7 +105,7 @@ func look() -> Basis:
 func turn(delta: Vector2):
     var gain := .0027/(power if binoculars else 1.)
     yaw = wrapf(yaw-delta.x*gain,-PI,PI)
-    pitch = clampf(pitch-delta.y*gain,-1.505,1.45)
+    pitch = clampf(pitch-delta.y*gain,-1.505,1.569)
 
 func path_width(z: float) -> float:
     if z> -2.38: return lerpf(.15,.216,smoothstep(-1.55,-1.32,z))

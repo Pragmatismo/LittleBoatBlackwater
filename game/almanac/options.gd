@@ -69,6 +69,9 @@ func perform(id: int):
         10: wall = A.stamp(2026,6,21)+615*60
         11: wall = A.stamp(2026,12,11)+15*3600+45*60
         12: wall = A.stamp(2026,12,11)+23*3600+55*60
+        18: wall = A.stamp(2026,11,15)+22*3600
+        19: wall = A.stamp(2026,12,23)+17*3600+25*60
+        20: wall = A.stamp(2026,12,9)+3600
         13: second = not second
         14: save_slot()
         15: restore_slot()
@@ -83,7 +86,7 @@ func perform(id: int):
         _:
             selected = id/2
             bump(1 if id%2==0 else -1)
-    if id in [10,11,12]:
+    if id in [10,11,12,18,19,20]:
         second = false
         hint = ""
     queue_redraw()
@@ -150,7 +153,9 @@ func _draw():
         var explanation := "Harwich observations   ·   11–24 December 2026" if utc>=c.start and utc<c.start+c.SPAN else "Shifted replay   ·   Tide starts on 11 Dec 2026 at the chosen day’s midnight"
         if stamp.hour!=d.hour: explanation = "UK clocks go forward. The missing hour will advance to 02:%02d."%d.minute
         label(0,271,844,explanation,16,MINT)
-    for j in 3: button(43+j*254,299,248,39,["June bird trial","December dusk","Before midnight"][j],10+j)
+    for j in 3:
+        button(43+j*254,289,248,29,["June bird trial","December dusk","Before midnight"][j],10+j)
+        button(43+j*254,322,248,29,["Orion rising","Moon over the river","Dark skies"][j],18+j)
     draw_line(Vector2(43,358),Vector2(798,358),Color("476266"))
     label(0,388,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
     label(0,417,844,"E71439   ·   %s   /   Clouds decorative   /   Wind unavailable"%c.source(),15,MINT)

@@ -115,9 +115,13 @@ func onboard():
         var radius := size.y*.457
         draw_arc(centre,radius+size.x*.5,0,TAU,144,Color("081719f8"),size.x,true)
         draw_arc(centre,radius,0,TAU,144,Color("425455"),3.,true)
-        var bearing := roundi(rad_to_deg(b.angle-crew.yaw)+810)%360
-        card(centre.x-37,size.y*.13-21,74,27)
-        middle(size.y*.13,"%03d°"%bearing,18,INK)
+        var ray: Vector3 = -trial.view.camera.global_basis.z
+        var bearing := posmod(roundi(rad_to_deg(atan2(ray.x,-ray.z))),360)
+        var high := ray.y>.06
+        var half := 78 if high else 37
+        card(centre.x-half,size.y*.13-21,half*2,27)
+        var elevation := "   /   %+.1f°"%rad_to_deg(asin(clampf(ray.y,-1.,1.))) if high else ""
+        middle(size.y*.13,"%03d°"%bearing+elevation,18,INK)
         for side in [-1,1]:
             draw_line(centre+Vector2(side*5,0),centre+Vector2(side*31,0),NAVY,1.)
         var birds = trial.view.wildlife
@@ -130,6 +134,13 @@ func onboard():
             card(centre.x-w*.5,y,w,60)
             middle(y+24,caption,18,INK)
             middle(y+46,detail,14,MINT)
+        elif crew.topside or crew.eye().z>.95:
+            var sky_name: String = trial.view.watch.identify(ray,crew.power)
+            if not sky_name.is_empty():
+                var width := font.get_string_size(sky_name,0,-1,18).x+48.
+                var baseline := minf(size.y*.79,size.y-118.)
+                card(centre.x-width*.5,baseline-24,width,36)
+                middle(baseline,sky_name,18,INK)
     elif not crew.driving():
         draw_circle(centre,4,NAVY)
         draw_circle(centre,2.3,MINT if crew.focus()!="" or interaction!="" else INK)

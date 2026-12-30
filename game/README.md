@@ -18,6 +18,12 @@ Look to your right as you enter the cabin and press **E** on the [daily calendar
 
 **F2** pauses for [date and light options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The tide uses Harwich observations from 11–24 December 2026. Other dates shift the same recording to the selected day. The June birds are still present for testing.
 
+## The night watch
+
+**F2** now includes **Orion rising**, **Moon over the river** and **Dark skies**. Try the Moon preset from the roof at Hythe. Face about 068° and look 19° up. Hold the right mouse button to identify the light in the centre and use the wheel to zoom. The glass shows grid bearing and elevation. Inside the book press **N** for finder charts and turn the page for Moon times and a live planet table.
+
+See [sky studies, sources and checks](almanac/night/README.md).
+
 ## Aboard Aquarius
 
 Press **L** for a labelled deck plan with the cabin roof lifted away. Press **L** again for the exterior or **Tab** to sit at the wheel. The plan follows the boat, bow up. Time continues in all views until you pause.

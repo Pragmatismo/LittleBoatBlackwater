@@ -92,30 +92,84 @@ static func boundaries(midnight: int) -> PackedFloat64Array:
         result[i] = clampf(minute+offset(midnight+roundi(minute*60.))/60.,0.,1500. if i==7 else 1440.)
     return result
 
-# Dominant periodic terms of the lunar orbit. This supports the printed
-# phase and a coarse direction query. Stage 3 will check a full ephemeris.
-static func lunar(utc: float,site:=MALDON) -> Dictionary:
-    var n := (utc-J2000)/DAY
-    var m := deg_to_rad(134.9634+13.064993*n)
-    var d := deg_to_rad(297.8502+12.190749*n)
-    var f := deg_to_rad(93.2721+13.22935*n)
-    var g := deg_to_rad(357.529+.98560028*n)
-    var lon := 218.31645+13.17639648*n+6.289*sin(m)+1.274*sin(2*d-m)+.658*sin(2*d)
-    lon += .214*sin(2*m)-.186*sin(g)-.114*sin(2*f)+.059*sin(2*d-2*m)
-    var phase := fposmod(deg_to_rad(lon)-elements(utc)[2],TAU)/TAU
-    var latitude := deg_to_rad(5.128*sin(f)+.280*sin(m+f)+.277*sin(m-f)+.173*sin(2*d-f))
-    var radius := 385001.-20905.*cos(m)-3699.*cos(2*d-m)-2956.*cos(2*d)-570.*cos(2*m)
-    var longitude := deg_to_rad(lon)
-    var ecliptic := Vector3(cos(latitude)*cos(longitude),cos(latitude)*sin(longitude),sin(latitude))
-    var equatorial := ecliptic.rotated(Vector3.RIGHT,deg_to_rad(23.439-.00000036*n))
-    var ha := deg_to_rad(fposmod(280.46061837+360.98564736629*n+site.y,360.))-atan2(equatorial.y,equatorial.x)
-    var dec := asin(equatorial.z)
+# Mean equator of date -> local grid. The three rows are east, up, south.
+static func horizon(utc: float,site: Vector2) -> Basis:
+    var t := deg_to_rad(fposmod(280.46061837+360.98564736629*((utc-J2000)/DAY)+site.y,360.))
     var lat := deg_to_rad(site.x)
-    var east := -cos(dec)*sin(ha)
-    var north := sin(dec)*cos(lat)-cos(dec)*cos(ha)*sin(lat)
-    var up := sin(dec)*sin(lat)+cos(dec)*cos(ha)*cos(lat)-6371./radius
-    var grid := Vector3(east,up,-north).normalized().rotated(Vector3.UP,deg_to_rad(site.y+2.)*sin(lat))
-    return {"phase":phase,"lit":.5-.5*cos(phase*TAU),"direction":grid,"altitude":rad_to_deg(asin(grid.y))}
+    var meridian := Vector3(cos(t),sin(t),0.)
+    var pole := Vector3.BACK
+    var east := Vector3(-sin(t),cos(t),0.)
+    var up := meridian*cos(lat)+pole*sin(lat)
+    var south := meridian*sin(lat)-pole*cos(lat)
+    return Basis(east,up,south).transposed().rotated(Vector3.UP,deg_to_rad(site.y+2.)*sin(lat))
+
+static func precession(utc: float) -> Basis:
+    var t := (utc-J2000)/(36525.*DAY)
+    var scale := deg_to_rad(t/3600.)
+    var zeta := scale*(2306.2181+t*(.30188+.017998*t))
+    var z := scale*(2306.2181+t*(1.09468+.018203*t))
+    var theta := scale*(2004.3109-t*(.42665+.041833*t))
+    return Basis(Vector3.BACK,z)*Basis(Vector3.DOWN,theta)*Basis(Vector3.BACK,zeta)
+
+static func sphere(lon: float,lat: float) -> Vector3:
+    return Vector3(cos(lon)*cos(lat),sin(lon)*cos(lat),sin(lat))
+
+# Truncated lunar series in the ecliptic of date. Use a nominal TT-UTC
+# offset for orbital motion only. Earth rotation always uses game UTC.
+static func lunar(utc: float,site:=MALDON) -> Dictionary:
+    var n := (utc+69.-J2000)/DAY
+    var t := n/36525.
+    var l := deg_to_rad(218.3164477+13.17639648*n-.001579*t*t)
+    var m := deg_to_rad(134.9633964+13.06499295*n+.008741*t*t)
+    var d := deg_to_rad(297.8501921+12.19074912*n-.001882*t*t)
+    var f := deg_to_rad(93.272095+13.22935024*n-.003654*t*t)
+    var g := deg_to_rad(357.5291092+.98560028*n)
+    var dl := 6.288774*sin(m)+1.274027*sin(2*d-m)+.658314*sin(2*d)+.213618*sin(2*m)
+    dl += -.185116*sin(g)-.114332*sin(2*f)+.058793*sin(2*d-2*m)+.057066*sin(2*d-g-m)
+    dl += .053322*sin(2*d+m)+.045758*sin(2*d-g)-.040923*sin(g-m)-.03472*sin(d)
+    dl += -.030383*sin(g+m)+.015327*sin(2*d-2*f)-.012528*sin(2*f+m)+.01098*sin(m-2*f)
+    dl += .010675*sin(4*d-m)+.010034*sin(3*m)+.008548*sin(4*d-2*m)-.007888*sin(2*d+g-m)
+    dl += -.006766*sin(2*d+g)-.005163*sin(d-m)+.004987*sin(d+g)+.004036*sin(2*d-g+m)
+    dl += .003994*sin(2*d+2*m)+.003958*sin(deg_to_rad(119.75+131.849*t))+.001962*sin(l-f)
+    var lat := 5.128122*sin(f)+.280602*sin(m+f)+.277693*sin(m-f)+.173237*sin(2*d-f)
+    lat += .055413*sin(2*d-m+f)+.046271*sin(2*d-m-f)+.032573*sin(2*d+f)+.017198*sin(2*m+f)
+    lat += .009266*sin(2*d+m-f)+.008822*sin(2*m-f)+.008216*sin(2*d-g-f)-.006432*sin(2*d-2*m-f)
+    lat += .0042*sin(2*d+m+f)+.003359*sin(2*d+g-f)+.002463*sin(2*d-g-m+f)-.002235*sin(l)
+    var km := 385000.56-20905.36*cos(m)-3699.11*cos(2*d-m)-2955.97*cos(2*d)-569.93*cos(2*m)
+    km += 48.89*cos(g)-3.15*cos(2*f)+246.16*cos(2*d-2*m)-152.14*cos(2*d-g-m)
+    km += -170.73*cos(2*d+m)-204.59*cos(2*d-g)-129.62*cos(g-m)+108.74*cos(d)+104.75*cos(g+m)
+    var lon := fposmod(l+deg_to_rad(dl),TAU)
+    var ecliptic := horizon(utc,site)*Basis(Vector3.RIGHT,deg_to_rad(23.439291-.0130042*t))
+    var position := ecliptic*sphere(lon,deg_to_rad(lat))*km-Vector3.UP*6371.
+    var dir := position.normalized()
+    var sunlight: Vector3 = (sun(utc,site).direction*149597870.-position).normalized()
+    var phase := fposmod(lon-elements(utc)[2],TAU)/TAU
+    # Mean synchronous rotation leaves the maria rocking slightly (optical libration).
+    var pole := ecliptic*sphere(l-f+PI/2.,deg_to_rad(88.4576))
+    var prime := (ecliptic*sphere(l+PI,0.)).slide(pole).normalized()
+    return {"phase":phase,"lit":.5-.5*dir.dot(sunlight),"direction":dir,
+        "altitude":rad_to_deg(asin(dir.y)),"radius":asin(1737.4/position.length()),
+        "sunlight":sunlight,"texture_frame":Basis(prime,pole.cross(prime),pole).transposed()}
 
 static func moon(utc: float) -> float:
     return lunar(utc).phase
+
+# Geometric centre crossings in a UK civil day, including 23/25-hour days.
+# A missing crossing stays absent. Never borrow one from the next day.
+static func lunar_crossings(midnight: int,site: Vector2) -> Dictionary:
+    var events := {}
+    var start := from_wall(midnight)
+    var end := from_wall(midnight+DAY)
+    var above: bool = lunar(start,site).altitude>=0.
+    for step in range(start+900,end+1,900):
+        var next: bool = lunar(step,site).altitude>=0.
+        if above!=next:
+            var lo := step-900
+            var hi := step
+            while hi-lo>1:
+                var middle := (lo+hi)/2
+                if (lunar(middle,site).altitude>=0.)==next: hi = middle
+                else: lo = middle
+            if hi<end: events["rise" if next else "set"] = hi
+        above = next
+    return events
