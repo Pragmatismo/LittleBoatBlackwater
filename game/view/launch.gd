@@ -356,7 +356,7 @@ func display(craft):
     plotter.set_shader_parameter("extent",(Vector2(1560,780) if regional else Vector2(660,330))/size)
     plotter.set_shader_parameter("heading",craft.bow())
     if a1:
-        rudder.rotation.y = craft.helm*.54
+        rudder.rotation.y = deg_to_rad(craft.helm*craft.HELM_DEGREES)
         spare.visible = craft.profile=="second_pack"
     wheel.rotation.z = -craft.helm*1.9
     throttle.rotation.x = -craft.lever*.64

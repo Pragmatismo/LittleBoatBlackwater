@@ -8,6 +8,12 @@ The original Aquarius still starts by default. Press **F3**, **↓**, **Enter** 
 
 Launch directly with `godot --path game -- --a1`. The [handling trial](../lab/aquarius/handling.md) explains the ten loads, larger battery, grounding checks, wave response and measured differences. Allow more room to slow down.
 
+## Guide to Aquarius
+
+Press **Tab** to board, **E** to stand and walk forward into the cabin. **Ctrl** crouches. Aim at the pair of electronics doors beneath the forward window and press **E**. Look down at the dark blue ring binder on the bottom shelf and press **E** again. This is the previous owner's engineering file, separate from the green Blackwater Companion.
+
+Click an index entry or a projecting tab. Use the wheel or arrows to turn pages, **Home** for the index, **T** for the turning plot and **End** for the live log. **C** cycles test groups on the turn, stopping and wave spreads. **E** or **Esc** puts it back. Time passes and the lever stays set. **X** cuts power and **Q** returns to the helm. Change loads with **F3** outside the binder and reopen it to compare the installation and [recorded trials](../lab/aquarius/guide.md).
+
 ## Start at Hythe Quay
 
 The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 on a rising astronomical tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.

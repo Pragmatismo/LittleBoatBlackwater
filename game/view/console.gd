@@ -127,6 +127,7 @@ func onboard():
     var centre := size*.5
     var spot: String = trial.water.margin.area(b.position) if trial.water.regional else ("Maldon" if trial.water.maldon else "Fleet")
     var interaction: String = trial.errand.action(trial.view,trial.water) if trial.kit else ""
+    if trial.binder.in_view(crew): interaction = "Read Guide to Aquarius"
     if trial.companion.in_view(crew): interaction = "Read the Blackwater companion"
     if trial.pad and trial.pad.in_view(crew): interaction = "Read the daily calendar"
     var status := "Helm" if crew.driving() else "Aboard"
@@ -407,7 +408,7 @@ func _draw():
             draw_line(Vector2(xp+36,y+70),Vector2(xp+36+b.lever*54,y+70),AMBER,5)
         if i==0: txt(xp,y+76,"Flow  %.2f kn"%(b.current.length()*b.KNOTS),13,LIGHT)
         if i==1: txt(xp,y+76,"Set  %03d°"%(roundi(rad_to_deg(b.current.angle())+450)%360) if b.current.length()>=.025 else "Near slack",13,LIGHT)
-        if i==2: txt(xp,y+76,"Helm  %+d°"%roundi(b.helm*32),13,LIGHT)
+        if i==2: txt(xp,y+76,"Helm  %+d°"%roundi(b.helm*b.HELM_DEGREES),13,LIGHT)
     card(x+50,y+95,900,32)
     if a.regional:
         txt(x+70,y+117,"NOW IN",12,AMBER)

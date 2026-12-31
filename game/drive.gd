@@ -7,6 +7,7 @@ const PIER = Rect2(-271,4,22,3)
 const DRAUGHT = 0.70
 const CAPACITY = 5120.0
 const MASS = 1120.0
+const HELM_DEGREES := 32.
 const MAX_W = 3000.0
 const PANEL_W = 400.0
 const SHORE_W = 1000.0

@@ -1,7 +1,7 @@
 # Aquarius • the engineering study
 
 **Stage 7A · Blackwater trial · 31 December 2026**  
-[Loading experiments](#a-party-of-birdwatchers) · [Power and range](power.md) · [Evidence register](sources.md) · [Vessel data](aquarius.json) · [Run the tank](#run-the-tank) · [Play A1 and compare handling](handling.md)
+[Loading experiments](#a-party-of-birdwatchers) · [Power and range](power.md) · [Evidence register](sources.md) · [Vessel data](aquarius.json) · [Run the tank](#run-the-tank) · [Play A1 and compare handling](handling.md) · [Technical binder and trial cards](guide.md)
 
 Imagine four birdwatchers stepping aboard at the Hythe. Three take the stern bench. One sits on the port lounger. The skipper tucks their camera bags under the bench. Nothing has broken and the motor still has all its power. But the drive is now **106 mm deeper** in the water. On a falling tide that could decide whether the boat clears a bank.
 

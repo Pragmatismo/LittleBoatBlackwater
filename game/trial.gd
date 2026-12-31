@@ -11,6 +11,7 @@ var craft := Drive.new()
 var view := View.new()
 var wind_sound := preload("res://view/wind_sound.gd").new()
 var hud := HelmConsole.new()
+var binder := preload("res://binder/guide.gd").new()
 var companion := preload("res://book/reader.gd").new()
 var options := preload("res://almanac/options.gd").new()
 var pad
@@ -43,6 +44,9 @@ func _ready():
     hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     layer.add_child(companion)
     companion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    binder.trial=self
+    layer.add_child(binder)
+    binder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     options.trial = self
     layer.add_child(options)
     options.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -194,7 +198,7 @@ func mooring():
         say("Come within 10 m of the berth below 1.25 kn")
 
 func mouse_mode():
-    var capture: bool = view.aboard.first_person() and not (choosing or options.visible or (pad and pad.reading) or paused or hud.large_chart or hud.help or errand.reading or companion.visible)
+    var capture: bool = view.aboard.first_person() and not (choosing or options.visible or (pad and pad.reading) or paused or hud.large_chart or hud.help or errand.reading or binder.visible or companion.visible)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
     if not capture: view.aboard.binoculars = false
 
@@ -217,6 +221,13 @@ func _unhandled_input(e):
         return
     if e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F2:
         options.edit()
+        return
+    if binder.visible:
+        if binder.handle(e):
+            binder.hide()
+            hud.show()
+            if e is InputEventKey and e.keycode==KEY_Q: crew.change(crew.HELM)
+            mouse_mode()
         return
     if pad and pad.reading:
         if e is InputEventKey and e.pressed and not e.echo:
@@ -309,6 +320,10 @@ func _unhandled_input(e):
                 if pad and pad.in_view(crew):
                     pad.reading = true
                     mouse_mode()
+                elif binder.in_view(crew):
+                    hud.hide()
+                    binder.open()
+                    mouse_mode()
                 elif companion.in_view(crew):
                     hud.hide()
                     if view.wildlife: companion.last_seen = view.wildlife.last_seen
@@ -388,7 +403,7 @@ func _physics_process(dt):
     var crew = view.aboard
     if kit: errand.tick(water,dt,time_scale)
     if not crew.driving():
-        if not (hud.large_chart or hud.help or errand.reading or companion.visible or (pad and pad.reading)): crew.walk(Vector2(steer,-throttle),dt)
+        if not (hud.large_chart or hud.help or errand.reading or binder.visible or companion.visible or (pad and pad.reading)): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
     if craft.a1: craft.a1.move_skipper(skipper_position())

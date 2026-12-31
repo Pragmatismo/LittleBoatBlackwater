@@ -219,6 +219,7 @@ func saloon():
     slab(Vector3(.653,.506,-.253),Vector3(.453,.065,1.327),WOOD,.029)
     slab(Vector3(.435,.522,-.253),Vector3(.026,.064,1.293),GRAPHITE,.012)
     forward_bay()
+    preload("res://binder/guide.gd").fit(self)
     workstation()
     companion_volume()
 
