@@ -96,3 +96,21 @@ The first checks passage order, fog direction, illumination, seasonal continuity
 | 2032–2046, seeds 200–214 respectively | 483.9 | 96.7 | 8.99 |
 
 The second group is about 8% dry. June averages 37.7 mm against 44.1 mm and October 50.3 against 57.8. Mean wind is stronger in January than July in both records. These broad checks cannot validate individual arrival times, fog frequency or extremes. A useful next comparison is hourly sequences from [MIDAS](https://artefacts.ceda.ac.uk/badc_datadocs/ukmo-midas/WH_Table.html) and [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries), with exposure, gaps and usage terms recorded separately. Neither dataset is bundled.
+
+## Thunder over the estuary
+
+![Offscreen sky and channel at first light from a strike](flash.webp)
+
+*Offscreen GLES study of the opening fork at dusk, using the game's cloud data, sky shading and channel mesh. This isolates the sky before the rain, air column, water and boat passes.*
+
+The **Thunderstorm** experiment brings a charged cold line across the Hythe. In the default June trial, start at the helm at 1× and look downriver. The first flash comes at seven seconds. It is deliberately staged at a fixed location, 412 m east and 1120 m south of the berth. With seed 0308 the nearest bend is about 1.10 km away. Listen for the onset after about 3.2 seconds and the final contribution starting around nine seconds. Try the same trial at night. Open **F4** to adjust thunder, or press **L** there to turn off the light or choose a slow, soft glow.
+
+[The atmosphere](../../game/weather/atmosphere.gd) marks some systems as electrically active. The likelihood in seasonal play varies with the interpolated daytime high. [The event sampler](../../game/weather/lightning.gd) uses a seeded time and site in each 28-second slot. It checks uplift at the candidate site, so a convective shower can flash in the distance when no rain is falling on the boat. Higher wind by itself has no effect. Seed 0308 also enables electricity in the Force 9 and cold front trials. The settings are tuned for the game. They do not predict lightning or reproduce local strike statistics.
+
+The irregular channel has 128 segments and finer branches. A ground stroke renders a bright core and a broader fringe. An elevated discharge lights the cloud instead. The light affects the cloud volume, directional shadows, ambient light, haze, near rain, reflection and broken highlights on the river. The ground end is nominally at model zero, with terrain or water occluding it. A long strike is compressed near the far plane to preserve its angular extent.
+
+For each quarter of the main channel, find the nearest point to the listener at flash time. Sort the four distances and divide each by **331.3 + 0.606 T** m/s with T in °C at the strike. Temperature is uniform along the path. The model omits ray bending, wind transport, motion during propagation, sound from side branches and terrain echoes. The diagram in the book is a side view. Its distances are three-dimensional. See [NOAA on thunder](https://www.noaa.gov/jetstream/lightning/sound-of-thunder) and [MIT on sound speed](https://ocw.mit.edu/ans7870/21m/21m.380/s16/MIT21M_380S16_lec_slides.pdf#page=116).
+
+Flash decay and sound travel use unpaused listener seconds. A minimum seven-second interval separates visible events during fast-forward. Weather still advances on the simulation clock. Waiting, changing the weather, loading a date or returning to a berth clears the previous channel and queued sounds.
+
+Run `godot --headless --audio-driver Dummy --path game --script tests/storm_test.gd` for seeded events, the first flash, timing, isolated audio capture, fast time, pause, display preferences and resets.

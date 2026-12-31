@@ -7,6 +7,8 @@ uniform bool dry_air;
 uniform vec2 anchor;
 uniform float clearing;
 uniform vec2 drift;
+uniform float flash = 0.;
+uniform vec3 strike_dir = vec3(0.,1.,0.);
 uniform vec3 sun_dir;
 uniform float direct;
 uniform float moonlight;
@@ -68,6 +70,10 @@ void fragment(){
         air=mix(air,banks,(1.-smoothstep(.025,.12,up))*smoothstep(85.,600.,path)*(1.-local_fog));
     }
     air+=day*(veil-.5)*(.026+.065*fog+.056*rain);
+    if(flash>0.){
+        float cone=max(0.,dot(ray,strike_dir));
+        air+=vec3(.51,.63,.95)*flash*(.105+.59*pow(cone,6.)+.38*pow(cone,62.))*(.73+.43*veil);
+    }
     ALBEDO=air;
     ALPHA=opacity;
 }

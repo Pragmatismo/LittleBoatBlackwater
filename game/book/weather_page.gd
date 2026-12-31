@@ -35,6 +35,7 @@ func note() -> String:
     var trend := "The glass is fairly steady."
     if absf(change)>.5:
         trend="Pressure has %s %.1f hPa in three hours."%["fallen" if change<0 else "risen",absf(change)]
+    if a.electric>.55: return "A thunderhead is crossing this reach. Listen for the gap after each flash. Press L to follow the sound back to its source."
     if a.regime=="Manual wind": return "Clear air for a wind trial. The dials set the breeze. Turn to the next page to see what reaches the deck."
     if a.visibility<1000. and a.fog>.3:
         return "Air and dew point have drawn together over the cool water. In this fog even the next mark can vanish."
@@ -87,7 +88,7 @@ func draw(r):
         clock_text(first+STEP*index),b.sky,b.pressure,b.visibility*.001],17,r.INK,555)
     r.small(721,593,"Here   ·   "+wind+"   ·   %.1f mm/h rain"%b.rain,17,r.TEAL,555)
     r.small(721,620,"Rain in mm/h      Hythe   %.1f      Osea   %.1f"%[rows[index].west.rain,rows[index].east.rain],16,r.TEAL,555)
-    r.small(721,646,"Move across the hours to read them. The rust line is now.",15,r.RUST,555)
+    r.small(721,646,"Rust marks now. Move across for readings. L   Thunder",15,r.RUST,555)
 
 func plot(r,index: int):
     var names := ["Pressure","Wind 10 m","High cloud","Middle","Low / fog","Rain here","Hythe","Osea"]

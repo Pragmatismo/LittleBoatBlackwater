@@ -922,6 +922,26 @@ A stream setting east carries you east. Point the bow across it and pick out a t
 
 The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates.
 
+## Thunder and lightning
+
+### The length of a rumble
+
+For a moment every mast on the Hythe is drawn in silver. The rain goes on pattering at the windows. There is time to wonder whether you imagined it. Then the windows shake.
+
+A flash heats the air along a crooked channel in the sky. The air expands so abruptly that a shock wave runs out from it. That is the beginning of thunder.
+
+### One flash, many arrivals
+
+Think of the whole length of that channel sounding at once. A nearby bend can give a sharp crack while the sound from higher up is still on its way. Several stretches can reach you together in a single great boom. Far away, much of the sharp edge is lost. What reaches the boat is a long roll.
+
+### The last flash
+
+Count roughly three seconds to a kilometre. The first sound gives a clue to the nearest part of the flash. Its foot may be much farther off, or the whole thing may be hidden in cloud.
+
+[NOAA · The sound of thunder](https://www.noaa.gov/jetstream/lightning/sound-of-thunder) · [MIT · Physics of sound, slide 116](https://ocw.mit.edu/ans7870/21m/21m.380/s16/MIT21M_380S16_lec_slides.pdf#page=116)
+
+Each point on the channel radiates sound. The plate uses the nearest point in each of four sections and one temperature for the whole path. The channel, charge threshold and storm frequency are authored game effects. The initial illustration is an example. After a flash the plot and timings belong to that event.
+
 ## Reading the weather
 
 ### Reading the weather
@@ -992,6 +1012,6 @@ British Trust for Ornithology counts and National Trust reports from Northey giv
 
 ### Aboard Aquarius
 
-London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. The preview shows a possible voyage in this game.
+London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel.
 
 [Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

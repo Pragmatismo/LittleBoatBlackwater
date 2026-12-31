@@ -15,6 +15,7 @@ var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
 var spray := preload("res://view/spray.gd").new()
+var storm := preload("res://view/storm.gd").new()
 var squalls := preload("res://view/squalls.gd").new()
 const WindSea = preload("res://view/wind_sea.gd")
 var wind_sea: WindSea
@@ -100,6 +101,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     camera.far = 2360 if water.regional else 1550
     camera.fov = 53
     squalls.install(self)
+    storm.install(self)
     spray.install(self)
     refresh(0,0)
 
@@ -360,6 +362,7 @@ func daylight():
         sun_light.light_energy = .22*silver
     air.ambient_light_color = Color("7799d1").lerp(Color("c6d6de"),day)
     air.ambient_light_energy = lerpf(.095+.02*clear+.14*silver,.33+.18*sqrt(wx.solar),day)
+    storm.baseline=air.ambient_light_energy
     squalls.conditions(self,wx,day,silver)
     for mat in [sky_paint,ground,surface]:
         mat.set_shader_parameter("sun_dir",direction)
@@ -451,5 +454,6 @@ func refresh(delta: float,elapsed: float):
     signals.update(self,delta)
     reflection.follow(camera,water.level)
     squalls.update(self,delta)
+    storm.update(self,delta)
     spray.render(self)
     if wildlife: wildlife.update(self,elapsed)

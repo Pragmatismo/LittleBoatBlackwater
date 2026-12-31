@@ -1,5 +1,8 @@
 shader_type sky;
 #include "res://view/clouds.gdshaderinc"
+uniform vec3 discharge;
+uniform float flash = 0.;
+uniform vec3 strike_dir = vec3(0.,1.,0.);
 uniform vec3 sun_dir;
 uniform bool dry_air;
 uniform sampler2D lroc : filter_linear_mipmap, repeat_enable;
@@ -48,6 +51,10 @@ vec4 low_cloud(vec3 ray,float day,float glow,float twilight,float towards) {
                     ink*=1.-.27*field.a-.17*field.g;
                     ink+=vec3(1.,.88,.68)*pow(towards,26.)*sun*(.52*day+.8*glow);
                     ink=mix(ink,haze,1.-exp(-t*.072));
+                    if(flash>0.){
+                        vec3 separation=p-discharge;
+                        ink+=vec3(.56,.68,1.)*flash*(.13+.98/(1.+dot(separation,separation)*2.7))*(.48+.52*scatter);
+                    }
                     float amount=1.-extinction(water,stride);
                     sum+=ink*(through*amount);
                     through*=1.-amount;
@@ -123,6 +130,10 @@ void sky(){
     // Keep the rain in front of the horizon haze all the way to the water.
     if (!AT_CUBEMAP_PASS && !dry_air && y<.32) {
         col=rain_curtains(col,vec3(EYEDIR.x,y,EYEDIR.z),daylight,glow);
+    }
+    if(flash>0.){
+        float cone=max(0.,dot(EYEDIR,strike_dir));
+        col+=flash*vec3(.48,.59,.89)*(.075+.36*pow(cone,8.)+.38*pow(cone,74.));
     }
     COLOR=col;
 }

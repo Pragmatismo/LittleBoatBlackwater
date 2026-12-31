@@ -6,8 +6,8 @@ const A = Coast.A
 const ORIGIN = A.HYTHE
 const HOUR := 3600.
 const KNOTS := 3600./1852.
-enum { MANUAL, SEASON, FAIR, WARM, COLD, OCCLUDED, FRET, GALE }
-const NAMES := ["Manual wind","Seasonal","Clear spell","Warm front","Cold front","Occlusion","Sea fog","Force 9 trial"]
+enum { MANUAL, SEASON, FAIR, WARM, COLD, OCCLUDED, FRET, GALE, THUNDER }
+const NAMES := ["Manual wind","Seasonal","Clear spell","Warm front","Cold front","Occlusion","Sea fog","Force 9 trial","Thunderstorm"]
 const NOTES := ["Wind dials control Aquarius. Clear air for comparison.",
     "A continuous sequence for this date and seed.",
     "High pressure and a clear sky for the night watch.",
@@ -15,7 +15,8 @@ const NOTES := ["Wind dials control Aquarius. Clear air for comparison.",
     "A cold front crosses the Hythe in two hours. Showers follow.",
     "Two fronts meet over the estuary in three hours.",
     "Moist air moves inland over cold water. Check Osea first.",
-    "Severe gale in about three hours. Watch the wind sea on I."]
+    "Severe gale in about three hours. Watch the wind sea on I.",
+    "Flashes over the Hythe from 7 s. F4 adjusts lightning and thunder."]
 var mode := SEASON
 var key := 308
 var start := 0
@@ -91,12 +92,15 @@ func field(utc: int,p: Vector2) -> Dictionary:
             active=OCCLUDED if pick(slot,5)<.14 else WARM
         elif draw<front_odds+.10 and ref.hi>ref.sea+1.8: active=FRET
         else: active=FAIR
-    var system := active in [WARM,COLD,OCCLUDED,GALE]
+    var system := active in [WARM,COLD,OCCLUDED,GALE,THUNDER]
     var front := weight if system else 0.
     var intensity := lerpf(.6,1.36,pick(serial,6)) if season else 1.
     var warm_at := -4. if season else 6.
     var cold_at := warm_at+lerpf(7.,13.,pick(serial,7))
-    if active==COLD or active==GALE:
+    if active==THUNDER:
+        cold_at=.045
+        warm_at=-9.
+    elif active==COLD or active==GALE:
         cold_at=2. if active==COLD else 3.
         warm_at=cold_at-10.
     elif active==OCCLUDED:
@@ -123,7 +127,12 @@ func field(utc: int,p: Vector2) -> Dictionary:
         var across := y-(pick(serial,10+i)-.5)*10.
         shower=maxf(shower,fresh*pulse(along,2.8)*pulse(across,2.1))
     var uplift := maxf(line,shower)
+    # A repeatable choice per system. Wind strength alone never electrifies it.
+    var charged := active==THUNDER or (season and pick(serial,28)<lerpf(.08,.46,smoothstep(8.,22.,n.hi)))
+    if not season and active in [COLD,GALE]: charged=pick(serial,28)<.37 or key==308
+    var electric := smoothstep(.44,.88,uplift) if charged else 0.
     var rain: float = (sheet*.84+wrap*.70+line*3.7+shower*5.3)*intensity*n.mm/5.75
+    if active==THUNDER: rain+=electric*4.5
     # Maritime fog bank, separate from frontal rain. Trial supplies a moist
     # air mass in any month. Seasonal episodes favour a cool sea in spring.
     var bank := 0.
@@ -198,8 +207,9 @@ func field(utc: int,p: Vector2) -> Dictionary:
     if wrap>.15: regime="Occlusion"
     if bank>.12: regime="Sea fog bank"
     if deep>.6: regime="Deep low"
+    if electric>.55: regime="Thunderstorm"
     if mode==MANUAL: regime="Manual wind"
-    return {"regime":regime,"sky":kind,"pressure":pressure,"temperature":temp,"sea":sea,
+    return {"electric":electric,"regime":regime,"sky":kind,"pressure":pressure,"temperature":temp,"sea":sea,
         "dew_point":dew,"humidity":rh,"visibility":vis,"fog":fog,"rain":rain,
         "wind_from":fposmod(from_true,360.) if mode!=MANUAL else null,
         "wind_speed":mean_speed if mode!=MANUAL else null,"squall":uplift,

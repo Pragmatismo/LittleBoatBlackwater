@@ -124,6 +124,12 @@ def build():
                   "[Cefas · Blackwater, Appendix IX](https://www.cefas.co.uk/media/q3hjujn2/final-sanitary-survey-report-blackwater-2013.pdf) · "
                   "[Local evidence and model checks](../../lab/stream/README.md)",
                   "The live plate holds the sampling position fixed across its time axis. A gap means dry ground or unavailable replay data. Bearings are grid bearings. All velocities and local turning times are game estimates."])
+    notes.append("## Thunder and lightning")
+    for title, passage in chapters["thunder"]:
+        notes.extend(["### " + title, passage])
+    notes.extend(["[NOAA · The sound of thunder](https://www.noaa.gov/jetstream/lightning/sound-of-thunder) · "
+                  "[MIT · Physics of sound, slide 116](https://ocw.mit.edu/ans7870/21m/21m.380/s16/MIT21M_380S16_lec_slides.pdf#page=116)",
+                  "Each point on the channel radiates sound. The plate uses the nearest point in each of four sections and one temperature for the whole path. The channel, charge threshold and storm frequency are authored game effects. The initial illustration is an example. After a flash the plot and timings belong to that event."])
     notes.append("## Reading the weather")
     for title, passage in chapters["weather"]:
         notes.extend(["### " + title, passage])

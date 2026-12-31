@@ -3,11 +3,13 @@
 extends AudioStreamPlayer
 
 const Rigging = preload("res://audio/rigging.gd")
-const GROUPS := ["Overall","Wind","Water","Motor","Rain","Rigging"]
+const GROUPS := ["Overall","Wind","Water","Motor","Rain","Rigging","Thunder"]
 const PREFS := "user://sound.cfg"
 const VOICES := 8
 
-var levels := [85,100,100,100,100,100]
+var levels := [85,100,100,100,100,100,90]
+var flashes := 2
+var thunder := preload("res://audio/thunder.gd").new()
 var beds := {}
 var bank := {}
 var voices := []
@@ -60,8 +62,10 @@ func _ready():
     var harbour := add_bus("Rigging",outside,true)
     var cfg := ConfigFile.new()
     if cfg.load(PREFS)==OK:
+        flashes=clampi(int(cfg.get_value("effects","lightning",2)),0,2)
         for i in GROUPS.size():
             levels[i]=clampi(int(cfg.get_value("volume",GROUPS[i],levels[i])),0,100)
+    thunder.install(self)
     apply_master()
     add_bed("wind",wind,preload("res://view/wind_sound.gd").air_stream(),self)
     for key in ["lap","rush","rain","drive","screw","gust","stays","bow0","bow1","pane","mast","wood"]:
@@ -88,6 +92,7 @@ func _ready():
         voices.append(player)
 
 func _exit_tree():
+    thunder.reset()
     for player in voices: player.stop()
     for player in beds.values(): player.stop()
     for id in buses:
@@ -102,6 +107,7 @@ func apply_master():
 func save_levels():
     var cfg := ConfigFile.new()
     for i in GROUPS.size(): cfg.set_value("volume",GROUPS[i],levels[i])
+    cfg.set_value("effects","lightning",flashes)
     if cfg.save(PREFS)!=OK: push_warning("Could not save sound levels")
 
 func add_bed(key: String,route: StringName,clip: AudioStream,player: AudioStreamPlayer=null):
@@ -146,6 +152,7 @@ func strike(key: String,delta: Vector2,gain: float,speed: float):
 
 func reset():
     rig.clear()
+    thunder.reset()
     contact=Vector2.ZERO
     spray=Vector2.ZERO
     last_flush=Vector2.ZERO
@@ -198,7 +205,9 @@ func listen(scene,dt: float):
         if paused:
             for player in beds.values(): player.stream_paused=true
         for player in voices: player.stream_paused=paused
+        for player in thunder.players: player.stream_paused=paused
     if paused: return
+    var real_dt := dt
     dt=minf(dt,.2)
     var crew=scene.aboard
     var b=scene.launch
@@ -247,6 +256,7 @@ func listen(scene,dt: float):
     var rain: float=scene.squalls.rain
     bed("rain",4,rain*(.22+.15*cabin+.07*gale),1.12-.24*cabin,ease)
 
+    thunder.tick(self,scene.storm.last,real_dt)
     rig.update(scene,self,dt)
     if beds.has("stays"):
         var wires: AudioEffectPanner=panners[beds.stays.bus]

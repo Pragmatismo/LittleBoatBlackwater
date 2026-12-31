@@ -34,6 +34,8 @@ The lapping water, running water and roof rain are generated effects made for th
 
 Run `godot --headless --audio-driver Dummy --path game --script tests/sound_test.gd`. This samples the live private mix after the limiter. It checks actual output, pause silence, playback levels, rigging, cockpit and cabin transitions, fast time, cleanup and routing. Exact measured peaks depend on the mixer block and loop phase. Listening on speakers and headphones remains important.
 
-## Next weather pass
+## Thunder
 
-Drive thunder from individual lightning events. Give each event a channel in world coordinates and a strike time shared with the light. Schedule its near and far portions by acoustic travel time, with different attack and high-frequency loss. Clear outstanding events on time jumps. Define how the delay should behave at accelerated time before integrating. Wind strength alone should never trigger a thunderclap.
+[Thunder](../../game/audio/thunder.gd) uses a separate pool of ten voices on the outside bus. The sound source is the channel in [the weather model](../weather/README.md#thunder-over-the-estuary). The opening clap and two different rolling tails come from two original effects generated with OpenAI Sound. [thunder.py](thunder.py) trims their leading silence, shapes the spectral bands and encodes the three game clips. To prepare replacement sounds pass a four-second close take and a nine-second distant take, both stereo WAVs.
+
+First arrival favours the crisp clap nearby. Farther away the first sound is a slower, darker roll. Later arrivals can overlap it. Each part has a world position so turning your head moves the stereo image even after the sound begins. F4 adjusts thunder independently, and the cabin attenuates and filters it. Delays, pitch and tails serve different purposes. Propagation follows distance, while the sound colour, loudness and spatial spread are listening choices.

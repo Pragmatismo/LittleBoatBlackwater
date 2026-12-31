@@ -18,6 +18,11 @@ func handle(e: InputEventKey) -> bool:
             show()
         return true
     if not visible: return false
+    if e.keycode==KEY_L and not e.echo:
+        sound.flashes=posmod(sound.flashes+1,3)
+        changed=true
+        queue_redraw()
+        return true
     var levels: Array=sound.levels
     match e.keycode:
         KEY_ESCAPE,KEY_ENTER,KEY_KP_ENTER: close()
@@ -42,13 +47,13 @@ func close():
 
 func _draw():
     var font := ThemeDB.fallback_font
-    var base := Vector2(size.x-384.,(size.y-334.)*.5).round()
+    var base := Vector2(size.x-384.,(size.y-407.)*.5).round()
     var style := StyleBoxFlat.new()
     style.set_corner_radius_all(12)
     style.bg_color=Color("0a242ef5")
     var mint := Color("83dcc9")
     var ink := Color("f8f4df")
-    draw_style_box(style,Rect2(base,Vector2(366,334)))
+    draw_style_box(style,Rect2(base,Vector2(366,407)))
     draw_string(font,base+Vector2(22,32),"Sound levels",HORIZONTAL_ALIGNMENT_LEFT,-1,20,ink)
     draw_string(font,base+Vector2(249,31),"F4   Close",HORIZONTAL_ALIGNMENT_LEFT,-1,16,mint)
     for i in sound.GROUPS.size():
@@ -61,5 +66,6 @@ func _draw():
         draw_rect(Rect2(a,Vector2(1.8*level,5)),mint)
         draw_circle(a+Vector2(1.8*level,2.5),5.,ink if row==i else mint)
         draw_string(font,p+Vector2(267,0),"%d%%"%level,HORIZONTAL_ALIGNMENT_RIGHT,53,15,ink)
-    draw_string(font,base+Vector2(22,282),"↑ ↓   Select      ← →   Adjust      Home   Mute",HORIZONTAL_ALIGNMENT_LEFT,-1,14,mint)
-    draw_string(font,base+Vector2(22,311),"Backspace   Undo row     ·     WASD still works",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
+    draw_string(font,base+Vector2(22,319),"L    Lightning    ·    "+["Off","Soft glow","Full"][sound.flashes],HORIZONTAL_ALIGNMENT_LEFT,-1,17,mint)
+    draw_string(font,base+Vector2(22,355),"↑ ↓   Select      ← →   Adjust      Home   Mute",HORIZONTAL_ALIGNMENT_LEFT,-1,14,mint)
+    draw_string(font,base+Vector2(22,384),"Backspace   Undo row     ·     WASD still works",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)

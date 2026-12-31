@@ -63,18 +63,24 @@ func set_scenario_time(utc: int):
 
 # Weather-only edits keep the prop wash and the astronomical clock intact.
 func sync_weather():
+    wind_sound.thunder.reset()
+    view.storm.reset(view)
     craft.air=water.air(craft.position)
     craft.energy(0.,water.panel_fraction(craft.position))
     view.lit_at=-1
     view.refresh(0.,0.)
     hud.queue_redraw()
 
+func reset_sound():
+    wind_sound.reset()
+    view.storm.reset(view)
+
 func sync_date():
     water.advance(0.)
     craft.tick(0.,0.,0.,water)
     view.wake.clear()
     view.spray.clear()
-    wind_sound.reset()
+    reset_sound()
     view.lit_at = -1
     if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
@@ -89,7 +95,7 @@ func visit(town: bool, berth: int = -1):
         recover()
         return
     if not water.regional and berth<0 and town==water.maldon: return
-    wind_sound.reset()
+    reset_sound()
     var old := view
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     remove_child(old)
@@ -129,7 +135,7 @@ func skipper_position() -> Vector3:
 
 func select_boat(key: String):
     if not Drive.A1.PRESETS.has(key): return
-    wind_sound.reset()
+    reset_sound()
     var change_shell := (craft.a1==null)!=(key=="original")
     craft.fit(key,water,skipper_position())
     if change_shell and view.aboard.available:
@@ -378,7 +384,7 @@ func _unhandled_input(e):
             if craft.moored or craft.grounded:
                 view.wake.clear()
                 view.spray.clear()
-                wind_sound.reset()
+                reset_sound()
                 for i in 30:
                     if water.clock.ended: break
                     var step := 60.
@@ -398,7 +404,7 @@ func _unhandled_input(e):
 func recover():
     view.wake.clear()
     view.spray.clear()
-    wind_sound.reset()
+    reset_sound()
     craft.berth(water)
     craft.contact = ""
     time_scale = 1
@@ -443,6 +449,7 @@ func _process(dt):
     if pad: pad.sync()
     if water.clock.ended and not options.visible: options.edit()
     var elapsed: float = 0.0 if choosing or paused or options.visible or water.clock.ended else dt
+    view.storm.flashes=wind_sound.flashes
     view.refresh(elapsed,elapsed*time_scale)
     wind_sound.listen(view,elapsed)
     if kit: kit.sync()

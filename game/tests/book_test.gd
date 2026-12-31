@@ -102,5 +102,8 @@ func run():
     reader.go(previous)
     key(KEY_Q)
     check(crew.driving() and not reader.visible and trial.hud.visible,"Back at helm")
+    trial.free()
+    # Give the audio thread time to retire the looping playback handles.
+    await create_timer(.18).timeout
     print("Book failures ",failures)
     quit(failures)

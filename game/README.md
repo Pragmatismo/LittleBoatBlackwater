@@ -30,9 +30,19 @@ See [terrain, sources and limitations](../coast/upper/README.md). The banks come
 
 ## Sound aboard
 
-**F4** opens live sound levels. Use **↑ ↓** to choose overall volume, wind, water, motor, rain or rigging. **← →** adjust, **Home** mutes the row, **End** sets it to full and **Backspace** restores its opening value. **F4** or **Esc** closes and saves. You can keep using **WASD** and **X** while the panel is open.
+**F4** opens live sound levels. Use **↑ ↓** to choose overall volume, wind, water, motor, rain, rigging or thunder. **← →** adjust, **Home** mutes the row, **End** sets it to full and **Backspace** restores its opening value. **F4** or **Esc** closes and saves. You can keep using **WASD** and **X** while the panel is open.
 
 Try the Hythe in a steady breeze. Turn towards the barges, cast off and listen as the halyards fall behind. Cut power with **X** and listen to how long the water still rushes past. In heavy rain walk forward to the sofa, then climb out onto the roof. See the [listening trials](../lab/audio/README.md) for the sources and limits of each sound.
+
+## Thunder over the Hythe
+
+**Flashing light** · Before starting, open **F4** and press **L** to cycle between full lightning, off and a soft glow. The thunder has a separate volume control. Close the panel to save.
+
+At **Hythe Quay** press **Tab** for the helm. In **F2** choose **Thunderstorm**, seed **0308**, then apply at **1×**. For a night passage set the date and time first, then select the storm. Keep looking ahead. The first fork appears downriver about seven seconds in. Count the gap before the clap. For a repeat, choose **Restart trial** and apply.
+
+Open the green Companion and press **L** to see a profile of the last channel. Four marks show where the sound began for each part of the roll. **W** returns to the weather outlook. Press **L** outside the book and sound panel for the usual boat plan.
+
+The same effects can accompany the moving cold line and later showers, including the seeded Force 9 trial. Sound travels in listening seconds even at high simulation speed. The engine thins out flashes during fast-forward. See [how thunder works](../lab/weather/README.md#thunder-over-the-estuary).
 
 ## A breeze at the Hythe
 

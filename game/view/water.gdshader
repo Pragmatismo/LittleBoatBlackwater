@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 #include "res://view/bed.gdshaderinc"
+uniform float flash = 0.;
+uniform vec3 strike_dir = vec3(0.,1.,0.);
 uniform vec3 sun_dir;
 uniform float sunlight = 1.;
 uniform float transmitted_light = 1.;
@@ -215,4 +217,12 @@ void fragment(){
     // Unshaded water needs its own response under the rain sheet.
     tint *= mix(vec3(.60,.69,.77),vec3(1.),transmitted_light);
     ALBEDO = mix(night_water,tint,day);
+    if(flash>0.){
+        vec3 bounce=reflect(-look,normal);
+        float streak=pow(max(0.,dot(bounce,strike_dir)),57.);
+        vec2 bearing=strike_dir.xz/max(.001,length(strike_dir.xz));
+        float stripe=pow(max(0.,dot(-look.xz,bearing)),102.);
+        float glint=.15+streak*1.1+stripe*(.12+flakes*.74);
+        ALBEDO+=vec3(.44,.63,.92)*flash*glint*smoothstep(0.,.18,h);
+    }
 }

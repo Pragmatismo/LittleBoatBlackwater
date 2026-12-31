@@ -109,7 +109,8 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 
 - [x] Connect the [onboard mix](lab/audio/README.md) to local wind, rigging, rain, water flow, motor power, hull entry and spray. Check cabin shelter, pause and accelerated time.
 - [ ] Listen on speakers and headphones, revisit the balance and replace provisional marina sound positions as more boats are modelled.
-- [ ] Share the lightning channel between scene illumination and distance-delayed rolling thunder. Check from the wheel, the cabin and through the telescope. Explain the difference between near and distant thunder in the Companion.
+- [x] Share a [lightning channel](lab/weather/README.md#thunder-over-the-estuary) between scene illumination, distance-delayed thunder and the live Companion plate. Provide reduced and disabled flashes independently of sound.
+- [ ] Check night contrast from the wheel, cabin and telescope on a player display. Listen to near and distant thunder against the Force 9 mix.
 
 ## Definition of done for each step
 
