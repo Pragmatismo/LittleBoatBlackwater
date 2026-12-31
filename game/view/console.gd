@@ -570,7 +570,10 @@ func regional_chart(origin: Vector2, w: float):
         if show_stream:
             var trend := "Rising" if rate>0. else "Falling"
             if absf(rate)<.000008: trend="Near turn"
-            legend="%s   %+.2f m AOD    •    Arrows follow the modelled stream    •    Longer = faster"%[trend,height] if available else "Outside the measured fortnight"
+            legend="Outside the measured fortnight"
+            if available:
+                var contribution: String="Harwich gauge" if clock.replay_start else "Weather %+.0f cm"%(clock.surge.height(when)*100.)
+                legend="%s   %+.2f m AOD    •    %s    •    Longer arrows = faster stream"%[trend,height,contribution]
         txt(origin.x+14,sheet.end.y-7,legend,13)
         txt(origin.x+10,sheet.end.y+31,"© OpenStreetMap contributors   •   Environment Agency   •   Game only",13)
         var scale_m := 1000./map_zoom if map_zoom<=8. else 800./map_zoom

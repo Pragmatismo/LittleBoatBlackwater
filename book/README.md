@@ -4,6 +4,15 @@
 
 On Aquarius, look down at the green volume on the starboard sideboard beneath the media screen. Press **E** to read. Time passes. **Q** returns to the wheel, **X** cuts power. **Home** opens the contents, **C** the bird calendar, **D** the daylight spread and **N** the night watch. Turn the page after the sky charts for the Moon and planets. Press **T** for the tide and Moon strip. Point at a date to see the rise or fall since each previous turn. Press **T** again for a live watch and once more for tidal streams. **W** opens the [weather outlook](../lab/weather/README.md). **I** shows wind and leeway. The last chapter is **How we know**. [Methods and checks](../lab/tide/README.md) accompany both editions. Click a bird or turn pages with the wheel or arrows. **E** or **Esc** keeps your place. The first edition has no named author.
 
+The chapter tabs lead to Contents, Aboard, Landscape, Sea & Sky, Today’s Almanac and Sources. **A** gathers the watch onto one spread. In Sea & Sky use the foot of either page to jump between topics. **P** toggles a fixed illustration on the same subject. Moving to another spread or reopening the volume always restores the ordinary view. The example never takes command of the boat.
+
+### Using a spread as a development check
+
+1. Put the observation, the explanation and a question the player can try into [the player copy](player/chapters.json). The short bookmark stays stable even when page numbers move.
+2. Connect that bookmark to a model and regression in [the field trials](data/sea.json). Keep citations and the boundary between evidence and design in [the research build](build.py). Run `python3 book/build.py`, then `python3 book/build.py --check`.
+3. Read live quantities from the same query as the instrument or scene. Keep invented curves in [the illustrative plates](../game/book/lessons.gd). Register the spread with the reader and exercise it in [the page test](../game/tests/companion_test.gd).
+4. Run `godot --headless --path game --script tests/companion_test.gd`. Then compare a real cue in the scene against the live spread. For the [surge trial](../lab/tide/README.md#weather-on-the-tide), compare the pile, chart depth, calendar and keel at the same time. Try replay separately.
+
 **L** in the Companion opens the thunder spread. The plate follows the last discharge, or shows a worked example before any lightning. **W** returns to the weather outlook.
 
 [Find the book aboard](views/cabin.webp) · [The daily calendar](views/leaf.webp) · [The shape of a year](views/daylight.png) · [Compare bills](views/bills.png) · [See the seasonal calendar](views/calendar.png)

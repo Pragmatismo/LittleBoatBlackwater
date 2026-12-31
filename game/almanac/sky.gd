@@ -154,7 +154,7 @@ static func lunar(utc: float,site:=MALDON) -> Dictionary:
     # Mean synchronous rotation leaves the maria rocking slightly (optical libration).
     var pole := ecliptic*sphere(l-f+PI/2.,deg_to_rad(88.4576))
     var prime := (ecliptic*sphere(l+PI,0.)).slide(pole).normalized()
-    return {"phase":phase,"lit":.5-.5*dir.dot(sunlight),"direction":dir,
+    return {"phase":phase,"distance_km":km,"lit":.5-.5*dir.dot(sunlight),"direction":dir,
         "altitude":rad_to_deg(asin(dir.y)),"radius":asin(1737.4/position.length()),
         "sunlight":sunlight,"texture_frame":Basis(prime,pole.cross(prime),pole).transposed()}
 

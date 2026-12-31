@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — model the weather contribution to water level, then finish cloud shadows and solar charging. After that, move straight into seasonal wildlife and the Companion. The map register below lets us improve individual reaches as we work on them. A full coastline rebuild can wait.
+**Next up** — finish cloud shadows and solar charging. After that, move straight into seasonal wildlife and the Companion. The map register below lets us improve individual reaches as we work on them. A full coastline rebuild can wait.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -17,8 +17,10 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 
 **The water, waves, weather** · Most systems are playable together. The numbered milestones throughout the roadmap retain their original references for the research notes.
 
-- [ ] **First · Weather and water level.** Combine the effects of pressure and sustained wind with the astronomical tide. Compare the same spring tide in calm conditions, a surge and a wind-driven fall in level. Check access to drying creeks, the chart, keel clearance and the live Companion page together.
-- [ ] **Second · Light and energy.** Follow a cloud shadow from the far shore onto Aquarius. Compare the change at the panels with the battery log over the whole passage.
+- [x] **Weather and water level.** [Pressure and sustained wind](lab/tide/README.md#weather-on-the-tide) now move the river. The same spring tide has calm, raised and lowered test cases, including grounding on a mapped bank.
+- [x] **The Companion.** [Sea & Sky](book/README.md) has live pages and separate illustrated examples. Press A for Today’s Almanac and P for the principle. Landscape opens the bird pages.
+- [ ] Check the visible wet line against the chart, daily pad and clearance in a drying creek during the North Sea surge trial.
+- [ ] **Next · Light and energy.** Follow a cloud shadow from the far shore onto Aquarius. Compare the change at the panels with the battery log over the whole passage.
 - [ ] **Final checks.** Repeat the passage with the weather and sound controls below. Record any local mapping problems against the relevant reach.
 
 ### 1 · Start with one night at Hythe Quay
@@ -49,14 +51,16 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 - [x] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
 - [ ] Preserve the [Harwich E71439 station metadata](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) and [EA gauge documentation](https://environment.data.gov.uk/flood-monitoring/doc/tidegauge). Check vertical references against the terrain. Never mix chart datum heights with mAOD without a verified local conversion. Record missing samples and quality flags.
 - [ ] Find licensed local predictions or constituents and independent checks for Maldon, Heybridge, Osea and the Lawling branch. Measure high and low water timing and height errors separately on held-out spring and neap days. Until then label the regional estimate as an Osea approximation. Avoid inventing a precise offset for every creek.
-- [ ] Add a separate weather contribution to astronomical runs only. Keep fresh downloads optional. Cache permitted data locally and save the dataset version. If a source is unavailable, make the fallback visible.
+- [x] Apply a separate offline weather contribution to astronomical runs only. The gauge remains untouched. The fixed comparison curve and weather history survive waits and replay switches.
+- [ ] Compare the regional response against same-station predictions and gauge records over independent North Sea storms. Record versions and coverage if adding downloads.
 
 #### 2B · Tidal streams
 
 - [x] Compute [depth-dependent streams](lab/stream/README.md) from the current mapped bed. Check flood and ebb, spring and neap days, reversal lag, shallow cut-offs, disconnection, free drift and mooring. Compare water height with speed in the Companion and preview set and drift on the chart.
 - [ ] Validate set, speed and reversal time against independent local observations with position, date, time zone and sampling depth. Check recirculation near Marconi and the effect of river discharge above Heybridge.
 - [ ] Model local water levels and retained pools. Check that drying, reflooding, clearance, wake and wildlife continue to agree when different parts of the estuary have different levels.
-- [ ] Extend the live page with the modelled pressure and wind contributions. Compare perigee, wind and pressure before explaining an unusually high water level.
+- [x] Show pressure, shelf wind and river wind separately alongside the astronomical curve. The live tide log gives Earth–Moon distance for context.
+- [ ] Compare perigee, wind and pressure across a whole lunar month before attributing an unusually high water level to one cause.
 - [ ] Give the player a way to find annual extremes and compare them with observations over matching periods when available. A picture of the Moon alone cannot tell us whether the tide is coming in at Maldon.
 
 References · [National Tidal and Sea Level Facility, tides FAQ](https://ntslf.org/tides/about-tides/tides-faq) · [surges](https://ntslf.org/storm-surges/about-storm-surges) · [tidal levels](https://ntslf.org/tides/definitions)

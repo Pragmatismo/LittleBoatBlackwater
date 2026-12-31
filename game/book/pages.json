@@ -77,7 +77,7 @@
     ],
     [
       "The weather",
-      "Low pressure can lift the sea. Wind can pile water against the coast or draw it away. To find the extra height, compare a gauge with a prediction at the same place, time and zero."
+      "A low barometer gives the sea a little room to rise. Wind may help it along or undo the good work. Open Today’s Almanac to see which has the upper hand."
     ],
     [
       "The creek",
@@ -163,7 +163,7 @@
     ],
     [
       "A second opinion",
-      "We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. We use one Osea height across the map. We model the stream from the shape of the bed and the tide. Never use these pages for navigation."
+      "We checked Harwich against a fortnight of Environment Agency readings. Our one Osea height follows the tide, pressure and wind. The Met Office and NTSLF explain surges. The size and delay here are our estimates. The bed helps us work out the stream. Never use these pages for navigation."
     ],
     [
       "The heavens",
@@ -178,6 +178,118 @@
       "London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel."
     ]
   ],
+  "sea": {
+    "daylight": {
+      "tab": "Sun",
+      "title": "The long way down",
+      "passages": [
+        "Watch the shore after sunset. A roof keeps its red tiles for a little while. Then the colour goes, leaving the outline of the town cut quite sharply against the light.",
+        "We give the fading light three names. Civil twilight ends when the Sun’s centre is six degrees below the horizon. Nautical ends at twelve, astronomical at eighteen. In a Maldon June the Sun turns back towards morning before it can finish all three."
+      ],
+      "caption": "Solar centre below the horizon · evening",
+      "question": "Find June on the live chart. Which band disappears between dusk and dawn?",
+      "plate": "light"
+    },
+    "sky": {
+      "tab": "Stars",
+      "title": "A handleful of sky",
+      "passages": [
+        "Start at the bowl of the Plough. Find the pair of stars on the rim furthest from its handle. From Merak draw a line through Dubhe and carry on for about five times their separation.",
+        "There is Polaris. Give the sky another hour. The Plough has wheeled a little further round the pole, but your new acquaintance has scarcely moved."
+      ],
+      "caption": "The two pointers · one possible orientation",
+      "question": "Take the glass to the cabin roof on a clear night. Can you find the pointers before the glass names them?",
+      "plate": "pointers"
+    },
+    "moon": {
+      "tab": "Moon",
+      "title": "Borrowed light",
+      "passages": [
+        "Half the Moon faces the Sun. How much of that bright half we can see depends on our place in the triangle. At first quarter, half the round face we see is bright.",
+        "The word quarter tells us how far the Moon has travelled through its cycle. Look for the first quarter Moon in the afternoon and again in the evening."
+      ],
+      "caption": "Looking down from the north · angles simplified",
+      "question": "Compare the bright fraction in the table with the phase on the cabin calendar. Look for the other half Moon a fortnight later.",
+      "plate": "phase"
+    },
+    "tides": {
+      "tab": "Springs",
+      "title": "Two clocks on the shore",
+      "passages": [
+        "One clock counts the hours between successive high waters. The other runs much more slowly. Mark each high water on a pile for a fortnight and the marks will climb, turn and come down again.",
+        "A spring gives the river more ground to cover. A neap leaves much of the same mud undisturbed. You can have both before the month is out."
+      ],
+      "caption": "Successive high and low waters · idealised fortnight",
+      "question": "Trace the broad end of the live band to the Moon above it. Is the widest stretch exactly under the new or full Moon?",
+      "plate": "range"
+    },
+    "log": {
+      "tab": "Height",
+      "title": "A mark on a pile",
+      "passages": [
+        "Suppose the tide table gives two metres above a survey mark. The weather lends the river thirty centimetres. A bank that stands a metre above the mark now has a metre and thirty centimetres over it.",
+        "Allow seventy centimetres for an imaginary boat and sixty remain underneath. Try changing the height of the bed in your head. The water on the pile stays just where it was."
+      ],
+      "caption": "Survey height, depth and clearance · metres",
+      "question": "Compare the height on the live page with the clearance aboard. Watch what happens as Aquarius crosses the edge of a bank.",
+      "plate": "depth"
+    },
+    "streams": {
+      "tab": "Stream",
+      "title": "A leaf goes by",
+      "passages": [
+        "Look along a row of piles. The wet mark on each one tells you how high the water has been. A drifting leaf tells you much more about where the water is going.",
+        "In this imaginary creek the last of the flood carries the leaf inland even after high water. Then the leaf hangs about, turns, and goes back past the very same pile."
+      ],
+      "caption": "An imaginary creek · flood above the gold zero line",
+      "question": "Find high water on the live plot. Is the speed near zero? Try a second reach. The live gold trace shows speed in either direction.",
+      "plate": "flow"
+    },
+    "today": {
+      "tab": "Today",
+      "title": "When the sea stays on",
+      "passages": [
+        "Imagine a northerly has blown for hours down the North Sea. The wind at the quay eases. Out beyond the islands there is still water on its way to us.",
+        "Low pressure helps too. A fall of ten hectopascals can account for roughly ten centimetres in open water once it settles. A persistent wind can do considerably more. Turn it about and the sea can finish below the tide table."
+      ],
+      "caption": "One tide, a passing surge and a later crest",
+      "question": "At the top of the gold hump the extra water is greatest. Is that when the river reaches its highest mark? Follow the green line to find out.",
+      "plate": "surge"
+    },
+    "thunder": {
+      "tab": "Thunder",
+      "title": "The long peal",
+      "passages": [
+        "A flash lights the whole reach in an instant. The sound takes its time. Allow roughly three seconds for each kilometre it travels through the air.",
+        "One flash can last us a whole roll of thunder. Part of the channel is close to us. A high branch may be several kilometres further off. The last sound is still travelling when we hear the first."
+      ],
+      "caption": "One channel · four journeys through the air",
+      "question": "Count the seconds after a flash aboard. Compare the first sound with the four journeys on the live page.",
+      "plate": "thunder"
+    },
+    "weather": {
+      "tab": "Weather",
+      "title": "A lowering ceiling",
+      "passages": [
+        "First a few white threads. Then the Sun looks as though somebody has put ground glass across it. The mid-level sheet called altostratus can be a good clue that widespread rain is on its way.",
+        "Here a warm front is approaching. Warm air rises over cooler air ahead of it. Look a long way out and the first cloud you see may be the highest. A veil on its own may pass without a drop."
+      ],
+      "caption": "Warm air climbing over cool · front moving right",
+      "question": "Start with the high cloud row on the weather page. Read towards the right. Do the middle and lower layers fill in behind it?",
+      "plate": "front"
+    },
+    "wind": {
+      "tab": "Wind",
+      "title": "A breeze of our own",
+      "passages": [
+        "On a still day, motor ahead and you can feel a little breeze on your face. Stop and it goes away. The air has done nothing at all.",
+        "Now put a breeze on the port beam. As the boat gathers speed the little thread on board points further aft. The wind seems to come from somewhere ahead of the beam."
+      ],
+      "caption": "Arrows show motion · bow to the top",
+      "question": "Compare the two pointers aboard as you open the throttle. Those pointers face into the wind. The arrows here travel with the air.",
+      "plate": "wind"
+    }
+  },
   "birds": [
     {
       "id": "knot",

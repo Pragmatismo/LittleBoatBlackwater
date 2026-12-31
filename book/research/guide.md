@@ -864,7 +864,7 @@ Come back to the same star on successive nights and watch its neighbours. The pl
 
 Finder charts use the catalogue alongside the game sky. The table gives grid bearings and geometric elevations at the boat, including objects below the horizon. Brightness, colour and skyglow are artistic. The telescope identifies points of light and does not resolve the surfaces of planets.
 
-[Data and limits](../../game/almanac/night/README.md) · [Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · [Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · [Star colours](https://science.nasa.gov/universe/stars/types/) · [Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · [Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · [Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)
+[Data and limits](../../game/almanac/night/README.md) · [Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · [Finding north with the pointers](https://www.life.org.uk/app/uploads/2023/06/life-goes-online-worksheets-city-stargazing.pdf#page=2) · [First quarter](https://science.nasa.gov/moon/observe-the-moon-night/observe-at-home/) · [Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · [Star colours](https://science.nasa.gov/universe/stars/types/) · [Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · [Apparent retrograde motion](https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/) · [Lunar surface, NASA SVS](https://svs.gsfc.nasa.gov/4720/)
 
 ## Tides
 
@@ -890,13 +890,13 @@ The pull varies across the Earth. The sea responds in a great travelling wave, s
 
 ### The weather
 
-Low pressure can lift the sea. Wind can pile water against the coast or draw it away. To find the extra height, compare a gauge with a prediction at the same place, time and zero.
+A low barometer gives the sea a little room to rise. Wind may help it along or undo the good work. Open Today’s Almanac to see which has the upper hand.
 
 ### The creek
 
 Depth depends on the ground beneath us. A creek can go on emptying after the water outside has turned. Watch a scrap of weed by the pile to see which way the stream is running.
 
-The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.
+The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. We apply a regional weather contribution with separate pressure, shelf and estuary terms. Creek height corrections remain unavailable. Gauge replay replaces the game level and never supplies an Osea residual.
 
 [Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · [Surges](https://ntslf.org/storm-surges/about-storm-surges) · [Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · [Data, credits, transfer and checks](../../lab/tide/README.md)
 
@@ -988,6 +988,134 @@ Pick a mast beyond the bow. A crosswind can slide the boat sideways through the 
 
 The live plate uses true bearings. The local wind is relative to land and the apparent wind subtracts velocity over ground. Leeway compares the bow with motion through water while making headway. The wind, bank shelter and drag coefficients are game estimates. The striped socks are qualitative cues.
 
+## Sea & Sky · field trials
+
+The tide log gives approximate geocentric lunar distance rounded to 1,000 km. The height and timing come from the harmonics, with no second correction for lunar distance.
+
+Today’s Almanac compares astronomy with the combined curve at one instant. The weather terms are model outputs. The time of peak excess can differ from the time of highest water. Replay has one measured trace. Each example below is a teaching diagram independent of the running world.
+
+[Met Office · Storm surge](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/storm-surge) · [Pressure, wind and limits](../../lab/tide/README.md)
+
+### The long way down
+
+Watch the shore after sunset. A roof keeps its red tiles for a little while. Then the colour goes, leaving the outline of the town cut quite sharply against the light.
+
+We give the fading light three names. Civil twilight ends when the Sun’s centre is six degrees below the horizon. Nautical ends at twelve, astronomical at eighteen. In a Maldon June the Sun turns back towards morning before it can finish all three.
+
+Solar centre below the horizon · evening
+
+**Try aboard** · Find June on the live chart. Which band disappears between dusk and dawn?
+
+Bookmark `daylight` · Plate `light` · [Simulation](../../game/almanac/sky.gd) · [Regression](../../game/tests/almanac_test.gd)
+
+### A handleful of sky
+
+Start at the bowl of the Plough. Find the pair of stars on the rim furthest from its handle. From Merak draw a line through Dubhe and carry on for about five times their separation.
+
+There is Polaris. Give the sky another hour. The Plough has wheeled a little further round the pole, but your new acquaintance has scarcely moved.
+
+The two pointers · one possible orientation
+
+**Try aboard** · Take the glass to the cabin roof on a clear night. Can you find the pointers before the glass names them?
+
+Bookmark `sky` · Plate `pointers` · [Simulation](../../game/almanac/night/watch.gd) · [Regression](../../game/tests/night_test.gd)
+
+### Borrowed light
+
+Half the Moon faces the Sun. How much of that bright half we can see depends on our place in the triangle. At first quarter, half the round face we see is bright.
+
+The word quarter tells us how far the Moon has travelled through its cycle. Look for the first quarter Moon in the afternoon and again in the evening.
+
+Looking down from the north · angles simplified
+
+**Try aboard** · Compare the bright fraction in the table with the phase on the cabin calendar. Look for the other half Moon a fortnight later.
+
+Bookmark `moon` · Plate `phase` · [Simulation](../../game/almanac/sky.gd) · [Regression](../../game/tests/night_test.gd)
+
+### Two clocks on the shore
+
+One clock counts the hours between successive high waters. The other runs much more slowly. Mark each high water on a pile for a fortnight and the marks will climb, turn and come down again.
+
+A spring gives the river more ground to cover. A neap leaves much of the same mud undisturbed. You can have both before the month is out.
+
+Successive high and low waters · idealised fortnight
+
+**Try aboard** · Trace the broad end of the live band to the Moon above it. Is the widest stretch exactly under the new or full Moon?
+
+Bookmark `tides` · Plate `range` · [Simulation](../../game/almanac/tide.gd) · [Regression](../../game/tests/tide_test.gd)
+
+### A mark on a pile
+
+Suppose the tide table gives two metres above a survey mark. The weather lends the river thirty centimetres. A bank that stands a metre above the mark now has a metre and thirty centimetres over it.
+
+Allow seventy centimetres for an imaginary boat and sixty remain underneath. Try changing the height of the bed in your head. The water on the pile stays just where it was.
+
+Survey height, depth and clearance · metres
+
+**Try aboard** · Compare the height on the live page with the clearance aboard. Watch what happens as Aquarius crosses the edge of a bank.
+
+Bookmark `log` · Plate `depth` · [Simulation](../../game/waterway.gd) · [Regression](../../game/tests/surge_test.gd)
+
+### A leaf goes by
+
+Look along a row of piles. The wet mark on each one tells you how high the water has been. A drifting leaf tells you much more about where the water is going.
+
+In this imaginary creek the last of the flood carries the leaf inland even after high water. Then the leaf hangs about, turns, and goes back past the very same pile.
+
+An imaginary creek · flood above the gold zero line
+
+**Try aboard** · Find high water on the live plot. Is the speed near zero? Try a second reach. The live gold trace shows speed in either direction.
+
+Bookmark `streams` · Plate `flow` · [Simulation](../../game/stream.gd) · [Regression](../../game/tests/stream_test.gd)
+
+### When the sea stays on
+
+Imagine a northerly has blown for hours down the North Sea. The wind at the quay eases. Out beyond the islands there is still water on its way to us.
+
+Low pressure helps too. A fall of ten hectopascals can account for roughly ten centimetres in open water once it settles. A persistent wind can do considerably more. Turn it about and the sea can finish below the tide table.
+
+One tide, a passing surge and a later crest
+
+**Try aboard** · At the top of the gold hump the extra water is greatest. Is that when the river reaches its highest mark? Follow the green line to find out.
+
+Bookmark `today` · Plate `surge` · [Simulation](../../game/almanac/surge.gd) · [Regression](../../game/tests/surge_test.gd)
+
+### The long peal
+
+A flash lights the whole reach in an instant. The sound takes its time. Allow roughly three seconds for each kilometre it travels through the air.
+
+One flash can last us a whole roll of thunder. Part of the channel is close to us. A high branch may be several kilometres further off. The last sound is still travelling when we hear the first.
+
+One channel · four journeys through the air
+
+**Try aboard** · Count the seconds after a flash aboard. Compare the first sound with the four journeys on the live page.
+
+Bookmark `thunder` · Plate `thunder` · [Simulation](../../game/weather/lightning.gd) · [Regression](../../game/tests/storm_test.gd)
+
+### A lowering ceiling
+
+First a few white threads. Then the Sun looks as though somebody has put ground glass across it. The mid-level sheet called altostratus can be a good clue that widespread rain is on its way.
+
+Here a warm front is approaching. Warm air rises over cooler air ahead of it. Look a long way out and the first cloud you see may be the highest. A veil on its own may pass without a drop.
+
+Warm air climbing over cool · front moving right
+
+**Try aboard** · Start with the high cloud row on the weather page. Read towards the right. Do the middle and lower layers fill in behind it?
+
+Bookmark `weather` · Plate `front` · [Simulation](../../game/weather/atmosphere.gd) · [Regression](../../game/tests/weather_test.gd)
+
+### A breeze of our own
+
+On a still day, motor ahead and you can feel a little breeze on your face. Stop and it goes away. The air has done nothing at all.
+
+Now put a breeze on the port beam. As the boat gathers speed the little thread on board points further aft. The wind seems to come from somewhere ahead of the beam.
+
+Arrows show motion · bow to the top
+
+**Try aboard** · Compare the two pointers aboard as you open the throttle. Those pointers face into the wind. The arrows here travel with the air.
+
+Bookmark `wind` · Plate `wind` · [Simulation](../../game/wind.gd) · [Regression](../../game/tests/wind_test.gd)
+
 ## How we know
 
 ### The shape of the shore
@@ -1000,7 +1128,7 @@ Long records from Harwich, analysed by the TICON-4 team, give us the rhythms of 
 
 ### A second opinion
 
-We checked the Harwich calculation against a fortnight of Environment Agency gauge readings. We use one Osea height across the map. We model the stream from the shape of the bed and the tide. Never use these pages for navigation.
+We checked Harwich against a fortnight of Environment Agency readings. Our one Osea height follows the tide, pressure and wind. The Met Office and NTSLF explain surges. The size and delay here are our estimates. The bed helps us work out the stream. Never use these pages for navigation.
 
 ### The heavens
 

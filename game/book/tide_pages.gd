@@ -104,23 +104,7 @@ func live(r):
     var trend := "near the turn" if absf(rate)<.03 else ("rising" if rate>0. else "falling")
     r.draw_rect(Rect2(87,191,545,244),NIGHT)
     r.small(87,220,c.source(),17,r.PAPER,545)
-    for j in [-2,0,2]:
-        var y: int = 318-25*j
-        r.line(139,y,608,y,Color("567576"))
-        r.small(92,y+5,str(j),14,SEA,38)
-    # Three hours astern, nine ahead. Time here is elapsed, including on
-    # the nights when British clocks change. Leave missing replay data blank.
-    var line := PackedVector2Array()
-    for i in 145:
-        var at := now+(i-36)*300.
-        if replay and (at<c.start or at>c.start+c.SPAN): continue
-        line.append(Vector2(140.+i*3.25,318.-25.*c.sample(at)))
-    if line.size()>1: r.draw_polyline(line,SEA,2.5,true)
-    for i in 5:
-        var x := 140+i*117
-        r.small(x-32,415,["−3 h","Now","+3 h","+6 h","+9 h"][i],15,r.GOLD if i==1 else SEA,64)
-    r.line(257,239,257,390,r.GOLD)
-    r.draw_circle(Vector2(257,318.-25.*c.sample(now)),5,r.GOLD)
+    curves(r,140,318,now,21.,c)
     r.label_at(83,480,"%+.2f m AOD   ·   %s"%[c.sample(now),trend],32,r.INK,554)
     r.small(83,513,"Change in height   %+.2f m per hour"%rate,18,r.TEAL,554)
     var next: Dictionary = c.next_turn()
@@ -128,10 +112,11 @@ func live(r):
         var when := A.turn_time(next.utc)
         var turn := "High" if next.high else "Low"
         r.small(83,540,"%s   ·   %d %s   %02d:%02d %s   ·   %+.2f m AOD"%[turn,when.day,A.MONTHS[when.month-1].left(3),when.hour,when.minute,when.zone,next.level],17,r.RUST,554)
-    r.prose(95,571,525,"The replay uses measured water at Harwich, weather and all. The opposite figure is a separate Osea estimate. Their difference cannot tell us the surge." if replay else "Follow the gold bead. Zero is a fixed survey level called Ordnance Datum. The river can fall below it and still have plenty of water under your keel. We use the same tide throughout the game.",22,628)
+    r.prose(95,571,525,"The replay uses measured water at Harwich, weather and all. The opposite figure is a separate Osea estimate. Their difference cannot tell us the surge." if replay else "Dashes follow the astronomical tide. Green follows the river. Zero is a survey level called Ordnance Datum. Below it you may still have plenty of water under the keel.",22,628)
     r.small(83,648,"Aboard Aquarius only    ·    Never for navigation",15,r.RUST,554)
-    var readings := ["Osea estimate   %+.2f m AOD"%c.tide.sample(now),
-        "Already in the gauge   ·   No separate value" if replay else "No weather adjustment yet",local]
+    var distance := roundi(A.lunar(c.utc).distance_km/1000.)*1000
+    var readings := ["Osea  %+.2f m AOD   ·   Earth to Moon  ≈ %d km"%[c.tide.sample(now),distance],
+        "Already in the gauge   ·   No separate value" if replay else "Weather   %+.1f cm   ·   A for the breakdown"%(100.*c.surge.height(now)),local]
     for i in 3:
         var y := 128+i*187
         var item: Array = r.book.tides[4+i]
@@ -214,3 +199,25 @@ func streams(r):
     r.small(722,551,stamp+"   /   "+reading,18,r.RUST,556)
     r.prose(742,582,518,"Trace a crest down to the gold line. Has the stream turned yet? A gap in gold marks exposed ground. Point along the curves to read the figures.",21,620)
     r.small(722,649,"Model only    ·    M then J on the chart shows the set",15,r.TEAL,556)
+
+# Three elapsed hours astern and nine ahead, including UK clock changes.
+# Never compare the Harwich recording against another station.
+func curves(r,x: int,y: int,now: float,scale: float,c):
+    for j in [-2,0,2]:
+        var row: float = y-scale*j
+        r.line(x,row,x+468,row,Color("567576"))
+        r.small(x-48,row+5,str(j),14,SEA,38)
+    var river := PackedVector2Array()
+    var sky := PackedVector2Array()
+    for i in 145:
+        var at := now+(i-36)*300.
+        if c.replay_start and (at<c.start or at>c.start+c.SPAN): continue
+        var u := x+i*3.25
+        river.append(Vector2(u,y-scale*c.sample(at)))
+        if not c.replay_start: sky.append(Vector2(u,y-scale*c.tide.sample(at)))
+    if river.size()>1: r.draw_polyline(river,Color("91e3ca"),3.,true)
+    for i in range(0,sky.size()-2,4): r.draw_line(sky[i],sky[i+2],r.PAPER,1.45,true)
+    for i in 5:
+        r.small(x+i*117-32,y+97,["−3 h","Now","+3 h","+6 h","+9 h"][i],15,r.GOLD if i==1 else SEA,64)
+    r.line(x+117,y-77,x+117,y+76,r.GOLD)
+    r.draw_circle(Vector2(x+117,y-scale*c.sample(now)),5,r.GOLD)

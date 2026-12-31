@@ -1,0 +1,42 @@
+{
+  "daylight": {
+    "model": "almanac/sky",
+    "check": "almanac"
+  },
+  "sky": {
+    "model": "almanac/night/watch",
+    "check": "night"
+  },
+  "moon": {
+    "model": "almanac/sky",
+    "check": "night"
+  },
+  "tides": {
+    "model": "almanac/tide",
+    "check": "tide"
+  },
+  "log": {
+    "model": "waterway",
+    "check": "surge"
+  },
+  "streams": {
+    "model": "stream",
+    "check": "stream"
+  },
+  "today": {
+    "model": "almanac/surge",
+    "check": "surge"
+  },
+  "thunder": {
+    "model": "weather/lightning",
+    "check": "storm"
+  },
+  "weather": {
+    "model": "weather/atmosphere",
+    "check": "weather"
+  },
+  "wind": {
+    "model": "wind",
+    "check": "wind"
+  }
+}

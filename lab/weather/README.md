@@ -2,7 +2,9 @@
 
 Stay alongside at the Hythe. In **F2** choose **June bird trial**, then **Warm front**, seed **0308**, and apply. If already in that trial select **Restart trial** too. Read **W** in the green Companion, then return to the helm and use **F** for half-hour steps. The model starts with cirrus, then cirrostratus and altostratus. Compare the solar watts before and under the rain sheet. About six hours in, warmer air reaches the Hythe. A cold boundary follows later. The preview lets you see a change before you wait for it.
 
-Try **Cold front** from the same start. The narrow band peaks at the Hythe after two hours and near the Osea berth about eight minutes later. A shower behind the band may catch one berth and miss the other. **Sea fog** goes the other way. After an hour, compare visibility at Osea and the Hythe. **Occlusion** brings the two boundaries together. **Force 9 trial** reaches a mean of about 44 kn at ten metres after three hours. It is a wind and weather experiment. The water still lacks the associated sea state. Ordinary seasonal runs exclude this scripted gale.
+Try **Cold front** from the same start. The narrow band peaks at the Hythe after two hours and near the Osea berth about eight minutes later. A shower behind the band may catch one berth and miss the other. **Sea fog** goes the other way. After an hour, compare visibility at Osea and the Hythe. **Occlusion** brings the two boundaries together. **Force 9 trial** reaches a mean of about 44 kn at ten metres after three hours. It is a wind and weather experiment. Both the [wind sea](../waves/README.md) and the [water level](../tide/README.md#weather-on-the-tide) respond. Ordinary seasonal runs exclude this scripted gale.
+
+**North Sea surge** starts after several hours of northerly wind. The weather field supplies a moving occlusion and a period of strong wind from 016° true. The water model knows nothing about the trial name. The pressure and stress history sets the additional height. Check the same seed and date with a different weather system. Wind direction and duration can matter more than a single impressive gust.
 
 ## What went into it
 

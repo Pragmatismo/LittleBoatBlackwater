@@ -6,8 +6,8 @@ const A = Coast.A
 const ORIGIN = A.HYTHE
 const HOUR := 3600.
 const KNOTS := 3600./1852.
-enum { MANUAL, SEASON, FAIR, WARM, COLD, OCCLUDED, FRET, GALE, THUNDER }
-const NAMES := ["Manual wind","Seasonal","Clear spell","Warm front","Cold front","Occlusion","Sea fog","Force 9 trial","Thunderstorm"]
+enum { MANUAL, SEASON, FAIR, WARM, COLD, OCCLUDED, FRET, GALE, THUNDER, SURGE }
+const NAMES := ["Manual wind","Seasonal","Clear spell","Warm front","Cold front","Occlusion","Sea fog","Force 9 trial","Thunderstorm","North Sea surge"]
 const NOTES := ["Wind dials control Aquarius. Clear air for comparison.",
     "A continuous sequence for this date and seed.",
     "High pressure and a clear sky for the night watch.",
@@ -16,7 +16,8 @@ const NOTES := ["Wind dials control Aquarius. Clear air for comparison.",
     "Two fronts meet over the estuary in three hours.",
     "Moist air moves inland over cold water. Check Osea first.",
     "Severe gale in about three hours. Watch the wind sea on I.",
-    "Flashes over the Hythe from 7 s. F4 adjusts lightning and thunder."]
+    "Flashes over the Hythe from 7 s. F4 adjusts lightning and thunder.",
+    "A northerly has been blowing for hours. Compare the two curves in the book on A."]
 var mode := SEASON
 var key := 308
 var start := 0
@@ -78,11 +79,12 @@ func field(utc: int,p: Vector2) -> Dictionary:
         weight=1.-smoothstep(edge-6.,edge,absf(centre))
     var serial := slot if season else 0
     var drift := Vector2.from_angle(lerpf(-.55,.32,pick(serial,1)))
+    if mode==SURGE: drift=Vector2(-.25,.968246)
     var x := km.dot(drift)
     var y := km.cross(drift)
     var advect := x+.018*y*y+1.1*sin(y*.26)
     var speed := lerpf(22.,43.,pick(serial,2)) # km/h
-    var active := mode
+    var active := OCCLUDED if mode==SURGE else mode
     if season:
         var draw := pick(slot,4)
         # Decide the packet once, even when a monthly threshold is crossed.
@@ -105,6 +107,9 @@ func field(utc: int,p: Vector2) -> Dictionary:
         warm_at=cold_at-10.
     elif active==OCCLUDED:
         warm_at=0. if season else 3.
+        cold_at=warm_at
+    if mode==SURGE:
+        warm_at=-1.
         cold_at=warm_at
     var warm := centre-warm_at-advect/speed
     var cold := centre-cold_at-advect/(speed*1.48)
@@ -176,6 +181,14 @@ func field(utc: int,p: Vector2) -> Dictionary:
         from_true=lerpf(from_true,sweep,influence)
         mean_speed+=intensity*(3.75*trough+1.6*uplift+1.1*sheet)
     mean_speed=lerpf(mean_speed,22.65,deep)
+    # The player joins this trial behind a low, after several hours of
+    # northerly wind. No water level is prescribed by the weather scenario.
+    if mode==SURGE:
+        var duration := smoothstep(-9.,-4.,cold)*(1.-smoothstep(1.,6.,cold))
+        pressure-=9.*duration
+        from_true=rad_to_deg(lerp_angle(deg_to_rad(from_true),deg_to_rad(16.),duration))
+        mean_speed=lerpf(mean_speed,17.8,duration)
+    if mode==MANUAL: pressure=1013.25
     var broken := clampf((.40-.024*n.sun+.13*sin(syn*.39))+.24*fresh,.04,.74)
     if active==FAIR and not season: broken=.035
     if mode==MANUAL: broken=0.

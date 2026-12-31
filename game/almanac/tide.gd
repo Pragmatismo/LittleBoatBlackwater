@@ -79,24 +79,28 @@ func slope(at: float) -> float:
 
 # Search across midnight before assigning each extremum to ONE UK day.
 func turns(first: int, end: int) -> Array:
-    if days.has(first): return days[first]
+    return extrema(self,days,first,end)
+
+# The almanac strip and the weather-adjusted river have distinct caches.
+static func extrema(curve,cache: Dictionary,first: int,end: int) -> Array:
+    if cache.has(first): return cache[first]
     var result := []
-    var a := point(first/STEP-2)
-    var b := point(first/STEP-1)
+    var a: float = curve.sample(first-2*STEP)
+    var b: float = curve.sample(first-STEP)
     for i in range(first/STEP,end/STEP+2):
-        var c := point(i)
+        var c: float = curve.sample(i*STEP)
         var high := a<b and b>=c
         if high or (a>b and b<=c):
             var left := (i-2)*STEP
             var right := i*STEP
             while right-left>1:
                 var mid := (left+right)/2
-                if (slope(mid)>0.)==high: left = mid
+                if (curve.slope(mid)>0.)==high: left = mid
                 else: right = mid
             if right>=first and right<end:
-                result.append({"utc":right,"high":high,"level":sample(right)})
+                result.append({"utc":right,"high":high,"level":curve.sample(right)})
         a = b
         b = c
-    if days.size()>=64: days.clear()
-    days[first] = result
+    if cache.size()>=64: cache.clear()
+    cache[first] = result
     return result

@@ -84,7 +84,7 @@ func run():
     await process_frame
     await process_frame
     trial.options.perform(21)
-    check(not c.replay_start and trial.water.level==c.tide.sample(c.utc),"Same date, prediction")
+    check(not c.replay_start and trial.water.level==c.tide.sample(c.utc)+c.surge.height(c.utc),"Same date, forecast restored")
     r.go(r.last_page())
     await process_frame
     await process_frame

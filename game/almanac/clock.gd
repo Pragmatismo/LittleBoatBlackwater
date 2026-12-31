@@ -5,6 +5,7 @@ const SPAN := 14*86400
 var start := Time.get_unix_time_from_datetime_string(Gauge.START)
 var utc: int
 var fraction := 0.
+var surge := preload("res://almanac/surge.gd").new()
 var tide := preload("res://almanac/tide.gd").new()
 var replay_start: int # zero selects the astronomical model
 var date := {}
@@ -52,7 +53,7 @@ func local_minutes() -> float:
     return (posmod(utc+zone,86400)+fraction)/60.
 
 func sample(at: float) -> float:
-    if not replay_start: return tide.sample(at)
+    if not replay_start: return tide.sample(at)+surge.height(at)
     return gauge(at)
 
 func gauge(at: float) -> float:
@@ -61,7 +62,7 @@ func gauge(at: float) -> float:
     return lerpf(Gauge.LEVELS[i],Gauge.LEVELS[i+1],x-i)
 
 func slope(at: float) -> float:
-    if not replay_start: return tide.slope(at)
+    if not replay_start: return tide.slope(at)+(surge.height(at+30.)-surge.height(at-30.))/60.
     var lo := maxf(replay_start,at-450.)
     var hi := minf(replay_start+SPAN,at+450.)
     return (sample(hi)-sample(lo))/maxf(1.,hi-lo)
@@ -69,13 +70,15 @@ func slope(at: float) -> float:
 func state_at(at: int,location: Vector2) -> Dictionary:
     var inside := not replay_start or (at>=start and at<=start+SPAN)
     return {"sun":SkyTime.sun(at,location),"moon":SkyTime.lunar(at,location),"utc":at,"site":location,
-        "osea_prediction":tide.sample(at),"datum":"m AOD","residual":null,"local_adjustment":null,
+        "osea_prediction":tide.sample(at),"datum":"m AOD","residual":null,
+        "weather_adjustment":null if replay_start or not surge.wind else surge.height(at),
+        "weather_parts":null if replay_start or not surge.wind else surge.parts(at),"local_adjustment":null,
         "harwich_observation":gauge(at) if at>=start and at<=start+SPAN else null,
         "level":sample(at) if inside else null,"wind":null,"cloud":null,
         "source":source() if inside else "Outside replay"}
 
 func source() -> String:
-    return "Harwich E71439   ·   gauge replay" if replay_start else "Osea   ·   astronomical estimate"
+    return "Harwich E71439   ·   gauge replay" if replay_start else ("Osea   ·   tide + weather" if surge.wind else "Osea   ·   astronomical estimate")
 
 func next_turn() -> Dictionary:
     for day in [date.midnight,date.midnight+86400]:
@@ -87,7 +90,10 @@ func turns(midnight: int) -> Array:
     var result := []
     var first := SkyTime.from_wall(midnight)
     var end := SkyTime.from_wall(midnight+86400)
-    if not replay_start: return tide.turns(first,end)
+    if not replay_start:
+        if not surge.wind: return tide.turns(first,end)
+        surge.sync()
+        return tide.extrema(self,surge.days,first,end)
     var series := Gauge.LEVELS
     # Keep the strongest extremum within three hours. Ignore small reversals
     # in 15-minute means. A flat crest uses the first matching sample.

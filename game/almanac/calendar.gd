@@ -5,6 +5,7 @@ var page := SubViewport.new()
 var leaf := Leaf.new()
 var hinge := Node3D.new()
 var reading := false
+var weather_key := []
 
 func fit(boat,clock):
     boat.add_child(self)
@@ -49,7 +50,10 @@ func fit(boat,clock):
 
 func sync():
     var day: int = leaf.clock.date.midnight
-    if day==leaf.printed and leaf.anchor==leaf.clock.replay_start: return
+    var surge = leaf.clock.surge
+    if surge.wind: surge.sync()
+    if day==leaf.printed and leaf.anchor==leaf.clock.replay_start and weather_key==surge.signature: return
+    weather_key=surge.signature
     leaf.printed = day
     leaf.anchor = leaf.clock.replay_start
     leaf.queue_redraw()

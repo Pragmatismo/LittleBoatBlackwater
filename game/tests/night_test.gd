@@ -96,5 +96,7 @@ func integration(stars: Dictionary):
         if events.has(name):
             var sign_y := 1. if name=="rise" else -1.
             check(A.lunar(events[name]-60).altitude*sign_y<0. and A.lunar(events[name]+60).altitude*sign_y>0.,"Crossing "+name)
+    trial.free()
+    await create_timer(.2).timeout
     print("Night failures ",errors)
     quit(errors)

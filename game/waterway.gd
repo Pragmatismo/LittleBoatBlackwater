@@ -38,6 +38,7 @@ var level := 0.0
 var rate := 0.0
 
 func _init(at_maldon:=false,upper:=false):
+    clock.surge.wind = wind
     minutes = 515.
     regional = upper
     if regional:

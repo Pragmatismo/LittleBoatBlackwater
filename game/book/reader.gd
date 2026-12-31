@@ -27,12 +27,15 @@ var tide_pages := preload("res://book/tide_pages.gd").new()
 var watch_pages := preload("res://book/watch_pages.gd").new()
 var thunder_page := preload("res://book/thunder_page.gd").new()
 var weather_page := preload("res://book/weather_page.gd").new()
+var today := preload("res://book/almanac_page.gd").new()
+var lessons := preload("res://book/lessons.gd").new()
+var example := false
 var annual := preload("res://book/daylight.gd").new()
 
 func almanac_page() -> int:
     return FIRST_BIRD+book.birds.size()
 
-const MARKS := ["daylight","sky","moon","tides","log","streams","thunder","weather","wind","methods"]
+const MARKS := ["daylight","sky","moon","tides","log","streams","today","thunder","weather","wind","methods"]
 
 func last_page() -> int:
     return almanac_page()+MARKS.size()-1
@@ -90,7 +93,20 @@ func last_sighting():
             go(FIRST_BIRD+i,true)
             return
 
+func sea_mark() -> String:
+    if spread<almanac_page() or spread>=last_page(): return ""
+    return MARKS[spread-almanac_page()]
+
+func today_page() -> int:
+    return almanac_page()+MARKS.find("today")
+
+func toggle_example():
+    if sea_mark().is_empty(): return
+    example=not example
+    queue_redraw()
+
 func go(page: int, notes:=false):
+    example=false
     spread = clampi(page,0,last_page())
     credits = false
     plate = null
@@ -117,6 +133,8 @@ func handle(e) -> bool:
             KEY_RIGHT, KEY_PAGEDOWN: go(spread+1)
             KEY_HOME: go(0)
             KEY_C: go(3)
+            KEY_A: go(today_page())
+            KEY_P: toggle_example()
             KEY_T: go(spread+1 if spread in [tides_page(),tides_page()+1] else tides_page())
             KEY_L: go(last_page()-3)
             KEY_W: go(last_page()-2)
@@ -136,6 +154,7 @@ func handle(e) -> bool:
                     for pair in buttons:
                         if pair[0].has_point(pointer):
                             match pair[1]:
+                                -7: toggle_example()
                                 -6: last_sighting()
                                 -5: go(spread,not studying)
                                 -1: return true
@@ -203,6 +222,7 @@ func _draw():
         line(681+i,28,681+i,705,shade)
     var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
     if spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
+    elif spread==today_page(): section = "T O D A Y ’ S    A L M A N A C"
     elif spread==last_page(): section = "V I I I    /    H O W   W E   K N O W"
     elif spread==last_page()-1: section = "V I I    /    W I N D   &   L E E W A Y"
     elif spread==last_page()-3: section = "V I    /    T H U N D E R   &   L I G H T N I N G"
@@ -211,11 +231,18 @@ func _draw():
     elif spread>almanac_page(): section = "I V    /    T H E   N I G H T   W A T C H"
     for side in 2:
         var x := 83+638*side
-        small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else section,14,TEAL,556)
+        if side==0 and not sea_mark().is_empty():
+            small(x,68,"EXAMPLE     /     TIME RUNS ON" if example else "S E A    &    S K Y     /     A Q U A R I U S",14,RUST if example else TEAL,362)
+        else:
+            small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else section,14,TEAL,556)
         line(x,83,x+556,83)
         line(x,659,x+556,659)
-        label_at(x,688,str(1+spread*2+side),19,INK,556)
-    if spread==0: front()
+        if sea_mark().is_empty(): label_at(x,688,str(1+spread*2+side),19,INK,556)
+        else: small(45 if side==0 else 1274,686,str(1+spread*2+side),15,RUST,40)
+    tabs()
+    if example: lessons.draw(self,sea_mark())
+    elif spread==today_page(): today.draw(self)
+    elif spread==0: front()
     elif spread==1: equipment()
     elif spread==2: season()
     elif spread==3: calendar()
@@ -239,6 +266,31 @@ func _draw():
         button(Rect2(479,737,213,38),-6)
         small(479,763,"G   Last sighting",18,GOLD,213)
         small(692,763,"Time runs on   ·   Q   Helm   /   X   Stop",15,PAPER,324)
+
+func tabs():
+    var mark := sea_mark()
+    var chapter := mini(spread,2)
+    if spread>=almanac_page(): chapter=3
+    if spread==today_page(): chapter=4
+    if spread==last_page(): chapter=5
+    var targets := [0,1,2,almanac_page(),today_page(),last_page()]
+    for i in targets.size():
+        var x:=83+(i%3)*186+(638 if i>=3 else 0)
+        var rect:=Rect2(x,13,178,32)
+        draw_rect(rect,TEAL if chapter==i else Color("e6d6b4"))
+        button(rect,targets[i])
+        small(x,35,["Contents","Aboard","Landscape","Sea & Sky","A   Today’s Almanac","Sources"][i],16,PAPER if chapter==i else INK,178)
+    if mark.is_empty(): return
+    for i in MARKS.size()-1:
+        var x:=86+109*(i%5)+(638 if i>=5 else 0)
+        var active: bool=MARKS[i]==mark
+        var rect:=Rect2(x,665,103,31)
+        if active: draw_rect(rect,TEAL)
+        button(rect,almanac_page()+i)
+        small(x,686,book.sea[MARKS[i]].tab,16,PAPER if active else TEAL,103)
+    draw_rect(Rect2(457,48,182,31),RUST if example else TEAL)
+    button(Rect2(457,48,182,31),-7)
+    small(457,69,"P    Back to live" if example else "P    See example",16,PAPER,182)
 
 func front():
     label_at(85,159,"A Little Companion",39,TEAL,550)

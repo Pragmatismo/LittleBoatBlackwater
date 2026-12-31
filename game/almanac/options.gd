@@ -228,7 +228,7 @@ func _draw():
     if A.from_wall(wall)!=A.from_wall(wall,true):
         button(222,253,400,31,"Repeated hour   ·   Switch GMT / BST",13)
     else:
-        var explanation := "Osea estimate   ·   %+.2f m AOD   ·   No weather correction"%c.tide.sample(utc)
+        var explanation := "Osea   ·   %+.2f m AOD   ·   Astronomy alone before weather"%c.tide.sample(utc)
         if stamp.hour!=d.hour: explanation = "UK clocks go forward. The missing hour will advance to 02:%02d."%d.minute
         label(0,271,844,explanation,16,MINT)
     for j in 3:
@@ -260,5 +260,5 @@ func _draw():
     label(0,565,844,"Current    ·    %s    %02d:%02d %s    ·    %+.2f m AOD    ·    %.0f W solar"%[A.date_label(c.date),c.date.hour,c.date.minute,c.date.zone,trial.water.level,trial.craft.solar],17)
     var wx = trial.water.sky_at(c.utc,trial.craft.position)
     label(0,594,844,"%s   /   %s   ·   %.1f hPa   ·   %.1f °C"%[c.source(),wx.sky,wx.pressure,wx.temperature],15,MINT)
-    label(0,632,844,hint if hint else "R   ·   Return to astronomical tide" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
+    label(0,632,844,hint if hint else "R   ·   Return to tide + weather" if c.replay_start else "R   ·   Replay Harwich gauge from 11 Dec 2026    /    Changing the date exits replay.",15,GOLD)
     for i in 4: button(43+i*191,658,184,46,["Save current","Restore","Cancel","Apply"][i],14+i,i==3)

@@ -104,6 +104,8 @@ def build():
     notes.extend(["Finder charts use the catalogue alongside the game sky. The table gives grid bearings and geometric elevations at the boat, including objects below the horizon. Brightness, colour and skyglow are artistic. The telescope identifies points of light and does not resolve the surfaces of planets.",
                   "[Data and limits](../../game/almanac/night/README.md) · "
                   "[Polaris](https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/) · "
+                  "[Finding north with the pointers](https://www.life.org.uk/app/uploads/2023/06/life-goes-online-worksheets-city-stargazing.pdf#page=2) · "
+                  "[First quarter](https://science.nasa.gov/moon/observe-the-moon-night/observe-at-home/) · "
                   "[Orion](https://science.nasa.gov/asset/hubble/orion-constellation/) · "
                   "[Star colours](https://science.nasa.gov/universe/stars/types/) · "
                   "[Earthshine](https://science.nasa.gov/earth/earth-observatory/earthshine-83782/) · "
@@ -112,7 +114,7 @@ def build():
     notes.append("## Tides")
     for title, passage in chapters["tides"]:
         notes.extend(["### " + title, passage])
-    notes.extend(["The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. Weather and creek height corrections are unavailable. Gauge replay replaces the game level and never supplies an Osea residual.",
+    notes.extend(["The Moon strip uses local noon. The band joins successive predicted highs and lows separately. Each range is the absolute change from the previous turn, even across midnight. The live spread uses the current clock, water level, position, seabed and modelled stream. We apply a regional weather contribution with separate pressure, shelf and estuary terms. Creek height corrections remain unavailable. Gauge replay replaces the game level and never supplies an Osea residual.",
                   "[Tidal cycles](https://ntslf.org/tides/about-tides/tides-faq) · "
                   "[Surges](https://ntslf.org/storm-surges/about-storm-surges) · "
                   "[Harmonic prediction](https://tidesandcurrents.noaa.gov/about_harmonic_constituents) · "
@@ -146,6 +148,21 @@ def build():
                   "[NASA Glenn · Drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) · "
                   "[Model, controls and checks](../../lab/wind/README.md)",
                   "The live plate uses true bearings. The local wind is relative to land and the apparent wind subtracts velocity over ground. Leeway compares the bow with motion through water while making headway. The wind, bank shelter and drag coefficients are game estimates. The striped socks are qualitative cues."])
+    notes.extend(["## Sea & Sky · field trials",
+        "The tide log gives approximate geocentric lunar distance rounded to 1,000 km. The height and timing come from the harmonics, with no second correction for lunar distance.",
+        "Today’s Almanac compares astronomy with the combined curve at one instant. The weather terms are model outputs. The time of peak excess can differ from the time of highest water. Replay has one measured trace. Each example below is a teaching diagram independent of the running world.",
+        "[Met Office · Storm surge](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/storm-surge) · [Pressure, wind and limits](../../lab/tide/README.md)"])
+    trials = read("data/sea.json")
+    assert list(trials) == list(chapters["sea"])
+    for mark, page in chapters["sea"].items():
+        model = trials[mark]["model"] + ".gd"
+        test = "tests/" + trials[mark]["check"] + "_test.gd"
+        for path in (model, test):
+            assert (GAME.parent / path).is_file(), path
+        assert page["question"] and page["plate"] and len(page["passages"]) == 2
+        notes.extend(["### " + page["title"], *page["passages"], page["caption"],
+            "**Try aboard** · " + page["question"],
+            f'Bookmark `{mark}` · Plate `{page["plate"]}` · [Simulation](../../game/{model}) · [Regression](../../game/{test})'])
     notes.append("## How we know")
     for title, passage in chapters["methods"]:
         notes.extend(["### " + title, passage])

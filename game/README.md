@@ -16,7 +16,7 @@ Click an index entry or a projecting tab. Use the wheel or arrows to turn pages,
 
 ## Start at Hythe Quay
 
-The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 on a rising astronomical tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
+The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 on a rising tide with simulated weather. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.
 
 **M** opens the chart. Wheel zooms towards the pointer and right drag pans. Hover to see the British National Grid position and simulated depth. The white frame marks the sailing limits. The chart shows relief throughout the tide, so some of the flats can be underwater. The boat keeps moving with the chart open. The bottom strip gives the current area when driving.
 
@@ -68,9 +68,11 @@ Changing a manual dial in **F2** selects **Manual wind**. Set the wind from 0–
 
 Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
 
-**F2** pauses for [date, light and weather options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to use the astronomical tide at the current date. The June birds are still present for testing.
+**F2** pauses for [date, light and weather options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to restore tide and weather at the current date. The June birds are still present for testing.
 
-Open the green book and press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. The weather and wind spreads follow, then **How we know**.
+In the green Companion, press **A** for **Today’s Almanac**. The dashed trace follows astronomy alone. Green shows the simulated river. Press **P** for the illustrated principle and again to return. Time continues aboard. Try **F2 → June bird trial → North Sea surge → Apply** with seed 0308. If repeating a preset, select **Restart trial**. Follow the wet mark on a pile as the wind eases. Compare the same date with manual wind at zero on a fresh start.
+
+Press **T** to inspect the tide and Moon strip. Hover over a day to read its highs, lows and changes in height. **T** again opens the live curve, next turn and conditions under Aquarius. A third **T** opens **Two journeys**. Run the pointer along the two graphs to compare water height and stream speed at the same time and place. The weather and wind spreads follow, then **How we know**.
 
 ## The night watch
 
@@ -128,7 +130,7 @@ Cast off from the east pontoon and head west. Keep Byrhtnoth on your left as you
 
 The [original design sheet](../coast/README.md) shows where the two short trials sit. Switching reaches starts a fresh trip at the other berth and keeps the clock, battery and camera lock. The intervening coast is a proposal. Maldon is compressed for the view from the water. Buildings, boats and the statue are scenery. Most props have no collision.
 
-**maldon.gd** shapes the banks and channel in local metres. Maldon uses the same astronomical tide as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
+**maldon.gd** shapes the banks and channel in local metres. Maldon uses the same weather-adjusted tide as the Fleet with an illustrative reversing current and invented depths. **view/maldon_front.gd** builds the skyline, park, club and quay. The barges move with the tide, the wreck stays on the mud and the lakes keep their own levels. This is game scenery, never for navigation.
 
 ## A first run at Tollesbury (1)
 

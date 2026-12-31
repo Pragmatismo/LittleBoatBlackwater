@@ -77,10 +77,11 @@ func integration():
     var w=game.water.wind.weather
     var t: int=c.utc
     var p: Vector2=game.craft.position
-    var tide: float=game.water.level
     menu.edit()
     menu.pattern=Wx.WARM
     menu.perform(17)
+    var tide: float=game.water.level
+    check(tide==c.sample(t),"Pattern edit refreshes the live river")
     var clear: float=game.craft.solar
     var future := t+5*3600
     var preview=game.water.state_at(future,p)

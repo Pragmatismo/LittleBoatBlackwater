@@ -83,7 +83,7 @@ func _draw():
         if i: draw_line(Vector2(x,507),Vector2(x,587),GOLD,1.3)
     var zone: String = d.zone
     if change: zone = "UK local time"
-    var mode := "Gauge replay   ·   15 min samples" if clock.replay_start else "Astronomical   ·   Game only"
+    var mode := "Gauge replay   ·   15 min samples" if clock.replay_start else "Tide + weather   ·   Game only"
     write_line(624,"%s   ·   %s"%[mode,zone],22,RED,29,602,true)
     rule(649)
     write_line(695,"F R O M    T H E    L O G",20,GOLD,0,660,true)

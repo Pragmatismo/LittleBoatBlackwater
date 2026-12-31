@@ -63,6 +63,10 @@ func set_scenario_time(utc: int):
 
 # Weather-only edits keep the prop wash and the astronomical clock intact.
 func sync_weather():
+    water.advance(0.)
+    craft.tick(0.,0.,0.,water)
+    if pad: pad.sync()
+    if companion.visible: companion.queue_redraw()
     wind_sound.thunder.reset()
     view.storm.reset(view)
     craft.air=water.air(craft.position)

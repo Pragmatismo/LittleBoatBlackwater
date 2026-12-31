@@ -30,6 +30,7 @@ func passage(t,start: int,pattern: int,degrees: float) -> float:
     var peak := 0.
     var count := 0
     var panes := Vector2.ZERO
+    var wet_seconds := Vector2.ZERO
     var cockpit := false
     for i in 2100:
         w.advance(DT)
@@ -38,21 +39,23 @@ func passage(t,start: int,pattern: int,degrees: float) -> float:
         s.tick(DT,b,w)
         count=maxi(count,s.flying.size())
         panes=panes.max(s.glass)
+        # Both panes can saturate on a single crest. Compare exposure over the run.
+        wet_seconds+=s.glass*DT
         for plume in s.flying:
             peak=maxf(peak,plume.point.y-w.level)
     for y in range(46,80):
         for x in 32:
             if s.film.get_pixel(x,y).r>0.: cockpit=true
-    print(pattern," at ",degrees,"° peak ",peak," m, groups ",count,", glass ",panes,", cockpit ",cockpit)
+    print(pattern," at ",degrees,"° peak ",peak," m, groups ",count,", glass ",panes,", wet seconds ",wet_seconds,", cockpit ",cockpit)
     check(count>0 and count<=s.CAPACITY,"Bounded spray")
     if pattern==w.Wind.Weather.FAIR:
         check(panes==Vector2.ZERO and s.rain_coat==0.,"Fair weather leaves windows clear")
     elif degrees==180.:
         check(cockpit and panes.x*panes.y>0. and s.rain_coat>0.,"Spray over the roof in a head sea")
     elif degrees==135.:
-        check(panes.y>panes.x,"Starboard bow takes spray")
+        check(wet_seconds.y>wet_seconds.x,"Starboard bow takes spray")
     elif degrees==225.:
-        check(panes.x>panes.y,"Port bow takes spray")
+        check(wet_seconds.x>wet_seconds.y,"Port bow takes spray")
     return peak
 
 func run():

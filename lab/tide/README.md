@@ -1,14 +1,45 @@
-# Tides for Aquarius · stage 2A
+# Tides for Aquarius · astronomy and weather
 
 This is an offline teaching model for a fictional boat. Keep it out of real navigation. There is **one** time-varying water surface for the game. We can recognise a spring tide by the extra mud it uncovers, but cannot yet predict the delay along a particular creek.
 
 ## Three questions for the book
 
 1. **What would the sky lead us to expect?** Add many periodic contributions, each with its own strength and timing. Their interference produces spring and neap cycles, unequal successive tides and slower changes. The Moon strip uses the sky model at local noon. It never sets the water height.
-2. **What did the weather change?** A residual needs a measurement and prediction at the same place, instant and vertical reference. It also contains river effects and prediction and measurement errors. The game has no weather correction yet. F2 then R plays the Harwich observations in place of the astronomical surface. Never subtract Osea from Harwich or add a second surge to that recording.
+2. **What did the weather change?** A residual needs a measurement and prediction at the same place, instant and vertical reference. It also contains river effects and prediction and measurement errors. The game calculates a separate synthetic weather contribution. F2 then R plays the Harwich observations in place of the astronomical surface. Never subtract Osea from Harwich or add a second surge to that recording.
 3. **What does that mean here?** The bed, boat draught and clearance vary independently of the survey zero. The upper Blackwater [stream model](../stream/README.md) uses both the estimated height and the rate of rise or fall to drive horizontal movement. The surface still shares one clock across the map. Local slack can differ from the turn of the tide.
 
 [National Tidal and Sea Level Facility](https://ntslf.org/tides/about-tides/tides-faq) · [Surges](https://ntslf.org/storm-surges/about-storm-surges) · [NOAA harmonic constituents](https://tidesandcurrents.noaa.gov/about_harmonic_constituents)
+
+## Weather on the tide
+
+The [Met Office](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/storm-surge) explains wind setup and the approximate centimetre per hPa response. [NTSLF](https://ntslf.org/storm-surges/about-storm-surges) explains the role of the rotating sea. These references motivate the signs and scales. **All response times, effective lengths, depths and the regional wind proxy below are design estimates.** No observed Osea surge series has been fitted. This is an offline experiment, unsuitable for forecasting.
+
+[Surge](../../game/almanac/surge.gd) samples the mean atmosphere at the Osea berth every 15 minutes UTC. Gusts, shelter, the boat’s speed and wave crests cannot pump water into the estuary. Wind stress is air density × drag coefficient × speed squared. Each signed component has its own response history, normalised to keep a steady input steady.
+
+| Contribution | Equilibrium height in metres | History |
+|---|---|---|
+| Pressure | (1013.25 − hPa) × 100 / (1025 × 9.81) | Fastest adjustment |
+| Shelf proxy | Southward stress × 190,000 / (24 × 1025 × 9.81) | Delayed, most weight near five hours |
+| Along the Blackwater | Westward stress × 14,000 / (4 × 1025 × 9.81) | Most weight near an hour |
+
+The wind terms balance stress against a water slope over idealised lengths and depths. Air density 1.225 kg/m³, drag coefficient 0.00155, water density 1025 kg/m³. A single air sample stands in for the regional wind. Real remote storms, rotation, tide–surge interactions, discharge, impounding behind walls and different levels up each creek are beyond this approximation. A positive contribution can accompany a falling river. Peak excess, extra height at predicted high water and the difference between two peak heights can all differ.
+
+Reconstruct the last ten hours for any requested time, taper the oldest two hours and interpolate cached quarter-hours with cubic curves. Two empty taps keep the interpolation causal. The first manual wind establishes a steady sea at reference pressure. Later edits use the saved history (up to 64 changes), converting deck speed to the same ten-metre estimate as the waves by dividing by 0.84. Switching scenarios replaces their weather history. All source data ship with the game. No live service or observation fallback is used.
+
+The clock adds the terms once, finds extrema of that combined curve on each UK day and calculates its slope for the streams. The illustrated fortnight stays astronomical. The daily pad, chart preview, exposed bed, waves and boat use the active surface. In a dated waterway query `weather_adjustment` is the sum in metres, `weather_parts` gives pressure, shelf and estuary in that order. Both are null on replay. `residual` remains null in both modes.
+
+### Repeatable checks
+
+Run `godot --headless --path game --script tests/surge_test.gd` and the companion, tide, stream and waves tests. On the 14 June 2026 trial at 10:15 BST with seed 0308 the model gives these comparisons.
+
+| Trial | Model high water near noon, m AOD |
+|---|---:|
+| Calm manual | 2.40 |
+| Sustained NE, 12 m/s at deck | 2.71 |
+| Sustained SW, 12 m/s at deck | 2.09 |
+| North Sea surge | 3.08 |
+
+At grid (6340, 2550), the original 0.70 m test hull has 0.28 m clearance with that NE wind and touches bottom with the SW wind. The test uses the mapped bed. Changing wind at the helm takes time to produce the opposite effect. For another contrast, anchor the Force 9 trial three hours earlier. At astronomical high water the pressure term adds 35 cm while shelf and river wind remove 23 and 26 cm. The combined crest arrives roughly eight minutes early. These are regression examples, not measurements.
 
 ## From Harwich to the game
 

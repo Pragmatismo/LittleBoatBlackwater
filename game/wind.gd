@@ -34,7 +34,7 @@ func configure(degrees_from: float,metres_per_second: float,gusts: bool,at: int=
         while sea_edits and sea_edits.back()[0]>at: sea_edits.pop_back()
         if not sea_edits or sea_edits.back()[0]!=at:
             sea_edits.append([at,speed,from_deg])
-        while sea_edits.size()>64 or (sea_edits and sea_edits.front()[0]<at-7200):
+        while sea_edits.size()>64 or (sea_edits and sea_edits.front()[0]<at-43200):
             sea_edits.pop_front()
     weather.set_pattern(Weather.MANUAL,weather.key,0)
     from_deg = fposmod(degrees_from,360.)
