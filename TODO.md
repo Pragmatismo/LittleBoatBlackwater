@@ -1,6 +1,11 @@
-# The Blackwater through the year
+# Little Boat in the Blackwater · Development roadmap
 
-A working to-do list for the calendar, sky, tides, weather and living shore.
+**Next up** — model the weather contribution to water level, then finish cloud shadows and solar charging. After that, move straight into seasonal wildlife and the Companion. The map register below lets us improve individual reaches as we work on them. A full coastline rebuild can wait.
+
+1. [Atmospherics](#atmospherics) · water, waves, weather and power
+2. [Mapping](#mapping) · bed evidence and shoreline detail
+3. [Landscape](#landscape) · wildlife, habitats and local history
+4. [Human landscape](#human-landscape) · later work on boats, people and lights
 
 A player leaves the Hythe in the light, notices a bank of cloud building, checks the battery and decides whether to go round Osea. Coming home in the dark, they recognise the Plough and find north. On the next trip they look for the same birds on a different stretch of mud because they remember what the tide did.
 
@@ -8,11 +13,19 @@ That is the standard for a useful simulation. Give the player real relationships
 
 This is a plan. The game is unsuitable for real navigation, passage planning or tide predictions.
 
-## 1 · Start with one night at Hythe Quay
+## Atmospherics
 
-**First playable milestone.** Tie up on 11 December 2026, run through midnight into the 12th, watch the tide against a pile, see the Sun go down and check the panel output at dawn. Repeat at 1×, 4× and 12×. Keep the current June bird trial available separately until it has matching environmental data.
+**The water, waves, weather** · Most systems are playable together. The numbered milestones throughout the roadmap retain their original references for the research notes.
 
-**Stages one and 2A are playable.** See the [calendar notes](game/almanac/README.md) and [astronomical tide checks](lab/tide/README.md). F2 selects the clock. F2 then R selects the optional Harwich gauge replay. Press D in the book for daylight, N for the night watch and T twice for the live tide page. The wildlife cast stays in June. **W** in the Companion opens the [weather outlook](lab/weather/README.md). The save slot covers clock, tide mode, wind, weather and battery.
+- [ ] **First · Weather and water level.** Combine the effects of pressure and sustained wind with the astronomical tide. Compare the same spring tide in calm conditions, a surge and a wind-driven fall in level. Check access to drying creeks, the chart, keel clearance and the live Companion page together.
+- [ ] **Second · Light and energy.** Follow a cloud shadow from the far shore onto Aquarius. Compare the change at the panels with the battery log over the whole passage.
+- [ ] **Final checks.** Repeat the passage with the weather and sound controls below. Record any local mapping problems against the relevant reach.
+
+### 1 · Start with one night at Hythe Quay
+
+**Repeatable test.** Tie up on 11 December 2026, run through midnight into the 12th, watch the tide against a pile, see the Sun go down and check the panel output at dawn. Repeat at 1×, 4× and 12×. Keep the current June bird trial available separately until it has matching environmental data.
+
+**Clock and tide controls.** See the [calendar notes](game/almanac/README.md) and [astronomical tide checks](lab/tide/README.md). F2 selects the clock. F2 then R selects the optional Harwich gauge replay. Press D in the book for daylight, N for the night watch and T twice for the live tide page. The wildlife cast stays in June. **W** in the Companion opens the [weather outlook](lab/weather/README.md). The save slot covers clock, tide mode, wind, weather and battery.
 
 - [x] Introduce one simulation clock with a real UTC start instant, elapsed simulation time and explicit pause, wait, save and restore. Default to one simulated second per real second. Advance it once per simulation step in [trial.gd](game/trial.gd). Keep rendering smooth between samples.
 - [x] Display UK civil time using Europe/London, with GMT or BST where ambiguous. Keep UTC on source records. Test both clock changes, leap day, New Year, a long wait and a saved game opened on a computer set to another time zone. Make the repeated autumn hour unambiguous in the log.
@@ -23,35 +36,32 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 
 **Pass when** the instruments, shoreline, sky and battery agree at a chosen timestamp across playback speeds. Keep this small replay as a permanent regression test. A fixed, repeatable scenario also gives story missions fair retries.
 
-## 2 · Give each tide a date and a place
+### 2 · Give each tide a date and a place
 
-### 2A · Astronomical water level
+#### 2A · Astronomical water level
 
 - [x] Use offline harmonics, the shared clock and one Osea transfer across the game. Keep the measured Harwich fortnight available separately. Leave the residual unset until comparable data exist.
 - [x] Show the Moon strip, highs and lows, changes in height and a live curve. End the book with sources, methods and limitations.
 - [x] Compare the Harwich calculation with a measured fortnight and check an entire game year. Record largest range, highest prediction and highest observation separately in [the lab](lab/tide/README.md).
 
-### Shoreline review before 2B
-
-- [x] Map the opposite bank and Heybridge lock, trace defences, merge historical sonar where available and identify the source on the chart. [Survey sheet](coast/upper/shoreline.png)
-- [x] Check the two drying roads, the Basin and the Maylandsea branches at spring and neap high water in the simulation.
-- [ ] Seek independent ODN bed levels for the unsounded western and southern branches, especially Mundon Creek. Check real access windows and compare the bends and benches on FP 39 with field observations.
+#### Weather contribution and independent checks
 
 - [x] Keep three distinct quantities in metres relative to one documented datum. **Prediction** is the astronomical tide. **Observation** is the measured water level. **Residual** is observation minus prediction at the same station, time and datum. Never add a simulated surge to a gauge record that already contains the weather.
 - [ ] Preserve the [Harwich E71439 station metadata](https://environment.data.gov.uk/flood-monitoring/id/stations/E71439.html) and [EA gauge documentation](https://environment.data.gov.uk/flood-monitoring/doc/tidegauge). Check vertical references against the terrain. Never mix chart datum heights with mAOD without a verified local conversion. Record missing samples and quality flags.
 - [ ] Find licensed local predictions or constituents and independent checks for Maldon, Heybridge, Osea and the Lawling branch. Measure high and low water timing and height errors separately on held-out spring and neap days. Until then label the regional estimate as an Osea approximation. Avoid inventing a precise offset for every creek.
 - [ ] Add a separate weather contribution to astronomical runs only. Keep fresh downloads optional. Cache permitted data locally and save the dataset version. If a source is unavailable, make the fallback visible.
-### 2B · Tidal streams
 
-- [x] Compute [depth-dependent streams](lab/stream/README.md) from the finished bed. Check flood and ebb, spring and neap days, reversal lag, shallow cut-offs, disconnection, free drift and mooring. Compare water height with speed in the Companion and preview set and drift on the chart.
+#### 2B · Tidal streams
+
+- [x] Compute [depth-dependent streams](lab/stream/README.md) from the current mapped bed. Check flood and ebb, spring and neap days, reversal lag, shallow cut-offs, disconnection, free drift and mooring. Compare water height with speed in the Companion and preview set and drift on the chart.
 - [ ] Validate set, speed and reversal time against independent local observations with position, date, time zone and sampling depth. Check recirculation near Marconi and the effect of river discharge above Heybridge.
 - [ ] Model local water levels and retained pools. Check that drying, reflooding, clearance, wake and wildlife continue to agree when different parts of the estuary have different levels.
-- [ ] Extend the live page with pressure and wind once available. Compare perigee, wind and pressure before explaining an unusually high water level.
+- [ ] Extend the live page with the modelled pressure and wind contributions. Compare perigee, wind and pressure before explaining an unusually high water level.
 - [ ] Give the player a way to find annual extremes and compare them with observations over matching periods when available. A picture of the Moon alone cannot tell us whether the tide is coming in at Maldon.
 
 References · [National Tidal and Sea Level Facility, tides FAQ](https://ntslf.org/tides/about-tides/tides-faq) · [surges](https://ntslf.org/storm-surges/about-storm-surges) · [tidal levels](https://ntslf.org/tides/definitions)
 
-## 3 · Put a real sky over the boat
+### 3 · Put a real sky over the boat
 
 The [night watch](game/almanac/night/README.md) is playable. Use F2 for three evening and night presets and N in the book for the finder charts.
 
@@ -60,9 +70,8 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Check the 15–16 November watch at 18:00, 22:00 and 02:00, the June comparison, the Plough pointers, Orion’s Belt, Polaris, planetary positions and objects below the horizon. Record sample errors in the sky notes.
 - [x] Separate visibility from position with twilight, magnitude, elevation, Moon glare, directional town glow and weather-driven cloud. Reflect moonlight from waves, the lake and wet mud.
 - [ ] Compare against a second independent ephemeris such as [USNO](https://aa.usno.navy.mil/data/api.html), particularly for planets where reference and game share series coefficients. Check atmospheric refraction, lunar limb times and stellar proper motion.
-- [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Repeat the same watch from Maldon and Osea under clear and overcast skies.
 
-## 4 · Weather the player can read
+### 4 · Weather the player can read
 
 - [ ] Collect dated local observations and seasonal distributions for temperature, dew point, pressure and trend, wind, gusts, cloud, rainfall, visibility and solar irradiance. Record station exposure, observation height and gaps. Start with a clear spell, a warm front and a showery cold front.
 - [x] Use Shoeburyness monthly normals and the Leigh sea temperature cycle. Compare generated years with annual rainfall, wet days and wind. Keep the assumptions in the [weather lab](lab/weather/README.md).
@@ -77,7 +86,7 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 
 Reference · [Met Office guide to weather charts and fronts](https://www.metoffice.gov.uk/api/assets/file/factsheet_11-interpreting-weather-charts_2023pdf?prefix=assets)
 
-## 5 · Make the wind felt at the helm
+### 5 · Make the wind felt at the helm
 
 - [x] Store air and water velocities in metres per second. Report wind **from** true north clockwise and current **towards** its destination. Convert knots at the instrument boundary. Derive apparent wind from true air velocity minus boat velocity over ground. Compute hull drag relative to water.
 - [x] Test a wind from NE (045° true). Air moves towards SW (225° true). With no engine or current, a free boat should develop downwind drift. Heading, hull shape and exposed area affect leeway and yaw. Add a cross-current and compare the compass heading with the track over ground. A tied boat stays put.
@@ -85,32 +94,106 @@ Reference · [Met Office guide to weather charts and fronts](https://www.metoffi
 - [x] Use [fetch and wind duration](lab/waves/README.md) for local chop and wave direction. Compare a sheltered creek with the open reach. Test steeper, shorter waves where current opposes waves. Keep the wake separate and the crests fixed to world bearings.
 - [x] Add wind-driven ripple detail, shallow breaks and a trail of torn foam on steep crests.
 - [x] Use [hull sections](lab/waves/README.md#what-moves-aquarius) for heave, pitch, roll and wave loads on the moving boat. Show encounter direction, pitch and heel on I.
-- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell. Compare the motion at the helm with footage and review the assumed mass and displacement before tuning heavier loads.
+- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell. Compare the motion at the helm with footage and compare the original hull with the A1 loading trials.
 - [x] Use local wind for flags, hat drift and grass. Use apparent wind for the onboard ribbon and sound. Retest the hat errand in light winds.
 - [ ] Check rain, spray, moored hull motion and reflections against the same local wind. Allow different wind aloft. Check windage and turning rates against observations.
 
 Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind)
 
-## 6 · Let the shore, book and stories follow the calendar
-
-- [ ] Replace the fixed June in [wildlife](game/birds/README.md) and sightings with the actual date. Begin with season, tide, habitat and daylight. Use the [book calendar](book/README.md) as editorial guidance. Keep field counts, seasonal likelihood and rendering budgets separate. Preserve June as a test case.
-- [ ] Document local growth, flowering, seed and winter dieback for marsh grasses, samphire and other conspicuous plants. Blend stages over weeks by habitat and inundation. Compare the same camera position in February, June, September and November.
-- [ ] Add book spreads for reading cloud sequences, recognising the northern sky, interpreting a spring tide and comparing heading with track. Offer optional overlays that can be put away. Use real observations in the research edition and explain any gameplay simplifications there.
-- [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
-
-## 7 · Establish the reference vessel
+### 7 · Establish the reference vessel
 
 - [x] 7A · [Aquarius engineering study](lab/aquarius/README.md). Keep the playable launch as a comparison. Record the conversion, weight and energy budgets, tank cases, conflicting evidence and fit checks.
 - [x] 7B · [Selectable A1 prototype](lab/aquarius/handling.md) with V bottom, central footwell, revised bay and drive envelope. Exercise the helm, furniture, roof and hat errand.
 - [x] 7B · Compare the loaded vessel, 33 grounding probes, 18 wave samples and energy use against the reference. Record [Companion loading notes](book/research/loading.md).
 - [ ] Playtest A1 before deciding whether to adopt it. Check daylight and night lighting, sightlines, cabin and deck clipping, crowded trim, spray and close manoeuvring. Then design the Companion loading spread.
+- [x] Put the Guide to Aquarius in the electronics bay with replaceable system sheets, a live loading record and comparative turning trials.
 
-## 8 · Sound and storms
+### 8 · Sound and storms
 
 - [x] Connect the [onboard mix](lab/audio/README.md) to local wind, rigging, rain, water flow, motor power, hull entry and spray. Check cabin shelter, pause and accelerated time.
-- [ ] Listen on speakers and headphones, revisit the balance and replace provisional marina sound positions as more boats are modelled.
+- [ ] Listen on speakers and headphones, revisit the balance in calm weather and a gale.
 - [x] Share a [lightning channel](lab/weather/README.md#thunder-over-the-estuary) between scene illumination, distance-delayed thunder and the live Companion plate. Provide reduced and disabled flashes independently of sound.
 - [ ] Check night contrast from the wheel, cabin and telescope on a player display. Listen to near and distant thunder against the Force 9 mix.
+
+## Mapping
+
+### Bathymetry and tidal access
+
+Keep the [upper Blackwater bed](coast/upper/README.md) as the playable baseline. Revisit a patch when new evidence, an implausible grounding or a flow discrepancy warrants it. A familiar skyline tells us nothing about the accuracy of the depths.
+
+- [x] Map the opposite bank and Heybridge lock, trace defences, merge historical sonar where available and identify the source on the chart. [Survey sheet](coast/upper/shoreline.png)
+- [x] Check the two drying roads, the Basin and the Maylandsea branches at spring and neap high water in the simulation.
+- [ ] Seek independent ODN bed levels for the unsounded western and southern branches, especially Mundon Creek. Check real access windows.
+- [ ] Keep survey coverage visible in the chart review. Separate historical sonar from inferred depths around the Hythe, Heybridge and the southern branches. After a bed edit rerun spring and neap passages, drying roads and stream checks.
+
+### Shoreline detail
+
+**Aim for 2 across the whole playable coast.** Reserve closer work for places where the player slows down, berths or spends time on a mission. Score the continuous shore and each named site independently.
+
+| Score | Stage | What the player can recognise from Aquarius |
+| --- | --- | --- |
+| 0 | Mapped | The bend, bank or site is located. Local detail still needs checking. |
+| 1 | Representative | The right sort of place is in the right stretch of river. Its layout can be approximate. |
+| 2 | Recognisable | A local can name it from the approach with the area label hidden. The silhouette and sequence of landmarks give it away. |
+| 3 | Detailed | The near view holds up through the telescope. Paths, walls, gates, slips and pontoons match the reference views. |
+| 4 | Finished | Both approaches and the close view have been checked at high and low water. Where relevant, berthing and mission sightlines have been tested. |
+
+### Current shoreline register
+
+First pass from the [in-game area names](game/blackwater.gd), [regional scenery](game/view/upper_front.gd), [mapping notes](coast/upper/README.md) and player feedback. Maldon, Heybridge Sea Lock and Marconi are the playtest benchmarks. Other scores are provisional. A 0 flags a site for review.
+
+| Reach | Shore now | Sites within the reach · separate scores |
+| --- | --- | --- |
+| Chelmer mouth and opposite bank | 1 | Chelmer entrance **1** · FP 39 bends and benches **1** |
+| Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · St Mary’s skyline **2** |
+| Promenade Park | 2 | Lake and promenade **2** · Byrhtnoth **2** · Maldon Yacht Club cove **1** · wreck **1** |
+| Heybridge Basin | 1 | Sea Lock and gates **2** · sea wall and approach path **1** |
+| North bank east of the Basin | 1 | Osea Leisure Park **1** · beach huts **1** |
+| Goldhanger Creek | 1 | Creek entrance **1** · sea wall and path **0** |
+| Northey Island | 1 | Mud banks **1** · causeway **1** · Southey Creek **1** |
+| Osea north channel | 1 | The Stumble **1** · Osea causeway **1** |
+| Osea south shore | 1 | Landing and jetty **1** · island frontage **1** |
+| Osea eastern reach | 1 | Eastern point and shoals **1** |
+| South bank at the eastern limit | 1 | Marconi Sailing Club **1** |
+| Lawling Creek entrance | 1 | Mundon Stone Point **1** · branch approaches **1** |
+| Steeple Bay and Mayland Creek | 1 | Holiday park **1** · creek frontage **1** |
+| Mundon Creek | 1 | Upper creek **0** · moorings **0** |
+| Maylandsea | 1 | Blackwater Marina **1** · waterfront and landing **1** |
+
+- [ ] Sail each reach both ways with labels hidden. Note the first feature that gives the place away. Update the shore score and only the sites actually checked.
+- [ ] Compare FP 39 bends and benches with field observations. Check the sea wall and lock approach separately from the gates.
+- [ ] Prioritise clubs and marinas for close work. Check approach, turning room, usable pontoon edges and views from the helm before placing mission interactions. Keep depth questions in the bathymetry list.
+
+## Landscape
+
+### Seasonal wildlife and the Companion · milestone 6
+
+- [x] Establish June behaviour and telescope identification for shelduck, common tern, cormorant and little egret.
+- [ ] Replace the fixed June in [wildlife](game/birds/README.md) and sightings with the actual date. Begin with season, tide, habitat and daylight. Use the [book calendar](book/README.md) as editorial guidance. Keep field counts, seasonal likelihood and rendering budgets separate. Preserve June as a test case.
+- [ ] Add species in seasonal groups. Start with the change from June to winter on Northey’s mudflats, including knot. Check feeding edges, high-water roosts, flock turns and disturbance from the boat.
+- [ ] For each species link evidence, plumage, animations, action captions and the player entry. Update the seasonal calendar, implementation flag and game plate together. Keep distant flock counts affordable and individual birds readable through the glass.
+- [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
+
+### Plants and habitats
+
+- [ ] Document local growth, flowering, seed and winter dieback for marsh grasses, samphire and other conspicuous plants. Blend stages over weeks by habitat and inundation. Compare the same camera position in February, June, September and November.
+- [ ] Compare the same mudbank, saltmarsh edge and sea wall in June and winter. Match plant patches to height and flooding, and check bird habitat against them.
+
+### Waterside history and field notes
+
+- [ ] Add short illustrated entries as individual reaches gain detail. Start with the Battle of Maldon and the Northey crossing, then the timber lines visible at low water. Verify each site before identifying a fish weir, wreck or other structure. Mark disputed locations and interpretations clearly.
+- [ ] Pair each entry with what can be seen from the boat, a useful viewing angle or tide and the sources in the research edition. Leave room for later mission dialogue.
+- [x] The Companion already covers the night sky, tides, weather outlook, lightning and wind.
+- [ ] Review those pages for missing field examples, especially reading cloud sequences, spring tides and heading versus track. Keep optional aids easy to put away.
+
+## Human landscape
+
+**Deferred until the natural landscape and its book entries are established.**
+
+- [ ] Replace placeholder boats by reach. Add moored and passing craft, then attach rigging sounds to the individual boats as marina layouts improve.
+- [ ] Add walkers on the Prom and coastal paths, people at the lock and activity on pontoons. Vary numbers with time, weather and season.
+- [ ] Add occupied windows, pub and quay lights, boat lights and their reflections. Keep dark stretches of coast distinct.
+- [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Repeat the same watch from Maldon and Osea under clear and overcast skies.
 
 ## Definition of done for each step
 
