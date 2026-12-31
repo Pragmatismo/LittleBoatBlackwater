@@ -1,10 +1,10 @@
-## A loop of filtered noise. Gusts come from the moving air, not the sample.
-extends AudioStreamPlayer
+## Filtered air noise. The mixer supplies gust strength and direction.
+extends RefCounted
 
 const RATE := 16000
 const FRAMES := RATE*8
 
-func _ready():
+static func air_stream() -> AudioStreamWAV:
     var noise := RandomNumberGenerator.new()
     noise.seed = 491
     var data := PackedByteArray()
@@ -26,18 +26,4 @@ func _ready():
     loop.data = data
     loop.loop_end = FRAMES
     loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-    stream=loop
-    volume_db=-80.
-    if DisplayServer.get_name()!="headless": play()
-
-func listen(scene,dt: float):
-    stream_paused=dt<=0.
-    if stream_paused: return
-    var crew = scene.aboard
-    var speed: float = scene.launch.apparent.length()
-    var inside: bool = crew.first_person() and not crew.topside and crew.climb_time==0. and crew.eye().z<.58
-    var strength := minf(1.,speed/12.)
-    var gain := (.035*strength+.26*pow(strength,1.45))*(.20 if inside else 1.)
-    var ease := 1.-exp(-dt*4.)
-    volume_db = linear_to_db(lerpf(db_to_linear(volume_db),maxf(.0001,gain),ease))
-    pitch_scale = lerpf(pitch_scale,(.76+.56*strength)*(.74 if inside else 1.),ease)
+    return loop

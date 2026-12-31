@@ -28,6 +28,12 @@ On the expanded upper chart press **G** to highlight the 2012–13 sonar footpri
 
 See [terrain, sources and limitations](../coast/upper/README.md). The banks come from real mapping with interpreted channels and tides. Use only in game.
 
+## Sound aboard
+
+**F4** opens live sound levels. Use **↑ ↓** to choose overall volume, wind, water, motor, rain or rigging. **← →** adjust, **Home** mutes the row, **End** sets it to full and **Backspace** restores its opening value. **F4** or **Esc** closes and saves. You can keep using **WASD** and **X** while the panel is open.
+
+Try the Hythe in a steady breeze. Turn towards the barges, cast off and listen as the halyards fall behind. Cut power with **X** and listen to how long the water still rushes past. In heavy rain walk forward to the sofa, then climb out onto the roof. See the [listening trials](../lab/audio/README.md) for the sources and limits of each sound.
+
 ## A breeze at the Hythe
 
 Look up at the striped windsock on the forward end of the jetty and the spinning cups on the other post. The little flags on the barges show the breeze over the river. The orange ribbon on the port bow shows what you feel aboard. Try driving ahead in calm air to see why they can disagree.
@@ -168,6 +174,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - The launch's own wake and the visible foam are separate from the forces on the hull. The tide solver receives no feedback from either. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --audio-driver Dummy --path game --script tests/sound_test.gd` to capture the in-game mix and check the berth, drive, rain, pause and gale.
 
 Run `godot --headless --path game --script tests/spray_test.gd` for bow spray, crosswinds, wet panels, drying and recovery.
 

@@ -9,7 +9,8 @@ var route := ROUTE
 var water := Waterway.new(false,true)
 var craft := Drive.new()
 var view := View.new()
-var wind_sound := preload("res://view/wind_sound.gd").new()
+var wind_sound := preload("res://audio/soundscape.gd").new()
+var sound_panel := preload("res://audio/panel.gd").new()
 var hud := HelmConsole.new()
 var binder := preload("res://binder/guide.gd").new()
 var companion := preload("res://book/reader.gd").new()
@@ -50,6 +51,9 @@ func _ready():
     options.trial = self
     layer.add_child(options)
     options.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    sound_panel.sound=wind_sound
+    layer.add_child(sound_panel)
+    sound_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     setup_chart()
 
 # Mission starts and the developer panel share one date setter.
@@ -70,6 +74,7 @@ func sync_date():
     craft.tick(0.,0.,0.,water)
     view.wake.clear()
     view.spray.clear()
+    wind_sound.reset()
     view.lit_at = -1
     if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
@@ -84,6 +89,7 @@ func visit(town: bool, berth: int = -1):
         recover()
         return
     if not water.regional and berth<0 and town==water.maldon: return
+    wind_sound.reset()
     var old := view
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     remove_child(old)
@@ -123,6 +129,7 @@ func skipper_position() -> Vector3:
 
 func select_boat(key: String):
     if not Drive.A1.PRESETS.has(key): return
+    wind_sound.reset()
     var change_shell := (craft.a1==null)!=(key=="original")
     craft.fit(key,water,skipper_position())
     if change_shell and view.aboard.available:
@@ -204,6 +211,10 @@ func mouse_mode():
 
 func _unhandled_input(e):
     var crew = view.aboard
+    if e is InputEventKey and e.pressed:
+        if sound_panel.handle(e): return
+        if sound_panel.visible and e.keycode in [KEY_F2,KEY_F3,KEY_H,KEY_P,KEY_M,KEY_E]:
+            sound_panel.close()
     if choosing:
         if e is InputEventKey and e.pressed and not e.echo:
             var keys := Drive.A1.PRESETS.keys()
@@ -367,6 +378,7 @@ func _unhandled_input(e):
             if craft.moored or craft.grounded:
                 view.wake.clear()
                 view.spray.clear()
+                wind_sound.reset()
                 for i in 30:
                     if water.clock.ended: break
                     var step := 60.
@@ -386,6 +398,7 @@ func _unhandled_input(e):
 func recover():
     view.wake.clear()
     view.spray.clear()
+    wind_sound.reset()
     craft.berth(water)
     craft.contact = ""
     time_scale = 1
@@ -398,8 +411,9 @@ func recover():
 func _physics_process(dt):
     if choosing or paused or options.visible or water.clock.ended: return
     remaining -= dt
-    var steer := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
-    var throttle := float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))-float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
+    var arrows := not sound_panel.visible
+    var steer := float(Input.is_key_pressed(KEY_D) or (arrows and Input.is_key_pressed(KEY_RIGHT)))-float(Input.is_key_pressed(KEY_A) or (arrows and Input.is_key_pressed(KEY_LEFT)))
+    var throttle := float(Input.is_key_pressed(KEY_W) or (arrows and Input.is_key_pressed(KEY_UP)))-float(Input.is_key_pressed(KEY_S) or (arrows and Input.is_key_pressed(KEY_DOWN)))
     var crew = view.aboard
     if kit: errand.tick(water,dt,time_scale)
     if not crew.driving():
@@ -414,6 +428,7 @@ func _physics_process(dt):
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
         view.wake.tick(dt,craft,water)
         view.spray.tick(dt,craft,water)
+        wind_sound.sample(craft,view.spray.flush)
         if kit: errand.pass_hull(craft)
         if not craft.moored:
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:

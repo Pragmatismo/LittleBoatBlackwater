@@ -105,6 +105,12 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 - [x] 7B · Compare the loaded vessel, 33 grounding probes, 18 wave samples and energy use against the reference. Record [Companion loading notes](book/research/loading.md).
 - [ ] Playtest A1 before deciding whether to adopt it. Check daylight and night lighting, sightlines, cabin and deck clipping, crowded trim, spray and close manoeuvring. Then design the Companion loading spread.
 
+## 8 · Sound and storms
+
+- [x] Connect the [onboard mix](lab/audio/README.md) to local wind, rigging, rain, water flow, motor power, hull entry and spray. Check cabin shelter, pause and accelerated time.
+- [ ] Listen on speakers and headphones, revisit the balance and replace provisional marina sound positions as more boats are modelled.
+- [ ] Share the lightning channel between scene illumination and distance-delayed rolling thunder. Check from the wheel, the cabin and through the telescope. Explain the difference between near and distant thunder in the Companion.
+
 ## Definition of done for each step
 
 - [ ] Save one reproducible scene with date, location, source versions, seed, expected readings and tolerances. Include a counterexample such as a full Moon at low water or cloud over an otherwise dark sky.
