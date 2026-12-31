@@ -83,7 +83,8 @@ Reference · [Met Office guide to weather charts and fronts](https://www.metoffi
 - [x] Add terrain shelter, moving gusts and [wind trials](lab/wind/README.md). Give each game jetty a windsock and cups, animate the flags and bow telltale, and show heading, track and leeway in the Companion. Include a steady mode in F2.
 - [x] Use [fetch and wind duration](lab/waves/README.md) for local chop and wave direction. Compare a sheltered creek with the open reach. Test steeper, shorter waves where current opposes waves. Keep the wake separate and the crests fixed to world bearings.
 - [x] Add wind-driven ripple detail, shallow breaks and a trail of torn foam on steep crests.
-- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell. Test motion at the helm before coupling wave loads to the hull.
+- [x] Use [hull sections](lab/waves/README.md#what-moves-aquarius) for heave, pitch, roll and wave loads on the moving boat. Show encounter direction, pitch and heel on I.
+- [ ] Extend the local wave spectrum to spatially varying distant water. Add offshore swell. Compare the motion at the helm with footage and review the assumed mass and displacement before tuning heavier loads.
 - [x] Use local wind for flags, hat drift and grass. Use apparent wind for the onboard ribbon and sound. Retest the hat errand in light winds.
 - [ ] Check rain, spray, moored hull motion and reflections against the same local wind. Allow different wind aloft. Check windage and turning rates against observations.
 

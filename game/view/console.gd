@@ -210,7 +210,7 @@ func wind_panel(b,w):
     var site: Vector2 = Wind.SkyTime.lat_lon(b.position) if w.regional else Wind.SkyTime.MALDON
     var y := 149. if trial.view.aboard.first_person() else 123.
     var centre := Vector2(83,y+68)
-    card(22,y,332,225)
+    card(22,y,332,260)
     draw_arc(centre,46,0,TAU,60,LIGHT,1.3,true)
     for i in 12:
         var unit := Vector2.from_angle(i*TAU/12.)
@@ -237,6 +237,20 @@ func wind_panel(b,w):
     txt(146,y+126,"Leeway   "+drift,15,LIGHT)
     var sea: Dictionary=trial.view.wind_sea.state
     draw_line(Vector2(39,y+149),Vector2(337,y+149),LIGHT,1.)
+    # The dial uses travel direction. Name the side the waves arrive from.
+    var encounter := "Calm"
+    if sea.hs>=.005:
+        var sector := roundi(heading.angle_to(-sea.towards)*4./PI)
+        encounter=["Head sea","Starboard bow","Starboard beam","Starboard quarter",
+            "Following sea","Port quarter","Port beam","Port bow"][posmod(sector,8)]
+    if b.grounded or b.clearance<0.: encounter="On the bed"
+    draw_line(Vector2(39,y+223),Vector2(337,y+223),LIGHT,1.)
+    txt(44,y+246,encounter,13,AMBER)
+    var pitch := roundi(rad_to_deg(b.hull.pose.y))
+    var roll := roundi(rad_to_deg(b.hull.pose.z))
+    txt(177,y+246,"Pitch %s°"%("%+d"%pitch if pitch else "0"),13,INK)
+    var lower := " P" if roll>0 else (" S" if roll<0 else "")
+    txt(261,y+246,"Heel %d°%s"%[absi(roll),lower],13,INK)
     if sea.hs<.005:
         txt(44,y+178,"WIND SEA    /    "+("Exposed bed" if sea.depth<=.05 else "Below 1 cm"),14,LIGHT)
         return

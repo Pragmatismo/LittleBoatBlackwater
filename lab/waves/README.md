@@ -40,7 +40,41 @@ At the south point, switching from 090° to 270° at the starting instant leaves
 - Wave energy crossing a submerged bar is bounded by a significant height of 55% of the clearance. Waves can grow again over the remaining water. Combined height is limited by the same depth ratio and an approximate RMS slope of 0.13. There is no resolved breaker, refraction, diffraction, reflection off walls, offshore swell input, storm surge or wave feedback into the tide.
 - [The local surface](../../game/view/wind_sea.gd) refreshes after five simulated seconds or eight metres, smoothing changes over two seconds. Each direction splits its variance 80/20 between the main train and a shorter companion. Phase is carried between anchors in world space. The water mesh suppresses unresolved wavelengths and damps the shallows. Nearby floating objects share the modes. Distant water is an extension of the boat's local spectrum, so a distant creek needs its own sample for a quantitative comparison. Exact crest phases can change on a clock jump. At high speed short waves can appear to reverse through temporal aliasing. Judge individual crests at 1×.
 - The [water shader](../../game/view/water.gdshader) estimates compression by summing the elevation of each resolved component times its wave number. The phase rate gives the same quantity 0.2 and 0.4 seconds earlier without a history texture. Strong wind and shoaling reduce the threshold for white water. The older samples leave a torn fringe behind the crest. All thresholds, colours and decay times are artistic choices. Foam exerts no force on the boat. Fine ripples respond to the local deck wind while the longer trains retain their history.
-- The hull uses a filtered surface height and slope for a provisional visual pose. The motor, steering, clearance, grounding and energy calculations still use their existing models. This is a teaching simulation and cannot supply real passage predictions.
+
+## What moves Aquarius
+
+There is one set of [hull lines](../../game/hull_lines.gd) for the visible launch and the [motion model](../../game/hull_motion.gd). Model −Z points to the bow and +X to starboard. In the calculations a positive pitch raises the bow, and a positive roll raises starboard. The helm reports the side that goes **down**.
+
+The [OrcaFlex note on vessel stiffness, added mass and damping](https://www.orcina.com/webhelp/OrcaFlex/Content/html/Vesseltheory%2CStiffness%2Caddedmassanddamping.htm) describes the restoring forces and moments around a reference position. This game uses a small, independent approximation. The numbers below are tuning choices for Aquarius. We have no measured stability curve, tank data or sea trials for this boat.
+
+### From water to hull
+
+1. Cut the ten hull sections at the painted waterline. Account for the rake of each end when finding the nine intervening strips. The waterplane covers about 12.73 m² and its centre lies 0.37 m aft of the model origin. A narrower bow therefore has less lifting area than the quarters.
+2. Every physics tick, evaluate the rendered wind sea at a port and starboard point on each strip. Place each point at the local half-width divided by √3 to capture the transverse second moment of a rectangular strip. Suppress short unresolved chop with a Gaussian filter. The launch's own wake is excluded.
+3. Subtract the height of the moving hull at each point. Integrate the change of immersed area down the chines towards the keel or up the flared sides. Weight the resulting lift by distance from the centre to get pitching and rolling moments. One end can rise while the other drops, with very little net heave.
+4. Apply inertia and damping at 60 Hz. The side silhouette of the topsides and a simplified cabin give the height of the wind force above an assumed centre of lateral resistance 0.21 m below water. Speed adds a small trim bias and turns add a bank.
+5. Estimate surge and sway from the mean wave slopes. A difference between transverse slopes forward and aft can turn the boat. The wider stern puts the centre of that measurement further aft, so the model removes the moment that a uniformly tilted surface would otherwise introduce. Water rising against the two bow shoulders adds resistance proportional to squared entry speed and absolute forward speed, smoothed over 1.45 seconds and capped at 290 N. It always opposes motion through the water. The existing motor still draws power according to the lever setting. A slower passage at that setting uses more energy per mile.
+
+### Assumptions and limits
+
+Summing both halves of the nine strips down to the keel gives about 7.05 m³ below the painted waterline, equivalent to roughly 7.2 tonnes with this density. The existing drive model uses 1,120 kg. Changing to the larger mass would also change acceleration and steering. A future displacement pass should reconcile the underwater lines, actual loading and draught together.
+
+For now the painted waterline is the equilibrium, and the model integrates **changes** around it. The 0.70 m gameplay draught and centre-point grounding check are unchanged. The estimates use 1,020 kg/m³, a 0.28 m separation of centres of gravity and buoyancy, and pitch and roll radii of gyration of 1.87 and 0.76 m. Effective inertia multipliers for heave, pitch and roll are 3.35, 3.4 and 2.55. The corresponding damping ratios are 0.61, 0.59 and 0.44. Motion limits of ±0.44 m at the flotation centre, ±0.135 rad pitch and ±0.205 rad roll keep the first-person view bounded.
+
+A moored boat can move vertically and rotate in pitch and roll. Lines still hold position and heading. Grounding suspends motion and waiting or recovering clears entry history. The model omits individual mooring lines, flooding, capsize, breaking-wave impacts, spray and wave-dependent propeller immersion. It cannot supply real passage predictions.
+
+### Controlled comparison
+
+The [hull test](../../game/tests/hull_test.gd) tows Aquarius through a single sinusoidal train 10 m long and 0.36 m high in 5 m depth. There is no wind or stream. It discards five seconds and measures the next forty. These are simulated results, with steady trim removed from pitch.
+
+| Encounter | Tow speed | RMS pitch | RMS roll | Mean extra resistance |
+|---|---:|---:|---:|---:|
+| Head sea | 2.0 m/s | 3.22° | 0.00° | 111 N |
+| Head sea | 0.6 m/s | 3.25° | 0.00° | 33 N |
+| Beam sea | 2.0 m/s | 0.05° | 4.99° | 13 N |
+| Following sea | 2.0 m/s | 3.16° | 0.00° | 2 N |
+
+Notice how little the pitch angle changes between the two head-sea runs. The bow still has to climb much the same slope, but the crests arrive less often and the water meets the bow more gently at the lower speed.
 
 ## Checks and reuse
 
@@ -50,6 +84,7 @@ Run from the repository root.
 
 ```sh
 godot --headless --path game --script tests/waves_test.gd
+godot --headless --path game --script tests/hull_test.gd
 godot --headless --path game --script tests/wind_test.gd
 godot --headless --path game --script tests/wake_test.gd
 ```

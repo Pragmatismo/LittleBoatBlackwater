@@ -12,6 +12,9 @@ const PANEL_W = 400.0
 const SHORE_W = 1000.0
 const HOTEL_W = 28.0
 const KNOTS = 1.943844
+const Waterway = preload("res://waterway.gd")
+var sea := preload("res://view/wind_sea.gd").new()
+var hull := preload("res://hull_motion.gd").new(MASS)
 var home := HOME
 var position := HOME
 var velocity := Vector2.ZERO
@@ -44,6 +47,8 @@ func bow() -> Vector2:
     return Vector2.from_angle(angle)
 
 func berth(water):
+    hull.reset()
+    sea.last=-1.
     moored = true
     home = water.Town.HOME if water.maldon else HOME
     position = home
@@ -86,6 +91,21 @@ func leeway():
     if moored or grounded or through.dot(bow())<.20: return null
     return rad_to_deg(bow().angle_to(through))
 
+func sample_hull(water,dt: float):
+    if not water is Waterway: return # flat-water test tank
+    var now: float=water.clock.utc+water.clock.fraction
+    var jump := sea.last<0. or now<sea.last or now-sea.last>.2 or position.distance_squared_to(sea.previous)>900.
+    sea.update(water,position)
+    if grounded or clearance<0. or dt>.1:
+        hull.reset()
+        return
+    if jump: hull.reset()
+    var f := bow()
+    var side_force := .5*AIR_DENSITY*BEAM_AREA*apparent.length()*f.cross(apparent)
+    var forward := 0. if moored else (velocity-current).dot(f)
+    hull.sample(sea.packed,sea.count,f)
+    hull.step(dt,MASS,forward,yaw,side_force)
+
 func tick(dt: float, steer: float, throttle: float, water):
     current = water.flow(position)
     air = water.air(position)
@@ -94,9 +114,12 @@ func tick(dt: float, steer: float, throttle: float, water):
     if moored or clearance<0:
         stop()
         grounded = not moored
+        if dt>.1: hull.reset()
+        else: sample_hull(water,dt)
         energy(dt,water.panel_fraction(position))
         return
     grounded = false
+    sample_hull(water,dt)
     helm = move_toward(helm,steer,dt*2.25)
     lever = clampf(lever+throttle*dt*0.56,-0.62,1.0)
     if wh<=0:
@@ -121,9 +144,10 @@ func tick(dt: float, steer: float, throttle: float, water):
     var wind_across := scale*BEAM_AREA*apparent.dot(side)
     var yaw_damping := .78+.60*absf(along)
     var wind_turn := wind_across*PRESSURE_ARM/(YAW_INERTIA*yaw_damping)
-    yaw += (turn+wind_turn-yaw)*(1-exp(-1.6*dt))
+    var wave_turn := hull.load.z/(YAW_INERTIA*1.6)
+    yaw += (turn+wind_turn+wave_turn-yaw)*(1-exp(-1.6*dt))
     angle = wrapf(angle+yaw*dt,-PI,PI)
-    velocity += (f*(thrust-resistance+wind_along)+side*(lateral+wind_across))*dt/MASS
+    velocity += (f*(thrust-resistance+wind_along+hull.load.x)+side*(lateral+wind_across+hull.load.y))*dt/MASS
     var candidate := position+velocity*dt
     if not water.limits.has_point(candidate):
         contact = "Trial boundary"

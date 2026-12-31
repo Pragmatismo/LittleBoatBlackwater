@@ -15,7 +15,8 @@ var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
 var squalls := preload("res://view/squalls.gd").new()
-var wind_sea := preload("res://view/wind_sea.gd").new()
+const WindSea = preload("res://view/wind_sea.gd")
+var wind_sea: WindSea
 var wake := preload("res://view/wake.gd").new()
 var sea := MeshInstance3D.new()
 var materials: Array[ShaderMaterial] = []
@@ -50,6 +51,7 @@ var ramp: MeshInstance3D
 func setup(channel, craft, route, proxy: PackedScene):
     water = channel
     launch = craft
+    wind_sea = craft.sea
     heading = craft.angle
     if channel.maldon: arrival = -.24
     rng.seed = 991
@@ -404,7 +406,10 @@ func refresh(delta: float,elapsed: float):
     surface.set_shader_parameter("drift",drift)
     surface.set_shader_parameter("boat",p)
     surface.set_shader_parameter("course",launch.angle)
-    wind_sea.update(water,p)
+    # Only initialise a new berth or a clock jump here. Normal response
+    # advances inside Drive.tick, including every fast-forward substep.
+    if wind_sea.last!=water.clock.utc+water.clock.fraction or wind_sea.previous.distance_squared_to(p)>900.:
+        launch.sample_hull(water,0.)
     wind_sea.bind(surface)
     wake.render(p)
     for mat in materials:
@@ -413,15 +418,11 @@ func refresh(delta: float,elapsed: float):
         wind_sea.bind(mat)
         mat.set_shader_parameter("clock",clock)
         mat.set_shader_parameter("wake_origin",p.round()-Vector2.ONE*wake.SPAN*.5)
-    var rocking := 0.0 if launch.grounded else 1.0
     var height: float = max(water.level,water.bottom(p)+launch.DRAUGHT)
     var pos := Vector3(p.x,height,p.y)
-    var bow: Vector2=launch.bow()
-    var wave := wind_sea.sample(p,bow)*rocking
-    var slope := Vector2(wave.y,wave.z)
-    boat.position = pos+Vector3.UP*wave.x
-    boat.rotation = Vector3(clampf(slope.dot(bow),-.075,.075)-.013*launch.stw,
-        -launch.angle-PI/2,clampf(bow.cross(slope),-.09,.09)+launch.yaw*.35)
+    var motion=launch.hull
+    boat.position = pos+Vector3.UP*motion.height()
+    boat.rotation = Vector3(motion.pose.y,-launch.angle-PI/2,motion.pose.z)
     heading = lerp_angle(heading,launch.angle,1-exp(-delta*4))
     # A fixed eye AND a fixed aim let the hull travel vertically through frame.
     # In boat mode use the same heave and a fraction of the roll, in camera space.

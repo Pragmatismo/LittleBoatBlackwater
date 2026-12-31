@@ -38,6 +38,10 @@ func update(w,p: Vector2):
     var dt := now-last
     var signature: Array=w.wind.weather.settings()+[w.wind.speed,w.wind.from_deg,w.clock.replay_start,w.wind.sea_edits.size()]
     var reset := last<0. or dt<0. or dt>5. or previous.distance_squared_to(p)>900.
+    # A lerp at 1 can retain a rounding bit from the preceding sea.
+    # Multiplying that frequency error by years of elapsed time changes
+    # the starting phase on a second visit to the same berth.
+    if reset: centres.fill(Vector4.ZERO)
     if reset or signature!=settings or w.clock.utc-sampled>=5 or station.distance_squared_to(p)>=64.:
         sampled=w.clock.utc
         settings=signature
@@ -79,17 +83,13 @@ func bind(mat: ShaderMaterial):
     mat.set_shader_parameter("sea_count",count)
     mat.set_shader_parameter("sea_modes",packed)
 
-# Height and two slopes, excluding the launch's own wake. A Gaussian
-# footprint filters short crests for the provisional visual hull pose.
-func sample(p: Vector2,bow:=Vector2.ZERO) -> Vector3:
+# Point sample, excluding the launch's own wake.
+func sample(p: Vector2) -> Vector3:
     var sample_at := p-previous
     var result := Vector3.ZERO
     for i in count:
         var mode := packed[i]
         var k := Vector2(mode.x,mode.y)
         var phase := k.dot(sample_at)+mode.w
-        var amp := mode.z
-        if bow!=Vector2.ZERO:
-            amp*=exp(-.5*(pow(1.1*k.dot(bow),2)+pow(.44*k.cross(bow),2)))
-        result+=Vector3(sin(phase),k.x*cos(phase),k.y*cos(phase))*amp
+        result+=Vector3(sin(phase),k.x*cos(phase),k.y*cos(phase))*mode.z
     return result
