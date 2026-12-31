@@ -62,6 +62,7 @@ func sync_date():
     water.advance(0.)
     craft.tick(0.,0.,0.,water)
     view.wake.clear()
+    view.spray.clear()
     view.lit_at = -1
     if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
@@ -294,12 +295,14 @@ func _unhandled_input(e):
         KEY_F:
             if craft.moored or craft.grounded:
                 view.wake.clear()
+                view.spray.clear()
                 for i in 30:
                     if water.clock.ended: break
                     var step := 60.
                     if water.clock.replay_start:
                         step = minf(step,water.clock.start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
                     water.advance(step)
+                    view.spray.dampen(step,craft,water)
                     if not craft.moored and water.depth(craft.position)>=Drive.DRAUGHT:
                         craft.energy(step,water.panel_fraction(craft.position))
                         craft.tick(0,0,0,water)
@@ -311,6 +314,7 @@ func _unhandled_input(e):
 
 func recover():
     view.wake.clear()
+    view.spray.clear()
     craft.berth(water)
     craft.contact = ""
     time_scale = 1
@@ -337,6 +341,7 @@ func _physics_process(dt):
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
         view.wake.tick(dt,craft,water)
+        view.spray.tick(dt,craft,water)
         if kit: errand.pass_hull(craft)
         if not craft.moored:
             if track.is_empty() or craft.position.distance_squared_to(track[-1])>25:

@@ -16,6 +16,7 @@ class Packet:
     var speed: float
     var amplitude: float
     var wash: bool
+    var impact := false
     var age := 0.0
     var sample_in := 0.0
 
@@ -74,6 +75,14 @@ func tick(dt: float, boat, water):
         if not boat.moored and not boat.grounded:
             emit(boat)
 
+# Mark the water under a burst of spray. Only inject bubbles and surface
+# roughness, since the incident crest already supplies the height.
+func bow_foam(point: Vector2,outward: Vector2,current: Vector2,power: float):
+    var patch := Packet.new(point,outward,current,.65,power,false)
+    patch.impact=true
+    patch.age=-remainder
+    history.append(patch)
+
 func emit(boat):
     var f: Vector2 = boat.bow()
     var relative: Vector2 = boat.velocity-boat.current
@@ -102,10 +111,12 @@ func emit(boat):
 func evolve(water):
     var count := 0
     for wave in history:
+        var step := STEP+minf(0.,wave.age)
         wave.age += STEP
+        if wave.impact and wave.age>=1.25: continue
         if wave.age>=LIFE or (wave.wash and wave.age>=17.0):
             continue
-        wave.center += wave.velocity()*STEP
+        wave.center += wave.velocity()*step
         wave.sample_in -= STEP
         if wave.sample_in<=0:
             var h: float = water.depth(wave.center)
@@ -133,7 +144,10 @@ func render(center: Vector2):
         var p := wave.center + wave.velocity()*remainder
         var n := wave.normal
         var amount := wave.amplitude
-        if wave.wash:
+        if wave.impact:
+            var bubbles := amount*(1.-smoothstep(.0,1.25,age))
+            index = stamp(index,p-origin,n,.48+.47*age,.66+.31*age,0.,bubbles*.59,bubbles*.26)
+        elif wave.wash:
             var churn := amount*exp(-age*.22)
             var width := .62+.135*age
             index = stamp(index,p-origin,n,width+.33,width,0,churn*.32,churn*.39)

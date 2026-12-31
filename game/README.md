@@ -32,6 +32,8 @@ For the **Sea fog** trial, start at the Hythe on the June morning, seed 0308. St
 
 For **Force 9 trial**, restart the weather, press **4** for Osea and wait six half-hours at the berth. Try **1×** under way. Compare the little ridges crossing the wind with the longer crests that still carry the imprint of the previous breeze. Look for foam breaking up behind the steeper ones. The rain slants past the windows. The windward glass catches more of it. Raising the telescope hides the close beads.
 
+Head into the waves at speed, then slow down and turn until they run with you. Watch over the roof for bursts of [bow spray](../lab/waves/README.md#spray-and-wet-surfaces). Try taking the waves on one bow and then the other. From inside the cabin, look for a sheet of water breaking into beads on one side of the glass. From the helm, look down at the panels to see rain hitting them. When the rain stops, the patches on the deck linger for a while.
+
 Changing a manual dial in **F2** selects **Manual wind**. Set the wind from 0–24 kn and choose its origin in 15° steps. For a repeatable comparison choose **Steady everywhere**. The manual dials start at a 6 kn north-easterly with gusts and bank shelter. **Enter** applies changes, **Esc** discards them. [Try three experiments and see the model assumptions](../lab/wind/README.md).
 
 ## Date, daylight and tides
@@ -154,6 +156,8 @@ Make a tight turn in the wide part of the channel, then cut power with X. Use V 
 - The launch's own wake and the visible foam are separate from the forces on the hull. The tide solver receives no feedback from either. There is no collision or diffraction around solid obstacles. Hull emission points are provisional metre offsets for the test launch.
 
 ## Checks
+
+Run `godot --headless --path game --script tests/spray_test.gd` for bow spray, crosswinds, wet panels, drying and recovery.
 
 Run `godot --headless --path game --script tests/hull_test.gd` for the hull geometry, free decay, controlled wave encounters, Force 9, grounding, pause and accelerated playback.
 

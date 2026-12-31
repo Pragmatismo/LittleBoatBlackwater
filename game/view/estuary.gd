@@ -14,6 +14,7 @@ var lit_at := -1
 var strand := preload("res://view/strand.gd").new()
 var wildlife
 var reflection := Reflection.new()
+var spray := preload("res://view/spray.gd").new()
 var squalls := preload("res://view/squalls.gd").new()
 const WindSea = preload("res://view/wind_sea.gd")
 var wind_sea: WindSea
@@ -98,6 +99,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     camera.far = 2360 if water.regional else 1550
     camera.fov = 53
     squalls.install(self)
+    spray.install(self)
     refresh(0,0)
 
 func lighting():
@@ -448,4 +450,5 @@ func refresh(delta: float,elapsed: float):
     signals.update(self,delta)
     reflection.follow(camera,water.level)
     squalls.update(self,delta)
+    spray.render(self)
     if wildlife: wildlife.update(self,elapsed)

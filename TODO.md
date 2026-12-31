@@ -71,6 +71,7 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Render the model cloud layers with distinct shapes, base heights, opacity and motion. Try high streaks followed by a thickening veil, lowering layered cloud and prolonged rain ahead of a warm front. Try a sharper band of showers, gusts and broken skies with a cold front. Include fronts that weaken. A cloud is a clue, never a guarantee.
 - [x] Draw distant rain shafts and dim sunlight and moonlight when cloud crosses the sight line. [Sky studies](lab/weather/README.md#clouds-over-the-river).
 - [x] Share [atmospheric perspective](lab/weather/README.md#from-the-helm) between shoreline, sky and reflections. Drive nearby rain, wet windows and impact rings from the same weather.
+- [x] Let rain and [wind-carried bow spray](lab/waves/README.md#spray-and-wet-surfaces) wet the deck, panels and glass. Compare the two bows in a crosswind and check drying, pause and recovery.
 - [ ] Add moving cloud shadows across the landscape and wet decks. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
 - [ ] Replace the trial solar curve with direct and diffuse irradiance, Sun angle on each fitted panel, shading, temperature and system losses. Integrate watts into watt-hours. Compare overcast and clear June days, a December day and a night on shore power. Keep rated panel power distinct from energy collected.
 

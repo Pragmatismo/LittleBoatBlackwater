@@ -61,7 +61,7 @@ Summing both halves of the nine strips down to the keel gives about 7.05 m³ bel
 
 For now the painted waterline is the equilibrium, and the model integrates **changes** around it. The 0.70 m gameplay draught and centre-point grounding check are unchanged. The estimates use 1,020 kg/m³, a 0.28 m separation of centres of gravity and buoyancy, and pitch and roll radii of gyration of 1.87 and 0.76 m. Effective inertia multipliers for heave, pitch and roll are 3.35, 3.4 and 2.55. The corresponding damping ratios are 0.61, 0.59 and 0.44. Motion limits of ±0.44 m at the flotation centre, ±0.135 rad pitch and ±0.205 rad roll keep the first-person view bounded.
 
-A moored boat can move vertically and rotate in pitch and roll. Lines still hold position and heading. Grounding suspends motion and waiting or recovering clears entry history. The model omits individual mooring lines, flooding, capsize, breaking-wave impacts, spray and wave-dependent propeller immersion. It cannot supply real passage predictions.
+A moored boat can move vertically and rotate in pitch and roll. Lines still hold position and heading. Grounding suspends motion and waiting or recovering clears entry history. The model omits individual mooring lines, flooding, capsize, breaking-wave impacts and wave-dependent propeller immersion. It cannot supply real passage predictions.
 
 ### Controlled comparison
 
@@ -76,6 +76,14 @@ The [hull test](../../game/tests/hull_test.gd) tows Aquarius through a single si
 
 Notice how little the pitch angle changes between the two head-sea runs. The bow still has to climb much the same slope, but the crests arrive less often and the water meets the bow more gently at the lower speed.
 
+## Spray and wet surfaces
+
+The [spray model](../../game/view/spray.gd) uses the entry speed on each shoulder of the bow separately. Forward motion through the water raises a small feather even in calm weather. A fast rise in immersion throws a higher fan and leaves a short-lived patch of froth in the wake field. Once airborne, groups of drops have their own velocity over ground. Gravity brings them down and the local deck wind carries the finer spray further. Steering after an impact leaves both the cloud and the foam behind.
+
+The renderer spreads each group into mist and drops in a single batch, capped at 144 groups. A simplified envelope of the moving hull catches water on the deck, cabin and cockpit. Each side of the glass drains separately. Splashes mark a 10 cm grid attached to Aquarius. Rain wets exposed surfaces more broadly. Drainage, sunlight and wind clear the sheen. Launch speeds, drag, wetting and drying rates are visual tuning choices. Water on deck adds no mass and cannot flood the cabin.
+
+The [spray test](../../game/tests/spray_test.gd) starts three hours into the June trial, seed 308, at (7600, 3600) south of Osea. It runs 35 seconds at full lever with heading hold. In the Force 9 run, peak group height above mean tide was about 2.2 m into the waves and 0.4 m running with them. Taking the waves 45° off the bow swapped the wet side of the windscreen. The clear spell head sea peaked near 0.5 m and left the glass clear. These are comparisons within the game. There are no field measurements of Aquarius.
+
 ## Checks and reuse
 
 Call `water.sea_at(utc, position)` for an independent sample. Outside the map or gauge recording it returns null. Dry water returns zero height. Each band includes variance in m², wave number in rad/m, shore angular frequency in rad/s and a grid travel vector. The live state is `view.wind_sea.state`. The separate call keeps bathymetry scans out of mass tidal-chart queries.
@@ -85,6 +93,7 @@ Run from the repository root.
 ```sh
 godot --headless --path game --script tests/waves_test.gd
 godot --headless --path game --script tests/hull_test.gd
+godot --headless --path game --script tests/spray_test.gd
 godot --headless --path game --script tests/wind_test.gd
 godot --headless --path game --script tests/wake_test.gd
 ```

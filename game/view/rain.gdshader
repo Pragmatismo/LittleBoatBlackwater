@@ -29,7 +29,7 @@ void vertex(){
     float width=.003+.00145*dist;
     float exposure=mix(.008,.022,rnd.z);
     point=centre+side/max(length(side),.1)*VERTEX.x*width+fall*VERTEX.y*exposure;
-    opacity=fade*(.10+.29*rnd.x)*(.55+.45*rain);
+    opacity=fade*(.12+.34*rnd.x)*(.55+.45*rain);
     POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(point,1.);
 }
 

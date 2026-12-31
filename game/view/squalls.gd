@@ -13,6 +13,7 @@ var travel := Vector3.ZERO
 var drift := Vector2.ZERO
 var wind := Vector2.ZERO
 var rain := 0.
+var illumination := 0.
 var extinction := 0.
 var last := -1
 
@@ -72,7 +73,8 @@ func conditions(view,wx: Dictionary,day: float,silver: float):
     haze.set_shader_parameter("local_fog",wx.fog)
     view.surface.set_shader_parameter("rain",rain)
     streaks.set_shader_parameter("rain",rain)
-    streaks.set_shader_parameter("light",day+.16*silver)
+    illumination=day+.16*silver
+    streaks.set_shader_parameter("light",illumination)
     if windows:
         beads.set_shader_parameter("rain",rain)
         beads.set_shader_parameter("light",day+.16*silver)
@@ -98,7 +100,9 @@ func update(view,dt: float):
         streaks.set_shader_parameter("tide",view.water.level)
         streaks.set_shader_parameter("to_hull",view.boat.global_transform.affine_inverse())
     if windows:
-        var wet: bool=drops.visible and not view.aboard.binoculars and view.camera.position.distance_to(view.boat.position)<9.
+        beads.set_shader_parameter("salt",view.spray.glass)
+        beads.set_shader_parameter("wash",view.spray.flush)
+        var wet: bool=(drops.visible or view.spray.glass.length_squared()>.0001) and not view.aboard.binoculars and view.camera.position.distance_to(view.boat.position)<9.
         if wet:
             var relative: Vector2=wind*.78-view.launch.velocity
             var slant := Vector3(relative.x,fall.y,relative.y)
