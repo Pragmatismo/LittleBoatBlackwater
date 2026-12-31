@@ -98,6 +98,12 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 - [ ] Add book spreads for reading cloud sequences, recognising the northern sky, interpreting a spring tide and comparing heading with track. Offer optional overlays that can be put away. Use real observations in the research edition and explain any gameplay simplifications there.
 - [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
 
+## 7 · Establish the reference vessel
+
+- [x] 7A · [Aquarius engineering study](lab/aquarius/README.md). Keep the playable launch as a comparison. Record the conversion, weight and energy budgets, tank cases, conflicting evidence and fit checks.
+- [ ] 7B · Prototype the V bottom, central footwell and drive envelope separately. Resolve the sole and electronics shelf clashes. Test lighting, camera, furniture, helm and the hat errand before replacing the present boat.
+- [ ] 7B · Derive trim, heel, windage, inertia and multi-point grounding from the loaded vessel. Compare the 18-point wave response and power use with the reference runs. Record changes in the Companion research notes before adding a live loading page.
+
 ## Definition of done for each step
 
 - [ ] Save one reproducible scene with date, location, source versions, seed, expected readings and tolerances. Include a counterexample such as a full Moon at low water or cloud over an otherwise dark sky.

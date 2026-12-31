@@ -4,6 +4,8 @@ Open **index.html** locally in Firefox or Chromium with the three JS files besid
 
 This is an experimental map and tide workbench for *Little Boat in the Blackwater*. **Do not use it for navigation.**
 
+For the separate [Aquarius engineering study and loading tank](aquarius/README.md), use Python 3.10 or later. It leaves the playable boat and this map experiment unchanged.
+
 ## First experiment
 
 1. Pick **Next low**, then click the long tongue of mud between the two arms of Tollesbury Fleet. Check the height needed for Aquarius with 0.70 m draught. Switch to **Boat clearance**.

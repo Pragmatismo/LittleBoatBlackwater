@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "Aquarius / A1",
+  "axes": ["starboard", "up from old paint line", "aft"],
+  "density_kg_m3": 1020,
+  "hull": {
+    "stations_z_halfbeam_sheer_rake": [
+      [-3.78,0.055,1.16,1.02],[-3.49,0.43,1.10,0.76],[-3.04,0.76,1.02,0.49],
+      [-2.37,1.04,0.92,0.26],[-1.58,1.19,0.84,0.11],[-0.55,1.265,0.77,0.03],
+      [0.64,1.28,0.72,0],[2.18,1.235,0.68,0],[3.23,1.135,0.67,-0.08],[3.50,0.98,0.69,-0.16]
+    ],
+    "original_bands_y_width_rake": [[-0.66,0,0.52],[-0.425,0.845,0.52],[-0.27,0.89,0.65],[0.032,0.874,0.9]],
+    "candidate_keel_chine_y": [[0.045,0.075],[-0.15,0.06],[-0.39,0.035],[-0.505,-0.035],[-0.54,-0.11],[-0.54,-0.175],[-0.53,-0.19],[-0.51,-0.17],[-0.49,-0.16],[-0.48,-0.15]],
+    "candidate_chine_fraction": 0.86,
+    "prop_centre_m": [0,-0.755,2.62],
+    "skeg_tip_m": [0,-0.93,2.62]
+  },
+  "components": {
+    "shell": [695, 0,0.055,0.34],
+    "structure": [188, 0,0.0,0.64],
+    "deck": [176, 0,0.59,0.53],
+    "coachroof_and_glass": [116, 0,1.19,-0.70],
+    "lining_and_berth": [114, -0.28,0.32,-0.76],
+    "cockpit_and_lockers": [95, -0.08,0.74,2.03],
+    "rails_cleats_fenders": [54, 0,0.86,0.18],
+    "anchor_and_chain": [28, 0,0.58,-2.87],
+    "helm_and_steering": [37, 0.48,0.70,1.52],
+    "services": [55, 0.22,0.27,-0.17],
+    "transom_repair": [30, 0,0.18,3.24],
+    "pod": [15.3, 0,-0.68,2.62],
+    "drive_mount_and_rudder": [27.7, 0,-0.24,2.94],
+    "battery": [48.5, 0,-0.12,1.32],
+    "cradle_protection_cables": [24, 0,0.02,1.25],
+    "shore_charger": [4.5,-0.41,0.09,1.79],
+    "solar_controller": [6,-0.41,0.09,1.27],
+    "pv_roof": [24.4,0,1.61,-0.55],
+    "pv_bow": [3.8,0,1.04,-2.84],
+    "pv_fittings": [7,0,1.48,-0.57],
+    "water": [35, -0.44,0.0,1.92],
+    "gear": [38, -0.37,0.42,0.41],
+    "skipper": [85,0.719,1.36,1.71]
+  },
+  "electrical": {
+    "battery_V": 51.2, "battery_Ah": 100, "max_discharge_A": 150, "max_charge_A": 100,
+    "rated_input_W": 3000, "prop_diameter_in": 10.2, "prop_pitch_in": 6.7, "rpm": 2300,
+    "effective_fraction": 0.45, "house_W": 28, "shore_W": 1000, "charge_efficiency": 0.93,
+    "roof_Wp": 360, "bow_Wp": 40, "solar_derate": 0.82, "reserve_fraction": 0.20
+  },
+  "cases": {
+    "solo": {},
+    "foredeck": {"skipper":[85,0,2.0,-2.85]},
+    "second_pack": {"pack2":[48.5,0,-0.12,2.06]},
+    "party": {
+      "guest1":[95,-0.61,1.01,2.94],"guest2":[95,0,1.01,2.94],"guest3":[95,0.61,1.01,2.94],"guest4":[95,-0.77,1.04,1.36],
+      "bags":[80,0,0.47,2.94]
+    },
+    "starboard": {
+      "guest1":[95,0.79,1.36,2.91],"guest2":[95,0.76,1.36,2.29],"guest3":[95,0.38,1.36,1.68],"guest4":[95,0.69,1.36,1.06],
+      "bags":[80,0,0.47,2.94]
+    },
+    "low_500": {"test_load":[500,0,-0.11,0.48]},
+    "aft_500": {"test_load":[500,0,-0.11,2.61]},
+    "high_500": {"test_load":[500,0,1.20,0.48]},
+    "party_bags_forward": {"include":"party","bags":[80,0,0.12,-1.30]},
+    "party_plus_500": {"include":"party","test_load":[500,0,-0.11,0.48]},
+    "strip_500": {"shell":[405,0,0.055,0.34],"structure":[98,0,0.0,0.64],"deck":[106,0,0.59,0.53],"lining_and_berth":[64,-0.28,0.32,-0.76]}
+  }
+}
