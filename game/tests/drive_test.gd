@@ -13,6 +13,7 @@ func verify(ok: bool, reason: String):
 func _initialize():
     var a := Water.new()
     var b := Drive.new()
+    if "--a1" in OS.get_cmdline_user_args(): b.fit("solo",a)
     var dt := 1.0/60
     b.berth(a)
     var e := b.wh
@@ -45,6 +46,7 @@ func _initialize():
     verify(not b.grounded,"refloat on rising tide")
     var w := Water.new()
     var d := Drive.new()
+    if "--a1" in OS.get_cmdline_user_args(): d.fit("solo",w)
     d.moored = false
     d.lever = .72
     var stage := 0
@@ -57,9 +59,12 @@ func _initialize():
             stage += 1
             if stage==10:
                 d.lever = -.55
-                for j in 180:
+                # Same reverse input. Time the heavier hull until it can tie up.
+                for j in (360 if d.a1 else 180):
                     d.tick(dt,0,0,w)
-                    if d.can_moor(): break
+                    if d.can_moor():
+                        print("Reverse approach seconds ",(j+1)*dt)
+                        break
                 verify(d.can_moor(),"approach slow enough to moor")
                 d.berth(w)
                 var arrived := d.wh
@@ -74,6 +79,6 @@ func _initialize():
         if d.grounded or d.contact!="":
             print(d.position," ",d.contact)
             break
-    print("Closest keel clearance ",closest," / remaining Wh ",d.wh)
+    print("Minimum clearance ",closest," / remaining Wh ",d.wh)
     verify(stage==10,"round trip")
     quit(failures)

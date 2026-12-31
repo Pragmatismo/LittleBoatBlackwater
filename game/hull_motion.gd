@@ -18,6 +18,26 @@ class Strip:
     var low: float
     var high: float
     var flare: float
+    var areas := PackedFloat32Array()
+    var integral := PackedFloat32Array()
+
+    func set_curve(data: Array):
+        x=data[0]
+        y=data[1]
+        areas=PackedFloat32Array(data.slice(2))
+        area=areas[6]
+        integral.resize(areas.size())
+        integral[0]=0.
+        for i in range(1,areas.size()):
+            integral[i]=integral[i-1]+.05*(areas[i-1]+areas[i])
+
+    func displaced(h: float) -> float:
+        var cut := clampf(6.+10.*h,0.,12.)
+        var i := mini(11,int(cut))
+        var t := cut-i
+        var v := integral[i]-integral[6]+.1*t*lerpf(areas[i],areas[i+1],t*.5)
+        return v+maxf(0.,h-.6)*areas[12]
+
 
     func cut(a: PackedVector3Array,b: PackedVector3Array,h: float) -> Vector3:
         var i := 5
@@ -39,6 +59,7 @@ class Strip:
         flare=cut(a,b,.42).x
 
     func volume(h: float) -> float:
+        if not areas.is_empty(): return displaced(h)
         # Approximate the area curve between the keel, chines and topsides.
         # Integrating, rather than multiplying by the final area, ensures
         # the force is continuous as a chine emerges.
@@ -66,6 +87,7 @@ var stiffness := Vector3.ZERO
 var inertia := Vector3.ZERO
 var damping := Vector3.ZERO
 var surface := PackedVector2Array() # port, starboard
+var rest := Vector3.ZERO # equilibrium at current loading
 var pose := Vector3.ZERO # heave (m), pitch and roll (radians)
 var rate := Vector3.ZERO
 var load := Vector3.ZERO # surge N, sway N and yaw N m
@@ -93,6 +115,16 @@ func _init(mass: float):
         moments.x+=strip.area*2.
         prev=next
     wind_arm=wind_moment/side_area+.21 # estimated depth of lateral resistance
+    finish_plane()
+    # Incremental buoyancy about the designed trim. The visual shell is
+    # too full for a literal mass/displacement balance. See lab/waves.
+    stiffness=moments*WEIGHT-Vector3(0.,1.,1.)*(mass*9.81*.28)
+    inertia=mass*Vector3(3.35,3.4*1.87*1.87,2.55*.76*.76)
+    update_damping()
+
+func finish_plane():
+    roll_centre=0.
+    twist_moment=0.
     centre/=moments.x
     for strip in strips:
         var x := strip.x-centre
@@ -106,15 +138,14 @@ func _init(mass: float):
         var arm := strip.x-centre-roll_centre
         twist_moment+=2.*strip.area*strip.y*strip.y*arm*arm
     surface.resize(strips.size())
-    # Incremental buoyancy about the designed trim. The visual shell is
-    # too full for a literal mass/displacement balance. See lab/waves.
-    stiffness=moments*WEIGHT-Vector3(0.,1.,1.)*(mass*9.81*.28)
-    inertia=mass*Vector3(3.35,3.4*1.87*1.87,2.55*.76*.76)
+    surface.fill(Vector2.ZERO)
+
+func update_damping():
     var product := stiffness*inertia
     damping=2.*DAMPING*Vector3(sqrt(product.x),sqrt(product.y),sqrt(product.z))
 
 func reset():
-    pose=Vector3.ZERO
+    pose=rest
     rate=Vector3.ZERO
     load=Vector3.ZERO
     entry=Vector2.ZERO
@@ -146,12 +177,13 @@ func step(dt: float,mass: float,along: float,yaw: float,wind_side: float):
     var wave := Vector3.ZERO
     var twist := 0.
     var shoulder := Vector2.ZERO
+    var offset := pose-rest
     for i in strips.size():
         var strip := strips[i]
         var x := strip.x-centre
         var y := strip.y
         var sea := surface[i]
-        var gap := sea-Vector2.ONE*(pose.x+pose.y*x)-Vector2(-y,y)*pose.z
+        var gap := sea-Vector2.ONE*(offset.x+offset.y*x)-Vector2(-y,y)*offset.z
         var port := strip.volume(gap.x)
         var starboard := strip.volume(gap.y)
         force+=Vector3(port+starboard,(port+starboard)*x,(starboard-port)*y)
@@ -171,12 +203,13 @@ func step(dt: float,mass: float,along: float,yaw: float,wind_side: float):
     var heel := .23*yaw-clampf(wind_side*wind_arm/stiffness.z,-.08,.08)
     var equilibrium := slope+Vector3(0.,trim,heel)
     if not ready or dt<=0. or dt>.1:
-        pose=equilibrium.clamp(-LIMIT,LIMIT)
+        offset=equilibrium.clamp(-LIMIT,LIMIT)
+        pose=rest+offset
         rate=Vector3.ZERO
         resistance=0.
         entry=Vector2.ZERO
         var front := strips[2]
-        last_bow=surface[2]-Vector2.ONE*(pose.x+pose.y*(front.x-centre))-Vector2(-front.y,front.y)*pose.z
+        last_bow=surface[2]-Vector2.ONE*(offset.x+offset.y*(front.x-centre))-Vector2(-front.y,front.y)*offset.z
         ready=true
         return
 
@@ -190,11 +223,11 @@ func step(dt: float,mass: float,along: float,yaw: float,wind_side: float):
 
     # Keep the nonlinear part of each strip's lift. Apply the reduced
     # rotational stiffness to the linear part for the assumed CG height.
-    var extra := WEIGHT*(force-moments*(slope-pose))
-    var acceleration := (stiffness*(equilibrium-pose)+extra-damping*rate)/inertia
+    var extra := WEIGHT*(force-moments*(slope-offset))
+    var acceleration := (stiffness*(equilibrium-offset)+extra-damping*rate)/inertia
     rate+=acceleration*dt
     pose+=rate*dt
     for axis in 3:
-        if absf(pose[axis])>LIMIT[axis]:
-            pose[axis]=signf(pose[axis])*LIMIT[axis]
+        if absf(pose[axis]-rest[axis])>LIMIT[axis]:
+            pose[axis]=rest[axis]+signf(pose[axis]-rest[axis])*LIMIT[axis]
             rate[axis]=0.

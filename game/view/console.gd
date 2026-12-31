@@ -178,8 +178,8 @@ func onboard():
     txt(37,45,spot,16)
     txt(37,70,"%s    •    %s    •    %d×"%[status,line,trial.time_scale],14,MINT)
     card(size.x-239,18,219,69)
-    txt(size.x-222,45,"%.2f m under keel"%b.clearance,16,CORAL if warning!="" else INK)
-    txt(size.x-222,70,warning if warning!="" else "Battery   %.0f%%"%(100.*b.wh/b.CAPACITY),15,AMBER if warning!="" else MINT)
+    txt(size.x-222,45,"%.2f m under %s"%[b.clearance,b.point_name()],16,CORAL if warning!="" else INK)
+    txt(size.x-222,70,warning if warning!="" else "Battery   %.0f%%"%(100.*b.wh/b.capacity),15,AMBER if warning!="" else MINT)
     var controls := "Q   Helm     X   Cut power" if not crew.driving() else ("Space   Cast off" if b.moored else "WASD   Drive     X   Cut power")
     if crew.driving() and not b.moored and trial.nearby_berth()>=0: controls = "Space   Tie up"
     var message: String = crew.prompt()+"      /      "+controls+"      /      Tab   Outside"
@@ -210,7 +210,12 @@ func wind_panel(b,w):
     var site: Vector2 = Wind.SkyTime.lat_lon(b.position) if w.regional else Wind.SkyTime.MALDON
     var y := 149. if trial.view.aboard.first_person() else 123.
     var centre := Vector2(83,y+68)
-    card(22,y,332,260)
+    card(22,y,332,321 if b.a1 else 260)
+    if b.a1:
+        draw_line(Vector2(39,y+260),Vector2(337,y+260),LIGHT,1.)
+        txt(44,y+281,"A1    ·    %.0f kg    ·    %.3f m draught"%[b.mass,b.a1.draught],14,MINT)
+        txt(44,y+304,"Still water    ·    %+.2f° trim    ·    %+.2f° heel"%[
+            rad_to_deg(b.hull.rest.y),-rad_to_deg(b.hull.rest.z)],13,LIGHT)
     draw_arc(centre,46,0,TAU,60,LIGHT,1.3,true)
     for i in 12:
         var unit := Vector2.from_angle(i*TAU/12.)
@@ -261,8 +266,39 @@ func wind_panel(b,w):
         relation="Opposing stream" if sea.along<0. else "Following stream"
     txt(44,y+213,"%s   %.2f kn"%[relation,absf(sea.along)*Wind.KNOTS],13,LIGHT)
 
+func loading_trial():
+    var b = trial.craft
+    var choices: Dictionary=b.A1.PRESETS
+    var h := minf(526.,size.y-24.)
+    var y := (size.y-h)*.5
+    var x := size.x*.5-284.
+    var row := (h-168.)/choices.size()
+    draw_rect(Rect2(Vector2.ZERO,size),Color("091b2288"))
+    card(x-24,y,616,h)
+    txt(x,y+33,"AQUARIUS     /     Loading trials",21,INK)
+    txt(x+369,y+32,"DRAUGHT       MASS",13,MINT)
+    txt(x,y+60,"Now    ·    %.2f m under %s    ·    %+.1f° trim    ·    %+.1f° heel"%[
+        b.clearance,b.point_name(),rad_to_deg(b.hull.pose.y),-rad_to_deg(b.hull.pose.z)],15,MINT)
+    for i in choices.size():
+        var key: String=choices.keys()[i]
+        var weight: float=b.MASS if key=="original" else b.A1.Data.CASES[key].mass
+        var selected: bool=i==trial.selection
+        var line := y+81.+row*i
+        if selected: draw_rect(Rect2(x-7,line-4.,580,row),Color("295457"))
+        var ink := AMBER if selected else INK
+        txt(x,line+row*.55,("›   " if selected else "    ")+choices[key],16,ink)
+        var draft: float=b.DRAUGHT if key=="original" else b.A1.Data.CASES[key].draft
+        txt(x+377,line+row*.55,"%.3f"%draft,15,ink)
+        if key==b.profile: draw_circle(Vector2(x+552,line+row*.55-5.),4.,MINT)
+        txt(x+461,line+row*.55,"%.1f"%weight,15,ink)
+    middle(y+h-60,"Metres and kg at the helm in still water. Guests are test weights.",14,MINT)
+    middle(y+h-27,"↑  ↓   Choose        Enter   Apply        Esc   Keep sailing",16,INK)
+
 func _draw():
     if not chart: return
+    if trial.choosing:
+        loading_trial()
+        return
     var b = trial.craft
     var a = trial.water
     if trial.pad and trial.pad.reading:
@@ -354,14 +390,14 @@ func _draw():
         ["OVER GROUND","%.2f kn"%(b.velocity.length()*b.KNOTS)],
         ["THRU WATER","%.2f kn"%(b.stw*b.KNOTS)],
         ["HEADING","%03d°"%(roundi(rad_to_deg(b.angle)+90+360)%360)],
-        ["UNDER KEEL","%.2f m"%b.clearance],
+        ["UNDER "+b.point_name().to_upper(),"%.2f m"%b.clearance],
         ["THROTTLE","%+d%%"%roundi(b.lever*100)],
         ["MOTOR","%.2f kW"%(b.motor*.001)],
         ["SOLAR","%d W"%roundi(b.solar)],
-        ["BATTERY","%.1f%%"%(b.wh/b.CAPACITY*100)]]
+        ["BATTERY","%.1f%%"%(b.wh/b.capacity*100)]]
     for i in data.size():
         var xp := x+19+i*121
-        var col := CORAL if (i==3 and b.clearance<.35) or (i==7 and b.wh<512) else MINT if i==7 else INK
+        var col := CORAL if (i==3 and b.clearance<.35) or (i==7 and b.wh<b.capacity*.1) else MINT if i==7 else INK
         txt(xp,y+25,data[i][0],12,LIGHT)
         txt(xp,y+55,data[i][1],21,col)
         if i==7:
@@ -376,7 +412,7 @@ func _draw():
     if a.regional:
         txt(x+70,y+117,"NOW IN",12,AMBER)
         txt(x+137,y+117,a.margin.area(b.position),16,INK)
-        txt(x+538,y+117,"Tab   Aboard    L   Layout    M   Chart    I   Wind    H   Help",15,LIGHT)
+        txt(x+538,y+117,"Tab  Aboard    L  Plan    M  Chart    I  Wind    F3  Load    H  Help",15,LIGHT)
     else:
         middle(y+117,"Tab   Aboard    L   Layout    B   Camera    V   Overhead    M   Chart    T   Time    H   Controls",15)
     if large_chart and not a.regional: chart_draw(size.x/2-470,size.y/2-240,940)
@@ -392,7 +428,7 @@ func _draw():
             "Ctrl    Crouch / stand    •    Space    Climb from cockpit or aft roof",
             "E    Read note, take hook, catch hat at bow or stow aft"]
         for i in lines.size(): middle(size.y/2-194+i*28,lines[i],16)
-        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     I   Wind instruments     /     F2   Date & weather",16,MINT)
+        middle(size.y/2+242,("P   Resume" if trial.paused else "H   Close notes")+"     /     I   Instruments     /     F2   Weather     /     F3   Loading",16,MINT)
 
 const OVERVIEW := Vector2(9600,7164)
 const TOP_LEFT := Vector2(250,0)

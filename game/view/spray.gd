@@ -124,6 +124,12 @@ func launch(b,level: float,side_index: int,ahead: float):
     var outboard := Vector2(-f.y,f.x)*side
     var strip=b.hull.strips[2]
     var width: float=strip.y*sqrt(3.)
+    # The loaded A1 cuts the V well below the hard chine. The fan leaves
+    # its outer lip, not the narrower half-width of the immersed section.
+    if b.a1:
+        var fore: Vector3=b.A1.Data.SECTIONS[2][1]
+        var aft: Vector3=b.A1.Data.SECTIONS[3][1]
+        width=lerpf(fore.x,aft.x,inverse_lerp(fore.z,aft.z,-strip.x))
     var count := 2+roundi(power*7.)
     for i in count:
         if flying.size()>=CAPACITY: break
@@ -134,6 +140,7 @@ func launch(b,level: float,side_index: int,ahead: float):
         var fan := lerpf(1.8,.15,loft)+rng.randf_range(-.25,.25)
         var horizontal: Vector2=b.velocity-f*ahead*(.54-.42*loft)+outboard*fan*(.3+power)
         var lift := (.72+8.1*power)*(.41+.66*loft)
+        if b.a1: lift*=1.+.17*smoothstep(.25,.90,entry)
         plume.velocity=Vector3(horizontal.x,lift,horizontal.y)
         plume.coupling=.14+.96*loft*loft
         plume.size=.27+.73*power
@@ -146,7 +153,7 @@ func launch(b,level: float,side_index: int,ahead: float):
 
 # A coarse envelope for the deck, raked glass, roof and aft cockpit.
 # Only a droplet crossing the outside surface can wet it.
-func intercept(local: Vector3,previous: Vector3,amount: float) -> bool:
+func intercept(local: Vector3,previous: Vector3,amount: float,crosswind:=0.) -> bool:
     if local.z< -3.7 or local.z>3.5: return false
     var width := clampf(1.12+.64*minf(0.,local.z+2.27),.09,1.12)
     if absf(local.x)>width: return false
@@ -160,6 +167,9 @@ func intercept(local: Vector3,previous: Vector3,amount: float) -> bool:
         if local.z< -2.37 and absf(previous.x)<width: return false
     var side := 0 if local.x<0. else 1
     if local.z>=-2.37 and local.z<.58 and local.y>.90 and local.y<1.51 and absf(local.x)<1.03:
+        # The light fringe skimming across the lee pane leaves less
+        # behind than a direct windward hit. Keep deck deposits separate.
+        amount*=lerpf(1.,.025,smoothstep(0.,7.,crosswind*signf(local.x)))
         glass[side]=minf(1.,glass[side]+amount)
         flush[side]=minf(1.,flush[side]+amount)
     elif previous.y>=top-.15:
@@ -184,6 +194,7 @@ func tick(dt: float,b,w):
     var basis := Basis.from_euler(Vector3(b.hull.pose.y,-b.angle-PI/2,b.hull.pose.z))
     var origin := Vector3(b.position.x,w.level+b.hull.height(),b.position.y)
     var flow := Vector3(air.x,0.,air.y)
+    var crosswind: float=b.bow().cross(b.apparent) if b.a1 else 0.
     var alive := 0
     for plume in flying:
         var before := plume.point
@@ -196,7 +207,7 @@ func tick(dt: float,b,w):
         plume.point+=plume.velocity*dt
         if plume.age>=LIFE or (plume.velocity.y<0. and plume.point.y<w.level-.06): continue
         var local := (plume.point-origin)*basis
-        if plume.age>.05 and intercept(local,(before-origin)*basis,plume.size*.58): continue
+        if plume.age>.05 and intercept(local,(before-origin)*basis,plume.size*.58,crosswind): continue
         flying[alive]=plume
         alive+=1
     flying.resize(alive)

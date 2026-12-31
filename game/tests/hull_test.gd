@@ -15,6 +15,10 @@ func check(ok: bool,reason: String):
 # speed through an identical wave from different relative bearings.
 func tow(degrees: float,speed: float,dt:=DT):
     var h := Motion.new(Drive.MASS)
+    var mass := Drive.MASS
+    if "--a1" in OS.get_cmdline_user_args():
+        h=Drive.A1.new("solo")
+        mass=Drive.A1.Data.CASES.solo.mass
     var k := Vector2.from_angle(deg_to_rad(degrees))*(TAU/10.)
     var omega := Waterway.Waves.intrinsic(k.length(),5.)
     var modes := PackedVector4Array([Vector4(k.x,k.y,.18,0.)])
@@ -25,9 +29,9 @@ func tow(degrees: float,speed: float,dt:=DT):
     for i in roundi(45./dt):
         modes[0].w=(k.x*speed-omega)*i*dt
         h.sample(modes,1,Vector2.RIGHT)
-        h.step(dt,Drive.MASS,speed,0.,0.)
+        h.step(dt,mass,speed,0.,0.)
         if i*dt<5.: continue
-        var angle := h.pose+Vector3(0,.012*speed,0)
+        var angle := h.pose-h.rest+Vector3(0,.012*speed,0)
         sum+=angle*angle
         loads+=h.load*h.load
         drag+=h.resistance
@@ -80,6 +84,7 @@ func hydrostatics():
 func trial():
     var w := Waterway.new(false,true)
     var b := Drive.new()
+    if "--a1" in OS.get_cmdline_user_args(): b.fit("solo",w)
     var p := Vector2(7600,3600)
     var start: int=w.clock.utc
     w.wind.weather.set_pattern(w.Wind.Weather.GALE,308,start)
@@ -110,7 +115,7 @@ func trial():
     b.position=Vector2(5000,500)
     check(w.depth(b.position)<Drive.DRAUGHT,"Dry test point")
     b.tick(DT,0.,0.,w)
-    check(b.grounded and b.hull.pose==Vector3.ZERO and b.hull.load==Vector3.ZERO,"Grounding")
+    check(b.grounded and b.hull.pose==b.hull.rest and b.hull.load==Vector3.ZERO,"Grounding")
 
 func _initialize():
     hydrostatics()

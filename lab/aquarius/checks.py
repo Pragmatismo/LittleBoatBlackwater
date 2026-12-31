@@ -33,6 +33,14 @@ def survey(spec):
         "full sole": (-.85,.85,-1.8915,.4035,-.36),
         "central aisle": (-.30,.30,-1.8,.40,-.34),
         "electronics shelf": (-.319,.409,-2.2155,-1.7905,-.278),
+        "A1 electronics shelf": (-.319,.409,-2.2155,-1.7905,-.132),
+        "A1 bulkhead": (-.74,.74,-2.254,-2.206,.03),
+        "A1 cheeks": (-.921,.921,-1.825,-1.775,.026),
+        "A1 door travel": (-.638,.728,-1.872,-1.836,-.049),
+        "A1 side lining": (.846,.922,-1.891,.553,.02),
+        "A1 lower shelf": (.442,.851,-.88,.38,-.135),
+        "A1 sofa": (-.895,-.283,-1.763,.367,-.041),
+        "A1 first step": (-.428,.428,.363,.553,-.33),
         "battery": (-.315,.315,1.16,1.48,-.24),
         "second battery": (-.315,.315,1.90,2.22,-.24)
     }
@@ -98,6 +106,9 @@ class Study(unittest.TestCase):
         print("Signed vertical gaps (mm)", {k:round(v*1000) for k,v in gaps.items()})
         self.assertLess(gaps["full sole"],0)
         self.assertLess(gaps["electronics shelf"],0)
+        for key,gap in gaps.items():
+            if key.startswith('A1 '):
+                self.assertGreater(gap,.03,key)
         self.assertGreater(gaps["central aisle"],.03)
         self.assertGreater(gaps["battery"],.03)
         self.assertGreater(gaps["second battery"],.03)

@@ -4,7 +4,7 @@ Open **index.html** locally in Firefox or Chromium with the three JS files besid
 
 This is an experimental map and tide workbench for *Little Boat in the Blackwater*. **Do not use it for navigation.**
 
-For the separate [Aquarius engineering study and loading tank](aquarius/README.md), use Python 3.10 or later. It leaves the playable boat and this map experiment unchanged.
+For the separate [Aquarius engineering study and loading tank](aquarius/README.md), use Python 3.10 or later. The [A1 trial](aquarius/handling.md) is selectable in Godot with **F3**. This map experiment retains the original draught.
 
 ## First experiment
 

@@ -18,6 +18,8 @@ var gate := 0
 const TIME_SCALES := [1,4,12,24]
 var time_scale := 1
 var paused := false
+var choosing := false
+var selection := 0
 var complete := false
 var message := ""
 var remaining := 0.0
@@ -27,6 +29,7 @@ var track := PackedVector2Array()
 
 func _ready():
     add_child(wind_sound)
+    if "--a1" in OS.get_cmdline_user_args(): craft.fit("solo",water)
     craft.berth(water)
     craft.energy(0,water.panel_fraction(craft.position))
     add_child(view)
@@ -89,6 +92,7 @@ func visit(town: bool, berth: int = -1):
     water.wind = wind
     water.advance(0)
     route = water.Town.ROUTE if town else ROUTE
+    if craft.a1: craft.a1.move_skipper(Drive.A1.Data.HELM)
     craft.berth(water)
     craft.contact = ""
     craft.energy(0,water.panel_fraction(craft.position))
@@ -107,7 +111,42 @@ func visit(town: bool, berth: int = -1):
 func date_changed(_midnight):
     if companion.visible: companion.queue_redraw()
 
-func setup_chart():
+func skipper_position() -> Vector3:
+    var crew = view.aboard
+    if crew.mode==crew.WALK or crew.mode==crew.SEATED:
+        return crew.eye()-Vector3.UP*(.61-.33*crew.duck)
+    return Drive.A1.Data.HELM
+
+func select_boat(key: String):
+    if not Drive.A1.PRESETS.has(key): return
+    var change_shell := (craft.a1==null)!=(key=="original")
+    craft.fit(key,water,skipper_position())
+    if change_shell and view.aboard.available:
+        # Retain the world, voyage, live mission, crew and instrument state.
+        if kit:
+            view.buoy_paints.erase(kit.wet)
+            kit.queue_free()
+        var old := view.boat
+        view.boat=boat_visual.instantiate()
+        view.boat.a1=craft.a1!=null
+        view.add_child(view.boat)
+        for id in old.lids:
+            if id.begins_with("Bay"):
+                view.boat.lids[id].position.x=old.lids[id].position.x
+            else: view.boat.lids[id].transform=old.lids[id].transform
+        view.signals.signals_on_water=view.signals.signals_on_water.filter(func(item): return item.part!=view.signals.ribbon)
+        view.signals.bow(view.boat)
+        view.squalls.windows=view.boat.get_node_or_null("CabinTop/Windows")
+        view.spray.finish=view.boat.finish
+        view.boat.finish.set_shader_parameter("film",view.spray.patches)
+        view.boat.finish.set_shader_parameter("grain_map",view.grain)
+        old.queue_free()
+        setup_chart(true)
+    view.refresh(0.,0.)
+    if kit: kit.sync()
+    say(Drive.A1.PRESETS[key]+"   ·   %.0f kg"%craft.mass)
+
+func setup_chart(reuse:=false):
     companion.clock = water.clock
     companion.trial = self
     if not water.clock.day_changed.is_connected(date_changed): water.clock.day_changed.connect(date_changed)
@@ -115,7 +154,7 @@ func setup_chart():
     if view.aboard.available and view.boat.has_method("bake"):
         pad = preload("res://almanac/calendar.gd").new()
         pad.fit(view.boat,water.clock)
-    hud.create_chart()
+    if not reuse: hud.create_chart()
     errand.reading = false
     kit = null
     if water.regional and view.boat.has_method("bake") and view.aboard.available:
@@ -155,12 +194,24 @@ func mooring():
         say("Come within 10 m of the berth below 1.25 kn")
 
 func mouse_mode():
-    var capture: bool = view.aboard.first_person() and not (options.visible or (pad and pad.reading) or paused or hud.large_chart or hud.help or errand.reading or companion.visible)
+    var capture: bool = view.aboard.first_person() and not (choosing or options.visible or (pad and pad.reading) or paused or hud.large_chart or hud.help or errand.reading or companion.visible)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
     if not capture: view.aboard.binoculars = false
 
 func _unhandled_input(e):
     var crew = view.aboard
+    if choosing:
+        if e is InputEventKey and e.pressed and not e.echo:
+            var keys := Drive.A1.PRESETS.keys()
+            match e.keycode:
+                KEY_UP,KEY_LEFT: selection=posmod(selection-1,keys.size())
+                KEY_DOWN,KEY_RIGHT: selection=posmod(selection+1,keys.size())
+                KEY_ENTER,KEY_KP_ENTER:
+                    select_boat(keys[selection])
+                    choosing=false
+                KEY_ESCAPE,KEY_F3: choosing=false
+            if not choosing: mouse_mode()
+        return
     if options.visible:
         options.handle(e)
         return
@@ -192,6 +243,11 @@ func _unhandled_input(e):
                 return
             if e.keycode in [KEY_E,KEY_ESCAPE]: return
         else: return
+    if e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F3:
+        choosing=true
+        selection=Drive.A1.PRESETS.keys().find(craft.profile)
+        mouse_mode()
+        return
     if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE,KEY_P,KEY_H,KEY_M]:
         match e.keycode:
             KEY_ESCAPE,KEY_P: paused = not paused
@@ -303,7 +359,7 @@ func _unhandled_input(e):
                         step = minf(step,water.clock.start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
                     water.advance(step)
                     view.spray.dampen(step,craft,water)
-                    if not craft.moored and water.depth(craft.position)>=Drive.DRAUGHT:
+                    if not craft.moored and craft.gap(water,craft.position)>=0.:
                         craft.energy(step,water.panel_fraction(craft.position))
                         craft.tick(0,0,0,water)
                     else: craft.tick(step,0,0,water)
@@ -325,7 +381,7 @@ func recover():
     say("Returned to the berth    /    Battery and time retained")
 
 func _physics_process(dt):
-    if paused or options.visible or water.clock.ended: return
+    if choosing or paused or options.visible or water.clock.ended: return
     remaining -= dt
     var steer := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
     var throttle := float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))-float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
@@ -335,6 +391,7 @@ func _physics_process(dt):
         if not (hud.large_chart or hud.help or errand.reading or companion.visible or (pad and pad.reading)): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
+    if craft.a1: craft.a1.move_skipper(skipper_position())
     if water.regional: water.clock.site = water.clock.SkyTime.lat_lon(craft.position)
     for i in time_scale:
         if water.clock.ended: break
@@ -355,7 +412,7 @@ func _process(dt):
     if companion.visible: companion.queue_redraw()
     if pad: pad.sync()
     if water.clock.ended and not options.visible: options.edit()
-    var elapsed: float = 0.0 if paused or options.visible or water.clock.ended else dt
+    var elapsed: float = 0.0 if choosing or paused or options.visible or water.clock.ended else dt
     view.refresh(elapsed,elapsed*time_scale)
     wind_sound.listen(view,elapsed)
     if kit: kit.sync()

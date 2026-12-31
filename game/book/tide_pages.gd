@@ -93,8 +93,9 @@ func live(r):
         var water = r.trial.water
         var p: Vector2 = r.trial.craft.position
         location = water.margin.area(p) if water.regional else ("Maldon" if water.maldon else "Fleet")
-        var clearance: float = water.depth(p)-r.trial.craft.DRAUGHT
-        local = ("%.2f m under keel"%clearance if clearance>0 else "Keel on the bed")
+        var clearance: float = r.trial.craft.clearance
+        var point: String = r.trial.craft.point_name()
+        local = ("%.2f m under %s"%[clearance,point] if clearance>0 else point.capitalize()+" on the bed")
         local += "   ·   "+water.Region.Stream.describe(water.flow(p))
     r.label_at(83,131,location,36,r.INK,554)
     var d: Dictionary = c.date

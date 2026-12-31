@@ -2,6 +2,12 @@
 
 Open **game/project.godot** in Godot 4 and press F5, or run `godot --path game` from the repository root. Tested in Godot 4.8 using the Compatibility renderer. The terrain and currents are included. No lab server, add-ons or data download are needed.
 
+## Try the A1 hull
+
+The original Aquarius still starts by default. Press **F3**, **↓**, **Enter** for **A1 / Solo**. **I** shows live pitch and heel alongside the still-water values. Walk over the roof and watch the skeg lift. Try the seated birdwatchers, move their bags forward, then send everyone to starboard. These are simulated weights. Press **F3** at any time while sailing to change loads or return to the original. **Esc** cancels. The voyage and charge percentage carry over.
+
+Launch directly with `godot --path game -- --a1`. The [handling trial](../lab/aquarius/handling.md) explains the ten loads, larger battery, grounding checks, wave response and measured differences. Allow more room to slow down.
+
 ## Start at Hythe Quay
 
 The game opens on the continuous upper Blackwater at 10:15 BST on 14 June 2026 on a rising astronomical tide. Press Space and ease ahead with W. Keep the prom on your right, follow the bend around Northey, then look for the huts on the north bank. The branch north of Osea crosses a tidal road. Time matters here. Follow the broad channel to the south for the turn into Lawling Creek. This is free cruising with no compulsory marks.

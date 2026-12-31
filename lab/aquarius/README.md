@@ -1,11 +1,11 @@
 # Aquarius • the engineering study
 
 **Stage 7A · Blackwater trial · 31 December 2026**  
-[Loading experiments](#a-party-of-birdwatchers) · [Power and range](power.md) · [Evidence register](sources.md) · [Vessel data](aquarius.json) · [Run the tank](#run-the-tank) · [Next build](#what-would-change-in-7b)
+[Loading experiments](#a-party-of-birdwatchers) · [Power and range](power.md) · [Evidence register](sources.md) · [Vessel data](aquarius.json) · [Run the tank](#run-the-tank) · [Play A1 and compare handling](handling.md)
 
 Imagine four birdwatchers stepping aboard at the Hythe. Three take the stern bench. One sits on the port lounger. The skipper tucks their camera bags under the bench. Nothing has broken and the motor still has all its power. But the drive is now **106 mm deeper** in the water. On a falling tide that could decide whether the boat clears a bank.
 
-This is our proposed first reference boat, **A1**. It exists in the laboratory. The [playable launch at 47d23a7](https://github.com/Pragmatismo/LittleBoatBlackwater/tree/47d23a7548d3fbdc0d8b7d01bae663b15885141a/game) remains the handling reference. All loading results here are calculations on a fictional, unvalidated hull. Use them for game design only. They establish no passenger rating, safe load, operating limit or real passage plan.
+This is our proposed first reference boat, **A1**. Try the [playable prototype](handling.md) with **F3**. The calculations below describe the static tank. The [playable launch at 47d23a7](https://github.com/Pragmatismo/LittleBoatBlackwater/tree/47d23a7548d3fbdc0d8b7d01bae663b15885141a/game) remains the handling reference. All loading results here are calculations on a fictional, unvalidated hull. Use them for game design only. They establish no passenger rating, safe load, operating limit or real passage plan.
 
 ![Aquarius A1 with solo and laden waterlines, and sections showing passenger movement](waterlines.svg)
 
@@ -146,7 +146,9 @@ Copy [aquarius.json](aquarius.json), add a case under `cases` and run `python3 t
 - Slope is the derivative of the restoring lever about body z per radian of heel at fixed trim and constant displacement. The tank perturbs the intercept and slope by 0.0001 and eliminates the volume change. A positive value describes local restoring tendency. It does not give a large-angle stability curve. [Tests](checks.py) include an analytic box, mirror symmetry, force and moment balance, transferred loads, battery endurance and the known floor clash.
 - The model stops if the rim immerses or the solver fails. Stay near upright. It does not simulate acceleration, dynamic trim, free-surface liquids, flooding, wind heel, rolling passengers, propeller ventilation or displacement of appendages. No wave response coefficients were fitted to these equilibrium results.
 
-## What would change in 7B?
+## Stage 7B acceptance checklist
+
+See the [handling report](handling.md) for completed tests and outstanding visual checks.
 
 1. Prototype the central footwell, shaped furniture and underfloor machinery in a separate vessel resource. Check the door, seat boxes, helm, hook, telescope, roof climb, chart and camera against the actual mesh. Resolve the drive installation and rudder envelope.
 2. Derive geometry, static pose, mass, buoyancy and grounding probes from the same specification. Recompute after changes to load. Sample the bed at keel stations and appendages. Show which point limits clearance. Distinguish a soft grounding on mud from first contact with the drive.

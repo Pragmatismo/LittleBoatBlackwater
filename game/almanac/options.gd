@@ -75,6 +75,7 @@ func save_slot():
     var c = trial.water.clock
     var cfg := ConfigFile.new()
     cfg.set_value("watch","time",[c.utc,c.fraction,c.replay_start,trial.craft.wh])
+    cfg.set_value("watch","capacity",trial.craft.capacity)
     var wind = trial.water.wind
     cfg.set_value("watch","wind",[wind.from_deg,wind.speed,wind.variable])
     cfg.set_value("watch","sea_edits",wind.sea_edits)
@@ -103,7 +104,9 @@ func restore_slot():
     if wx is Array and wx.size()==3 and wx[0] is int and wx[1] is int and wx[2] is int:
         trial.water.wind.weather.set_pattern(wx[0],wx[1],wx[2])
     trial.water.clock.restore(state[0],state[2],state[1])
-    trial.craft.wh = clampf(state[3],0.,trial.craft.CAPACITY)
+    var stored = cfg.get_value("watch","capacity",trial.craft.CAPACITY)
+    if stored not in [trial.craft.CAPACITY,trial.craft.CAPACITY*2.]: stored=trial.craft.CAPACITY
+    trial.craft.wh = clampf(state[3]/stored,0.,1.)*trial.craft.capacity
     trial.sync_date()
     close()
 

@@ -19,6 +19,7 @@ func pilot(name: String, points: Array):
     var b := Craft.new()
     w.minutes=615.
     w.advance(0)
+    if "--a1" in OS.get_cmdline_user_args(): b.fit("solo",w)
     b.berth(w)
     b.moored=false
     b.lever=.40
@@ -49,6 +50,9 @@ func _initialize():
     var north := leg("Goldhanger Creek")
     north.pop_back()
     pilot("Maldon and Osea circuit",west+north+east)
+    if "--circuit" in OS.get_cmdline_user_args():
+        quit(failures)
+        return
     pilot("Maldon to marina",main.slice(4,57)+leg("Lawling Creek",true)+leg("Marina approach",true)+[[6335,6340]])
     pilot("Maldon to Steeple Bay",main.slice(4,57)+leg("Lawling Creek",true).slice(0,7)+leg("Mayland Creek",true))
     w.minutes=765.
@@ -73,6 +77,7 @@ func _initialize():
     for i in 3:
         w.margin.berth=i
         var b := Craft.new()
+        if "--a1" in OS.get_cmdline_user_args(): b.fit("solo",w)
         b.berth(w)
         b.moored=false
         b.lever=.45

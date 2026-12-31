@@ -9,20 +9,29 @@ var throttle := Node3D.new()
 func forward_bay():
     # Two rigid pocket doors disappear behind the cheek panels. The bay
     # extends under the foredeck, leaving a clean opening between the berths.
-    slab(Vector3(0,.30,-2.23),Vector3(1.48,1.22,.048),SLATE)
-    for y in [-.255,.585]:
+    if a1:
+        slab(Vector3(0,.47,-2.23),Vector3(1.48,.88,.048),SLATE)
+        slab(Vector3(.045,-.027,-2.21),Vector3(.74,.24,.035),SLATE)
+    else: slab(Vector3(0,.30,-2.23),Vector3(1.48,1.22,.048),SLATE)
+    for y in [-.109 if a1 else -.255,.585]:
         slab(Vector3(.045,y,-2.003),Vector3(.728,.046,.425),GRAPHITE)
     for sign_x in [-1,1]:
-        slab(Vector3(.045+sign_x*.35,.161,-2.003),Vector3(.032,.84,.425),SLATE)
-        slab(Vector3(.045+sign_x*.32,.16,-2.16),Vector3(.029,.752,.022),STEEL)
-        for i in 15:
+        if a1:
+            slab(Vector3(.045+sign_x*.35,.238,-2.003),Vector3(.032,.69,.425),SLATE)
+            slab(Vector3(.045+sign_x*.32,.245,-2.16),Vector3(.029,.604,.022),STEEL)
+        else:
+            slab(Vector3(.045+sign_x*.35,.161,-2.003),Vector3(.032,.84,.425),SLATE)
+            slab(Vector3(.045+sign_x*.32,.16,-2.16),Vector3(.029,.752,.022),STEEL)
+        for i in range(3 if a1 else 0,15):
             slab(Vector3(.045+sign_x*.32,-.18+i*.048,-2.147),Vector3(.013,.019,.006),INSET)
-        slab(Vector3(.045+sign_x*.611,.30,-1.8),Vector3(.53,1.22,.049),IVORY)
-        var pivot := hinge("BayPort" if sign_x<0 else "BayStarboard",Vector3(.045+sign_x*.17,.155,-1.854))
-        slab(Vector3.ZERO,Vector3(.336,.788,.036),RUBBER,.009)
-        slab(Vector3(0,.002,.019),Vector3(.322,.765,.011),SLATE,.005)
+        if a1:
+            slab(Vector3(.045+sign_x*.611,.468,-1.8),Vector3(.53,.884,.049),IVORY)
+        else: slab(Vector3(.045+sign_x*.611,.30,-1.8),Vector3(.53,1.22,.049),IVORY)
+        var pivot := hinge("BayPort" if sign_x<0 else "BayStarboard",Vector3(.045+sign_x*.17,.25 if a1 else .155,-1.854))
+        slab(Vector3.ZERO,Vector3(.336,.598 if a1 else .788,.036),RUBBER,.009)
+        slab(Vector3(0,.002,.019),Vector3(.322,.575 if a1 else .765,.011),SLATE,.005)
         for i in 6:
-            slab(Vector3(0,-.284+i*.021,.027),Vector3(.239,.009,.006),INSET)
+            slab(Vector3(0,(-.21 if a1 else -.284)+i*.021,.027),Vector3(.239,.009,.006),INSET)
         pull(Vector3(-sign_x*.067,.022,.029))
         bake(geometry,pivot,"Access")
         geometry = body
@@ -35,7 +44,7 @@ func forward_bay():
             slab(Vector3(.045+side*(.252+.021*j),.595,-1.75),Vector3(.011,.036,.007),SIGNAL)
     slab(Vector3(0,.867,-2.095),Vector3(1.729,.075,.582),IVORY)
     slab(Vector3(0,.86,-1.8),Vector3(1.706,.046,.049),GRAPHITE)
-    slab(Vector3(.045,-.267,-1.81),Vector3(.738,.061,.082),STEEL)
+    slab(Vector3(.045,-.093 if a1 else -.267,-1.81),Vector3(.738,.061,.082),STEEL)
 
 func workstation():
     # Folded brackets leave the knee space under the laptop free.
@@ -122,11 +131,13 @@ func laptop():
     unit.add_child(boot)
 
 func cabinet(key: String,z: float):
-    slab(Vector3(.839,.094,z),Vector3(.024,.762,.63),TRIM)
+    if a1: slab(Vector3(.839,.17,z),Vector3(.024,.61,.63),TRIM)
+    else: slab(Vector3(.839,.094,z),Vector3(.024,.762,.63),TRIM)
     legend(Vector3(.417,.513,z),"01    /    STOW" if key=="Cupboard0" else "02    /    STOW",.018,PALE,STARBOARD)
     for sign_z in [-1,1]:
-        slab(Vector3(.644,.09,z+sign_z*.302),Vector3(.404,.771,.024),GRAPHITE)
-    for y in [-.273,.085,.458]:
+        if a1: slab(Vector3(.644,.17,z+sign_z*.302),Vector3(.404,.61,.024),GRAPHITE)
+        else: slab(Vector3(.644,.09,z+sign_z*.302),Vector3(.404,.771,.024),GRAPHITE)
+    for y in [-.122 if a1 else -.273,.085,.458]:
         slab(Vector3(.657,y,z),Vector3(.383,.026,.601),WOOD)
         slab(Vector3(.478,y+.012,z),Vector3(.018,.041,.593),STEEL)
     var pivot := hinge(key,Vector3(.451,-.246,z))
@@ -159,11 +170,35 @@ func locker(key: String,p: Vector3,s: Vector3,athwart: bool):
     geometry = body
 
 func saloon():
-    slab(Vector3(0,CABIN_FLOOR-.03,-.744),Vector3(1.70,.06,2.295),RUBBER)
-    planks(Vector3(.262,CABIN_FLOOR+.006,-.729),1.164,2.182,13)
+    if a1:
+        # 600 mm clear down the centre. Sloping lining closes the bilges
+        # beneath the sofa, desk and shallow cupboards.
+        slab(Vector3(0,-.32,-.70),Vector3(.60,.04,2.20),RUBBER)
+        planks(Vector3(0,-.294,-.70),.60,2.18,7)
+        slab(Vector3(0,-.18,-1.774),Vector3(.61,.25,.042),TRIM)
+        for sign_x in [-1,1]:
+            var a := Vector3(sign_x*.295,-.30,-1.79)
+            var b := Vector3(sign_x*.884,.042,-1.79)
+            if sign_x>0:
+                # Drop the lining under the lower stowage shelves aft of the desk.
+                var jamb := Vector3(.884,-.148,-.91)
+                quad(a,b,Vector3(.884,.042,-.91),Vector3(.295,-.30,-.91),TRIM)
+                a.z=-.91
+                b=jamb
+            var span := Vector3(0,0,.41-a.z)
+            quad(a,b,b+span,a+span,TRIM)
+            if sign_x>0:
+                quad(b,b+span,Vector3(.884,.022,.41),Vector3(.884,.022,-.91),TRIM)
+                tri(a,b,Vector3(.884,.042,-.91),TRIM)
+            bar(Vector3(sign_x*.295,-.29,-1.79),a+span+Vector3.UP*.01,.019,HONEY)
+            slab(Vector3(sign_x*.884,.47,-.669),Vector3(.076,.90,2.443),IVORY)
+            slab(Vector3(sign_x*.687,.435,.504),Vector3(.535,.97,.109),IVORY)
+    else:
+        slab(Vector3(0,CABIN_FLOOR-.03,-.744),Vector3(1.70,.06,2.295),RUBBER)
+        planks(Vector3(.262,CABIN_FLOOR+.006,-.729),1.164,2.182,13)
     for side in [-1,1]:
-        slab(Vector3(side*.884,.31,-.669),Vector3(.076,1.22,2.443),IVORY)
-        slab(Vector3(side*.687,.31,.504),Vector3(.535,1.22,.109),IVORY)
+        if not a1: slab(Vector3(side*.884,.31,-.669),Vector3(.076,1.22,2.443),IVORY)
+        if not a1: slab(Vector3(side*.687,.31,.504),Vector3(.535,1.22,.109),IVORY)
         slab(Vector3(side*.72,.94,.51),Vector3(.641,.66,.13),IVORY)
         slab(Vector3(side*.836,.798,-.689),Vector3(.042,.095,2.185),WOOD)
         slab(Vector3(side*.814,.764,-.689),Vector3(.008,.009,2.182),LIGHT)
@@ -173,7 +208,10 @@ func saloon():
         slab(q+Vector3.UP*.12,Vector3(.85,.026,.196),SOLE,.01)
         for j in 3: slab(q+Vector3(0,.134,.028*j-.022),Vector3(.761,.005,.012),RUBBER)
         slab(q+Vector3(0,.063,-.097),Vector3(.42,.013,.01),LIGHT)
-    locker("Sofa",Vector3(-.589,-.104,-.698),Vector3(.611,.394,2.13),false)
+    if a1:
+        locker("Sofa",Vector3(-.589,.026,-.698),Vector3(.611,.134,2.13),false)
+        slab(Vector3(-.30,-.159,-.698),Vector3(.032,.275,2.13),GRAPHITE)
+    else: locker("Sofa",Vector3(-.589,-.104,-.698),Vector3(.611,.394,2.13),false)
     for i in 3:
         pad(Vector3(-.781,.471,-1.404+i*.71),Vector3(.427,.159,.699),SEAT,Basis(Vector3.BACK,-1.412),true)
     pad(Vector3(-.57,.505,-1.687),Vector3(.535,.156,.415),SADDLE,Basis(Vector3.RIGHT,1.31),true)

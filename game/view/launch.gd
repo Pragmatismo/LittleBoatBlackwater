@@ -4,6 +4,9 @@ extends "res://view/fitout.gd"
 
 const Lines = preload("res://hull_lines.gd")
 const STATIONS = Lines.STATIONS
+const A1 = preload("res://a1.gd")
+var rudder: Node3D
+var spare: Node3D
 var gauges: Array[MultiMesh] = []
 
 func _ready():
@@ -12,6 +15,7 @@ func _ready():
     add_child(canopy)
     for batch in [body,top,glass]: batch.begin(Mesh.PRIMITIVE_TRIANGLES)
     hull()
+    if a1: machinery()
     cabin()
     cockpit()
     bake(body,self,"HullAndInterior")
@@ -20,12 +24,20 @@ func _ready():
 
 func hull():
     var shades := [IVORY,RUBBER,NAVY,"dfb164",GREEN,"57854d","34584b","243c3a",RUBBER]
+    if a1: shades=[IVORY,RUBBER,NAVY,"dfb164",GREEN,"34584b","243c3a"]
     for side in [-1,1]:
         var prev := PackedVector3Array()
         for i in STATIONS.size():
             var now := Lines.chine(STATIONS[i],side)
+            if a1:
+                now.clear()
+                for point in A1.Data.SECTIONS[i]:
+                    now.push_back(point*Vector3(side,1.,1.))
+                now.reverse()
             if i>0:
-                for k in shades.size(): quad(prev[k],now[k],now[k+1],prev[k+1],shades[k])
+                for k in shades.size():
+                    if a1: quad(prev[k+1],prev[k],now[k],now[k+1],shades[k])
+                    else: quad(prev[k],now[k],now[k+1],prev[k+1],shades[k])
                 if i<4:
                     quad(prev[0],now[0],Vector3(0,now[0].y,now[0].z),Vector3(0,prev[0].y,prev[0].z),IVORY)
                 elif i<6:
@@ -36,10 +48,13 @@ func hull():
                     quad(prev[0],now[0],Vector3(now[0].x,.31,now[0].z),
                         Vector3(prev[0].x,.31,prev[0].z),"baad91")
             if i==0 or i==STATIONS.size()-1:
-                for k in range(1,shades.size()):
+                for k in range(0 if a1 else 1,shades.size()):
                     var a := now[k]
                     var b := now[k+1]
-                    quad(a,b,Vector3(0,b.y,b.z),Vector3(0,a.y,a.z),shades[k])
+                    if a1 and i>0:
+                        quad(Vector3(0,b.y,b.z),b,a,Vector3(0,a.y,a.z),shades[k])
+                    elif a1: quad(Vector3(0,a.y,a.z),a,b,Vector3(0,b.y,b.z),shades[k])
+                    else: quad(a,b,Vector3(0,b.y,b.z),Vector3(0,a.y,a.z),shades[k])
             prev = now
         # Short pulpit, stern grabs and angled quarter flashes.
         var tip := Vector3(side*.115,1.74,-3.92)
@@ -64,7 +79,8 @@ func hull():
         text_plate(Label3D.new(),Vector3(side*1.093,.825,1.91),side*PI/2,"A Q U A R I U S",.00179,NAVY)
     bar(Vector3(-.115,1.74,-3.92),Vector3(.115,1.74,-3.92),.032,CHROME)
     for side in [-1,1]:
-        solar(Vector3(side*.422,1.025,-2.84),.354,.84,.147,2,4)
+        if a1: solar(Vector3(side*.432,1.025,-2.84),.35,.44,.147,2,3)
+        else: solar(Vector3(side*.422,1.025,-2.84),.354,.84,.147,2,4)
         # Quarter vents, amber running lights and fairleads.
         for i in 5:
             var a := Vector3(side*(1.041-i*.009),.746,2.53+i*.076)
@@ -82,6 +98,41 @@ func hull():
     text_plate(Label3D.new(),Vector3(0,.363,3.48),0,"A Q U A R I U S",.0032,WHITE)
     slab(Vector3(0,.108,3.58),Vector3(1.94,.093,.39),NAVY,.12)
     slab(Vector3(0,.164,3.59),Vector3(1.86,.036,.33),SOLE,.09)
+
+func machinery():
+    # Fixed pod ahead of the propeller plane, protective shoe beneath it.
+    var hub := A1.Data.HUB
+    var tip := A1.Data.SKEG
+    tube(hub-Vector3.BACK*.324,hub,.078,SLATE)
+    slab(hub+Vector3(0,.157,-.17),Vector3(.063,.33,.14),GRAPHITE,.02)
+    slab(Vector3(0,-.83,2.45),Vector3(.048,.17,.106),SLATE,.018)
+    slab(tip+Vector3(0,.014,-.085),Vector3(.052,.028,.264),GRAPHITE,.019)
+    tube(hub-Vector3.BACK*.035,hub+Vector3.BACK*.038,.028,HONEY)
+    for i in 3:
+        var blade := Basis(Vector3.BACK,i*TAU/3.)
+        slab(hub+blade.y*.073,Vector3(.047,.108,.014),HONEY,.006,blade*Basis(Vector3.UP,.42))
+    rudder=Node3D.new()
+    rudder.name="Rudder"
+    rudder.position=A1.RUDDER
+    add_child(rudder)
+    geometry=SurfaceTool.new()
+    geometry.begin(Mesh.PRIMITIVE_TRIANGLES)
+    tube(Vector3.UP*.043,Vector3.UP*.44,.022,STEEL)
+    slab(Vector3(0,.166,.065),Vector3(.039,.332,.286),NAVY,.016)
+    bake(geometry,rudder,"Blade")
+    geometry=body
+    for z in [1.32,2.06]:
+        if z>2.:
+            spare=Node3D.new()
+            spare.name="SecondPack"
+            add_child(spare)
+            geometry=SurfaceTool.new()
+            geometry.begin(Mesh.PRIMITIVE_TRIANGLES)
+        slab(Vector3(0,-.12,z),Vector3(.63,.24,.32),GRAPHITE,.022)
+        if z>2.:
+            bake(geometry,spare,"Battery")
+            geometry=body
+        slab(Vector3(0,-.256,z),Vector3(.685,.032,.36),STEEL,.02)
 
 func tread(p: Vector3,w: float,d: float,rake: float,count: int):
     var t := Basis(Vector3.RIGHT,rake)
@@ -154,7 +205,10 @@ func cabin():
         slab(q,Vector3(.319,.067,.216),GRAPHITE,.024)
         slab(q+Vector3(0,.036,.071),Vector3(.283,.014,.048),STEEL,.007)
     for side in [-1,1]:
-        solar(Vector3(.589*side,1.594,-.548),.629,2.023,-.038,3,10)
+        if a1:
+            for dz in [-.402,.402]:
+                solar(Vector3(.622*side,1.594,-.548)+tilt.z*dz,.668,.78,-.038,4,5)
+        else: solar(Vector3(.589*side,1.594,-.548),.629,2.023,-.038,3,10)
         bar(Vector3(side*.127,.951,-2.386),Vector3(side*.127,1.521,-1.564),.052,NAVY)
         var a := Vector3(side*.322,1.653,.699)
         var b := Vector3(side*.322,1.719,.077)
@@ -181,7 +235,7 @@ func cockpit():
     locker("Bench",Vector3(0,.497,2.936),Vector3(1.83,.276,.576),true)
     for i in 3:
         pad(Vector3((i-1)*.61,.906,3.256),Vector3(.604,.134,.42),SEAT,Basis(Vector3.RIGHT,-1.46),true)
-    solar(Vector3(0,.944,3.411),1.72,.18,0.,9,1)
+    if not a1: solar(Vector3(0,.944,3.411),1.72,.18,0.,9,1)
     locker("Lounger",Vector3(-.776,.49,1.387),Vector3(.521,.26,1.472),false)
     for i in 2:
         pad(Vector3(-.994,.868,1.02+i*.735),Vector3(.402,.131,.724),SEAT,Basis(Vector3.BACK,-1.43),true)
@@ -293,7 +347,7 @@ func dashboard():
 func display(craft):
     var heading := roundi(rad_to_deg(craft.angle)+450)%360
     var speed: float = craft.velocity.length()*craft.KNOTS
-    var line := "%03d°    %.1f kn\n%.2f m    %d%%" % [heading,speed,craft.clearance,roundi(100.*craft.wh/craft.CAPACITY)]
+    var line := "%03d°    %.1f kn\n%.2f m    %d%%" % [heading,speed,craft.clearance,roundi(100.*craft.wh/craft.capacity)]
     if line!=instruments.text:
         instruments.text = line
     var origin := Vector2.ZERO if regional else Vector2(-500,-330)
@@ -301,7 +355,10 @@ func display(craft):
     plotter.set_shader_parameter("centre",(craft.position-origin)/size)
     plotter.set_shader_parameter("extent",(Vector2(1560,780) if regional else Vector2(660,330))/size)
     plotter.set_shader_parameter("heading",craft.bow())
+    if a1:
+        rudder.rotation.y = craft.helm*.54
+        spare.visible = craft.profile=="second_pack"
     wheel.rotation.z = -craft.helm*1.9
     throttle.rotation.x = -craft.lever*.64
     gauges[0].visible_instance_count = clampi(ceili(craft.motor*8./craft.MAX_W),0,8)
-    gauges[1].visible_instance_count = clampi(ceili(craft.wh*8./craft.CAPACITY),0,8)
+    gauges[1].visible_instance_count = clampi(ceili(craft.wh*8./craft.capacity),0,8)

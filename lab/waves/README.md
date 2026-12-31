@@ -57,7 +57,7 @@ The [OrcaFlex note on vessel stiffness, added mass and damping](https://www.orci
 
 ### Assumptions and limits
 
-Summing both halves of the nine strips down to the keel gives about 7.05 m³ below the painted waterline, equivalent to roughly 7.2 tonnes with this density. The existing drive model uses 1,120 kg. Changing to the larger mass would also change acceleration and steering. The [Aquarius engineering study](../aquarius/README.md) tests new underwater lines and an explicit load inventory in a separate static tank. Integration with the moving boat remains open.
+Summing both halves of the nine strips down to the keel gives about 7.05 m³ below the painted waterline, equivalent to roughly 7.2 tonnes with this density. The existing drive model uses 1,120 kg. Changing to the larger mass would also change acceleration and steering. The [Aquarius engineering study](../aquarius/README.md) tests new underwater lines and an explicit load inventory in a separate static tank. The [A1 trial](../aquarius/handling.md) applies those loads to the moving boat. Press **F3** to compare the two hulls.
 
 For now the painted waterline is the equilibrium, and the model integrates **changes** around it. The 0.70 m gameplay draught and centre-point grounding check are unchanged. The estimates use 1,020 kg/m³, a 0.28 m separation of centres of gravity and buoyancy, and pitch and roll radii of gyration of 1.87 and 0.76 m. Effective inertia multipliers for heave, pitch and roll are 3.35, 3.4 and 2.55. The corresponding damping ratios are 0.61, 0.59 and 0.44. Motion limits of ±0.44 m at the flotation centre, ±0.135 rad pitch and ±0.205 rad roll keep the first-person view bounded.
 

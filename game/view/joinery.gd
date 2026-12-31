@@ -18,6 +18,7 @@ const PV = "1c364e"
 const AMBER = "d99036"
 const CABIN_FLOOR = -.30
 const DECK = .36
+var a1 := false
 var body := SurfaceTool.new()
 var top := SurfaceTool.new()
 var glass := SurfaceTool.new()

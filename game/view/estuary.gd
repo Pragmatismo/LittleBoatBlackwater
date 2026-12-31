@@ -91,6 +91,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     strand.install(self)
     batch()
     boat = proxy.instantiate()
+    if boat.has_method("bake"): boat.a1 = launch.a1!=null
     add_child(boat)
     aboard.available = boat.has_method("display") and boat.get("canopy")!=null
     if aboard.available: signals.bow(boat)
@@ -420,7 +421,7 @@ func refresh(delta: float,elapsed: float):
         wind_sea.bind(mat)
         mat.set_shader_parameter("clock",clock)
         mat.set_shader_parameter("wake_origin",p.round()-Vector2.ONE*wake.SPAN*.5)
-    var height: float = max(water.level,water.bottom(p)+launch.DRAUGHT)
+    var height: float = water.level+maxf(0.,-launch.clearance) if launch.a1 else max(water.level,water.bottom(p)+launch.DRAUGHT)
     var pos := Vector3(p.x,height,p.y)
     var motion=launch.hull
     boat.position = pos+Vector3.UP*motion.height()

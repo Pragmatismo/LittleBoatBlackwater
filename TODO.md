@@ -101,8 +101,9 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 ## 7 · Establish the reference vessel
 
 - [x] 7A · [Aquarius engineering study](lab/aquarius/README.md). Keep the playable launch as a comparison. Record the conversion, weight and energy budgets, tank cases, conflicting evidence and fit checks.
-- [ ] 7B · Prototype the V bottom, central footwell and drive envelope separately. Resolve the sole and electronics shelf clashes. Test lighting, camera, furniture, helm and the hat errand before replacing the present boat.
-- [ ] 7B · Derive trim, heel, windage, inertia and multi-point grounding from the loaded vessel. Compare the 18-point wave response and power use with the reference runs. Record changes in the Companion research notes before adding a live loading page.
+- [x] 7B · [Selectable A1 prototype](lab/aquarius/handling.md) with V bottom, central footwell, revised bay and drive envelope. Exercise the helm, furniture, roof and hat errand.
+- [x] 7B · Compare the loaded vessel, 33 grounding probes, 18 wave samples and energy use against the reference. Record [Companion loading notes](book/research/loading.md).
+- [ ] Playtest A1 before deciding whether to adopt it. Check daylight and night lighting, sightlines, cabin and deck clipping, crowded trim, spray and close manoeuvring. Then design the Companion loading spread.
 
 ## Definition of done for each step
 
