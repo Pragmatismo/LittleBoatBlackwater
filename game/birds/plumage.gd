@@ -80,6 +80,9 @@ func vane(a: Vector3,b: Vector3,w: float,ink: String):
 func _init(id: String, variant:=""):
     form = id if variant=="" else variant
     key = id
+    if key in ["harrier","peregrine"]:
+        raptor()
+        return
     base = SLATE if id=="cormorant" else WHITE
     breast = BELT if id=="shelduck" else base
     mantle_ink = GREY if id=="tern" else base
@@ -447,3 +450,101 @@ func legs():
         if key=="swan": end *= 1.82
         vane(Vector3(-.014,0,0),end,.005 if key=="egret" else .023,foot)
     finish("foot")
+
+# Airborne adults. The wrist is the pivot between the broad arm and primaries.
+func raptor():
+    var falcon := key=="peregrine"
+    var male := form=="harrier_male"
+    var cap := "222b37" if falcon else ("c9b394" if male else "efd49a")
+    var back := "53677d" if falcon else ("885637" if male else "503425")
+    var chest := "f4ebd5" if falcon else ("c4834a" if male else "71442c")
+    var cover := "65778a" if falcon else ("bbc0bb" if male else "68422c")
+    var tips := "242d38" if falcon or male else "382821"
+    var tail := back if falcon else cover
+    var l := .151 if falcon else .175
+    var w := .076 if falcon else .078
+    span = .52 if falcon else .635
+    shoulder = Vector3(l*.36,.031,0.)
+    length_m = l
+    width = w
+    begin()
+    loft([[-l,.014,.008,.009,back],[-l*.61,.004,.037,.041,back,chest],
+        [-.016,0.,w*.89,w*.91,back,chest],[l*.4,0.,w,w,back,chest],
+        [l*.79,.008,.062,.06,back,chest],[l,.013,.042,.041,cap,chest],
+        [l*1.09,.02,.006,.006,cap,chest]])
+    for i in range(-5,6):
+        var f := i*.2
+        var tip := Vector3(-l*(1.67 if falcon else 2.08)+.029*f*f,.009,.096*f)
+        var root := Vector3(-l*.53,.021,f*.033)
+        vane(root,tip,.018,tail)
+        if falcon:
+            for bar in 4:
+                var x := .39+.164*bar
+                vane(root.lerp(tip,x)+Vector3.UP*.004,root.lerp(tip,x+.086)+Vector3.UP*.004,.016,tips)
+    for side in [-1.,1.]:
+        if falcon:
+            for i in 8:
+                var x := -.077+i*.022
+                var r := w*(.98-.45*pow((x-.052)/.16,2.))
+                for j in 6:
+                    var a := .16*j+.22
+                    var b := a+.16
+                    var p := Vector3(x,-r*cos(a),side*r*sin(a))
+                    var q := Vector3(x,-r*cos(b),side*r*sin(b))
+                    tri(p,q,p+Vector3.RIGHT*.008,tips)
+                    tri(p+Vector3.RIGHT*.008,q,q+Vector3.RIGHT*.008,tips)
+        else:
+            for j in 5:
+                var x := .021+j*.02
+                oval(Vector3(x,-.026,side*.071),Vector3(.015,.004,.004),back,"",6)
+        oval(Vector3(-.061,-.038,.03*side),Vector3(.052,.018,.017),chest)
+        oval(Vector3(-.099,-.05,.028*side),Vector3(.023,.007,.009),"c59539","",8)
+    finish("body")
+    begin()
+    var cheek := "fff7e4" if falcon else ("b78c61" if male else "d1ad72")
+    oval(Vector3.ZERO,Vector3(.059,.054,.05),cap,cheek)
+    for s in [-1.,1.]:
+        if falcon:
+            oval(Vector3(-.017,-.012,.042*s),Vector3(.029,.026,.008),cheek)
+            oval(Vector3(.01,-.012,.046*s),Vector3(.012,.031,.007),cap)
+        else:
+            oval(Vector3(.003,-.001,.044*s),Vector3(.044,.013,.008),back)
+            oval(Vector3(.009,.015,.044*s),Vector3(.032,.006,.006),cap)
+        var eye := Vector3(.021,.004,.049*s)
+        oval(eye,Vector3.ONE*.0096,GOLD)
+        oval(eye+Vector3(0,0,.003*s),Vector3.ONE*(.0085 if falcon else .0055),BLACK)
+        oval(eye+Vector3(.002,.003,.011*s),Vector3.ONE*.0016,WHITE,"",6)
+    loft([[.042,0.,.014,.016,GOLD],[.057,-.002,.018,.016,GOLD],
+        [.069,-.005,.014,.011,"566069"],[.077,-.011,.011,.007,BLACK],
+        [.079,-.023,.006,.003,BLACK],[.077,-.032,.001,.001,BLACK]])
+    finish("head")
+    begin()
+    var half := span*.52
+    var wrist := Vector3(0.,0.,half)
+    var leading := Vector3(l*.35,.005,half)
+    var elbow := Vector3(-l*.96,.009,half*.57)
+    tri(Vector3(.043,0,0),leading,elbow,back)
+    tri(leading,wrist,elbow,cover)
+    for i in 13:
+        var f := i/12.
+        var start := Vector3(.031,0.,half*f)
+        var end := Vector3(-l*(1.35-.4*f),-.009,half*(f+.08))
+        var edge := end-start
+        vane(start,end,.022,tips if falcon else back)
+        vane(start+Vector3.UP*.003,start+.77*edge+Vector3.UP*.005,.025,cover if f>.41 else back)
+        vane(start+Vector3.UP*.007,start+.43*edge+Vector3.UP*.009,.023,back)
+    finish("arm")
+    begin()
+    var reach := span-half
+    var point := Vector3(-.074,0.,reach*.96)
+    tri(Vector3(.05,0,0),point,Vector3(-l,0,0),cover)
+    for i in 10:
+        var f := i/9.
+        var root := Vector3(.046-.13*f,.004,0)
+        var tip := Vector3(-.088-.106*f,-.007,reach*(1.-f*.83))
+        if not falcon:
+            tip = Vector3(.018-.24*f,.043*maxf(0.,1.-f*1.6),reach*(1.-f*f*.86))
+        var width_m := .024 if falcon else .022
+        vane(root,tip,width_m,tips)
+        vane(root+Vector3.UP*.004,root.lerp(tip,.61)+Vector3.UP*.005,.025,cover)
+    finish("hand")

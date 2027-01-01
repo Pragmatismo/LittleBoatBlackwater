@@ -16,6 +16,7 @@ var active := {}
 var posts := {}
 var line_of_sight: Callable
 var occupied: Callable
+var hunting_tick: Callable
 var tile := Vector2i(-999,-999)
 var fraction := 0.
 var clock := 0.
@@ -83,6 +84,7 @@ func populate(index: Vector2i, arriving:=false):
                 resident[b.key].append(b)
     for key in species:
         var data: Dictionary = species[key]
+        if data.guild=="raptor": continue # larger ranges, separate budget
         rng.seed = hash([index,key,WORLD_SEED])
         var perch := Vector3.INF
         if key=="cormorant" and posts.has(index):
@@ -164,6 +166,7 @@ func advance(elapsed: float, observer: Vector2):
         fraction -= STEP
         clock += STEP
         for b in birds: b.think(self,STEP)
+        if hunting_tick.is_valid(): hunting_tick.call(STEP)
         # Check one territory each tick, a full sweep in 2.5 simulated seconds.
         # Resample at 12 cm of tidal change or on a new seasonal sample.
         var key: Vector2i = territories[revisit]

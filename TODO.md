@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — check the two winter flights from the boat and extend the Landscape pages of the Companion. Twelve species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
+**Next up** — check the two winter flights from the boat and extend the Landscape pages of the Companion. Fourteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -179,7 +179,8 @@ First pass from the [in-game area names](game/blackwater.gd), [regional scenery]
 - [ ] Check the 2017–19 monthly medians against more recent surveys and local sightings. Refine vegetation and sheltered-water preferences and model movements to high-water roosts.
 - [x] Give knot a rising-tide flight at Northey and starlings a dusk gathering near Heybridge. Add seasonal models, feeding, telescope captions, live Companion hints and [tests for both watches](game/tests/flock_test.gd).
 - [x] Add mute swan and greylag goose, with [shared vigilance](game/birds/vigilance.gd) for grazing greylags and brents. Check raised heads, neighbourhood alerts, swimming, feeding depths and the telescope.
-- [ ] Watch both flights on board at 1× and under acceleration. Check the feeding edge, landings, distant contrast and zoom. Extend disturbance from local birds to large groups and add wing sounds.
+- [x] Add [marsh harriers and peregrines](game/birds/README.md#hunting-over-the-marsh) with selective disturbance of feeding birds and waves of alarm in large flocks. Check the [December hunt](game/tests/raptor_test.gd), telescope and Companion.
+- [ ] Watch both flights on board at 1× and under acceleration. Check the feeding edge, landings, distant contrast and zoom. Check the raptor passes at Northey, extend boat disturbance to large groups and add wing sounds.
 - [ ] For each species link evidence, plumage, animations, action captions and the player entry. Update the seasonal calendar, implementation flag and game plate together. Keep distant flock counts affordable and individual birds readable through the glass.
 - [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
 

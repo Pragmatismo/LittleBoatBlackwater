@@ -5,6 +5,7 @@
     "group": "mass",
     "tide_rule": "flat",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -102,6 +103,7 @@
       "peck",
       "walk",
       "fly",
+      "evade",
       "bank",
       "roost"
     ]
@@ -112,6 +114,7 @@
     "group": "mass",
     "tide_rule": "flat",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -167,6 +170,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -221,6 +225,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -271,6 +276,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -325,6 +331,7 @@
     "group": "loose",
     "tide_rule": "pool",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -377,6 +384,7 @@
     "group": "flock",
     "tide_rule": "pool",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -433,6 +441,7 @@
     "group": "flock",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -484,6 +493,7 @@
     "group": "mass",
     "tide_rule": "marsh",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -538,6 +548,7 @@
     "group": "mass",
     "tide_rule": "marsh",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -593,6 +604,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -647,6 +659,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -698,6 +711,7 @@
     "group": "flock",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -752,6 +766,7 @@
     "group": "flock",
     "tide_rule": "flat",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -802,6 +817,7 @@
     "group": "loose",
     "tide_rule": "flat",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -853,6 +869,7 @@
     "group": "loose",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -904,6 +921,7 @@
     "group": "flock",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -957,6 +975,7 @@
     "group": "flock",
     "tide_rule": "marsh",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1009,6 +1028,7 @@
     "group": "flock",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1116,6 +1136,7 @@
     "group": "flock",
     "tide_rule": "pool",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1224,6 +1245,7 @@
     "group": "mass",
     "tide_rule": "marsh",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1335,6 +1357,7 @@
     "group": "flock",
     "tide_rule": "marsh",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1439,6 +1462,7 @@
     "group": "pair",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1542,6 +1566,7 @@
     "group": "flock",
     "tide_rule": "channel",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1646,6 +1671,7 @@
     "group": "loose",
     "tide_rule": "channel",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1696,6 +1722,7 @@
     "group": "loose",
     "tide_rule": "channel",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1757,6 +1784,7 @@
     "group": "loose",
     "tide_rule": "channel",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1807,6 +1835,7 @@
     "group": "single",
     "tide_rule": "pool",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1859,6 +1888,7 @@
     "group": "loose",
     "tide_rule": "pool",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -1966,6 +1996,7 @@
     "group": "loose",
     "tide_rule": "channel",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2072,6 +2103,7 @@
     "group": "pair",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2177,6 +2209,7 @@
     "group": "single",
     "tide_rule": "shelter",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2222,11 +2255,12 @@
     "game_plate": null
   },
   "harrier": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Reedbeds and broad grazing marsh",
     "group": "single",
     "tide_rule": "independent",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2272,14 +2306,24 @@
       "Barge",
       "Southey"
     ],
-    "game_plate": null
+    "game_plate": "june/harrier.webp",
+    "forms": {
+      "harrier": "Female · cream crown",
+      "harrier_male": "Male · grey wing panels"
+    },
+    "blackwater_counts": {},
+    "live_actions": [
+      "quarter",
+      "glide"
+    ]
   },
   "peregrine": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Open sky above roosts and tall structures",
     "group": "single",
     "tide_rule": "independent",
     "actions": {
+      "evade": "off",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2322,7 +2366,16 @@
     "local_sources": [
       "Barge"
     ],
-    "game_plate": null
+    "game_plate": "june/peregrine.webp",
+    "forms": {
+      "peregrine": "Adult"
+    },
+    "blackwater_counts": {},
+    "live_actions": [
+      "glide",
+      "pursue",
+      "stoop"
+    ]
   },
   "starling": {
     "implemented": true,
@@ -2330,6 +2383,7 @@
     "group": "mass",
     "tide_rule": "independent",
     "actions": {
+      "evade": "occasional",
       "rest": "routine",
       "preen": "routine",
       "fly": "routine",
@@ -2383,6 +2437,7 @@
       "walk",
       "probe",
       "fly",
+      "evade",
       "murmurate",
       "roost"
     ]

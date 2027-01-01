@@ -112,7 +112,8 @@ func identify(wildlife,view,max_range: float,threshold: float,closest: float) ->
     var reach = wildlife.reach
     var data: Dictionary = reach.species[id]
     var action: String = flight.stage
-    if id=="knot" and flight.spread[selected].y==0.:
+    if flight.reacting[selected]: action = "evade"
+    elif id=="knot" and flight.spread[selected].y==0.:
         action = "roost" if subject.y>flight.shelf+.6 else "probe"
     var position := Vector2(subject.x,subject.z)
     wildlife.sighting = {"individual":"","flock":id,"species":id,"name":data.name,

@@ -50,6 +50,7 @@
       "peck": "pecking",
       "walk": "walking",
       "fly": "in flight",
+      "evade": "evading a raptor",
       "bank": "banking with the flock",
       "roost": "roosting"
     }
@@ -536,6 +537,43 @@
       "fly": "in flight"
     }
   },
+  "harrier": {
+    "guild": "raptor",
+    "density": 0.4,
+    "male_form": "harrier_male",
+    "months": "222222222222",
+    "counts": [],
+    "forms": {
+      "harrier": "Female · cream crown",
+      "harrier_male": "Male · grey wing panels"
+    },
+    "dress": [],
+    "night": 0,
+    "name": "Marsh harrier",
+    "page": 73,
+    "verbs": {
+      "quarter": "quartering the marsh",
+      "glide": "gliding"
+    }
+  },
+  "peregrine": {
+    "guild": "raptor",
+    "density": 0.3,
+    "months": "222111122222",
+    "counts": [],
+    "forms": {
+      "peregrine": "Adult"
+    },
+    "dress": [],
+    "night": 0,
+    "name": "Peregrine",
+    "page": 75,
+    "verbs": {
+      "glide": "gliding",
+      "pursue": "in pursuit",
+      "stoop": "stooping"
+    }
+  },
   "starling": {
     "guild": "pasture",
     "density": 0.19,
@@ -573,6 +611,7 @@
       "walk": "walking",
       "probe": "probing the ground",
       "fly": "in flight",
+      "evade": "evading a raptor",
       "murmurate": "in a murmuration",
       "roost": "roosting"
     }

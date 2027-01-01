@@ -4,11 +4,11 @@
 
 ## What changes with the date
 
-Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the twelve live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
+Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the fourteen live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
 
 ### Evidence and limits
 
-[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. Common tern and starling use the calendar alone for local abundance.
+[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. Common tern, starling, marsh harrier and peregrine use the calendar alone for local abundance.
 
 The [Companion calendar](../../book/player/fields.psv) estimates when to look in the right habitat. For grebes it primarily describes the tidal reach, where summer encounters are less likely than on still inland water. The [behaviour records](../../book/data/in_game.json) contain separate design values. Local feeding polygons, true detection rates and individual migration dates are unknown. Counts do not prescribe flock sizes, boat avoidance distances, time budgets or chances of a successful fishing dive.
 
@@ -40,9 +40,19 @@ Run `godot --headless --path game --script tests/vigilance_test.gd` to follow tw
 * **Knot, west of Northey.** Sample the height of the feeding shelf on the game bed. Compress the feeding band as the water approaches it. On a substantial flood, send sections up in succession, bank low and land above the water. The next 13.5 cm of rise sets the duration, so a fast flood cuts the watch short. The local water level includes weather. Estimate the crest from half-hour samples around the current time. Return in small parties on the ebb as ground reappears. Dusk plays no part in this decision.
 * **Starling, Heybridge shore.** Small parties approach from different bearings, spiral together above cover and drop into the roost. Use a 21-minute window around the fading light. Sample cloud 20 minutes before local sunset to bring the gathering forward by up to eight minutes. This keeps the sequence steady through passing gaps. Tide plays no part in this decision.
 
-[Shared rendering](flock_mesh.gd) updates up to 64 sections of 24 lightweight birds per site inside 1,850 m. A delayed turn crosses the flock. Individual wings beat in the shader. The telescope checks actual offsets, sightlines and visibility, recording the group with an empty individual ID. Zooming preserves the formation. Close feeding parties have separate models and behaviours. The large formations use repeatable paths with no predator or boat response yet.
+[Shared rendering](flock_mesh.gd) updates up to 64 sections of 24 lightweight birds per site inside 1,850 m. A delayed turn crosses the flock. Individual wings beat in the shader. The telescope checks actual offsets, sightlines and visibility, recording the group with an empty individual ID. Zooming preserves the formation. Close feeding parties have separate models and behaviours. A hunting pass can disturb a formation. Boat disturbance still applies only to local parties.
 
 Run `godot --headless --path game --script tests/flock_test.gd` for a December day at one-minute intervals, a summer comparison, cloud, ebb, a small tide, a time jump, plate loading, telescope identification and fog. The timing excludes GPU rendering.
+
+## Hunting over the marsh
+
+[The two hunters](raptor.gd) have a wider range than feeding birds. At most one of each can be active in addition to the 64 local birds. The nearest eligible site within 850 m gets a visitor. Calendar weight, twilight and a repeatable draw per site and quarter hour control visits. An occupied site can keep its visitor into the next window. The anchors stand in for suitable habitat. The window lengths, equal adult harrier sex weights, flight speeds, cooldowns and response distances are game choices. No nests, catches or population losses are simulated.
+
+* The marsh harrier follows low search strips across the wind, adjusting to the ground, water and breeze. A pass within 29 m can put up ducks or a patch of feeding knot. Watch for a raised head among grazing geese.
+* The peregrine circles and checks for local knot, starling or black-headed gulls, or a visible section of a large flock. A prospective chase must fit its direction of travel and sight range. Height and slope decide between a stoop and a flatter pursuit. The falcon breaks off on a close pass, loss of sight or a time limit and recovers before trying again. Only an attacking falcon can start an alarm within 62 m.
+* The simulation samples threats five times a second. Range, approach, terrain, scenery screens and weather limit responses. A flock records the point of alarm. Neighbouring sections lift or bank after a delay based on distance. The disturbance fades back into the underlying tide or evening sequence. The telescope can label a responding section while its neighbours are still feeding. Distant streams do not receive the alarm.
+
+Run `godot --headless --path game --script tests/raptor_test.gd` to exercise the [Northey watch](../README.md#a-winter-double-bill), local reactions, a wave through airborne starlings, telescope captions, time changes and darkness.
 
 ## Where birds come from
 
@@ -54,6 +64,8 @@ The manager samples the same bottom and water level as the boat, excludes blocke
 
 | Bird | Sequence to look for | Visual cue |
 | --- | --- | --- |
+| Marsh harrier | Work low across the marsh, turn and glide | Long wings held in a shallow V, cream crown on the female, grey panels on the male |
+| Peregrine | Circle, stoop or pursue, then pull out | Pointed wings swept back in a dive, black moustache, barred belly |
 | Mute swan | Glide, reach down, tip tail up | Curved neck, black mask and knob, orange bill |
 | Greylag goose | Graze, scan, walk or swim | Pink legs, heavy orange bill, pale forewing in flight |
 | Knot | Probe wet mud, bank on a rising tide, roost | A low silver ribbon flashing white, brick-red breast in breeding dress |

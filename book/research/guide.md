@@ -42,7 +42,7 @@ Resized, metadata removed and converted to WebP. Original licence retained.
 
 ## Local evidence
 
-Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern or Starling.
+Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern, Starling, Marsh Harrier or Peregrine.
 
 [Report 2017](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202017%20Bird%20Report.pdf) · [Report 2018](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf) · [Report 2019](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf)
 
@@ -86,7 +86,7 @@ Pewter and white in winter, with short greenish legs. Breeding birds turn brick-
 
 Local evidence · WeBS (>1000), Maylandsea (presence)
 
-Proposed AI · mass · tide rule flat · routine walk probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule flat · routine walk probe peck · occasional bank evade. Also fly, rest, preen and roost. Other actions off.
 
 [Red Knot 1 - Boat Harbour.jpg](https://commons.wikimedia.org/wiki/File:Red_Knot_1_-_Boat_Harbour.jpg) · JJ Harrison, www.jjharrison.com.au · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/knot.webp)
 
@@ -112,6 +112,8 @@ Blackwater 2019 · 13770 / 15496 / 8 / 0 / – / – / – / 0 / 21 / 585 / 1365
 
 **In flight** — Even a small party can lift at a disturbance. Give them room, especially when there is very little mud left.
 
+**Evading a raptor** — Here the clue is the suddenness. Even with plenty of mud left, a close pass can put the birds up. Follow the first flash of white back to the edge where the alarm began.
+
 **Banking with the flock** — The whole flock flashes white as the birds turn together. On a big flood the last feeding ledges go under and the flock wheels away to a high-water roost.
 
 **Roosting** — A packed band above the tide can look like a gravel bank. Here they can rest until the flats begin to show again.
@@ -132,7 +134,7 @@ Look for a slight droop to the tip of the bill. Winter grey gives way to a rusty
 
 Local evidence · Northey (3875), WeBS (>10000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
 
-Proposed AI · mass · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule flat · routine probe peck · occasional bank evade. Also fly, rest, preen and roost. Other actions off.
 
 [Dunlin (Calidris alpina) non breeding Marken.jpg](https://commons.wikimedia.org/wiki/File:Dunlin_%28Calidris_alpina%29_non_breeding_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/dunlin.webp)
 
@@ -312,7 +314,7 @@ Silver-grey above a pale belly in winter. Breeding males have a black front. Bla
 
 Local evidence · Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Southey (3), Basin walk (presence)
 
-Proposed AI · loose · tide rule flat · routine run peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · loose · tide rule flat · routine run peck · occasional bank evade. Also fly, rest, preen and roost. Other actions off.
 
 [Grey Plover (Pluvialis squatarola) W IMG 6950.jpg](https://commons.wikimedia.org/wiki/File:Grey_Plover_%28Pluvialis_squatarola%29_W_IMG_6950.jpg) · J.M.Garg · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/grey.webp)
 
@@ -332,7 +334,7 @@ A dark breast band and eye mask, orange legs and a black-tipped bill. The black 
 
 Local evidence · Maylandsea (presence), BTO 296 (presence)
 
-Proposed AI · loose · tide rule flat · routine run peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · loose · tide rule flat · routine run peck · occasional bank evade. Also fly, rest, preen and roost. Other actions off.
 
 [Common ringed plover (Charadrius hiaticula) Oppdal.jpg](https://commons.wikimedia.org/wiki/File:Common_ringed_plover_%28Charadrius_hiaticula%29_Oppdal.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/ringed.webp)
 
@@ -372,7 +374,7 @@ Streaky grey-brown in winter. Some spring males are red right down the belly. Bi
 
 Local evidence · Maylandsea (presence)
 
-Proposed AI · flock · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · flock · tide rule flat · routine probe peck · occasional bank evade. Also fly, rest, preen and roost. Other actions off.
 
 [Bar-tailed Godwit.jpg](https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/bartail.webp)
 
@@ -956,7 +958,7 @@ Proposed AI · single · tide rule shelter · routine perch watch plunge · occa
 
 ## Marsh harrier · *Circus aeruginosus*
 
-**In game · No**  |  Names · Western marsh harrier  |  Reedbeds and broad grazing marsh
+**In game · Yes**  |  Names · Western marsh harrier  |  Reedbeds and broad grazing marsh
 
 Calendar estimate · `222222222222`  |  UK guide · January to December
 
@@ -974,9 +976,21 @@ Proposed AI · single · tide rule independent · routine quarter glide · occas
 
 [Männliche Rohrweihe im Flug 04.jpg](https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg) · Stephan Sprinz · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Game copy](../../game/book/plates/harrier.webp)
 
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.rspb.org.uk/birds-and-wildlife/marsh-harrier) · Adult plumages and low, shallow-V flight. See [Bregnballe et al.](https://pure.au.dk/ws/files/119054777/pp130_140_Bregnballe_et_al.pdf) on disturbance of ducks. Use a local flush along a search strip. Wind bias, habitat anchors, equal adult form weights, detection radii and daytime visit windows are staging choices. No nest or prey capture.
+
+[Female · cream crown](../../game/book/june/harrier.webp)
+
+[Male · grey wing panels](../../game/book/june/harrier_male.webp)
+
+**Quartering the marsh** — Follow the bird through a turn. It comes back almost the way it went, searching the next strip of marsh for a movement below. A few ducks may lift ahead of it while others carry on feeding.
+
+**Gliding** — The wingbeats cease. Seen head on, the two long wings make a shallow V. Look how little daylight there can be between the bird and the reeds.
+
 ## Peregrine · *Falco peregrinus*
 
-**In game · No**  |  Names · Peregrine falcon  |  Open sky above roosts and tall structures
+**In game · Yes**  |  Names · Peregrine falcon  |  Open sky above roosts and tall structures
 
 Calendar estimate · `222111122222`  |  UK guide · January to December
 
@@ -994,6 +1008,18 @@ Proposed AI · single · tide rule independent · routine watch perch pursue · 
 
 [Falco peregrinus m Humber Bay Park Toronto.jpg](https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg) · Mykola Swarnyk · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/peregrine.webp)
 
+**Field notes · implemented actions**
+
+[Behaviour source](https://research.fs.usda.gov/feis/species-reviews/fape) · Adult [identification](https://www.rspb.org.uk/birds-and-wildlife/peregrine-falcon/), aerial pursuit and stoops. See [shorebird responses](https://ardea.nou.nu/ardea_show_abstract.php?lang=uk&nr=187) and [waves in starling flocks](https://link.springer.com/article/10.1007/s00265-019-2734-4). The game selects visible targets near watch sites. Timings, speeds, propagation, distances and the shortlist of prey are illustrative. Attacks break off without removing birds. A tide lift or dusk gathering can occur without a predator.
+
+[Adult](../../game/book/june/peregrine.webp)
+
+**Gliding** — Start above the flock. Long pointed wings trace a wide curve over the water. Keep the glass still for a moment and let the falcon come round again.
+
+**In pursuit** — Sometimes the chase is low and nearly level. Watch for the quick wingbeats of a falcon closing on a bird from behind.
+
+**Stooping** — A falcon high above its quarry draws in its wings and drops, trading height for speed. As it pulls out, look for the sudden turn of the birds beneath it.
+
 ## Starling · *Sturnus vulgaris*
 
 **In game · Yes**  |  Names · Common starling  |  Pasture, rooftops and reed roosts
@@ -1010,7 +1036,7 @@ Winter feathers have pale tips. As these wear away, the gloss of spring shows th
 
 Local evidence · Chigborough (1500), Basin walk (presence)
 
-Proposed AI · mass · tide rule independent · routine walk probe perch · occasional murmurate. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule independent · routine walk probe perch · occasional murmurate evade. Also fly, rest, preen and roost. Other actions off.
 
 [Common starling (Sturnus vulgaris) breeding male Marken.jpg](https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/starling.webp)
 
@@ -1027,6 +1053,8 @@ Proposed AI · mass · tide rule independent · routine walk probe perch · occa
 **Probing the ground** — The pointed bill goes into the turf. A starling can prise the ground apart with its bill to find invertebrates.
 
 **In flight** — Little parties come in from different directions towards evening. Follow their line and you may find where they spend the night.
+
+**Evading a raptor** — A dark pulse runs away from the point of attack as bird after bird turns. Try looking just outside the flock for the much larger silhouette of the hunter.
 
 **In a murmuration** — Watch a ripple pass from one end to the other. On autumn and winter evenings the birds may wheel for a while before dropping into cover. A tight turn can make a hunting falcon’s job harder.
 

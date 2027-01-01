@@ -29,6 +29,13 @@ var phase := 0.
 var seconds := 0.
 var sections := 0
 var frames: Array[Transform3D] = []
+var last_alarm := -INF
+var strike := Vector3.ZERO
+var across := Vector3.ZERO
+var reacting := PackedByteArray()
+var onset := PackedFloat32Array()
+var flank := PackedFloat32Array()
+var grounded := PackedByteArray()
 var spread := PackedVector3Array()
 var footings := PackedVector3Array()
 var ledges := PackedVector3Array()
@@ -37,6 +44,10 @@ var rhythm := PackedFloat32Array()
 
 func _init(id: String, water):
     key = id
+    reacting.resize(LIMIT)
+    onset.resize(LIMIT)
+    flank.resize(LIMIT)
+    grounded.resize(LIMIT)
     centre = SITES[id][0]
     launch = SITES[id][1]
     refuge = SITES[id][2]
@@ -152,7 +163,10 @@ func update(water,observer: Vector2):
         if water.level<shelf-.24: return
         sample_crest(water)
         tide(water.level,water.rate,crest,strength)
-    if sections>0: arrange(water)
+    if sections>0:
+        arrange(water)
+        reacting.fill(0)
+        if seconds-last_alarm<17.: evade()
 
 func sample_crest(water):
     var clock = water.clock
@@ -268,3 +282,49 @@ func watch(water) -> String:
     if water.rate<0.:
         return "Northey   ·   The water is falling. Look for birds returning to the mud."
     return "Northey   ·   Rising water has %.2f m to go before it covers the ledge."%(shelf-water.level)
+
+# Freeze the point of alarm and the neighbours' distances when the pass starts.
+# A wave reaches the far side later, even if the formation has turned by then.
+func alarm(point: Vector3,velocity: Vector3,ground_only:=false):
+    last_alarm = seconds
+    strike = point
+    across = velocity.cross(Vector3.UP).normalized()
+    if across.length_squared()<.5: across = Vector3.RIGHT
+    for i in LIMIT:
+        onset[i] = INF
+        if i>=sections or spread[i]==Vector3.ZERO: continue
+        var delta := frames[i].origin-strike
+        # A harrier can disturb a patch of mud. No alarm jumps between
+        # widely separated streams of arriving starlings.
+        if delta.length()>(9. if ground_only else 170.): continue
+        grounded[i] = int(spread[i].y==0.)
+        if ground_only and not grounded[i]: continue
+        onset[i] = delta.length()/39.+.07*(1.+delay[i])
+        flank[i] = 1. if delta.dot(across)>0. else -1.
+
+func evade():
+    for i in sections:
+        var age := seconds-last_alarm-onset[i]
+        if age<=0. or spread[i]==Vector3.ZERO: continue
+        var resting := grounded[i]!=0
+        var duration := 12. if resting else 6.
+        if age>=duration: continue
+        var t := age/duration
+        var u := sin(PI*t)
+        var frame := frames[i]
+        var side := across*flank[i]
+        if resting:
+            # Lift off the mud in an arc, wheel back and fold on landing.
+            var forward := Vector3.UP.cross(across)
+            frame.origin += side*38.*u+forward*14.*sin(TAU*t)+Vector3.UP*13.*u
+            var dir := ((side*38.+Vector3.UP*13.)*cos(PI*t)+forward*28.*cos(TAU*t)).normalized()
+            var lateral := dir.cross(Vector3.UP).normalized()
+            frame.basis = Basis(dir,lateral.cross(dir),lateral)
+            spread[i] = spread[i].lerp(Vector3(6.,2.,4.),u)
+        else:
+            # The leading sections sheer away, then close up behind the pass.
+            frame.origin += (side*17.+Vector3.UP*(6.+3.*delay[i]))*u*u
+            spread[i] *= 1.-.37*u
+        frame.basis *= Basis(Vector3.RIGHT,.87*flank[i]*sin(TAU*t)*u)
+        frames[i] = frame
+        reacting[i] = 1

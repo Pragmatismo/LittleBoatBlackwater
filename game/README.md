@@ -108,7 +108,9 @@ Try January around Northey for dark-bellied brents and pintails. Look across dee
 
 ### A winter double bill
 
-In **F2** try **11 December 2026** in the regional trial. In the default test conditions, look east from the channel west of Northey at **10:40 GMT**. Watch the pale band lift off the mud and turn. Later, from the channel off the end of the Prom, look north-east over the Heybridge shore around **15:37 GMT**. Start wide to catch the starlings streaming in, then zoom into a turn.
+In **F2** try **11 December 2026** in the regional trial. Start in the channel west of Northey. Set **10:25 GMT** after you arrive, with the default weather and time at 1×. Look east across the feeding knot. A peregrine can come in from high on the left, put them up and leave them to settle again. Look low to the right for a marsh harrier. The hunters choose their own targets, so another position or a change of visibility can give you a different chase.
+
+For the tide flight, look east from the same channel at **10:40 GMT**. Watch the pale band lift off the mud and turn. Later, from the channel off the end of the Prom, look north-east over the Heybridge shore around **15:37 GMT**. Start wide to catch the starlings streaming in, then zoom into a turn.
 
 Weather can shift both watches. In the Companion press **C**, choose **Knot** or **Starling**, then **B** for the live hint. The exact sites and times belong to the simulation. See [how each flight works](birds/README.md#two-watches-two-clocks).
 

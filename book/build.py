@@ -90,7 +90,10 @@ def build():
                     measured = [n for n in samples if n is not None]
                     counts.append(median(measured) if measured else None)
                 assert list(forms)[0] == key and '0' * 12 != months
-                assert (len(forms) == 1 and not dress) or (len(dress) == 12 and all(0 <= v <= 1 for v in dress))
+                male = item['design'].get('male_form')
+                if male:
+                    assert male != key and male in forms and len(forms) == 2 and not dress
+                assert ((len(forms) == 1 or male) and not dress) or (len(dress) == 12 and all(0 <= v <= 1 for v in dress))
                 night = item.get('night_activity', 1)
                 assert 0 <= night <= 1
                 assert all(' · ' in caption for caption in forms.values()) or len(forms) == 1

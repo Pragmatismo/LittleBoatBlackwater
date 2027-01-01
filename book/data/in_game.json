@@ -236,6 +236,7 @@
       "peck": "A little pick at the surface, then a few steps. Compare it with the deeper, slower probe.",
       "walk": "Watch the front rank. As the tide creeps up the flat, the birds have less and less space to feed.",
       "fly": "Even a small party can lift at a disturbance. Give them room, especially when there is very little mud left.",
+      "evade": "Here the clue is the suddenness. Even with plenty of mud left, a close pass can put the birds up. Follow the first flash of white back to the edge where the alarm began.",
       "bank": "The whole flock flashes white as the birds turn together. On a big flood the last feeding ledges go under and the flock wheels away to a high-water roost.",
       "roost": "A packed band above the tide can look like a gravel bank. Here they can rest until the flats begin to show again."
     }
@@ -277,6 +278,7 @@
       "walk": "Look for quick, purposeful steps across short grass. The bird keeps stopping to inspect the ground.",
       "probe": "The pointed bill goes into the turf. A starling can prise the ground apart with its bill to find invertebrates.",
       "fly": "Little parties come in from different directions towards evening. Follow their line and you may find where they spend the night.",
+      "evade": "A dark pulse runs away from the point of attack as bird after bird turns. Try looking just outside the flock for the much larger silhouette of the hunter.",
       "murmurate": "Watch a ripple pass from one end to the other. On autumn and winter evenings the birds may wheel for a while before dropping into cover. A tight turn can make a hunting falcon’s job harder.",
       "roost": "The last stream pours into cover and the sky is suddenly empty. The birds spend the night together. On a dull afternoon they may come in early."
     }
@@ -311,6 +313,28 @@
       "dabble": "The head slips under and the back stays level. A long neck lets a swan reach plants in the shallows with remarkably little fuss.",
       "upend": "Now the shoulders follow the head and the tail points skywards. Tipping the whole body gives the swan a few more inches of reach. The tail is the part to keep your eye on.",
       "fly": "Once airborne the swan stretches its neck straight out. Look for the black feet trailing behind the great white wings."
+    }
+  },
+  "harrier": {
+    "reference": "https://www.rspb.org.uk/birds-and-wildlife/marsh-harrier",
+    "scope": "Adult plumages and low, shallow-V flight. See [Bregnballe et al.](https://pure.au.dk/ws/files/119054777/pp130_140_Bregnballe_et_al.pdf) on disturbance of ducks. Use a local flush along a search strip. Wind bias, habitat anchors, equal adult form weights, detection radii and daytime visit windows are staging choices. No nest or prey capture.",
+    "design": {"guild":"raptor", "density":0.4, "male_form":"harrier_male"},
+    "night_activity": 0,
+    "forms": {"harrier":"Female · cream crown", "harrier_male":"Male · grey wing panels"},
+    "notes": {
+      "quarter": "Follow the bird through a turn. It comes back almost the way it went, searching the next strip of marsh for a movement below. A few ducks may lift ahead of it while others carry on feeding.",
+      "glide": "The wingbeats cease. Seen head on, the two long wings make a shallow V. Look how little daylight there can be between the bird and the reeds."
+    }
+  },
+  "peregrine": {
+    "reference": "https://research.fs.usda.gov/feis/species-reviews/fape",
+    "scope": "Adult [identification](https://www.rspb.org.uk/birds-and-wildlife/peregrine-falcon/), aerial pursuit and stoops. See [shorebird responses](https://ardea.nou.nu/ardea_show_abstract.php?lang=uk&nr=187) and [waves in starling flocks](https://link.springer.com/article/10.1007/s00265-019-2734-4). The game selects visible targets near watch sites. Timings, speeds, propagation, distances and the shortlist of prey are illustrative. Attacks break off without removing birds. A tide lift or dusk gathering can occur without a predator.",
+    "design": {"guild":"raptor", "density":0.3},
+    "night_activity": 0,
+    "notes": {
+      "glide": "Start above the flock. Long pointed wings trace a wide curve over the water. Keep the glass still for a moment and let the falcon come round again.",
+      "pursue": "Sometimes the chase is low and nearly level. Watch for the quick wingbeats of a falcon closing on a bird from behind.",
+      "stoop": "A falcon high above its quarry draws in its wings and drops, trading height for speed. As it pulls out, look for the sudden turn of the birds beneath it."
     }
   }
 }

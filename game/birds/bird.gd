@@ -177,7 +177,8 @@ func patrol(reach):
     bend = Vector2.from_angle(yaw)*minf(22.,v.length()*.52)
     change("flypatrol",maxf(1.,v.length()/data.speed))
 
-func depart(reach, disturbed: bool):
+func depart(reach, disturbed: bool, threat:=Vector2.INF):
+    var origin: Vector2 = reach.centre if threat==Vector2.INF else threat
     var destination := Vector2.INF
     return_to_post = false
     if post!=Vector3.INF and not disturbed and action=="swim":
@@ -185,22 +186,26 @@ func depart(reach, disturbed: bool):
         if q.distance_to(reach.centre)>data.flush+4 and post.y>reach.water.level+.3:
             destination = q
             return_to_post = true
-    if leader and leader.action=="fly" and not leader.dormant:
+    if threat==Vector2.INF and leader and leader.action=="fly" and not leader.dormant:
         var near := Vector2(leader.goal.x,leader.goal.z)
         var partner: Vector2 = reach.site(rng,near,3.,data,data.flush+4.)
         if partner!=Vector2.INF and partner.distance_to(near)>.85: destination = partner
     if destination==Vector2.INF:
         for i in 4:
             destination = reach.site(rng,Vector2(home)*reach.CELL,reach.CELL*.49,data,data.flush+12.)
-            if destination!=Vector2.INF and destination.distance_to(flat())>13: break
+            if destination==Vector2.INF: continue
+            if threat!=Vector2.INF and (destination-flat()).dot(flat()-origin)<0.:
+                destination = Vector2.INF
+                continue
+            if destination.distance_to(flat())>13: break
     if destination==Vector2.INF:
         # No usable patch remains at this tide. Leave the reach in flight.
-        destination = flat()+Vector2.from_angle((flat()-reach.centre).angle())*340.
+        destination = flat()+Vector2.from_angle((flat()-origin).angle())*340.
         dormant = true
     goal = post+Vector3.UP*.23 if return_to_post else Vector3(destination.x,surface(reach,destination),destination.y)
     var v := destination-flat()
     bend = Vector2.from_angle(yaw)*minf(v.length()*.38,12.)
-    if disturbed: bend = (flat()-reach.centre).normalized()*minf(v.length()*.48,21.)
+    if disturbed: bend = (flat()-origin).normalized()*minf(v.length()*.48,21.)
     flight_height = minf(7.,v.length()*.135)
     cooldown = 18.
     change("fly",maxf(1.4,v.length()/data.cruise))

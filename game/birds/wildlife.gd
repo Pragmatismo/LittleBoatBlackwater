@@ -1,9 +1,12 @@
 extends Node3D
 const Reach = preload("res://birds/reach.gd")
+const Hunter = preload("res://birds/raptor.gd")
 const Pose = preload("res://birds/pose.gd")
 var reach
 var models := {}
 var flights := {}
+var hunters := []
+var hunt_time := -1
 var rings := MultiMesh.new()
 var sighting := {}
 var last_seen := ""
@@ -50,11 +53,17 @@ func water_material(view,shader: Shader) -> ShaderMaterial:
 func install(view):
     reach = Reach.new(view.water)
     reach.line_of_sight = exposed
+    reach.hunting_tick = hunting_tick
+    for id in Hunter.SITES:
+        var hunter = Hunter.new(id)
+        hunter.data = reach.species[id]
+        hunters.append(hunter)
     reach.occupied = in_structure
     var skin := water_material(view,preload("res://birds/feather.gdshader"))
     for id in reach.species:
         for form in reach.species[id].forms:
-            models[form] = Pose.new(self,id,skin,Reach.MAX_BIRDS,form)
+            var capacity := 1 if reach.species[id].guild=="raptor" else Reach.MAX_BIRDS
+            models[form] = Pose.new(self,id,skin,capacity,form)
     for id in ["knot","starling"]:
         flights[id] = preload("res://birds/flock_mesh.gd").new(id,view.water)
         add_child(flights[id])
@@ -94,7 +103,22 @@ func observe(b,at: Vector3) -> Dictionary:
         "month":reach.water.clock.date.month,"utc":reach.water.clock.utc,"minute":reach.water.minutes,"position":at,
         "place":reach.water.margin.area(Vector2(at.x,at.z))}
 
+func hunting_tick(dt: float):
+    for hunter in hunters:
+        if hunter.active: hunter.tick(reach,flights,dt)
+
 func update(view,elapsed: float):
+    var clock = view.water.clock
+    var reset: bool = clock.utc<hunt_time or clock.utc-hunt_time>maxf(2.,elapsed+1.)
+    hunt_time = clock.utc
+    for batch in flights.values():
+        if reset: batch.flight.last_alarm = -INF
+        batch.update(view.water,view.launch.position)
+    reach.season.sample(reach.species,clock.date,clock.sun.altitude)
+    reach.centre = view.launch.position
+    for hunter in hunters:
+        if reset: hunter.reset()
+        hunter.visit(reach)
     reach.advance(elapsed,view.launch.position)
     var cam: Camera3D = view.camera
     var looking: bool = view.aboard.binoculars
@@ -108,12 +132,16 @@ func update(view,elapsed: float):
     surface_hint = ""
     if not looking or reach.clock>watch_until or not reach.birds.has(watched_diver):
         watched_diver = null
-    for b in reach.birds:
+    var visible_birds: Array = reach.birds.duplicate()
+    for hunter in hunters:
+        if hunter.active: visible_birds.append(hunter)
+    for b in visible_birds:
         if b.dormant and b.age>=b.duration: continue
         var p: Vector3 = b.previous.lerp(b.pos,factor)
         var ray := p-cam.position
         var dist := ray.length()
-        if dist>300. or dist<.1: continue
+        var raptor: bool = b.data.guild=="raptor"
+        if dist>(900. if raptor else 300.) or dist<.1: continue
         var progress: float = (b.ring_time+reach.fraction)/(1.9*sqrt(b.ring_size))
         if progress<1.:
             var radius: float = (.19+progress*1.18)*b.ring_size
@@ -139,7 +167,8 @@ func update(view,elapsed: float):
         var t := clampf((b.age-Reach.STEP+reach.fraction)/b.duration,0.,1.)
         models[b.plumage].pose(b,p,lerp_angle(b.last_yaw,b.yaw,factor),reach.clock+reach.fraction,t,looking or dist<58.)
         rendered += 1
-        if not looking or dist>glass_range or p.y<view.water.level-.095: continue
+        var limit := minf(view.aboard.power*75.,3./maxf(view.squalls.extinction,.0001)) if raptor else glass_range
+        if not looking or dist>limit or p.y<view.water.level-.095: continue
         var miss := Vector2(dx,dy).length()
         # At full magnification the head can be well outside the body target.
         var target := p+Vector3.UP*.085
@@ -163,7 +192,6 @@ func update(view,elapsed: float):
             watched_diver=b
             watch_until=reach.clock+1.2
     for flock in flights.values():
-        flock.update(view.water,view.launch.position)
         if looking and not flock.centres.is_empty():
             var range_m := minf(view.aboard.power*94.,3./maxf(view.squalls.extinction,.0001))
             closest = minf(closest,flock.identify(self,view,range_m,threshold,closest))

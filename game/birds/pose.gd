@@ -136,6 +136,9 @@ func swan_neck(air: float, dip: float, tip: float, phase: float, depth: float) -
     return end
 
 func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
+    if b.key in ["harrier","peregrine"]:
+        raptor_pose(b,at,yaw,time)
+        return
     var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
     var air := 1. if airborne else 0.
     var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"greylag":3.35,"swan":2.65,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
@@ -262,3 +265,26 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     part("head",head,Basis(UP,aim)*Basis(Z,nod))
     if b.key!="tern" and float_amount==0. and (detail or b.key=="egret"):
         feet(b,air,phase)
+
+func raptor_pose(b,at: Vector3,yaw: float,time: float):
+    var falcon: bool = b.key=="peregrine"
+    var beat: float = time*TAU*(4.7 if falcon else 2.85)+b.phase
+    var powered: bool = b.action in ["quarter","pursue"]
+    var dihedral := .04 if falcon else .275
+    var stroke := dihedral+(.49*sin(beat) if powered else .035*sin(beat*.23))
+    var tuck := smoothstep(.15,1.,-b.pitch) if b.action=="stoop" else 0.
+    var tilt: float = b.pitch if falcon else atan2(b.velocity.y,maxf(5.,b.velocity.length()))
+    frame = Transform3D(Basis(UP,-yaw)*Basis(Z,tilt)*Basis(Vector3.RIGHT,b.bank),at)
+    float_amount = 0.
+    part("body")
+    for side in [-1.,1.]:
+        var mirror := Basis.IDENTITY.scaled(Vector3(1.,1.,side))
+        var upper := mirror*Basis(UP,-1.23*tuck)*Basis(Vector3.RIGHT,-stroke)
+        var wrist: Vector3 = rig.shoulder+upper*Vector3(0,0,rig.span*.52)
+        var fold := .12+.18*cos(beat) if powered else .035
+        part("arm",rig.shoulder,upper)
+        part("hand",wrist,upper*Basis(Vector3.RIGHT,fold)*Basis(UP,-.19*tuck))
+    var gaze := -.19 if falcon else -.46
+    var head := Vector3(rig.length_m,.037,0.)
+    head_world = frame*head
+    part("head",head,Basis(Vector3.RIGHT,-b.bank)*Basis(UP,.28*sin(time*2.+b.phase))*Basis(Z,gaze))
