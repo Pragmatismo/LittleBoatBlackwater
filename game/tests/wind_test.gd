@@ -166,4 +166,6 @@ func run():
     await process_frame
     check(trial.companion.spread==trial.companion.last_page()-1,"Wind spread")
     print("Wind failures ",errors)
+    trial.free()
+    await create_timer(.2).timeout
     quit(errors)

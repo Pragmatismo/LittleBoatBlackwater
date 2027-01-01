@@ -25,8 +25,13 @@ func air(p: Vector2) -> Vector2:
 func sky_at(at: int,p: Vector2) -> Dictionary:
     return wind.weather.nearby(at,p if regional else Wind.Weather.ORIGIN+p)
 
+var light := preload("res://weather/irradiance.gd").new()
+
+func sunlight(at: int,p: Vector2) -> Dictionary:
+    return light.read(wind.weather,at,p if regional else Wind.Weather.ORIGIN+p)
+
 func panel_fraction(p: Vector2) -> float:
-    return clock.sun.power*sky_at(clock.utc,p).solar
+    return sunlight(clock.utc,p).horizontal/1000.
 
 # Legacy trial scripts set a time of day on the current local date.
 var minutes: float:
@@ -80,11 +85,13 @@ func advance(seconds: float):
 func state_at(at: int,position: Vector2) -> Dictionary:
     var data := clock.state_at(at,Almanac.SkyTime.lat_lon(position))
     data.weather = null
+    data.irradiance = null
     data.wind_source = null
     if data.level!=null and limits.has_point(position):
         data.weather = sky_at(at,position).duplicate()
         data.cloud = data.weather.cloud
-        data.weather.panel_fraction=data.sun.power*data.weather.solar
+        data.irradiance=sunlight(at,position).duplicate()
+        data.weather.panel_fraction=data.irradiance.horizontal/1000.
         data.weather.trend=data.weather.pressure-sky_at(at-10800,position).pressure
         data.wind = wind.at(self,position,at,data.level)
         data.wind_source = "Simulated deck wind · m/s grid east, south"

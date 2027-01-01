@@ -71,8 +71,8 @@ func sheet(x,key):
             paper(x,"Light and shore power","E–02")
             pv(x)
             table(x,407,[["A1 • roof modules","780 × 668 mm each"],["Foredeck pair","440 × 350 mm each"],
-                ["Solar • model ceiling","%d W after losses"%roundi((e.roof_Wp+e.bow_Wp)*e.solar_derate)],["Shore supply","1,000 W   /   93% net"]])
-            note(x,"No sun, tied up. Subtract the house first, then take 93% of the surplus. About 904 watts gets into the bank. From 20%, that leaves four and a half hours for lunch. One pack.")
+                ["Roof / service • now","%.0f W / %.0f W"%[b.pv.roof,b.pv.bow]],["Shore supply","1,000 W   /   93% net"]])
+            note(x,"Roof limit 360 W. The bow pair only pays the house bill, up to 28 W. Tied up in the dark I get about 904 W into the bank. Four and a half hours for lunch from 20%. One pack.")
         "bags":
             paper(x,"The bird club test","WT–03")
             para(x,171,"Four guests at 95 kg apiece. Three on the stern bench, one to port. Stow 80 kg of cameras aft. Carry just the cameras forward. All readings with the skipper at the wheel.",W,18,INK,262)

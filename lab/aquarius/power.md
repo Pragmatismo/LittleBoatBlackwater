@@ -33,7 +33,7 @@ The [Spirit R30 test](sources.md#drive-and-electrics) is a useful counterpoint. 
 
 ## Solar collection and the missing 39 mm
 
-The [model](../../game/view/launch.gd) draws two roof strips at 629 × 2,023 mm, two bow pads at 354 × 840 mm and one stern strip at 1,720 × 180 mm. That is 3.45 m² gross including surrounds. The game currently awards a flat 400 Wp before losses. The following module envelopes offer a way to account for it.
+The original [drawing](../../game/view/launch.gd) has two roof strips at 629 × 2,023 mm, two bow pads at 354 × 840 mm and one stern strip at 1,720 × 180 mm. That is 3.45 m² gross including surrounds. The A1 drawing now uses the following module envelopes. The fit questions describe the change from the original.
 
 | Site | Reference | Peak and weight | Fit question |
 |---|---|---|---|
@@ -45,7 +45,27 @@ The 2.012 m wide coachroof with a 0.49 m centre tread leaves 0.761 m nominally o
 
 The selected datasheet's module areas imply about 17.3% and 13.0% efficiency at 1,000 W/m². Four roof modules give a nominal 78.4 V at peak power and 96.24 V open circuit if treated as one series string in the model. The two small bow panels have quite different current, orientation and voltage. Budget them as a separate service contribution with suitable conversion, capped at concurrent service demand unless there is a verified route back to the bank. For the table below we idealise both into one energy budget. The EB-C002-00 controller is a 6 kg size allowance. Input range, cold open-circuit voltage, shade behaviour, E100 communication and separate bow conversion still need verification. A panel count is insufficient to declare a working charging system.
 
-For 7B keep the existing energy accounting comparison available. In the later solar pass use the Sun direction in the moving hull frame, the cosine on each panel, diffuse sky and reflected light, mast and person shadows, cell temperature and controller clipping. Avoid applying the same cloud attenuation twice.
+## Sunlight aboard
+
+The [moving sky](../weather/README.md#sunlight-across-the-reach) supplies the local Sun vector and an estimated direct beam normal to it. We use a clear beam of 1,353 × 0.7^(m^0.678) W/m², with m = 1 / √(sin² altitude + 0.0008). Clear diffuse light starts at 112 × (sin altitude)^0.65 W/m². Cloud redirects part of the intercepted beam into diffuse light, with less returned in heavy rain or fog. These are game approximations. There is no output with the Sun below the geometric horizon.
+
+[Each module](../../game/solar.gd) uses the same dimensions, position and rake as its drawn counterpart. In the rotating hull frame we take the positive cosine of incidence, an isotropic sky contribution and a small reflected component with assumed albedo 0.08. A 4 × 6 grid per module estimates the direct shadow of the coachroof, the skipper and the telltale staff. We omit shore obstructions, cell strings, bypass diodes, salt deposits and temperature lag.
+
+The [Faiman approximation](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.temperature.faiman.html) adds incident W/m² divided by (25 + 6.84 × apparent wind in m/s) to air temperature. We use this as a cell temperature proxy. The [DC calculation](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.pvsystem.pvwatts_dc.html) scales rated watts by incident irradiance relative to 1,000 W/m² and applies [−0.45% per degree above 25 °C](https://www.victronenergy.com/upload/documents/Datasheet-BlueSolar-Monocrystalline-Panels-EN.pdf). Mounting and wind exposure are uncertain. See also [tilted light components](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.get_total_irradiance.html).
+
+Allow 96% and 95% for wiring and conversion. Roof output is limited to 360 W. The 40 Wp service pair can offset up to 28 W of house load. The original keeps the same electrical limits with two nominal 180 Wp roof strips. The stern has no electrical credit. Solar takes priority over shore supply. Of any surplus, 93% can enter the battery up to its capacity. A full battery still allows the solar panels to meet current loads. Bank change includes all supplies and loads. The 82% factor in the range experiment below belongs only to that fixed comparison.
+
+### Repeating the passage checks
+
+Run `godot --headless --path game --script tests/solar_test.gd`. These synthetic days use the Hythe, seed 0308, a 06:00 UTC weather start, level A1 facing grid north, 5 m/s cooling wind and five-minute midpoint readings. The table shows power available after the two controller limits, before battery limits. These values have not been calibrated against a local instrument.
+
+| Simulated day | Available energy | Highest sample |
+|---|---:|---:|
+| 14 June 2026 · clear | 2,954 Wh | 309 W |
+| 14 June 2026 · warm front | 1,417 Wh | 283 W |
+| 11 December 2026 · clear | 303 Wh | 63 W |
+
+The same test compares a half-hour wait under a cold front with 1,800 one-second steps. It checks darkness on shore supply, a full bank, changes in cooling and pitch, a person on the roof, the rolling graph and casting off. To follow it aboard, see [the Companion exercise](../../game/README.md#follow-a-cloud-shadow).
 
 ## How far would she go?
 

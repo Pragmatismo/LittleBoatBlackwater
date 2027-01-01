@@ -75,4 +75,6 @@ func run():
     check(draws>=110,"Draw all sheets")
     for message in guide.errors.slice(0,5): check(false,message)
     print("Binder draws ",draws," / overflows ",guide.errors.size()," / failures ",failures)
+    trial.free()
+    await create_timer(.2).timeout
     quit(failures)

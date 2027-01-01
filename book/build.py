@@ -152,6 +152,9 @@ def build():
         "The tide log gives approximate geocentric lunar distance rounded to 1,000 km. The height and timing come from the harmonics, with no second correction for lunar distance.",
         "Today’s Almanac compares astronomy with the combined curve at one instant. The weather terms are model outputs. The time of peak excess can differ from the time of highest water. Replay has one measured trace. Each example below is a teaching diagram independent of the running world.",
         "[Met Office · Storm surge](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/storm-surge) · [Pressure, wind and limits](../../lab/tide/README.md)"])
+    notes.extend(["## Sunlight aboard",
+        "The solar spread reads the passage log. The clear reference includes direct and diffuse light on a horizontal surface. Panel power uses the moving hull, shade and cooling. The teaching plate shows equal energy before battery losses.",
+        "[Panel model, assumptions and checks](../../lab/aquarius/power.md#sunlight-aboard) · [Faiman temperature](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.temperature.faiman.html) · [PVWatts DC](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.pvsystem.pvwatts_dc.html)"])
     trials = read("data/sea.json")
     assert list(trials) == list(chapters["sea"])
     for mark, page in chapters["sea"].items():

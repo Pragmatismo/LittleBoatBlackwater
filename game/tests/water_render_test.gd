@@ -52,5 +52,32 @@ func run():
     scene.view.refresh(0,0)
     for i in 2: await RenderingServer.frame_post_draw
     check(strongest(wake.viewport.get_texture().get_image())==Vector3.ZERO,"Stale wake after recovery")
+    # The cold front should contain lit and shaded water at the same instant.
+    # Turning the viewer must leave the shadow map fixed to the reach.
+    var w=scene.water
+    var wx=w.wind.weather
+    var t:=1781395200+9*3600
+    wx.set_pattern(wx.COLD,308,t)
+    scene.set_scenario_time(t+3600)
+    for i in 3: await RenderingServer.frame_post_draw
+    var patch=scene.view.clouds.patch
+    var light: Image=patch.get_texture().get_image()
+    var low:=1.
+    var bright:=0.
+    for y in range(0,light.get_height(),4):
+        for x in range(0,light.get_width(),4):
+            var sun:=light.get_pixel(x,y).r
+            low=minf(low,sun)
+            bright=maxf(bright,sun)
+    check(bright-low>.4,"Cold front lost its patches of sunlight")
+    scene.view.orbit+=1.7
+    scene.view.refresh(0.,0.)
+    for i in 2: await RenderingServer.frame_post_draw
+    check(light.get_data()==patch.get_texture().get_image().get_data(),"Camera dragged the cloud shadows")
+    scene.set_scenario_time(t+7200)
+    for i in 3: await RenderingServer.frame_post_draw
+    check(strongest(patch.get_texture().get_image()).x<bright-.2,"Storm failed to dim the reach")
     print("Wake maxima: ",high,". Render check failures: ",failures)
+    scene.free()
+    await create_timer(.2).timeout
     quit(failures)

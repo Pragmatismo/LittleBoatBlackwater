@@ -13,6 +13,8 @@ The chapter tabs lead to Contents, Aboard, Landscape, Sea & Sky, Today’s Alman
 3. Read live quantities from the same query as the instrument or scene. Keep invented curves in [the illustrative plates](../game/book/lessons.gd). Register the spread with the reader and exercise it in [the page test](../game/tests/companion_test.gd).
 4. Run `godot --headless --path game --script tests/companion_test.gd`. Then compare a real cue in the scene against the live spread. For the [surge trial](../lab/tide/README.md#weather-on-the-tide), compare the pile, chart depth, calendar and keel at the same time. Try replay separately.
 
+**S** opens the solar log. Compare the light on a level surface with the watts available on the moving roof and bow. The last hour is a graph, the whole passage is a sum. **P** compares two spells of sunshine that yield equal energy. The [electrical notes](../lab/aquarius/power.md#sunlight-aboard) explain how the game accounts for shore power and a full battery.
+
 **L** in the Companion opens the thunder spread. The plate follows the last discharge, or shows a worked example before any lightning. **W** returns to the weather outlook.
 
 [Find the book aboard](views/cabin.webp) · [The daily calendar](views/leaf.webp) · [The shape of a year](views/daylight.png) · [Compare bills](views/bills.png) · [See the seasonal calendar](views/calendar.png)

@@ -156,5 +156,7 @@ func integration():
     w.set_pattern(Wx.FRET,308,c.utc-7200)
     game.sync_weather()
     check(game.view.watch.strength==0. and game.view.watch.identify(moon,8.)=="","Fog obscures Moon in glass")
+    game.free()
+    await create_timer(.2).timeout
     print("Weather failures ",errors)
     quit(errors)

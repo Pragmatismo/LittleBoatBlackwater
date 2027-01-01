@@ -101,6 +101,7 @@ func setup(channel, craft, route, proxy: PackedScene):
     camera.far = 2360 if water.regional else 1550
     camera.fov = 53
     squalls.install(self)
+    clouds.install_shadow(self)
     storm.install(self)
     spray.install(self)
     refresh(0,0)
@@ -342,14 +343,16 @@ func daylight():
     var direct := smoothstep(-.009,.23,direction.y)
     var wx: Dictionary = water.sky_at(lit_at,launch.position)
     var clear := smoothstep(.025,.95,wx.direct)
-    var beam := 1.
-    if direct>0.: beam=lerpf(.16,1.,clouds.through(direction))
-    direct*=wx.direct*beam
+    # The light casts short-range geometric shadows. Low cloud attenuation
+    # belongs to the world-space projection, never a switch over the boat.
+    var light: Dictionary=water.sunlight(lit_at,launch.position)
+    var veil:=lerpf(wx.direct,light.veil,smoothstep(0.,.06,direction.y))
+    direct*=veil
     watch.update_sky(self,clear)
     sky_paint.set_shader_parameter("transmission",wx.direct)
     sky_paint.set_shader_parameter("clearing",wx.clearing)
-    surface.set_shader_parameter("sunlight",wx.direct*beam)
-    surface.set_shader_parameter("transmitted_light",wx.direct)
+    surface.set_shader_parameter("sunlight",1. if direction.y>0. else 0.)
+    surface.set_shader_parameter("transmitted_light",veil)
     var silver := watch.strength
     sun_light.look_at(-direction)
     sun_light.light_color = Color("ff9453").lerp(Color("ffedcb"),smoothstep(.03,.55,direction.y))
@@ -389,6 +392,7 @@ func tidal_surface():
 
 func refresh(delta: float,elapsed: float):
     clouds.update(water,launch.position)
+    clouds.project_sun(water,launch.position)
     daylight()
     clock += delta
     if lake_material: lake_material.set_shader_parameter("clock",clock)

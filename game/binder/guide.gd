@@ -46,7 +46,7 @@ func open():
     queue_redraw()
 
 func _process(dt):
-    if visible and spread==9:
+    if visible and spread in [3,9]:
         refresh-=dt
         if refresh<=0.:
             refresh=.25

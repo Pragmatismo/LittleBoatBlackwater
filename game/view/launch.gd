@@ -2,6 +2,7 @@
 ## Keep the shell, removable cabin top and moving furniture separate.
 extends "res://view/fitout.gd"
 
+const ArrayPV = preload("res://solar.gd")
 const Lines = preload("res://hull_lines.gd")
 const STATIONS = Lines.STATIONS
 const A1 = preload("res://a1.gd")
@@ -78,9 +79,9 @@ func hull():
             bar(pos,pos+Vector3(0,.18,-.08),.044,NAVY)
         text_plate(Label3D.new(),Vector3(side*1.093,.825,1.91),side*PI/2,"A Q U A R I U S",.00179,NAVY)
     bar(Vector3(-.115,1.74,-3.92),Vector3(.115,1.74,-3.92),.032,CHROME)
+    for m in ArrayPV.layout(a1):
+        if m.rake==ArrayPV.BOW: solar(m.p,m.w,m.d,m.rake,m.cols,m.rows)
     for side in [-1,1]:
-        if a1: solar(Vector3(side*.432,1.025,-2.84),.35,.44,.147,2,3)
-        else: solar(Vector3(side*.422,1.025,-2.84),.354,.84,.147,2,4)
         # Quarter vents, amber running lights and fairleads.
         for i in 5:
             var a := Vector3(side*(1.041-i*.009),.746,2.53+i*.076)
@@ -204,11 +205,9 @@ func cabin():
         var q := Vector3(0,1.048+i*.147,-2.279+i*.202)
         slab(q,Vector3(.319,.067,.216),GRAPHITE,.024)
         slab(q+Vector3(0,.036,.071),Vector3(.283,.014,.048),STEEL,.007)
+    for m in ArrayPV.layout(a1):
+        if m.rake==ArrayPV.ROOF: solar(m.p,m.w,m.d,m.rake,m.cols,m.rows)
     for side in [-1,1]:
-        if a1:
-            for dz in [-.402,.402]:
-                solar(Vector3(.622*side,1.594,-.548)+tilt.z*dz,.668,.78,-.038,4,5)
-        else: solar(Vector3(.589*side,1.594,-.548),.629,2.023,-.038,3,10)
         bar(Vector3(side*.127,.951,-2.386),Vector3(side*.127,1.521,-1.564),.052,NAVY)
         var a := Vector3(side*.322,1.653,.699)
         var b := Vector3(side*.322,1.719,.077)

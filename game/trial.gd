@@ -33,7 +33,8 @@ func _ready():
     add_child(wind_sound)
     if "--a1" in OS.get_cmdline_user_args(): craft.fit("solo",water)
     craft.berth(water)
-    craft.energy(0,water.panel_fraction(craft.position))
+    craft.pv.skipper=Drive.A1.Data.HELM
+    craft.charge(0.,water)
     add_child(view)
     view.setup(water,craft,route,boat_visual)
     var layer := CanvasLayer.new()
@@ -70,7 +71,6 @@ func sync_weather():
     wind_sound.thunder.reset()
     view.storm.reset(view)
     craft.air=water.air(craft.position)
-    craft.energy(0.,water.panel_fraction(craft.position))
     view.lit_at=-1
     view.refresh(0.,0.)
     hud.queue_redraw()
@@ -80,6 +80,7 @@ func reset_sound():
     view.storm.reset(view)
 
 func sync_date():
+    craft.pv.reset_log()
     water.advance(0.)
     craft.tick(0.,0.,0.,water)
     view.wake.clear()
@@ -115,7 +116,7 @@ func visit(town: bool, berth: int = -1):
     if craft.a1: craft.a1.move_skipper(Drive.A1.Data.HELM)
     craft.berth(water)
     craft.contact = ""
-    craft.energy(0,water.panel_fraction(craft.position))
+    craft.charge(0.,water)
     view = View.new()
     view.land_lock = old.land_lock
     view.grain = old.grain
@@ -141,7 +142,9 @@ func select_boat(key: String):
     if not Drive.A1.PRESETS.has(key): return
     reset_sound()
     var change_shell := (craft.a1==null)!=(key=="original")
-    craft.fit(key,water,skipper_position())
+    craft.pv.skipper=skipper_position()
+    craft.fit(key,water,craft.pv.skipper)
+    craft.charge(0.,water)
     if change_shell and view.aboard.available:
         # Retain the world, voyage, live mission, crew and instrument state.
         if kit:
@@ -201,6 +204,7 @@ func nearby_berth() -> int:
 func mooring():
     if craft.moored:
         craft.moored = false
+        craft.pv.reset_log()
         if complete:
             gate = 0
             complete = false
@@ -386,6 +390,7 @@ func _unhandled_input(e):
         KEY_T: time_scale = TIME_SCALES[(TIME_SCALES.find(time_scale)+1)%TIME_SCALES.size()]
         KEY_F:
             if craft.moored or craft.grounded:
+                craft.pv.skipper=skipper_position()
                 view.wake.clear()
                 view.spray.clear()
                 reset_sound()
@@ -394,12 +399,16 @@ func _unhandled_input(e):
                     var step := 60.
                     if water.clock.replay_start:
                         step = minf(step,water.clock.start+water.clock.SPAN-water.clock.utc-water.clock.fraction)
-                    water.advance(step)
+                    # Follow passing shadows during the wait. Hull and wet
+                    # surfaces can still settle in coarse one-minute steps.
+                    for second in ceili(step):
+                        var dt:=minf(1.,step-second)
+                        water.advance(dt)
+                        craft.air=water.air(craft.position)
+                        craft.charge(dt,water)
                     view.spray.dampen(step,craft,water)
-                    if not craft.moored and craft.gap(water,craft.position)>=0.:
-                        craft.energy(step,water.panel_fraction(craft.position))
-                        craft.tick(0,0,0,water)
-                    else: craft.tick(step,0,0,water)
+                    craft.hull.reset()
+                    craft.tick(0.,0.,0.,water)
                     if not craft.moored and not craft.grounded: break
                 say("Waited at the berth" if craft.moored else "Waiting for water" if craft.grounded else "Afloat again")
             else: say("Wait while tied up or grounded")
@@ -410,6 +419,7 @@ func recover():
     view.spray.clear()
     reset_sound()
     craft.berth(water)
+    craft.charge(0.,water)
     craft.contact = ""
     time_scale = 1
     gate = 0
@@ -430,7 +440,8 @@ func _physics_process(dt):
         if not (hud.large_chart or hud.help or errand.reading or binder.visible or companion.visible or (pad and pad.reading)): crew.walk(Vector2(steer,-throttle),dt)
         steer = 0.
         throttle = 0.
-    if craft.a1: craft.a1.move_skipper(skipper_position())
+    craft.pv.skipper=skipper_position()
+    if craft.a1: craft.a1.move_skipper(craft.pv.skipper)
     if water.regional: water.clock.site = water.clock.SkyTime.lat_lon(craft.position)
     for i in time_scale:
         if water.clock.ended: break

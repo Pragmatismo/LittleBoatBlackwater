@@ -5,6 +5,7 @@ uniform float flash = 0.;
 uniform vec3 strike_dir = vec3(0.,1.,0.);
 uniform vec3 sun_dir;
 uniform float sunlight = 1.;
+#include "res://view/sun_patch.gdshaderinc"
 uniform float transmitted_light = 1.;
 uniform vec3 moon_dir;
 uniform float moon_power;
@@ -165,7 +166,7 @@ void fragment(){
     float path = pow(max(0.,dot(normalize(-look.xz+vec2(.0001)),normalize(light.xz))),22.);
     float sparkle = smoothstep(.696-.077*path,.754-.077*path,n);
     float glint = pow(spec,420.)*.71 + pow(spec,37.)*.11;
-    tint += sunlight*vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
+    tint += sunlight*sunlight_at(world.xz)*vec3(1.,.86,.58)*smoothstep(-.008,.09,sun_dir.y)*(glint+sparkle*(.22+.65*path)+path*fresnel*.26);
     tint += vec3(.14,.26,.24)*smoothstep(.61,.72,n)*detail*rough;
     tint+=vec3(.55,.65,.69)*drops.z;
     tint=mix(tint,reflected*.78+vec3(.075,.084,.088),.15*rain);

@@ -175,7 +175,7 @@
     ],
     [
       "Aboard Aquarius",
-      "London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel."
+      "London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We follow sunlight through the clouds to each panel and allow for shade, heat and the motion of the boat. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel."
     ]
   ],
   "sea": {
@@ -255,6 +255,17 @@
       "caption": "One tide, a passing surge and a later crest",
       "question": "At the top of the gold hump the extra water is greatest. Is that when the river reaches its highest mark? Follow the green line to find out.",
       "plate": "surge"
+    },
+    "solar": {
+      "tab": "S   Solar",
+      "title": "Fifteen minutes of sun",
+      "passages": [
+        "A cloud shadow can cross the whole reach while you are making tea. Watch the shine go out of the mud. The roof loses the direct beam, but it can still gather light scattered across the sky.",
+        "Watts tell us how fast the light is doing useful work. Watt-hours tell us how much we’ve had. A quarter of an hour at 200 watts gives us 50 watt-hours. Half an hour at 100 watts will do just as nicely."
+      ],
+      "caption": "The two coloured patches cover the same area.",
+      "question": "Watch a shadow cross the boat. How far does the reading fall? Give it a minute, then find that dip in the log.",
+      "plate": "energy"
     },
     "thunder": {
       "tab": "Thunder",

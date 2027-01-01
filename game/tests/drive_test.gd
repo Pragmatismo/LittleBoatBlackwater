@@ -22,11 +22,12 @@ func _initialize():
     b.wh = 4000
     b.moored = false
     b.lever = 1
+    var before_sun:=b.pv.generated_wh
     for i in 60*25:
         b.tick(dt,0,0,a)
     print("Full power speed through water (kn) ", b.stw*Drive.KNOTS, " / Wh used ",4000-b.wh)
     verify(b.stw>1.8 and b.stw<3,"cruising speed")
-    verify(absf(4000-b.wh-(3028.0-b.solar)*25/3600)<.01,"energy conservation")
+    verify(absf(4000-b.wh-3028.0*25/3600+(b.pv.generated_wh-before_sun))<.01,"energy conservation")
     var along := b.velocity.x
     b.lever = 0
     b.tick(dt,0,0,a)

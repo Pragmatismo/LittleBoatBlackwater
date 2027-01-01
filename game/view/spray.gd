@@ -179,7 +179,7 @@ func intercept(local: Vector3,previous: Vector3,amount: float,crosswind:=0.) -> 
 func dampen(dt: float,b,w):
     var air: Vector2=b.air
     var wx: Dictionary=w.sky_at(w.clock.utc,b.position)
-    weather(dt,minf(1.,sqrt(wx.rain/6.)),w.clock.sun.power*wx.solar,air.length())
+    weather(dt,minf(1.,sqrt(wx.rain/6.)),b.pv.air.get("horizontal",0.)*.001,air.length())
 
 func tick(dt: float,b,w):
     if dt<=0.: return

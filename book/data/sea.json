@@ -27,6 +27,10 @@
     "model": "almanac/surge",
     "check": "surge"
   },
+  "solar": {
+    "model": "solar",
+    "check": "solar"
+  },
   "thunder": {
     "model": "weather/lightning",
     "check": "storm"

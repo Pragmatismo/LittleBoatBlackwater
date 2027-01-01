@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — finish cloud shadows and solar charging. After that, move straight into seasonal wildlife and the Companion. The map register below lets us improve individual reaches as we work on them. A full coastline rebuild can wait.
+**Next up** — seasonal wildlife and the Landscape pages of the Companion. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -20,7 +20,8 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 - [x] **Weather and water level.** [Pressure and sustained wind](lab/tide/README.md#weather-on-the-tide) now move the river. The same spring tide has calm, raised and lowered test cases, including grounding on a mapped bank.
 - [x] **The Companion.** [Sea & Sky](book/README.md) has live pages and separate illustrated examples. Press A for Today’s Almanac and P for the principle. Landscape opens the bird pages.
 - [ ] Check the visible wet line against the chart, daily pad and clearance in a drying creek during the North Sea surge trial.
-- [ ] **Next · Light and energy.** Follow a cloud shadow from the far shore onto Aquarius. Compare the change at the panels with the battery log over the whole passage.
+- [x] **Light and energy.** [Moving sunlight](lab/weather/README.md#sunlight-across-the-reach) and [the solar log](lab/aquarius/power.md#sunlight-aboard) share the sky. Press S in the Companion to compare available power, useful energy and the battery.
+- [ ] On a display, follow a shadow from the far bank to the roof in both views. Check the reflections, sunset and the cost at 24×. Compare the cold front with the barometer, W outlook and S log.
 - [ ] **Final checks.** Repeat the passage with the weather and sound controls below. Record any local mapping problems against the relevant reach.
 
 ### 1 · Start with one night at Hythe Quay
@@ -85,8 +86,8 @@ The [night watch](game/almanac/night/README.md) is playable. Use F2 for three ev
 - [x] Draw distant rain shafts and dim sunlight and moonlight when cloud crosses the sight line. [Sky studies](lab/weather/README.md#clouds-over-the-river).
 - [x] Share [atmospheric perspective](lab/weather/README.md#from-the-helm) between shoreline, sky and reflections. Drive nearby rain, wet windows and impact rings from the same weather.
 - [x] Let rain and [wind-carried bow spray](lab/waves/README.md#spray-and-wet-surfaces) wet the deck, panels and glass. Compare the two bows in a crosswind and check drying, pause and recovery.
-- [ ] Add moving cloud shadows across the landscape and wet decks. Compare the scene, barometer and forecast as a rain band reaches one end of the river before the other.
-- [ ] Replace the trial solar curve with direct and diffuse irradiance, Sun angle on each fitted panel, shading, temperature and system losses. Integrate watts into watt-hours. Compare overcast and clear June days, a December day and a night on shore power. Keep rated panel power distinct from energy collected.
+- [x] Project low cloud and higher layers onto the landscape and wet decks, including the reflected view and highlights on the water.
+- [x] Replace the trial solar curve with direct and diffuse irradiance, Sun angle on each fitted panel, shading, temperature and system losses. Integrate watts into watt-hours. Compare overcast and clear June days, a December day and a night on shore power. Keep rated panel power distinct from energy collected.
 
 Reference · [Met Office guide to weather charts and fronts](https://www.metoffice.gov.uk/api/assets/file/factsheet_11-interpreting-weather-charts_2023pdf?prefix=assets)
 

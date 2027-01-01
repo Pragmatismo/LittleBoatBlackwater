@@ -42,6 +42,9 @@ func run():
     var c=w.clock
     var initial: Array=[c.utc,w.level,trial.craft.position,trial.craft.wh,w.wind.weather.settings()]
     r.open_book()
+    press(KEY_S)
+    await draw_page()
+    check(r.sea_mark()=="solar" and not r.example,"S opens solar log")
     press(KEY_A)
     await draw_page()
     check(r.spread==r.today_page() and not r.example,"Today defaults to live")

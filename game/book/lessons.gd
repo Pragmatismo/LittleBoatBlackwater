@@ -36,6 +36,17 @@ func draw(r,mark: String):
             r.small(1120,295,"Reverse of",16,BLUE,132)
             r.small(1120,317,"boat motion",16,BLUE,132)
             r.small(754,240,"Air aboard",19,GOLD,215)
+        "energy":
+            for i in 2:
+                var x:=762+i*255
+                var width:=93*(1+i)
+                var height:=136 if i==0 else 68
+                r.small(x,194,["A bright interval","A longer spell"][i],18,MILK,214)
+                r.line(x,361,x+211,361,BLUE)
+                r.draw_rect(Rect2(x+107-width*.5,360-height,width,height),GOLD if i==0 else GREEN)
+                r.small(x,353-height,["200 W","100 W"][i],16,MILK,214)
+                r.small(x,366-height*.5,"50 Wh",19,NIGHT,214)
+                r.small(x,395,["15 minutes","30 minutes"][i],17,MILK,214)
         "phase":
             r.draw_arc(Vector2(973,304),94,0.,TAU,88,BLUE,1.,true)
             r.draw_circle(Vector2(973,304),29,GREEN)

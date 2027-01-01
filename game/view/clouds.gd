@@ -31,13 +31,21 @@ static func noise() -> FastNoiseLite:
     n.noise_type=FastNoiseLite.TYPE_SIMPLEX_SMOOTH
     return n
 
+# Physics can run first (or without a renderer). Generate one shared field.
+static func ensure_volume():
+    if not voxels.is_empty(): return
+    for layer in noise().get_seamless_image_3d(96,96,96,false,.22,true):
+        voxels.append_array(layer.get_data())
+
 func install(view):
     if not billows:
-        var n := noise()
-        var volume := n.get_seamless_image_3d(96,96,96,false,.22,true)
-        for layer in volume: voxels.append_array(layer.get_data())
+        ensure_volume()
+        var volume: Array[Image]=[]
+        for z in 96:
+            volume.append(Image.create_from_data(96,96,false,Image.FORMAT_L8,voxels.slice(z*9216,(z+1)*9216)))
         billows=ImageTexture3D.new()
         billows.create(Image.FORMAT_L8,96,96,96,false,volume)
+        var n := noise()
         n.frequency=.022
         n.fractal_octaves=6
         var paint := n.get_seamless_image(512,512,false,.22,true)
@@ -170,6 +178,7 @@ static func volume_at(uv: Vector3) -> float:
     return lerpf(bottom,top,f.z)/255.
 
 func at(km: Vector2) -> Color:
+    if not current_map: return Color(0.,0.,0.,0.)
     var q := ((km+origin)*(1000./SPACING)+Vector2.ONE*(SIDE-1)*.5).clampf(.025,SIDE-1.025)
     var i := Vector2i(q)
     var f := q-q.floor()
@@ -178,7 +187,7 @@ func at(km: Vector2) -> Color:
     return a.lerp(b,f.y)
 
 func through(ray: Vector3) -> float:
-    if no_deck or not current_map or ray.y<=0.: return 1.
+    if no_deck or voxels.is_empty() or ray.y<=0.: return 1.
     var start := maxf(.105,base-.15)/maxf(.012,ray.y)
     var stop := minf(23.,(base+4.8)/maxf(.012,ray.y))
     var t := .145*pow(1.12,floorf(log(start/.145)/log(1.12)))
@@ -200,3 +209,48 @@ func through(ray: Vector3) -> float:
         var mass := maxf(0.,puff+field.r*.455-.729-(1.-shape)*.53)*smoothstep(.06,.18,field.r)
         if mass>.001: light*=exp(-mass*minf(.42,stride)*49.)
     return light
+
+# One map for all opaque surfaces, both cameras and water highlights.
+# Snap to the world lattice. The boat can travel without dragging shadows.
+const PIXELS := 384
+const PITCH := 14.
+var patch: SubViewport
+var projection: ShaderMaterial
+var projected := []
+var receivers := []
+
+func install_shadow(view):
+    patch=SubViewport.new()
+    projection=ShaderMaterial.new()
+    patch.name="Sunlight"
+    patch.size=Vector2i(PIXELS,PIXELS)
+    patch.disable_3d=true
+    patch.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    view.add_child(patch)
+    var screen := ColorRect.new()
+    screen.size=Vector2(patch.size)
+    projection.shader=preload("res://view/sun_patch.gdshader")
+    projection.set_shader_parameter("span_km",PIXELS*PITCH*.001)
+    projection.set_shader_parameter("vapour",billows)
+    projection.set_shader_parameter("filaments",filaments)
+    projection.set_shader_parameter("map_scale",1000./(SPACING*SIDE))
+    screen.material=projection
+    patch.add_child(screen)
+    paints.append(projection)
+    receivers=[view.squalls.haze,view.surface]
+    for m in receivers:
+        m.set_shader_parameter("sun_patch",patch.get_texture())
+        m.set_shader_parameter("patch_span",PIXELS*PITCH)
+
+func project_sun(w,p: Vector2):
+    var c=w.clock
+    var centre: Vector2=(p/PITCH).round()*PITCH
+    var rising: bool=c.sun.direction.y>0.
+    var tick: int=floori(c.fraction*8.) if rising else 0
+    var key := [c.utc,tick,centre,signature]
+    if projected==key: return
+    projected=key
+    projection.set_shader_parameter("sun_dir",c.sun.direction)
+    projection.set_shader_parameter("centre_offset",(centre-p)*.001)
+    for m in receivers: m.set_shader_parameter("patch_centre",centre)
+    if rising: patch.render_target_update_mode=SubViewport.UPDATE_ONCE

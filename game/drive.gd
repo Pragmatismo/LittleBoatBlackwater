@@ -41,6 +41,7 @@ var yaw := 0.0
 var helm := 0.0
 var lever := 0.0
 var motor := 0.0
+var pv := preload("res://solar.gd").new()
 var solar := 0.0
 var net := 0.0
 var wh := 0.78*CAPACITY
@@ -55,6 +56,7 @@ func bow() -> Vector2:
 
 func fit(key: String,water,skipper:=A1.Data.HELM):
     if key==profile or not A1.PRESETS.has(key): return
+    if (profile=="second_pack")!=(key=="second_pack"): pv.reset_log()
     var charge := wh/capacity
     profile=key
     capacity=CAPACITY*(2. if key=="second_pack" else 1.)
@@ -124,16 +126,26 @@ func stop():
 func can_moor() -> bool:
     return position.distance_to(home)<10 and velocity.length()<0.65
 
-func energy(seconds: float, sun_fraction: float):
-    # Effective horizontal light fraction including weather attenuation.
-    solar = PANEL_W*.82*clampf(sun_fraction,0.,1.)
+func charge(seconds: float,water):
+    if not water is Waterway:
+        energy(seconds,0.) # dark flat-water test tank
+        return
+    pv.measure(water,self,seconds==0.)
+    energy(seconds,pv.watts)
+
+func energy(seconds: float, panel_watts: float):
+    solar = panel_watts
     var load := HOTEL_W+motor
     var supply := solar+(SHORE_W if moored else 0.0)
     net = (supply-load)*(0.93 if supply>load else 1.0)
     var old := wh
     wh = clampf(wh+net*seconds/3600.0,0,capacity)
-    if seconds>0 and (wh==capacity or wh==0):
+    var used := minf(solar,load+maxf(0.,capacity-old)*3600./(.93*maxf(seconds,.000001)))
+    pv.record(seconds,solar,used,wh-old)
+    if seconds>0. and (wh==capacity or wh==0.):
         net = (wh-old)*3600/seconds
+    elif (wh==capacity and net>0.) or (wh==0. and net<0.):
+        net=0.
 
 # Signed angle from bow to track through the water. Only meaningful ahead.
 func leeway():
@@ -166,7 +178,7 @@ func tick(dt: float, steer: float, throttle: float, water):
         grounded = not moored
         if dt>.1: hull.reset()
         else: sample_hull(water,dt)
-        energy(dt,water.panel_fraction(position))
+        charge(dt,water)
         return
     grounded = false
     sample_hull(water,dt)
@@ -175,7 +187,7 @@ func tick(dt: float, steer: float, throttle: float, water):
     if wh<=0:
         lever = 0
     motor = minf(absf(lever)*MAX_W,wh*3600.0/maxf(dt,.001))
-    energy(dt,water.panel_fraction(position))
+    charge(dt,water)
     var f := bow()
     var side := Vector2(-f.y,f.x)
     var relative := velocity-current

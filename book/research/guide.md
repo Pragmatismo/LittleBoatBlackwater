@@ -996,6 +996,12 @@ Today’s Almanac compares astronomy with the combined curve at one instant. The
 
 [Met Office · Storm surge](https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/storm-surge) · [Pressure, wind and limits](../../lab/tide/README.md)
 
+## Sunlight aboard
+
+The solar spread reads the passage log. The clear reference includes direct and diffuse light on a horizontal surface. Panel power uses the moving hull, shade and cooling. The teaching plate shows equal energy before battery losses.
+
+[Panel model, assumptions and checks](../../lab/aquarius/power.md#sunlight-aboard) · [Faiman temperature](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.temperature.faiman.html) · [PVWatts DC](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.pvsystem.pvwatts_dc.html)
+
 ### The long way down
 
 Watch the shore after sunset. A roof keeps its red tiles for a little while. Then the colour goes, leaving the outline of the town cut quite sharply against the light.
@@ -1080,6 +1086,18 @@ One tide, a passing surge and a later crest
 
 Bookmark `today` · Plate `surge` · [Simulation](../../game/almanac/surge.gd) · [Regression](../../game/tests/surge_test.gd)
 
+### Fifteen minutes of sun
+
+A cloud shadow can cross the whole reach while you are making tea. Watch the shine go out of the mud. The roof loses the direct beam, but it can still gather light scattered across the sky.
+
+Watts tell us how fast the light is doing useful work. Watt-hours tell us how much we’ve had. A quarter of an hour at 200 watts gives us 50 watt-hours. Half an hour at 100 watts will do just as nicely.
+
+The two coloured patches cover the same area.
+
+**Try aboard** · Watch a shadow cross the boat. How far does the reading fall? Give it a minute, then find that dip in the log.
+
+Bookmark `solar` · Plate `energy` · [Simulation](../../game/solar.gd) · [Regression](../../game/tests/solar_test.gd)
+
 ### The long peal
 
 A flash lights the whole reach in an instant. The sound takes its time. Allow roughly three seconds for each kilometre it travels through the air.
@@ -1140,6 +1158,6 @@ British Trust for Ornithology counts and National Trust reports from Northey giv
 
 ### Aboard Aquarius
 
-London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We use the height of the Sun and the cloud above Aquarius to estimate her charge. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel.
+London Museum keeps the old iron hook. The weather is ours, guided by Met Office averages at Shoeburyness and sea temperatures from Cefas at Leigh. We follow sunlight through the clouds to each panel and allow for shade, heat and the motion of the boat. NOAA explains how a single flash makes a roll of thunder. We time its journey from four parts of our simulated channel.
 
 [Cartography](../../coast/upper/README.md) · [Survey and footpath map](../../coast/upper/shoreline.png) · [Energy and driving](../../game/README.md) · [Notices](../../game/NOTICE.txt) · [Sky credits](../../game/almanac/night/NOTICES.md)

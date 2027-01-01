@@ -71,7 +71,15 @@ The following are offscreen GLES renders of the [sky shader](../../game/view/sky
 
 The [shared shader](../../game/view/clouds.gdshaderinc) projects high ice and middle cloud onto two layers. Low clouds have volume. Rays step farther apart with distance and stop once the cloud blocks almost all the light. Lift deepens the towers. The low base uses the local estimate with a 320 m visual floor. Sea fog has its own haze. The outermost samples extend beyond the map. These choices keep the horizon affordable and make the outline of an individual cloud illustrative.
 
-The night watch samples the same layers as the sky. A CPU ray through the low cloud dims direct sunlight and moonlight and suppresses telescope labels behind dense cloud. The water reflects the sky and its glints respond to the light reaching the boat. Charging still uses the broader weather field. A crew in dry air can see a distant rain curtain below the clouds.
+The night watch samples the same layers as the sky. A CPU ray through the low cloud dims moonlight and suppresses telescope labels behind dense cloud. A crew in dry air can see a distant rain curtain below the clouds.
+
+### Sunlight across the reach
+
+The [shadow shader](../../game/view/sun_patch.gdshader) looks up from a 384 × 384 grid at 14 m intervals. Its centre snaps to the grid so the shadows stay on the river as the boat moves. It uses the same low cloud volume, wind history, time and optical depth as the sky. Higher layers use the projected sheet cover at their model heights. Rain and fog further reduce the beam. The projection updates at most eight times per simulated second, once per rendered frame at most, and sleeps after sunset.
+
+The water samples the map for glints. The haze pass reconstructs the surface under each pixel from depth and tints it behind the intervening air, including in the mirrored view. Moonlight and lightning are handled separately. This approximates daylight contrast. There is still a common background light level and local geometric shadows may remain under overcast. Beyond the local grid the map clamps to the edge, mostly hidden by haze.
+
+[Panel light](../../game/weather/irradiance.gd) follows one ray per simulated second at Aquarius without reading the screen. It reconstructs only the required weather texels. The shader filters the map over neighbouring points, while the boat samples local rain and fog directly. Expect small differences at cloud edges. The [solar trial](../../game/tests/solar_test.gd) compares 30 low-cloud rays through a cold front with the sky calculation and checks that water and haze share the texture. The [passage log](../aquarius/power.md#sunlight-aboard) also works with rendering stopped. On a machine with a display, run `godot --path game --script tests/water_render_test.gd` to check that the projection varies across the reach, stays put through a camera turn and dims under the front.
 
 ## From the helm
 
@@ -87,6 +95,7 @@ From the repository root run
 godot --headless --path game --script tests/weather_test.gd
 godot --headless --path game --script ../lab/weather/check.gd
 godot --headless --path game --script tests/clouds_test.gd
+godot --headless --path game --script tests/solar_test.gd
 ```
 
 The first checks passage order, fog direction, illumination, seasonal continuity, seed, date jumps, the book and restoring a trial. The second samples at 15-minute intervals at the Hythe. The third checks cloud layers, drift, rewind, midnight, visibility and shared sky and star parameters. The climate check sums UTC days and counts totals of at least 1 mm. Station reporting periods can differ. The first group informed tuning. The second uses fresh seeds and dates, including leap years.

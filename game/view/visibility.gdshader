@@ -16,6 +16,7 @@ uniform float local_fog;
 uniform float baseline;
 uniform float far_plane;
 uniform float extinction;
+#include "res://view/sun_patch.gdshaderinc"
 
 void vertex(){
     POSITION=vec4(VERTEX.xy,1.,1.);
@@ -74,6 +75,18 @@ void fragment(){
         float cone=max(0.,dot(ray,strike_dir));
         air+=vec3(.51,.63,.95)*flash*(.105+.59*pow(cone,6.)+.38*pow(cone,62.))*(.73+.43*veil);
     }
-    ALBEDO=air;
-    ALPHA=opacity;
+    // Composite the shadow behind the air column. Sky, moonlight and
+    // lightning retain their own lighting. Use world coordinates even
+    // through the glass and in the mirrored camera.
+    float shade=0.;
+    if(depth>.000001 && sun_dir.y>0. && opacity<.999){
+        vec2 ground=CAMERA_POSITION_WORLD.xz+ray.xz*range_m;
+        float dark=1.-sunlight_at(ground);
+        shade=.36*dark*smoothstep(.0,.23,sun_dir.y)*(.32+.68*direct);
+        shade*=1.-clamp(flash,0.,1.);
+    }
+    float ink=shade*(1.-opacity);
+    float alpha=opacity+ink;
+    ALBEDO=(air*opacity+vec3(.016,.039,.068)*ink)/max(.000001,alpha);
+    ALPHA=alpha;
 }
