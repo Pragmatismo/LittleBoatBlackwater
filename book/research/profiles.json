@@ -948,7 +948,7 @@
     "game_plate": null
   },
   "pintail": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Quiet tidal pools and flooded marsh",
     "group": "flock",
     "tide_rule": "shelter",
@@ -997,7 +997,62 @@
       "Southey",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/pintail.webp",
+    "forms": {
+      "pintail": "Drake · winter and spring",
+      "pintail_hen": "Female · mottled brown",
+      "pintail_eclipse": "Drake · eclipse"
+    },
+    "blackwater_counts": {
+      "2017": [
+        859,
+        860,
+        360,
+        4,
+        null,
+        null,
+        null,
+        0,
+        0,
+        87,
+        229,
+        428
+      ],
+      "2018": [
+        761,
+        574,
+        399,
+        0,
+        null,
+        null,
+        null,
+        0,
+        1,
+        112,
+        240,
+        343
+      ],
+      "2019": [
+        684,
+        514,
+        10,
+        4,
+        null,
+        null,
+        null,
+        0,
+        5,
+        119,
+        124,
+        184
+      ]
+    },
+    "live_actions": [
+      "swim",
+      "dabble",
+      "upend",
+      "fly"
+    ]
   },
   "shelduck": {
     "implemented": true,
@@ -1052,6 +1107,54 @@
       "Basin walk"
     ],
     "game_plate": "june/shelduck.webp",
+    "forms": {
+      "shelduck": "Drake · bright spring bill",
+      "shelduck_winter": "Drake · quieter winter bill"
+    },
+    "blackwater_counts": {
+      "2017": [
+        3264,
+        2370,
+        1822,
+        679,
+        null,
+        null,
+        null,
+        1,
+        36,
+        1372,
+        2686,
+        2483
+      ],
+      "2018": [
+        3924,
+        2594,
+        722,
+        271,
+        null,
+        null,
+        null,
+        13,
+        314,
+        791,
+        2862,
+        1631
+      ],
+      "2019": [
+        3608,
+        2096,
+        1320,
+        534,
+        null,
+        null,
+        null,
+        34,
+        164,
+        1205,
+        2387,
+        1572
+      ]
+    },
     "live_actions": [
       "sieve",
       "wade",
@@ -1060,7 +1163,7 @@
     ]
   },
   "brent": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Saltmarsh, eelgrass and pasture",
     "group": "mass",
     "tide_rule": "marsh",
@@ -1078,7 +1181,7 @@
       "swim": "routine",
       "hammer": "off",
       "pry": "off",
-      "walk": "off",
+      "walk": "occasional",
       "run": "off",
       "display": "off",
       "flip": "off",
@@ -1113,7 +1216,61 @@
       "Southey",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/brent.webp",
+    "forms": {
+      "brent": "Dark-bellied adult · winter visitor"
+    },
+    "blackwater_counts": {
+      "2017": [
+        11825,
+        7349,
+        7366,
+        826,
+        null,
+        null,
+        null,
+        2,
+        1,
+        1791,
+        6067,
+        3614
+      ],
+      "2018": [
+        6229,
+        6966,
+        3634,
+        496,
+        null,
+        null,
+        null,
+        0,
+        2,
+        302,
+        3966,
+        4556
+      ],
+      "2019": [
+        7276,
+        5598,
+        6050,
+        910,
+        null,
+        null,
+        null,
+        1,
+        2,
+        1429,
+        5967,
+        7364
+      ]
+    },
+    "live_actions": [
+      "swim",
+      "graze",
+      "walk",
+      "dabble",
+      "fly"
+    ]
   },
   "greylag": {
     "implemented": false,
@@ -1216,7 +1373,7 @@
     "game_plate": null
   },
   "blackhead": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Quays, tide lines and fields",
     "group": "flock",
     "tide_rule": "channel",
@@ -1263,7 +1420,61 @@
     "local_sources": [
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/blackhead.webp",
+    "forms": {
+      "blackhead": "Breeding · chocolate hood",
+      "blackhead_winter": "Winter · dark ear spot"
+    },
+    "blackwater_counts": {
+      "2017": [
+        675,
+        251,
+        932,
+        850,
+        null,
+        null,
+        null,
+        343,
+        1081,
+        511,
+        369,
+        310
+      ],
+      "2018": [
+        733,
+        359,
+        470,
+        735,
+        null,
+        null,
+        null,
+        699,
+        471,
+        262,
+        567,
+        464
+      ],
+      "2019": [
+        404,
+        486,
+        1429,
+        1352,
+        null,
+        null,
+        null,
+        1082,
+        602,
+        1044,
+        829,
+        775
+      ]
+    },
+    "live_actions": [
+      "peck",
+      "walk",
+      "swim",
+      "fly"
+    ]
   },
   "herring": {
     "implemented": false,
@@ -1364,6 +1575,11 @@
       "Maylandsea"
     ],
     "game_plate": "june/tern.webp",
+    "forms": {
+      "tern": "Summer · black cap",
+      "tern_winter": "Passage · pale forehead"
+    },
+    "blackwater_counts": {},
     "live_actions": [
       "flypatrol",
       "hover",
@@ -1524,6 +1740,54 @@
       "Basin walk"
     ],
     "game_plate": "june/egret.webp",
+    "forms": {
+      "egret": "Breeding · head plumes",
+      "egret_winter": "Winter · plain nape"
+    },
+    "blackwater_counts": {
+      "2017": [
+        41,
+        30,
+        75,
+        53,
+        null,
+        null,
+        null,
+        34,
+        135,
+        292,
+        111,
+        46
+      ],
+      "2018": [
+        34,
+        47,
+        11,
+        19,
+        null,
+        null,
+        null,
+        33,
+        267,
+        293,
+        211,
+        76
+      ],
+      "2019": [
+        41,
+        37,
+        78,
+        19,
+        null,
+        null,
+        null,
+        118,
+        229,
+        185,
+        68,
+        52
+      ]
+    },
     "live_actions": [
       "stalk",
       "watch",
@@ -1582,6 +1846,54 @@
       "Basin walk"
     ],
     "game_plate": "june/cormorant.webp",
+    "forms": {
+      "cormorant": "Breeding · white thigh",
+      "cormorant_winter": "Plain · dark thigh"
+    },
+    "blackwater_counts": {
+      "2017": [
+        338,
+        628,
+        130,
+        29,
+        null,
+        null,
+        null,
+        15,
+        28,
+        253,
+        195,
+        96
+      ],
+      "2018": [
+        307,
+        159,
+        20,
+        28,
+        null,
+        null,
+        null,
+        13,
+        151,
+        208,
+        165,
+        251
+      ],
+      "2019": [
+        597,
+        100,
+        55,
+        16,
+        null,
+        null,
+        null,
+        37,
+        152,
+        89,
+        238,
+        106
+      ]
+    },
     "live_actions": [
       "swim",
       "dive",
@@ -1591,7 +1903,7 @@
     ]
   },
   "grebe": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Lakes and quiet open water",
     "group": "pair",
     "tide_rule": "shelter",
@@ -1640,7 +1952,60 @@
       "Southey",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/grebe.webp",
+    "forms": {
+      "grebe": "Breeding · twin crests and ruff",
+      "grebe_winter": "Winter · white cheeks"
+    },
+    "blackwater_counts": {
+      "2017": [
+        81,
+        102,
+        214,
+        32,
+        null,
+        null,
+        null,
+        1,
+        0,
+        54,
+        52,
+        28
+      ],
+      "2018": [
+        39,
+        90,
+        60,
+        28,
+        null,
+        null,
+        null,
+        0,
+        35,
+        34,
+        38,
+        48
+      ],
+      "2019": [
+        10,
+        29,
+        109,
+        26,
+        null,
+        null,
+        null,
+        45,
+        62,
+        73,
+        52,
+        152
+      ]
+    },
+    "live_actions": [
+      "swim",
+      "dive",
+      "fly"
+    ]
   },
   "kingfisher": {
     "implemented": false,

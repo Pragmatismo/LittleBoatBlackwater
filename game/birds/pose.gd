@@ -7,10 +7,11 @@ var rig
 var batches := {}
 var used := {}
 var frame: Transform3D
+var capture: Callable
 var float_amount := 0.
 
-func _init(parent: Node, id: String, material: Material, limit: int):
-    rig = Plumage.new(id)
+func _init(parent: Node, id: String, material: Material, limit: int,form:=""):
+    rig = Plumage.new(id,form)
     for part in rig.parts:
         var inst := MultiMeshInstance3D.new()
         var multi := MultiMesh.new()
@@ -40,6 +41,7 @@ func part(id: String,p:=Vector3.ZERO,axes:=Basis.IDENTITY):
     var batch: MultiMesh = batches[id]
     var i: int = used[id]
     var transform := frame*Transform3D(axes,p)
+    if capture.is_valid(): capture.call(rig.parts[id],transform)
     batch.set_instance_transform(i,transform)
     var shift := frame.origin-transform.origin
     batch.set_instance_custom_data(i,Color(float_amount,shift.x,shift.z))
@@ -52,6 +54,9 @@ func link(id: String,a: Vector3,b: Vector3,r: float):
     part(id,a,Basis(along,side,side.cross(along).normalized()*r))
 
 func neck(root: Vector3,knee: Vector3,tip: Vector3,r: float):
+    if rig.key in ["pintail","blackhead","brent","grebe"]:
+        link("neck",root,tip,r)
+        return
     var midway := root.lerp(knee,.76)
     var elbow := knee.lerp(tip,.28)
     link("neck",root,midway,r*1.28)
@@ -76,11 +81,11 @@ func wings(beat: float,amount: float,angle: float,spread: bool):
 
 func feet(b,air: float,phase: float):
     var long_leg: bool = b.key=="egret"
-    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155}[b.key]
+    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11}[b.key]
     for side in [-1.,1.]:
         var hip := Vector3(-.036,-.039,.033*side)
         var toe := Vector3(-.018,-height+.006,hip.z)
-        if b.action in ["stalk","wade","sieve"]:
+        if b.action in ["stalk","wade","sieve","walk"]:
             toe.x += .051*sin(phase)*side
             toe.y += .033*maxf(0.,cos(phase)*side)
         elif b.action=="stir" and side>0.:
@@ -100,7 +105,7 @@ func feet(b,air: float,phase: float):
 func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
     var air := 1. if airborne else 0.
-    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4}[b.key]+b.phase
+    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"blackhead":3.4,"grebe":6.1}[b.key]+b.phase
     var phase: float = time*6.+b.phase
     var angle := .62
     var pitch := 0.
@@ -110,6 +115,11 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     if b.action=="flypatrol":
         angle *= .26+.74*smoothstep(-.7,.23,sin(time*2.+b.phase))
         bank = clampf(angle_difference(b.last_yaw,b.yaw)*-3.,-.52,.52)
+    if b.action=="upend":
+        pitch = -1.13*smoothstep(0.,.45,minf(t,1.-t)*b.duration)
+    if b.key=="blackhead" and b.action=="fly":
+        angle *= .12+.88*smoothstep(-.55,.5,sin(time*2.+b.phase))
+        bank = clampf(angle_difference(b.last_yaw,b.yaw)*-3.,-.5,.5)
     if b.action=="hover": angle = .94
     if b.action=="plunge":
         pitch = -1.47*smoothstep(0.,.59,t)
@@ -124,13 +134,35 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
         pitch = .16*cos(t*PI)
     if airborne: at.y += .018*cos(beat)*air
     frame = Transform3D(Basis(UP,-yaw)*Basis(Z,pitch)*Basis(Vector3.RIGHT,bank),at)
-    float_amount = 1. if b.action in ["swim","dive"] or (b.action=="sieve" and b.afloat) else 0.
+    float_amount = 1. if b.action in ["swim","dive","upend","dabble"] or (b.action=="sieve" and b.afloat) else 0.
     part("body")
     wings(beat,amount,angle,spread)
     var aim := .07*sin(phase*.6)
     var nod := 0.
     var head := Vector3.ZERO
     match b.key:
+        "pintail","brent":
+            var dip := smoothstep(0.,.39,minf(t,1.-t)*b.duration) if b.action in ["graze","dabble"] else 0.
+            var down := -.102+.018*sin(phase*1.9) if b.action=="graze" else -.066
+            var goose: bool = b.key=="brent"
+            var r := .037 if goose else .029
+            head = Vector3(.16,.207+.009*sin(phase*.55),0).lerp(Vector3(.29,down,0),dip)
+            head = head.lerp(Vector3(.323,.044,0),air)
+            var root := Vector3(.122,.037,0)
+            var knee := Vector3(.129,.134,0).lerp(Vector3(.216,.035,0),maxf(air,dip))
+            neck(root,knee,head,r)
+            nod = -.92*dip
+        "blackhead":
+            var pick := pow(sin(PI*t),3.) if b.action=="peck" else 0.
+            head = Vector3(.111,.092+.004*sin(phase),0).lerp(Vector3(.169,-.052,0),pick)
+            head = head.lerp(Vector3(.151,.032,0),air)
+            neck(Vector3(.077,.019,0),head.lerp(Vector3(.094,.024,0),.45),head,.027)
+            nod = -1.07*pick-.13
+        "grebe":
+            var stretch := smoothstep(0.,.09,t)*(1.-smoothstep(.91,1.,t)) if b.action=="dive" else air
+            head = Vector3(.13,.19+.009*sin(phase*.37),0).lerp(Vector3(.282,.027,0),stretch)
+            neck(Vector3(.096,.016,0),Vector3(.11,.088,0).lerp(Vector3(.17,.014,0),stretch),head,.024)
+            nod = aim-.09
         "tern":
             head = Vector3(.106,.024,0.)
             nod = -.76 if b.action=="hover" else (-.35 if b.action=="flypatrol" else 0.)

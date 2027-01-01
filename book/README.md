@@ -33,7 +33,7 @@ python3 book/build.py --check
 godot --headless --path game --script tests/book_test.gd
 ```
 
-Commit the regenerated [player pages](../game/book/pages.json), [research text](research/guide.md) and [AI records](research/profiles.json) together. The game reads the pages, local plates and [June cast](../game/book/june.json). Players need neither Python nor a network connection. Check the contents, the two-page calendar, the longest passage and the credits visually after changes. The spread is laid out for the current 35 accounts. Split it before the rows get too small.
+Commit the regenerated [player pages](../game/book/pages.json), [research text](research/guide.md) and [AI records](research/profiles.json) together. The game reads the pages, local plates and [seasonal cast](../game/book/june.json). Players need neither Python nor a network connection. Check the contents, the two-page calendar, the longest passage and the credits visually after changes. The spread is laid out for the current 35 accounts. Split it before the rows get too small.
 
 ## Evidence and editorial judgement
 
@@ -45,7 +45,7 @@ This first selection follows a boat from the Hythe, through the Heybridge and No
 * On review, follow each local reference and check the entire field account, including identification by sex, age, moult and season. Revisit the source image page, credit and licence. Record changed evidence in data, then correct prose, month grades and profiles deliberately. The build validates links between IDs and propagates copy. Scientific review is a human step.
 * [Photographs](../game/book/plates) are identification references from different places and seasons. Each local WebP is distributed under the matching licence in the credits, including share-alike where indicated. The original file page gives the full credit history. Conversion reduced size and removed metadata. These terms apply individually to the photographs. Some contributors request notification, notably Andreas Trepte. No photographers were contacted. For print, revisit the full-resolution original and its credit requirements.
 
-## June on the water
+## Birds on the water
 
 In the regional trial, centre the binoculars on a bird and read the caption. In the book, **G** finds the last species seen during this trip. A rust dot on the calendar also leads to a species with field notes. **B** switches between the photograph and an illustration rendered from the actual game model, with a description for each live action.
 
@@ -53,14 +53,16 @@ In the regional trial, centre the binoculars on a bird and read the caption. In 
 
 ![A common tern over the Hythe](views/tern.png)
 
-[June records](data/in_game.json) link each source and its limits to the observation text. The separate `design` block contains game tuning. Depth in metres is positive underwater. Density is the chance to try a territory, company the maximum local group size, flush the disturbance radius in metres and the two speeds are in metres per simulated second. All of these, animation timing and the choices in the state machine are staging decisions. Do not use them as evidence for field accounts.
+[Behaviour records](data/in_game.json) link each source and its limits to the observation text. The separate `design` block contains game tuning. Depth in metres is positive underwater. Density is the chance to try a territory, company the maximum local group size, flush the disturbance radius in metres and the two speeds are in metres per simulated second. All of these, animation timing and the choices in the state machine are staging decisions. Do not use them as evidence for field accounts.
 
-For a new species, check the local and behavioural sources, calendar and proposed action keys. Supply a study pose, model, movement and all reachable captions. Add the species record, regenerate the study plates and build both editions. The builder checks June presence and allowed verbs. The live subset is listed in `live_actions`. The longer profiles remain proposals. Run the tests after adding any new case, and compare the live silhouettes against the photographs. The studies are made with a graphical Godot session from the repository root.
+For a new species, check the local and behavioural sources, calendar and proposed action keys. Supply a study pose, model, movement and all reachable captions. Add the species record, regenerate the study plates and build both editions. The builder checks month bands, survey rows, moult curves, model studies and allowed verbs. The live subset is listed in `live_actions`. The longer profiles remain proposals. Run the tests after adding any new case, and compare the live silhouettes against the photographs. The original four studies use a graphical Godot session. The other studies use the same posed meshes with a headless orthographic renderer. The historical `june` paths now cover all seasons. [Survey counts](data/seasons.json) and the [simulation rules](../game/birds/README.md) explain how the calendar relates to sightings.
 
 ```sh
 godot --path game --resolution 900x560 --script tests/bird_plates.gd
+godot --headless --path game --script tests/field_plates.gd
 python3 book/build.py
 python3 book/build.py --check
+godot --headless --path game --script tests/seasons_test.gd
 godot --headless --path game --script tests/birds_test.gd
 godot --headless --path game --script tests/book_test.gd
 ```

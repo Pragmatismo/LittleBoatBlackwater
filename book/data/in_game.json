@@ -1,7 +1,9 @@
 {
   "shelduck": {
+    "forms": {"shelduck": "Drake · bright spring bill", "shelduck_winter": "Drake · quieter winter bill"},
+    "dress": [0.28, 0.56, 0.88, 1, 1, 1, 0.48, 0.06, 0, 0, 0.04, 0.13],
     "reference": "https://www.wwt.org.uk/uploads/documents/1332159491_pp121141Viainetal.pdf",
-    "scope": "Viain et al., Wildfowl. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.",
+    "scope": "Viain et al., Wildfowl. See also [Minnesota Zoo](https://mnzoo.org/blog/animals/common-shelduck/) for the drake’s bill. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.",
     "design": {"guild":"dabbling","density":0.87,"company":2,"min_depth":-0.04,"max_depth":0.53,"speed":0.38,"flush":11,"cruise":12},
     "notes": {
       "sieve":"Look for a red bill scything from side to side. Fine plates along its edges help strain small creatures from the mud.",
@@ -11,6 +13,9 @@
     }
   },
   "tern": {
+    "night_activity": 0,
+    "forms": {"tern": "Summer · black cap", "tern_winter": "Passage · pale forehead"},
+    "dress": [0, 0, 0.6, 0.96, 1, 1, 0.99, 0.78, 0.21, 0, 0, 0],
     "reference": "https://birdwatchireland.ie/birds/common-tern/",
     "scope": "BirdWatch Ireland describes the brief hover and dive. See also Cornell Lab, Common Tern Life History, for foraging over water. A plunge is an attempt. No success is inferred.",
     "design": {"guild":"aerial","density":0.88,"company":1,"min_depth":0.65,"max_depth":30,"speed":7,"flush":6,"cruise":8},
@@ -22,6 +27,9 @@
     }
   },
   "cormorant": {
+    "night_activity": 0.33,
+    "forms": {"cormorant": "Breeding · white thigh", "cormorant_winter": "Plain · dark thigh"},
+    "dress": [0.64, 0.89, 1, 1, 0.94, 0.76, 0.24, 0.02, 0, 0, 0.06, 0.27],
     "reference": "https://birdwatchireland.ie/birds/cormorant/",
     "scope": "BirdWatch Ireland and The Wildlife Trusts cover the low swim, diving and extended wings. Drying is a likely function. Avoid inferring intention, previous catch or exact dive time.",
     "design": {"guild":"diver","density":0.56,"company":1,"min_depth":1.12,"max_depth":30,"speed":0.72,"flush":10,"cruise":13},
@@ -34,6 +42,9 @@
     }
   },
   "egret": {
+    "night_activity": 0.28,
+    "forms": {"egret": "Breeding · head plumes", "egret_winter": "Winter · plain nape"},
+    "dress": [0, 0.11, 0.6, 0.97, 1, 1, 0.76, 0.29, 0.04, 0, 0, 0],
     "reference": "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Egretta_garzetta%20-%20Little%20Egret.pdf",
     "scope": "UWI species account and feeding study https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART001259857 support active foraging and foot stirring. No local frequencies inferred.",
     "design": {"guild":"wader","density":0.78,"company":1,"min_depth":0.01,"max_depth":0.16,"speed":0.21,"flush":14,"cruise":9},
@@ -43,6 +54,147 @@
       "stir":"Watch one yellow foot tremble or rake the bottom. The movement can put a small fish or shrimp out of hiding.",
       "strike":"The folded neck straightens in a sudden jab at prey. It can all be over by the time you have found the bird in the glass.",
       "fly":"The neck folds back and the legs trail behind. A few wingbeats can carry the bird across a deep creek to another pool."
+    }
+  },
+  "pintail": {
+    "reference": "https://www.allaboutbirds.org/guide/Northern_Pintail/id",
+    "scope": "Cornell Lab on bill dipping, tipping up and drake, female and eclipse plumages. Eclipse is mostly away from this estuary. The brown autumn migrant may already have changed.",
+    "design": {
+      "guild": "pintail",
+      "density": 0.26,
+      "company": 4,
+      "min_depth": 0.14,
+      "max_depth": 0.74,
+      "speed": 0.39,
+      "flush": 19,
+      "cruise": 17
+    },
+    "forms": {
+      "pintail": "Drake · winter and spring",
+      "pintail_hen": "Female · mottled brown",
+      "pintail_eclipse": "Drake · eclipse"
+    },
+    "dress": [
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.5,
+      0,
+      0,
+      0.25,
+      0.65,
+      0.92,
+      1
+    ],
+    "notes": {
+      "swim": "The slim neck rises from a low, long hull. The pointed tail trails clear of the water, particularly long on a drake in fine winter dress.",
+      "dabble": "With its head down and rump still level, the duck strains small morsels from the water and soft bottom.",
+      "upend": "As the head goes deeper, the tail points skywards. A long neck buys a pintail a little more reach for submerged seeds and plants.",
+      "fly": "Look for pointed wings and a fine neck stretched out ahead. A disturbed party may lift together and settle further along the creek."
+    }
+  },
+  "brent": {
+    "reference": "https://www.rspb.org.uk/birds-and-wildlife/brent-goose/",
+    "scope": "Dark-bellied adults only. See also [BTO RR 817](https://www.bto.org/sites/default/files/rr-817-feather-et-al-spas-final.pdf#page=31) on movement between intertidal feeding grounds and fields. Elevation proxies for vegetation. No mapped eelgrass beds or inland commuting yet.",
+    "design": {
+      "guild": "brent",
+      "density": 0.26,
+      "company": 8,
+      "min_depth": -0.29,
+      "max_depth": 0.47,
+      "speed": 0.42,
+      "flush": 22,
+      "cruise": 15
+    },
+    "forms": {
+      "brent": "Dark-bellied adult · winter visitor"
+    },
+    "dress": [],
+    "notes": {
+      "swim": "A dark little procession, each with a flash of white at the stern. Watch one thread its way from one patch of weed to the next.",
+      "graze": "A goose takes a series of small bites, clipping the short growth on the saltings. Now and then a head comes up for a look round.",
+      "walk": "Webbed feet carry a brent just as well across a strip of exposed ground between bites.",
+      "dabble": "The black neck dips under. In shallow water a brent can reach down for leaves of eelgrass and green seaweeds.",
+      "fly": "Listen out for company. Brents often travel together, flying low over the water between feeding grounds."
+    }
+  },
+  "blackhead": {
+    "night_activity": 0.55,
+    "reference": "https://birdwatchireland.ie/birds/black-headed-gull/",
+    "scope": "Adult hood, ear spot, bare parts and leading edge. Generalist feeding on tide lines here, without modelling food from people.",
+    "design": {
+      "guild": "gull",
+      "density": 0.33,
+      "company": 2,
+      "min_depth": -0.22,
+      "max_depth": 12,
+      "speed": 0.4,
+      "flush": 9,
+      "cruise": 11
+    },
+    "forms": {
+      "blackhead": "Breeding · chocolate hood",
+      "blackhead_winter": "Winter · dark ear spot"
+    },
+    "dress": [
+      0,
+      0.22,
+      0.83,
+      1,
+      1,
+      1,
+      0.67,
+      0.14,
+      0,
+      0,
+      0,
+      0
+    ],
+    "notes": {
+      "peck": "A quick downward pick at the tide line can secure a little animal left exposed as the water retreats.",
+      "walk": "Watch the red legs. A few deliberate steps let the bird inspect the next patch of mud.",
+      "swim": "On the water the feet disappear. A gull can paddle clear of the shore and drift with the stream.",
+      "fly": "Watch the pale leading edge as the bird turns. A short flight can take it from a muddy margin to open water in seconds."
+    }
+  },
+  "grebe": {
+    "night_activity": 0.45,
+    "reference": "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe",
+    "scope": "See also [BirdWatch Ireland](https://birdwatchireland.ie/birds/great-crested-grebe/) for seasonal dress and coastal wintering. Dives can take the bird away from danger. No nesting or courtship sequence simulated.",
+    "design": {
+      "guild": "diver",
+      "density": 0.18,
+      "company": 1,
+      "min_depth": 1.3,
+      "max_depth": 30,
+      "speed": 0.61,
+      "flush": 14,
+      "cruise": 15
+    },
+    "forms": {
+      "grebe": "Breeding · twin crests and ruff",
+      "grebe_winter": "Winter · white cheeks"
+    },
+    "dress": [
+      0.03,
+      0.35,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      0.86,
+      0.47,
+      0.12,
+      0,
+      0
+    ],
+    "notes": {
+      "swim": "Follow the slender white neck down to the water. The back rides low and there is scarcely a tail to be seen. The feet paddle well behind the body.",
+      "dive": "A neat forward roll and the bird is gone. Lobed toes drive it after fish. A dive can also take a grebe away from a boat. Look beyond the first ring for its return.",
+      "fly": "A grebe usually slips under to escape. In flight the neck stretches straight ahead and the feet trail behind its short tail."
     }
   }
 }

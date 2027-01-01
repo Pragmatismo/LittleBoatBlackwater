@@ -40,7 +40,8 @@ func install(view):
     reach = Reach.new(view.water)
     var skin := water_material(view,preload("res://birds/feather.gdshader"))
     for id in reach.species:
-        models[id] = Pose.new(self,id,skin,Reach.MAX_BIRDS)
+        for form in reach.species[id].forms:
+            models[form] = Pose.new(self,id,skin,Reach.MAX_BIRDS,form)
     var ripples := MultiMeshInstance3D.new()
     rings.transform_format = MultiMesh.TRANSFORM_3D
     rings.use_custom_data = true
@@ -73,7 +74,7 @@ func exposed(eye: Vector3,at: Vector3) -> bool:
 
 func observe(b,at: Vector3) -> Dictionary:
     return {"individual":b.identity,"species":b.key,"name":b.data.name,
-        "action":b.action,"caption":b.data.verbs[b.action],"page":int(b.data.page),
+        "plumage":b.plumage,"dress":b.data.forms[b.plumage],"action":b.action,"caption":b.data.verbs[b.action],"page":int(b.data.page),
         "month":reach.water.clock.date.month,"utc":reach.water.clock.utc,"minute":reach.water.minutes,"position":at,
         "place":reach.water.margin.area(Vector2(at.x,at.z))}
 
@@ -110,7 +111,7 @@ func update(view,elapsed: float):
                 # Never give a bearing for a bird still underwater.
                 if dist<=glass_range and exposed(cam.position,p+Vector3.UP*.18):
                     var bearing := posmod(roundi(rad_to_deg(atan2(ray.x,-ray.z))),360)
-                    surface_hint="Cormorant surfaced   ·   %03d°"%bearing
+                    surface_hint="%s surfaced   ·   %03d°"%[b.data.name,bearing]
         if p.y<view.water.level-.49: continue
         var z := -ray.dot(cam.basis.z)
         if z<0.: continue
@@ -120,7 +121,7 @@ func update(view,elapsed: float):
         # Keep birds just outside the frame for the planar reflection.
         if absf(dy)>z*threshold+2.*absf(p.y-view.water.level)+1.: continue
         var t := clampf((b.age-Reach.STEP+reach.fraction)/b.duration,0.,1.)
-        models[b.key].pose(b,p,lerp_angle(b.last_yaw,b.yaw,factor),reach.clock+reach.fraction,t,looking or dist<58.)
+        models[b.plumage].pose(b,p,lerp_angle(b.last_yaw,b.yaw,factor),reach.clock+reach.fraction,t,looking or dist<58.)
         rendered += 1
         if not looking or dist>glass_range or p.y<view.water.level-.095: continue
         var miss := Vector2(dx,dy).length()
@@ -133,7 +134,7 @@ func update(view,elapsed: float):
         closest = score
         sighting = observe(b,p)
         last_seen = b.key
-        if b.key=="cormorant" and b.action in ["swim","dive"]:
+        if b.data.guild=="diver" and b.action in ["swim","dive"]:
             watched_diver=b
             watch_until=reach.clock+1.2
     rings.visible_instance_count = ring_count

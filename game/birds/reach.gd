@@ -1,11 +1,14 @@
 ## Sparse, deterministic territories in the regional trial. No per-bird scene trees.
 extends RefCounted
 const Bird = preload("res://birds/bird.gd")
+const WORLD_SEED := 6
 const CELL := 150.
 const MAX_BIRDS := 64
 const STEP := .1
 const NONE := Vector2.INF
 var species: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://book/june.json"))
+var season = preload("res://birds/season.gd").new()
+var assessed := {}
 var water
 var centre := Vector2.ZERO
 var birds: Array[Bird] = []
@@ -64,29 +67,47 @@ func populate(index: Vector2i, arriving:=false):
             var b := birds[i]
             if b.home!=index: continue
             if b.dormant and b.age>=b.duration: birds.remove_at(i)
-            else: resident[b.key] = true
+            else:
+                if not resident.has(b.key): resident[b.key] = []
+                resident[b.key].append(b)
     for key in species:
-        if birds.size()>=MAX_BIRDS: break
-        if resident.has(key): continue
         var data: Dictionary = species[key]
-        rng.seed = hash([index,key,6])
+        rng.seed = hash([index,key,WORLD_SEED])
         var perch := Vector3.INF
-        if data.guild=="diver" and posts.has(index):
+        if key=="cormorant" and posts.has(index):
             for post in posts[index]:
                 var q := Vector2(post.x,post.z)
                 if q.distance_to(centre)>data.flush+1 and water.level<post.y-.25 and depth(q)>-.6:
                     perch = post
                     break
-        if rng.randf()>data.density and perch==Vector3.INF: continue
+        var threshold := rng.randf()
+        var wanted: bool = threshold<season.chance(key,data,origin) or perch!=Vector3.INF
+        if resident.has(key):
+            for bird in resident[key]:
+                if bird.dormant: continue
+                if not wanted:
+                    bird.retiring = true
+                else:
+                    bird.plumage = season.form(key,bird.identity)
+            continue
+        if not wanted or birds.size()>=MAX_BIRDS: continue
         var at := site(rng,origin,CELL*.47,data,data.flush+2.)
         if at==NONE and perch==Vector3.INF: continue
         var lead: Bird
-        for n in int(data.company):
+        var count := int(data.company)
+        if count>2: count = rng.randi_range(count/2,count)
+        var placed := PackedVector2Array()
+        for n in count:
             if birds.size()>=MAX_BIRDS: break
             var p := at
             if n>0:
-                p = site(rng,at,3.,data,data.flush+2.)
-                if p==NONE or p.distance_to(at)<.85: continue
+                p = site(rng,at,5. if count>2 else 3.,data,data.flush+2.)
+                if p==NONE: continue
+                var crowded := false
+                for other in placed:
+                    if p.distance_to(other)<.85: crowded = true
+                if crowded: continue
+            placed.append(p)
             var b := Bird.new()
             b.home = index
             b.identity = "%d/%d/%s/%d"%[index.x,index.y,key,n]
@@ -96,11 +117,14 @@ func populate(index: Vector2i, arriving:=false):
             if n==0: lead = b
             birds.append(b)
     active[index] = water.level
+    assessed[index] = season.revision
 
 func refresh_cells():
     tile = cell(centre)
     for key in active.keys():
-        if maxi(absi(key.x-tile.x),absi(key.y-tile.y))>2: active.erase(key)
+        if maxi(absi(key.x-tile.x),absi(key.y-tile.y))>2:
+            active.erase(key)
+            assessed.erase(key)
     for i in range(birds.size()-1,-1,-1):
         if not active.has(birds[i].home): birds.remove_at(i)
     for r in 3:
@@ -112,9 +136,11 @@ func refresh_cells():
 
 func advance(elapsed: float, observer: Vector2):
     centre = observer
+    season.sample(species,water.clock.date,water.clock.sun.altitude)
     # Waiting at anchor or changing berth invalidates interpolated surfaces.
     if absf(water.level-tide)>.1 or absf(water.clock.utc-last_time)>60.:
         active.clear()
+        assessed.clear()
         birds.clear()
         tile = Vector2i(-999,-999)
         fraction = 0.
@@ -128,7 +154,7 @@ func advance(elapsed: float, observer: Vector2):
         clock += STEP
         for b in birds: b.think(self,STEP)
         # Check one territory each tick, a full sweep in 2.5 simulated seconds.
-        # Only resample after a 12 cm change, even on long waits at the berth.
+        # Resample at 12 cm of tidal change or on a new seasonal sample.
         var key: Vector2i = territories[revisit]
         revisit = (revisit+1)%territories.size()
-        if absf(water.level-active[key])>.12: populate(key,true)
+        if assessed[key]!=season.revision or absf(water.level-active[key])>.12: populate(key,true)

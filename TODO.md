@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — seasonal wildlife and the Landscape pages of the Companion. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
+**Next up** — winter wader flocks and the Landscape pages of the Companion. Eight species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -26,9 +26,9 @@ This is a plan. The game is unsuitable for real navigation, passage planning or 
 
 ### 1 · Start with one night at Hythe Quay
 
-**Repeatable test.** Tie up on 11 December 2026, run through midnight into the 12th, watch the tide against a pile, see the Sun go down and check the panel output at dawn. Repeat at 1×, 4× and 12×. Keep the current June bird trial available separately until it has matching environmental data.
+**Repeatable test.** Tie up on 11 December 2026, run through midnight into the 12th, watch the tide against a pile, see the Sun go down and check the panel output at dawn. Repeat at 1×, 4× and 12×. Keep the June bird trial as a summer comparison.
 
-**Clock and tide controls.** See the [calendar notes](game/almanac/README.md) and [astronomical tide checks](lab/tide/README.md). F2 selects the clock. F2 then R selects the optional Harwich gauge replay. Press D in the book for daylight, N for the night watch and T twice for the live tide page. The wildlife cast stays in June. **W** in the Companion opens the [weather outlook](lab/weather/README.md). The save slot covers clock, tide mode, wind, weather and battery.
+**Clock and tide controls.** See the [calendar notes](game/almanac/README.md) and [astronomical tide checks](lab/tide/README.md). F2 selects the clock. F2 then R selects the optional Harwich gauge replay. Press D in the book for daylight, N for the night watch and T twice for the live tide page. Wildlife follows the date and light. **W** in the Companion opens the [weather outlook](lab/weather/README.md). The save slot covers clock, tide mode, wind, weather and battery.
 
 - [x] Introduce one simulation clock with a real UTC start instant, elapsed simulation time and explicit pause, wait, save and restore. Default to one simulated second per real second. Advance it once per simulation step in [trial.gd](game/trial.gd). Keep rendering smooth between samples.
 - [x] Display UK civil time using Europe/London, with GMT or BST where ambiguous. Keep UTC on source records. Test both clock changes, leap day, New Year, a long wait and a saved game opened on a computer set to another time zone. Make the repeated autumn hour unambiguous in the log.
@@ -174,8 +174,10 @@ First pass from the [in-game area names](game/blackwater.gd), [regional scenery]
 ### Seasonal wildlife and the Companion · milestone 6
 
 - [x] Establish June behaviour and telescope identification for shelduck, common tern, cormorant and little egret.
-- [ ] Replace the fixed June in [wildlife](game/birds/README.md) and sightings with the actual date. Begin with season, tide, habitat and daylight. Use the [book calendar](book/README.md) as editorial guidance. Keep field counts, seasonal likelihood and rendering budgets separate. Preserve June as a test case.
-- [ ] Add species in seasonal groups. Start with the change from June to winter on Northey’s mudflats, including knot. Check feeding edges, high-water roosts, flock turns and disturbance from the boat.
+- [x] Replace the fixed June in [wildlife](game/birds/README.md) and sightings with the actual date. Begin with season, tide, habitat and daylight. Use the [book calendar](book/README.md) as editorial guidance. Keep field counts, seasonal likelihood and rendering budgets separate. Preserve June as a test case.
+- [x] Add pintail, dark-bellied brent, black-headed gull and great crested grebe. Compare seasonal model studies, survey rows and [the full year of tests](game/tests/seasons_test.gd).
+- [ ] Check the 2017–19 monthly medians against more recent surveys and local sightings. Refine vegetation and sheltered-water preferences and model movements to high-water roosts.
+- [ ] Add winter wader groups on Northey’s mudflats, including knot. Check feeding edges, high-water roosts, flock turns and disturbance from the boat.
 - [ ] For each species link evidence, plumage, animations, action captions and the player entry. Update the seasonal calendar, implementation flag and game plate together. Keep distant flock counts affordable and individual birds readable through the glass.
 - [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
 

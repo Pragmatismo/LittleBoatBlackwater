@@ -86,6 +86,9 @@ func run():
         if reader.studying:
             check(reader.plate!=null,"Model plate")
             var data = wildlife.reach.species[row.id]
+            check(reader.studies.size()==data.forms.size(),"All forms for "+row.id)
+            for form in data.forms:
+                check(reader.studies[form].get_width()>0 and wildlife.models.has(form),form)
             check(int(data.page)==reader.spread*2+1,"Matching page")
             for caption in data.verbs.values():
                 check(row.observations.has(caption.left(1).to_upper()+caption.substr(1)),"Missing note "+caption)

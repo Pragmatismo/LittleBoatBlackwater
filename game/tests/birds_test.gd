@@ -32,7 +32,7 @@ func _initialize():
             if submerged and b.action=="swim" and b.key=="cormorant" and b.ring_time<.2: recovered = true
             if b.key=="tern" and b.action=="fly" and b.ring_time<.2: splash = true
     check(submerged and recovered and splash,"Submerged diver, resurfacing and tern splash")
-    for id in r.species:
+    for id in ["shelduck","egret","cormorant","tern"]:
         for action in r.species[id].verbs:
             if action=="fly" and id!="tern": continue
             check(seen.has(id+"/"+action),"Missing behaviour "+id+"/"+action)
@@ -51,7 +51,9 @@ func _initialize():
         check(r.active.size()==25 and r.birds.size()<=Reach.MAX_BIRDS,"Bounded population")
         var found := {}
         for b in r.birds: found[b.key] = true
-        check(found.size()==4,"Species at "+str(stop))
+        for id in ["egret","shelduck","tern","cormorant"]:
+            check(found.has(id),id+" at "+str(stop))
+        check(not found.has("brent") and not found.has("pintail"),"June visitors")
         var begin := Time.get_ticks_usec()
         for j in 400: r.advance(.1,stop)
         print(stop,"  ",r.birds.size()," birds, mean logic tick ",(Time.get_ticks_usec()-begin)/400.," us")

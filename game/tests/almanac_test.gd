@@ -117,5 +117,8 @@ func run():
     trial.companion.open_book()
     press(KEY_D)
     check(trial.companion.spread==trial.companion.almanac_page(),"Daylight shortcut")
+    trial.free()
+    # As in the book test, let looping audio retire before engine shutdown.
+    await create_timer(.2).timeout
     print("Almanac failures ",errors)
     quit(errors)

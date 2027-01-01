@@ -150,6 +150,7 @@ func onboard():
             var note: Dictionary = birds.sighting
             var caption := "%s   ·   %s" % [note.name,note.caption]
             var detail := "%s    /    Companion p. %d" % [note.place,note.page]
+            if note.dress!="Adult": detail = note.dress+"    /    "+detail
             var w := maxf(font.get_string_size(caption,0,-1,18).x,font.get_string_size(detail,0,-1,14).x)+46.
             var y := minf(size.y*.76,size.y-135.)
             card(centre.x-w*.5,y,w,60)

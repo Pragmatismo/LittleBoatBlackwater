@@ -42,6 +42,14 @@ Resized, metadata removed and converted to WebP. Original licence retained.
 
 ## Local evidence
 
+Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern.
+
+[Report 2017](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202017%20Bird%20Report.pdf) · [Report 2018](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf) · [Report 2019](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf)
+
+Use the median of the available counts in each month. Missing months rely on the calendar alone.
+
+The monthly encounter bands, territory densities, flock sizes, colour change windows and behaviour timings are simulation choices. See [population model](../../game/birds/README.md).
+
 [Northey](https://www.nationaltrust.org.uk/services/media/numbers-of-protected-birds-soar-to-new-record-after-overhead-power-lines-are-removed-on-remote-essex-island) — National Trust, 5 May 2023. Northey Island, January 2023. Counts after line removal. Brent refers to dark-bellied birds. Other species in the account need not share that count date.
 
 [WeBS](https://www.bto.org/sites/default/files/u18/downloads/publications/wituk200506_16.pdf) — BTO WeBS Blackwater Estuary low-tide winter means 2005/06, pp. 174–175. 2,379 ha surveyed, 42 species, mean 46,746 birds. Incomplete coverage including gaps around Osea and Goldhanger Creek. Brent here means dark-bellied. See distribution figures for shelduck and black-tailed godwit. Preserve inequalities and survey extent.
@@ -424,7 +432,7 @@ Proposed AI · flock · tide rule marsh · routine graze swim dabble · occasion
 
 ## Pintail · *Anas acuta*
 
-**In game · No**  |  Names · Northern pintail  |  Quiet tidal pools and flooded marsh
+**In game · Yes**  |  Names · Northern pintail  |  Quiet tidal pools and flooded marsh
 
 Calendar estimate · `332100001233`  |  UK guide · January to December
 
@@ -441,6 +449,30 @@ Local evidence · BTO 296 (presence), Southey (20), Basin walk (presence)
 Proposed AI · flock · tide rule shelter · routine swim dabble upend · occasional walk. Also fly, rest, preen and roost. Other actions off.
 
 [Northern Pintails (Male & Female) I IMG 0911.jpg](https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg) · J.M.Garg · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/pintail.webp)
+
+Blackwater 2017 · 859 / 860 / 360 / 4 / – / – / – / 0 / 0 / 87 / 229 / 428
+
+Blackwater 2018 · 761 / 574 / 399 / 0 / – / – / – / 0 / 1 / 112 / 240 / 343
+
+Blackwater 2019 · 684 / 514 / 10 / 4 / – / – / – / 0 / 5 / 119 / 124 / 184
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.allaboutbirds.org/guide/Northern_Pintail/id) · Cornell Lab on bill dipping, tipping up and drake, female and eclipse plumages. Eclipse is mostly away from this estuary. The brown autumn migrant may already have changed.
+
+[Drake · winter and spring](../../game/book/june/pintail.webp)
+
+[Female · mottled brown](../../game/book/june/pintail_hen.webp)
+
+[Drake · eclipse](../../game/book/june/pintail_eclipse.webp)
+
+**Swimming** — The slim neck rises from a low, long hull. The pointed tail trails clear of the water, particularly long on a drake in fine winter dress.
+
+**Dabbling** — With its head down and rump still level, the duck strains small morsels from the water and soft bottom.
+
+**Feeding tail up** — As the head goes deeper, the tail points skywards. A long neck buys a pintail a little more reach for submerged seeds and plants.
+
+**In flight** — Look for pointed wings and a fine neck stretched out ahead. A disturbed party may lift together and settle further along the creek.
 
 ## Shelduck · *Tadorna tadorna*
 
@@ -462,11 +494,19 @@ Proposed AI · flock · tide rule pool · routine sieve wade swim · occasional 
 
 [Common Shelduck (Tadorna tadorna) (26499348215).jpg](https://commons.wikimedia.org/wiki/File:Common_Shelduck_%28Tadorna_tadorna%29_%2826499348215%29.jpg) · Bernard DUPONT from FRANCE · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · [Game copy](../../game/book/plates/shelduck.webp)
 
-**June field notes · implemented actions**
+Blackwater 2017 · 3264 / 2370 / 1822 / 679 / – / – / – / 1 / 36 / 1372 / 2686 / 2483
 
-[Behaviour source](https://www.wwt.org.uk/uploads/documents/1332159491_pp121141Viainetal.pdf) · Viain et al., Wildfowl. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.
+Blackwater 2018 · 3924 / 2594 / 722 / 271 / – / – / – / 13 / 314 / 791 / 2862 / 1631
 
-[Game study](../../game/book/june/shelduck.webp)
+Blackwater 2019 · 3608 / 2096 / 1320 / 534 / – / – / – / 34 / 164 / 1205 / 2387 / 1572
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.wwt.org.uk/uploads/documents/1332159491_pp121141Viainetal.pdf) · Viain et al., Wildfowl. See also [Minnesota Zoo](https://mnzoo.org/blog/animals/common-shelduck/) for the drake’s bill. Winter feeding methods in France support the bill action and substrates. Do not transfer the published feeding budget to June in Essex.
+
+[Drake · bright spring bill](../../game/book/june/shelduck.webp)
+
+[Drake · quieter winter bill](../../game/book/june/shelduck_winter.webp)
 
 **Sifting mud** — Look for a red bill scything from side to side. Fine plates along its edges help strain small creatures from the mud.
 
@@ -478,7 +518,7 @@ Proposed AI · flock · tide rule pool · routine sieve wade swim · occasional 
 
 ## Brent goose · *Branta bernicla*
 
-**In game · No**  |  Names · Dark-bellied brent goose, brant  |  Saltmarsh, eelgrass and pasture
+**In game · Yes**  |  Names · Dark-bellied brent goose, brant  |  Saltmarsh, eelgrass and pasture
 
 Calendar estimate · `333110001333`  |  UK guide · October to March
 
@@ -492,9 +532,31 @@ Black head and neck with a little broken white collar. The dark-bellied form has
 
 Local evidence · Northey (1710), WeBS (>1000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Southey (700), Basin walk (presence)
 
-Proposed AI · mass · tide rule marsh · routine graze swim · occasional dabble flyline. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule marsh · routine graze swim · occasional dabble flyline walk. Also fly, rest, preen and roost. Other actions off.
 
 [Branta bernicla bernicla - Brent Goose.jpg](https://commons.wikimedia.org/wiki/File:Branta_bernicla_bernicla_-_Brent_Goose.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/brent.webp)
+
+Blackwater 2017 · 11825 / 7349 / 7366 / 826 / – / – / – / 2 / 1 / 1791 / 6067 / 3614
+
+Blackwater 2018 · 6229 / 6966 / 3634 / 496 / – / – / – / 0 / 2 / 302 / 3966 / 4556
+
+Blackwater 2019 · 7276 / 5598 / 6050 / 910 / – / – / – / 1 / 2 / 1429 / 5967 / 7364
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.rspb.org.uk/birds-and-wildlife/brent-goose/) · Dark-bellied adults only. See also [BTO RR 817](https://www.bto.org/sites/default/files/rr-817-feather-et-al-spas-final.pdf#page=31) on movement between intertidal feeding grounds and fields. Elevation proxies for vegetation. No mapped eelgrass beds or inland commuting yet.
+
+[Dark-bellied adult · winter visitor](../../game/book/june/brent.webp)
+
+**Swimming** — A dark little procession, each with a flash of white at the stern. Watch one thread its way from one patch of weed to the next.
+
+**Grazing** — A goose takes a series of small bites, clipping the short growth on the saltings. Now and then a head comes up for a look round.
+
+**Walking** — Webbed feet carry a brent just as well across a strip of exposed ground between bites.
+
+**Dabbling** — The black neck dips under. In shallow water a brent can reach down for leaves of eelgrass and green seaweeds.
+
+**In flight** — Listen out for company. Brents often travel together, flying low over the water between feeding grounds.
 
 ## Greylag goose · *Anser anser*
 
@@ -538,7 +600,7 @@ Proposed AI · pair · tide rule shelter · routine swim upend · occasional gra
 
 ## Black-headed gull · *Chroicocephalus ridibundus*
 
-**In game · No**  |  Names · Black-headed gull  |  Quays, tide lines and fields
+**In game · Yes**  |  Names · Black-headed gull  |  Quays, tide lines and fields
 
 Calendar estimate · `333222233333`  |  UK guide · January to December
 
@@ -555,6 +617,28 @@ Local evidence · Basin walk (presence)
 Proposed AI · flock · tide rule channel · routine peck swim flypatrol · occasional dip walk. Also fly, rest, preen and roost. Other actions off.
 
 [Chroicocephalus ridibundus (summer).jpg](https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_%28summer%29.jpg) · Hans Hillewaert · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/blackhead.webp)
+
+Blackwater 2017 · 675 / 251 / 932 / 850 / – / – / – / 343 / 1081 / 511 / 369 / 310
+
+Blackwater 2018 · 733 / 359 / 470 / 735 / – / – / – / 699 / 471 / 262 / 567 / 464
+
+Blackwater 2019 · 404 / 486 / 1429 / 1352 / – / – / – / 1082 / 602 / 1044 / 829 / 775
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://birdwatchireland.ie/birds/black-headed-gull/) · Adult hood, ear spot, bare parts and leading edge. Generalist feeding on tide lines here, without modelling food from people.
+
+[Breeding · chocolate hood](../../game/book/june/blackhead.webp)
+
+[Winter · dark ear spot](../../game/book/june/blackhead_winter.webp)
+
+**Pecking** — A quick downward pick at the tide line can secure a little animal left exposed as the water retreats.
+
+**Walking** — Watch the red legs. A few deliberate steps let the bird inspect the next patch of mud.
+
+**Swimming** — On the water the feet disappear. A gull can paddle clear of the shore and drift with the stream.
+
+**In flight** — Watch the pale leading edge as the bird turns. A short flight can take it from a muddy margin to open water in seconds.
 
 ## Herring gull · *Larus argentatus*
 
@@ -596,11 +680,13 @@ Proposed AI · loose · tide rule channel · routine hover plunge flypatrol · o
 
 [2014-05-18 Sterna hirundo, Killingworth Lake, Northumberland 04.jpg](https://commons.wikimedia.org/wiki/File:2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/tern.webp)
 
-**June field notes · implemented actions**
+**Field notes · implemented actions**
 
 [Behaviour source](https://birdwatchireland.ie/birds/common-tern/) · BirdWatch Ireland describes the brief hover and dive. See also Cornell Lab, Common Tern Life History, for foraging over water. A plunge is an attempt. No success is inferred.
 
-[Game study](../../game/book/june/tern.webp)
+[Summer · black cap](../../game/book/june/tern.webp)
+
+[Passage · pale forehead](../../game/book/june/tern_winter.webp)
 
 **Patrolling the water** — The head angles down over the channel. A slow turn brings another strip of water under inspection for small fish.
 
@@ -670,11 +756,19 @@ Proposed AI · loose · tide rule pool · routine stalk strike stir · occasiona
 
 [Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg](https://commons.wikimedia.org/wiki/File:Little_egret_%28Egretta_garzetta%29_Photograph_by_Shantanu_Kuveskar.jpg) · Shantanu Kuveskar · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/egret.webp)
 
-**June field notes · implemented actions**
+Blackwater 2017 · 41 / 30 / 75 / 53 / – / – / – / 34 / 135 / 292 / 111 / 46
+
+Blackwater 2018 · 34 / 47 / 11 / 19 / – / – / – / 33 / 267 / 293 / 211 / 76
+
+Blackwater 2019 · 41 / 37 / 78 / 19 / – / – / – / 118 / 229 / 185 / 68 / 52
+
+**Field notes · implemented actions**
 
 [Behaviour source](https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/documents/ogatt/Egretta_garzetta%20-%20Little%20Egret.pdf) · UWI species account and feeding study https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART001259857 support active foraging and foot stirring. No local frequencies inferred.
 
-[Game study](../../game/book/june/egret.webp)
+[Breeding · head plumes](../../game/book/june/egret.webp)
+
+[Winter · plain nape](../../game/book/june/egret_winter.webp)
 
 **Stalking prey** — A slow step, then another. The head stays remarkably steady as the bird searches the shallows for prey.
 
@@ -706,11 +800,19 @@ Proposed AI · loose · tide rule channel · routine swim dive spread perch · o
 
 [2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg](https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg) · MPF · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/cormorant.webp)
 
-**June field notes · implemented actions**
+Blackwater 2017 · 338 / 628 / 130 / 29 / – / – / – / 15 / 28 / 253 / 195 / 96
+
+Blackwater 2018 · 307 / 159 / 20 / 28 / – / – / – / 13 / 151 / 208 / 165 / 251
+
+Blackwater 2019 · 597 / 100 / 55 / 16 / – / – / – / 37 / 152 / 89 / 238 / 106
+
+**Field notes · implemented actions**
 
 [Behaviour source](https://birdwatchireland.ie/birds/cormorant/) · BirdWatch Ireland and The Wildlife Trusts cover the low swim, diving and extended wings. Drying is a likely function. Avoid inferring intention, previous catch or exact dive time.
 
-[Game study](../../game/book/june/cormorant.webp)
+[Breeding · white thigh](../../game/book/june/cormorant.webp)
+
+[Plain · dark thigh](../../game/book/june/cormorant_winter.webp)
 
 **Swimming** — Look for a long neck and a slightly raised bill. A remarkably small amount of back shows as the bird paddles about in search of fish.
 
@@ -724,9 +826,9 @@ Proposed AI · loose · tide rule channel · routine swim dive spread perch · o
 
 ## Great crested grebe · *Podiceps cristatus*
 
-**In game · No**  |  Names · Great crested grebe  |  Lakes and quiet open water
+**In game · Yes**  |  Names · Great crested grebe  |  Lakes and quiet open water
 
-Calendar estimate · `332222222233`  |  UK guide · January to December
+Calendar estimate · `332111112233`  |  UK guide · January to December
 
 On a still lake in spring two grebes may face one another and solemnly shake their splendid heads. In the more elaborate part of the courtship both dive for weed and rise breast to breast with the offerings in their bills.
 
@@ -741,6 +843,26 @@ Local evidence · BTO 296 (presence), Southey (15), Basin walk (presence)
 Proposed AI · pair · tide rule shelter · routine swim dive · occasional display. Also fly, rest, preen and roost. Other actions off.
 
 [Podiceps cristatus 2 - Lake Dulverton.jpg](https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg) · JJ Harrison, www.jjharrison.com.au · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/grebe.webp)
+
+Blackwater 2017 · 81 / 102 / 214 / 32 / – / – / – / 1 / 0 / 54 / 52 / 28
+
+Blackwater 2018 · 39 / 90 / 60 / 28 / – / – / – / 0 / 35 / 34 / 38 / 48
+
+Blackwater 2019 · 10 / 29 / 109 / 26 / – / – / – / 45 / 62 / 73 / 52 / 152
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe) · See also [BirdWatch Ireland](https://birdwatchireland.ie/birds/great-crested-grebe/) for seasonal dress and coastal wintering. Dives can take the bird away from danger. No nesting or courtship sequence simulated.
+
+[Breeding · twin crests and ruff](../../game/book/june/grebe.webp)
+
+[Winter · white cheeks](../../game/book/june/grebe_winter.webp)
+
+**Swimming** — Follow the slender white neck down to the water. The back rides low and there is scarcely a tail to be seen. The feet paddle well behind the body.
+
+**Diving from the surface** — A neat forward roll and the bird is gone. Lobed toes drive it after fish. A dive can also take a grebe away from a boat. Look beyond the first ring for its return.
+
+**In flight** — A grebe usually slips under to escape. In flight the neck stretches straight ahead and the feet trail behind its short tail.
 
 ## Kingfisher · *Alcedo atthis*
 
@@ -1154,7 +1276,7 @@ Our daylight follows US Naval Observatory methods. D3-Celestial supplies the sta
 
 ### A season of birds
 
-British Trust for Ornithology counts and National Trust reports from Northey give us local evidence. The Wildlife Trusts helped with habits and plumage. Each photograph has its own credit. The calendar suggests where to begin looking. The handful of birds we animate is our choice.
+The Essex Bird Report for 2019 records the winter crowds on the Blackwater. In January the counters found 7,276 dark-bellied brents. At the August count they found one. We use those counts alongside the calendar and reports from Northey. The little parties you meet here stand in for a much larger company.
 
 ### Aboard Aquarius
 

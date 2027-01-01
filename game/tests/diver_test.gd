@@ -46,7 +46,7 @@ func run():
     view.camera.look_at(bird.pos)
     wildlife.update(view,0.)
     check(wildlife.sighting.get("individual")==bird.identity,"Initial sighting")
-    var body: MultiMesh = wildlife.models.cormorant.batches.body
+    var body: MultiMesh = wildlife.models[bird.plumage].batches.body
     var dives:=0
     var hidden:=false
     for i in 900:
@@ -70,7 +70,8 @@ func run():
             if dives==3: break
         if not hidden and bird.action=="swim": view.camera.look_at(bird.pos)
     check(dives==3,"Expected three complete dives")
-    trial.queue_free()
-    await process_frame
+    trial.free()
+    # As in the book test, let looping audio retire before engine shutdown.
+    await create_timer(.2).timeout
     print("Diver failures ",failures)
     quit(failures)

@@ -10,7 +10,7 @@ Open the green book and press **D** for the daylight spread. The red line starts
 
 1. Stay tied up at the Hythe. Press **F2**, choose **December dusk** and press **Enter**. Look towards the masts. Check the solar watts in F2, then close it with **Esc**.
 2. At the helm or outside, **F** waits half an hour while moored. Watch the light fade. Choose **Before midnight**, read the pad and wait another half hour from the helm. Compare the date, tide times and waterline.
-3. Return to **June bird trial**. Compare the same clock time in midsummer and midwinter. The wildlife cast is still the June trial throughout the year.
+3. Return to **June bird trial**. Compare the same clock time in midsummer and midwinter. Compare [bird visits and dress](../birds/README.md) at the same tidal height.
 
 F2 pauses the simulation. Use left and right to select a field and up and down, the wheel or the on-screen controls to change it. **Enter** applies the chosen UK date and time. **Esc** cancels. The preview handles leap days, advances missing spring times to the next hour and lets you choose either occurrence of a repeated autumn hour.
 

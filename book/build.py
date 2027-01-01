@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+from statistics import median
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +24,12 @@ def build():
     verbs = read('data/actions.json')
     profiles, pages, cast = {}, [], {}
     live = read('data/in_game.json')
+    survey = read('data/seasons.json')
+    assert survey['counts'].keys() == survey['sources'].keys()
+    for year in survey['counts'].values():
+        assert year.keys() <= live.keys()
+        for values in year.values():
+            assert len(values) == 12 and all(n is None or type(n) is int and n >= 0 for n in values)
     assert live.keys() <= sources.keys()
     tides = {}
     for rule, entry in read('data/tides.json').items():
@@ -40,6 +47,10 @@ def build():
              'Bill study · ' + ' · '.join(key + ' — ' + label for key, label in chapters['bills']),
              'January to December. ' + ' · '.join(f'{i} {s}' for i,s in enumerate(chapters['legend'])),
              chapters['photo_note'], chapters['changes'], '## Local evidence']
+    notes.extend([survey['scope'], ' · '.join(f"[Report {year}]({url})" for year,url in survey['sources'].items()),
+                  "Use the median of the available counts in each month. Missing months rely on the calendar alone.",
+                  "The monthly encounter bands, territory densities, flock sizes, colour change windows "
+                  "and behaviour timings are simulation choices. See [population model](../../game/birds/README.md)."])
     for key, s in local.items():
         notes.append(f"[{key}]({s['url']}) — {s['context']}")
     with (ROOT / 'player/fields.psv').open(encoding='utf8') as file:
@@ -66,11 +77,27 @@ def build():
             if key in live:
                 item = live[key]
                 assert all(actions[action] != 'off' for action in item['notes']), key
-                assert int(row['months'][5]) > 0
-                assert (GAME / 'june' / (key + '.webp')).is_file()
+                forms = item.get('forms', {key: 'Adult'})
+                dress = item.get('dress', [])
+                records = {y: data[key] for y, data in survey['counts'].items() if key in data}
+                counts = []
+                for samples in zip(*records.values()):
+                    measured = [n for n in samples if n is not None]
+                    counts.append(median(measured) if measured else None)
+                assert list(forms)[0] == key and '0' * 12 != months
+                assert (len(forms) == 1 and not dress) or (len(dress) == 12 and all(0 <= v <= 1 for v in dress))
+                night = item.get('night_activity', 1)
+                assert 0 <= night <= 1
+                assert all(' · ' in caption for caption in forms.values()) or len(forms) == 1
+                assert all(form == key or form.startswith(key + '_') for form in forms)
+                for form in forms:
+                    assert (GAME / 'june' / (form + '.webp')).is_file(), form
+                pages[-1]['forms'] = profiles[key]['forms'] = forms
+                profiles[key]['blackwater_counts'] = records
                 profiles[key]['live_actions'] = list(item['notes'])
                 pages[-1]['observations'] = {verbs[k].capitalize(): v for k, v in item['notes'].items()}
-                cast[key] = dict(item['design'], name=row['name'], page=9+2*(len(pages)-1),
+                cast[key] = dict(item['design'], months=months, counts=counts, forms=forms, dress=dress, night=night,
+                                 name=row['name'], page=9+2*(len(pages)-1),
                                  verbs={k: verbs[k] for k in item['notes']})
             refs = [f"{n} ({local[n].get('counts',{}).get(key,'presence')})" for n in evidence]
             notes.extend([f"## {row['name']} · *{src['scientific']}*",
@@ -85,9 +112,11 @@ def build():
                           f"[{photo['title']}]({photo['source']}) · {photo['author']} · "
                           f"[{photo['license']}]({photo['terms']}) · [Game copy](../../game/book/plates/{key}.webp)"])
             if key in live:
-                notes.extend(['**June field notes · implemented actions**',
+                for year, row_counts in records.items():
+                    notes.append(f"Blackwater {year} · " + ' / '.join('–' if c is None else str(c) for c in row_counts))
+                notes.extend(['**Field notes · implemented actions**',
                               f"[Behaviour source]({item['reference']}) · {item['scope']}",
-                              f"[Game study](../../game/book/june/{key}.webp)"])
+                              *(f"[{caption}](../../game/book/june/{form}.webp)" for form, caption in forms.items())])
                 notes.extend(f"**{verbs[k].capitalize()}** — {v}" for k,v in item['notes'].items())
     light = chapters['daylight']
     notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],

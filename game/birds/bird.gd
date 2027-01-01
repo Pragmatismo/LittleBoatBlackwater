@@ -4,6 +4,8 @@ var home: Vector2i
 var leader # One-way link to a companion in the same cell.
 var identity: String
 var key: String
+var plumage: String
+var retiring := false
 var data: Dictionary
 var rng := RandomNumberGenerator.new()
 var action := ""
@@ -41,6 +43,7 @@ func change(next: String, seconds: float):
 func start(reach, id: String, at: Vector2, perch: Vector3):
     key = id
     data = reach.species[key]
+    plumage = reach.season.form(key,identity)
     rng.seed = hash(identity)
     yaw = rng.randf_range(-PI,PI)
     phase = rng.randf_range(0.,TAU)
@@ -80,7 +83,10 @@ func surface(reach, p: Vector2) -> float:
     match data.guild:
         "wader": return reach.water.bottom(p)+.296
         "dabbling": return maxf(level+.029,reach.water.bottom(p)+.155)
-        "diver": return level-.035
+        "diver": return level-.016 if key=="grebe" else level-.035
+        "pintail": return level+.021
+        "brent": return maxf(level+.032,reach.water.bottom(p)+.165)
+        "gull": return maxf(level+.015,reach.water.bottom(p)+.119)
     return level+4.
 
 func forage(reach):
@@ -100,6 +106,23 @@ func forage(reach):
             if d<.21 and action!="sieve" and rng.randf()<.8:
                 change("sieve",rng.randf_range(2.,6.))
             else: change("swim" if d>.126 else "wade",rng.randf_range(2.,5.))
+        "pintail":
+            if action!="swim": change("swim",rng.randf_range(2.,6.))
+            elif d>=.38: change("upend",rng.randf_range(2.,4.5))
+            else: change("dabble",rng.randf_range(1.,3.))
+        "brent":
+            if d>.133:
+                if action=="swim" and d<.36: change("dabble",rng.randf_range(1.5,3.))
+                else: change("swim",rng.randf_range(2.,6.))
+            elif grazing(reach,flat()) and action!="graze":
+                change("graze",rng.randf_range(2.,5.))
+            else: change("walk",rng.randf_range(2.,6.))
+        "gull":
+            if cooldown<=0. and action in ["swim","walk"] and rng.randf()<.31:
+                depart(reach,false)
+            elif d>.104: change("swim",rng.randf_range(4.,11.))
+            elif d<.035 and action!="peck": change("peck",rng.randf_range(.65,1.3))
+            else: change("walk",rng.randf_range(1.,4.))
         "diver":
             if action=="swim" and d>1.2:
                 change("dive",rng.randf_range(4.,10.))
@@ -109,6 +132,9 @@ func forage(reach):
                 splash(reach,1.6)
                 change("swim",rng.randf_range(7.,13.))
             else: change("swim",rng.randf_range(4.,12.))
+
+func grazing(reach,p: Vector2) -> bool:
+    return reach.depth(p)<=.025 and reach.water.bottom(p)>.62
 
 func splash(reach, size:=1., offset:=0.):
     var p := flat()+Vector2.from_angle(yaw)*offset
@@ -212,7 +238,16 @@ func think(reach, dt: float):
     cooldown -= dt
     var t := minf(age/duration,1.)
     if dormant and age>=duration+dt: return
-    if data.guild=="aerial":
+    if retiring and not dormant and action!="dive":
+        var away: Vector2 = (flat()-reach.centre).normalized()
+        goal = pos+Vector3(away.x,0,away.y)*350.+Vector3.UP*9.
+        return_to_post = false
+        dormant = true
+        bend = Vector2.ZERO
+        flight_height = 3.
+        change("fly",350./data.cruise)
+        return
+    if data.guild=="aerial" and not dormant:
         fish_from_air(reach,t)
         return
     if action=="fly":
@@ -224,12 +259,27 @@ func think(reach, dt: float):
         if close or (action=="spread" and t>=1.): depart(reach,close)
         elif t>=1.: change("spread",rng.randf_range(10.,32.))
         return
+    if key=="grebe" and close and action=="swim" and reach.suitable(p,data):
+        yaw = (p-reach.centre).angle()
+        if since_surface>=7.:
+            change("dive",rng.randf_range(5.,10.))
+            splash(reach)
+            t = 0.
+        close = false
+    # The nearest member can alert the party. Followers aim for suitable
+    # patches around the leader's destination, each with a slight delay.
+    if key in ["pintail","brent"] and cooldown<0.:
+        if close and leader and leader.action!="fly" and not leader.dormant:
+            leader.depart(reach,true)
+        if leader and leader.action=="fly" and leader.age>.08+.055*phase:
+            close = true
     if action!="dive" and (close or not reach.suitable(p,data)):
         depart(reach,close)
         return
     var speed: float = data.speed
     if action in ["watch","stir","strike"]: speed = 0.
-    if action=="sieve": speed *= .39
+    if action in ["sieve","dabble","graze"]: speed *= .26
+    if action in ["upend","peck"]: speed = 0.
     if action=="dive": speed *= 2.4
     if speed>0.:
         yaw += sin(phase+age*.84)*dt*.24
@@ -249,7 +299,7 @@ func think(reach, dt: float):
                 if turn==0.: p = next
                 break
     # Propulsive speed is relative to water. A planted foot stays put.
-    if action in ["swim","dive"] or (action=="sieve" and afloat):
+    if action in ["swim","dive","dabble","upend"] or (action=="sieve" and afloat):
         var carried: Vector2 = p+reach.water.flow(p)*dt
         if carried.distance_to(Vector2(home)*reach.CELL)<reach.CELL*.8 and reach.suitable(carried,data): p=carried
     pos = Vector3(p.x,surface(reach,p),p.y)
@@ -260,6 +310,13 @@ func think(reach, dt: float):
     if action=="stir" and ring_time>.7: splash(reach,.24,.05)
     if action=="swim" and ring_time>1.3 and since_surface>2.4: splash(reach,.5,-.15)
     if action=="sieve" and d>.005 and ring_time>.85: splash(reach,.32,.29)
+    if action in ["dabble","upend"] and ring_time>.9: splash(reach,.36,.17)
+    if action=="upend" and d<.38: duration = age
+    if action=="dabble" and d>.38: duration = age
+    if data.guild in ["brent","gull"]:
+        var afloat_now := d>(.133 if key=="brent" else .104)
+        if afloat_now!=(action in ["swim","dabble"]): duration = age
+        if action=="graze" and not grazing(reach,p): duration = age
     if action=="dive":
         pos.y -= clampf(d-.24,0.,1.65)*smoothstep(.32,1.,maxf(0.,minf(age,duration-age)))
     elif action=="swim" and since_surface<1.2:

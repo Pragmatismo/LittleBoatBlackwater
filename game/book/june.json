@@ -1,4 +1,57 @@
 {
+  "pintail": {
+    "guild": "pintail",
+    "density": 0.26,
+    "company": 4,
+    "min_depth": 0.14,
+    "max_depth": 0.74,
+    "speed": 0.39,
+    "flush": 19,
+    "cruise": 17,
+    "months": "332100001233",
+    "counts": [
+      761,
+      574,
+      360,
+      4,
+      null,
+      null,
+      null,
+      0,
+      1,
+      112,
+      229,
+      343
+    ],
+    "forms": {
+      "pintail": "Drake · winter and spring",
+      "pintail_hen": "Female · mottled brown",
+      "pintail_eclipse": "Drake · eclipse"
+    },
+    "dress": [
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.5,
+      0,
+      0,
+      0.25,
+      0.65,
+      0.92,
+      1
+    ],
+    "night": 1,
+    "name": "Pintail",
+    "page": 45,
+    "verbs": {
+      "swim": "swimming",
+      "dabble": "dabbling",
+      "upend": "feeding tail up",
+      "fly": "in flight"
+    }
+  },
   "shelduck": {
     "guild": "dabbling",
     "density": 0.87,
@@ -8,11 +61,136 @@
     "speed": 0.38,
     "flush": 11,
     "cruise": 12,
+    "months": "333333212333",
+    "counts": [
+      3608,
+      2370,
+      1320,
+      534,
+      null,
+      null,
+      null,
+      13,
+      164,
+      1205,
+      2686,
+      1631
+    ],
+    "forms": {
+      "shelduck": "Drake · bright spring bill",
+      "shelduck_winter": "Drake · quieter winter bill"
+    },
+    "dress": [
+      0.28,
+      0.56,
+      0.88,
+      1,
+      1,
+      1,
+      0.48,
+      0.06,
+      0,
+      0,
+      0.04,
+      0.13
+    ],
+    "night": 1,
     "name": "Shelduck",
     "page": 47,
     "verbs": {
       "sieve": "sifting mud",
       "wade": "wading",
+      "swim": "swimming",
+      "fly": "in flight"
+    }
+  },
+  "brent": {
+    "guild": "brent",
+    "density": 0.26,
+    "company": 8,
+    "min_depth": -0.29,
+    "max_depth": 0.47,
+    "speed": 0.42,
+    "flush": 22,
+    "cruise": 15,
+    "months": "333110001333",
+    "counts": [
+      7276,
+      6966,
+      6050,
+      826,
+      null,
+      null,
+      null,
+      1,
+      2,
+      1429,
+      5967,
+      4556
+    ],
+    "forms": {
+      "brent": "Dark-bellied adult · winter visitor"
+    },
+    "dress": [],
+    "night": 1,
+    "name": "Brent goose",
+    "page": 49,
+    "verbs": {
+      "swim": "swimming",
+      "graze": "grazing",
+      "walk": "walking",
+      "dabble": "dabbling",
+      "fly": "in flight"
+    }
+  },
+  "blackhead": {
+    "guild": "gull",
+    "density": 0.33,
+    "company": 2,
+    "min_depth": -0.22,
+    "max_depth": 12,
+    "speed": 0.4,
+    "flush": 9,
+    "cruise": 11,
+    "months": "333222233333",
+    "counts": [
+      675,
+      359,
+      932,
+      850,
+      null,
+      null,
+      null,
+      699,
+      602,
+      511,
+      567,
+      464
+    ],
+    "forms": {
+      "blackhead": "Breeding · chocolate hood",
+      "blackhead_winter": "Winter · dark ear spot"
+    },
+    "dress": [
+      0,
+      0.22,
+      0.83,
+      1,
+      1,
+      1,
+      0.67,
+      0.14,
+      0,
+      0,
+      0,
+      0
+    ],
+    "night": 0.55,
+    "name": "Black-headed gull",
+    "page": 55,
+    "verbs": {
+      "peck": "pecking",
+      "walk": "walking",
       "swim": "swimming",
       "fly": "in flight"
     }
@@ -26,6 +204,27 @@
     "speed": 7,
     "flush": 6,
     "cruise": 8,
+    "months": "000233332000",
+    "counts": [],
+    "forms": {
+      "tern": "Summer · black cap",
+      "tern_winter": "Passage · pale forehead"
+    },
+    "dress": [
+      0,
+      0,
+      0.6,
+      0.96,
+      1,
+      1,
+      0.99,
+      0.78,
+      0.21,
+      0,
+      0,
+      0
+    ],
+    "night": 0,
     "name": "Common tern",
     "page": 59,
     "verbs": {
@@ -44,6 +243,40 @@
     "speed": 0.21,
     "flush": 14,
     "cruise": 9,
+    "months": "222222233332",
+    "counts": [
+      41,
+      37,
+      75,
+      19,
+      null,
+      null,
+      null,
+      34,
+      229,
+      292,
+      111,
+      52
+    ],
+    "forms": {
+      "egret": "Breeding · head plumes",
+      "egret_winter": "Winter · plain nape"
+    },
+    "dress": [
+      0,
+      0.11,
+      0.6,
+      0.97,
+      1,
+      1,
+      0.76,
+      0.29,
+      0.04,
+      0,
+      0,
+      0
+    ],
+    "night": 0.28,
     "name": "Little egret",
     "page": 65,
     "verbs": {
@@ -63,6 +296,40 @@
     "speed": 0.72,
     "flush": 10,
     "cruise": 13,
+    "months": "222222222222",
+    "counts": [
+      338,
+      159,
+      55,
+      28,
+      null,
+      null,
+      null,
+      15,
+      151,
+      208,
+      195,
+      106
+    ],
+    "forms": {
+      "cormorant": "Breeding · white thigh",
+      "cormorant_winter": "Plain · dark thigh"
+    },
+    "dress": [
+      0.64,
+      0.89,
+      1,
+      1,
+      0.94,
+      0.76,
+      0.24,
+      0.02,
+      0,
+      0,
+      0.06,
+      0.27
+    ],
+    "night": 0.33,
     "name": "Cormorant",
     "page": 67,
     "verbs": {
@@ -70,6 +337,57 @@
       "dive": "diving from the surface",
       "perch": "perching",
       "spread": "spreading its wings",
+      "fly": "in flight"
+    }
+  },
+  "grebe": {
+    "guild": "diver",
+    "density": 0.18,
+    "company": 1,
+    "min_depth": 1.3,
+    "max_depth": 30,
+    "speed": 0.61,
+    "flush": 14,
+    "cruise": 15,
+    "months": "332111112233",
+    "counts": [
+      39,
+      90,
+      109,
+      28,
+      null,
+      null,
+      null,
+      1,
+      35,
+      54,
+      52,
+      48
+    ],
+    "forms": {
+      "grebe": "Breeding · twin crests and ruff",
+      "grebe_winter": "Winter · white cheeks"
+    },
+    "dress": [
+      0.03,
+      0.35,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      0.86,
+      0.47,
+      0.12,
+      0,
+      0
+    ],
+    "night": 0.45,
+    "name": "Great crested grebe",
+    "page": 69,
+    "verbs": {
+      "swim": "swimming",
+      "dive": "diving from the surface",
       "fly": "in flight"
     }
   }

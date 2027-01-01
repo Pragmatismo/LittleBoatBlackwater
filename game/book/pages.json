@@ -171,7 +171,7 @@
     ],
     [
       "A season of birds",
-      "British Trust for Ornithology counts and National Trust reports from Northey give us local evidence. The Wildlife Trusts helped with habits and plumage. Each photograph has its own credit. The calendar suggests where to begin looking. The handful of birds we animate is our choice."
+      "The Essex Bird Report for 2019 records the winter crowds on the Blackwater. In January the counters found 7,276 dark-bellied brents. At the August count they found one. We use those counts alongside the calendar and reports from Northey. The little parties you meet here stand in for a much larger company."
     ],
     [
       "Aboard Aquarius",
@@ -623,6 +623,17 @@
         "author": "J.M.Garg",
         "license": "CC BY-SA 3.0",
         "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "forms": {
+        "pintail": "Drake · winter and spring",
+        "pintail_hen": "Female · mottled brown",
+        "pintail_eclipse": "Drake · eclipse"
+      },
+      "observations": {
+        "Swimming": "The slim neck rises from a low, long hull. The pointed tail trails clear of the water, particularly long on a drake in fine winter dress.",
+        "Dabbling": "With its head down and rump still level, the duck strains small morsels from the water and soft bottom.",
+        "Feeding tail up": "As the head goes deeper, the tail points skywards. A long neck buys a pintail a little more reach for submerged seeds and plants.",
+        "In flight": "Look for pointed wings and a fine neck stretched out ahead. A disturbed party may lift together and settle further along the creek."
       }
     },
     {
@@ -640,6 +651,10 @@
         "author": "Bernard DUPONT from FRANCE",
         "license": "CC BY-SA 2.0",
         "terms": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "forms": {
+        "shelduck": "Drake · bright spring bill",
+        "shelduck_winter": "Drake · quieter winter bill"
       },
       "observations": {
         "Sifting mud": "Look for a red bill scything from side to side. Fine plates along its edges help strain small creatures from the mud.",
@@ -663,6 +678,16 @@
         "author": "Andreas Trepte, www.avi-fauna.info",
         "license": "CC BY-SA 2.5",
         "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "forms": {
+        "brent": "Dark-bellied adult · winter visitor"
+      },
+      "observations": {
+        "Swimming": "A dark little procession, each with a flash of white at the stern. Watch one thread its way from one patch of weed to the next.",
+        "Grazing": "A goose takes a series of small bites, clipping the short growth on the saltings. Now and then a head comes up for a look round.",
+        "Walking": "Webbed feet carry a brent just as well across a strip of exposed ground between bites.",
+        "Dabbling": "The black neck dips under. In shallow water a brent can reach down for leaves of eelgrass and green seaweeds.",
+        "In flight": "Listen out for company. Brents often travel together, flying low over the water between feeding grounds."
       }
     },
     {
@@ -714,6 +739,16 @@
         "author": "Hans Hillewaert",
         "license": "CC BY-SA 3.0",
         "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "forms": {
+        "blackhead": "Breeding · chocolate hood",
+        "blackhead_winter": "Winter · dark ear spot"
+      },
+      "observations": {
+        "Pecking": "A quick downward pick at the tide line can secure a little animal left exposed as the water retreats.",
+        "Walking": "Watch the red legs. A few deliberate steps let the bird inspect the next patch of mud.",
+        "Swimming": "On the water the feet disappear. A gull can paddle clear of the shore and drift with the stream.",
+        "In flight": "Watch the pale leading edge as the bird turns. A short flight can take it from a muddy margin to open water in seconds."
       }
     },
     {
@@ -748,6 +783,10 @@
         "author": "MPF",
         "license": "CC BY-SA 4.0",
         "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "forms": {
+        "tern": "Summer · black cap",
+        "tern_winter": "Passage · pale forehead"
       },
       "observations": {
         "Patrolling the water": "The head angles down over the channel. A slow turn brings another strip of water under inspection for small fish.",
@@ -806,6 +845,10 @@
         "license": "CC BY-SA 4.0",
         "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
+      "forms": {
+        "egret": "Breeding · head plumes",
+        "egret_winter": "Winter · plain nape"
+      },
       "observations": {
         "Stalking prey": "A slow step, then another. The head stays remarkably steady as the bird searches the shallows for prey.",
         "Keeping watch": "Both feet stop. The bent neck holds the bill poised above the water, ready for a jab at anything that moves.",
@@ -830,6 +873,10 @@
         "license": "CC BY-SA 4.0",
         "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
+      "forms": {
+        "cormorant": "Breeding · white thigh",
+        "cormorant_winter": "Plain · dark thigh"
+      },
       "observations": {
         "Swimming": "Look for a long neck and a slightly raised bill. A remarkably small amount of back shows as the bird paddles about in search of fish.",
         "Diving from the surface": "The neck bends and the back rolls out of sight. The feet do the driving in an underwater pursuit. Allow for some distance travelled before the bird comes up.",
@@ -842,7 +889,7 @@
       "id": "grebe",
       "name": "Great crested grebe",
       "other": "Great crested grebe",
-      "months": "332222222233",
+      "months": "332111112233",
       "where": "Lakes and quiet open water",
       "plumage": "Dark twin crests and chestnut cheek frills in spring. Winter strips this back to a dark cap and very white cheeks.",
       "passage": "On a still lake in spring two grebes may face one another and solemnly shake their splendid heads. In the more elaborate part of the courtship both dive for weed and rise breast to breast with the offerings in their bills.\n\nIn winter look for a much plainer bird on sheltered water, slipping under in pursuit of fish.",
@@ -853,6 +900,15 @@
         "author": "JJ Harrison, www.jjharrison.com.au",
         "license": "CC BY-SA 3.0",
         "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "forms": {
+        "grebe": "Breeding · twin crests and ruff",
+        "grebe_winter": "Winter · white cheeks"
+      },
+      "observations": {
+        "Swimming": "Follow the slender white neck down to the water. The back rides low and there is scarcely a tail to be seen. The feet paddle well behind the body.",
+        "Diving from the surface": "A neat forward roll and the bird is gone. Lobed toes drive it after fish. A dive can also take a grebe away from a boat. Look beyond the first ring for its return.",
+        "In flight": "A grebe usually slips under to escape. In flight the neck stretches straight ahead and the feet trail behind its short tail."
       }
     },
     {

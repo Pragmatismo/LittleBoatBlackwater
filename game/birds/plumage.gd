@@ -11,6 +11,11 @@ const GREY := "acbaca"
 const GOLD := "f3bb37"
 const RED := "e23921"
 var key: String
+var form: String
+var mantle_ink: String
+const COCOA := "553429"
+const BRONZE := "99704c"
+const ASH := "766d64"
 var mesh: SurfaceTool
 var parts := {}
 var base: String
@@ -72,12 +77,27 @@ func vane(a: Vector3,b: Vector3,w: float,ink: String):
         if (right-left).cross(ridge-left).y<0.: tri(left,ridge,right,ink)
         else: tri(left,right,ridge,ink)
 
-func _init(id: String):
+func _init(id: String, variant:=""):
+    form = id if variant=="" else variant
     key = id
     base = SLATE if id=="cormorant" else WHITE
     breast = BELT if id=="shelduck" else base
+    mantle_ink = GREY if id=="tern" else base
+    match key:
+        "pintail":
+            base = WHITE if form==key else "c4a27a"
+            breast = base
+            mantle_ink = "9e9b93" if form==key else "907256"
+        "brent":
+            base = "514942"
+            breast = BLACK
+            mantle_ink = "5f574e"
+        "blackhead": mantle_ink = "c3cdd3"
+        "grebe": mantle_ink = "50453e"
     # Wing reach, half body length, half breadth, head radius.
     var m: Array = {"tern":[.435,.117,.047,.035],"shelduck":[.55,.206,.103,.059],
+        "pintail":[.45,.182,.082,.046],"brent":[.58,.211,.104,.05],
+        "blackhead":[.51,.136,.058,.038],"grebe":[.326,.152,.071,.038],
         "egret":[.49,.156,.078,.042],"cormorant":[.705,.236,.111,.059]}[id]
     span = m[0]
     length_m = m[1]
@@ -90,18 +110,29 @@ func _init(id: String):
     if key!="tern":
         begin()
         # The renderer stretches this tapered section between neck joints.
-        loft([[-.08,0,.01,.01,base],[0.,0,1.,1.,base],[.95,0,.88,.88,base],
-            [1.12,0,.01,.01,base]],Vector3.ZERO,10)
+        var throat := BLACK if key=="brent" else base
+        var nape := "554940" if key=="grebe" else throat
+        if key in ["pintail","grebe","brent","blackhead"]:
+            var dark := COCOA if form=="pintail" else nape
+            loft([[-.08,0,.01,.01,throat],[0.,0,1.58,1.53,throat,nape],[.22,0,1.14,1.12,throat,nape],
+                [.56,0,.95,.96,throat,nape],[.81,0,.93,.97,throat,dark],[1.,0,1.,1.,throat,dark]],Vector3.ZERO,12)
+        else:
+            loft([[-.08,0,.01,.01,throat],[0.,0,1.,1.,throat,nape],[.95,0,.88,.88,throat,nape],
+                [1.12,0,.01,.01,throat]],Vector3.ZERO,10)
+        if key=="brent":
+            for s in [-1.,1.]:
+                for i in 3:
+                    oval(Vector3(.70-.036*i,-.09,s*.94),Vector3(.019,.53-.08*i,.066),WHITE,"",8)
         finish("neck")
         begin()
-        oval(Vector3.ZERO,Vector3.ONE,base,"",10)
+        oval(Vector3.ZERO,Vector3.ONE,throat,nape,10)
         finish("joint")
         legs()
 
 func trunk():
     var l := length_m
     var w := width
-    var back := GREY if key=="tern" else base
+    var back := mantle_ink
     begin()
     loft([[-l*1.16,w*.32,.001,.001,base],[-l*.8,w*.16,w*.49,w*.54,back,base],
         [-l*.43,0.,w*.76,w*.88,back,base],[0.,0.,w*.91,w,back,base],
@@ -111,21 +142,45 @@ func trunk():
     if key=="shelduck":
         oval(Vector3(l*.62,w*.58,0),Vector3(.077,.078,.069),WHITE)
         oval(Vector3(-.017,-.075,0),Vector3(.123,.019,.022),SLATE)
-    if key=="cormorant":
+    if key=="cormorant" and form==key:
         for s in [-1,1]:
             oval(Vector3(-.123,-.021,s*.079),Vector3(.044,.033,.012),WHITE)
+    if key=="brent":
+        oval(Vector3(-.149,-.002,0),Vector3(.096,.062,.081),WHITE)
+        for side in [-1.,1.]:
+            oval(Vector3(-.078,.0,side*.084),Vector3(.091,.044,.02),"bab1a2")
+    if key=="pintail" and form!=key:
+        for s in [-1.,1.]:
+            for i in 5:
+                for j in 3:
+                    var x := .026*i+.018
+                    var y := -.018*j+.009*(i%2)
+                    var z := w*(1.-.33*pow(x/.15,2.)-.47*pow(y/.07,2.))
+                    oval(Vector3(x,y,s*z),Vector3(.011,.005,.004),"7d5a40","",6)
+    if key=="pintail" and form==key:
+        oval(Vector3(-.127,-.011,0),Vector3(.074,.042,.06),"24201f")
     for i in range(-5,6):
+        if key=="grebe": break
         var f := i*.2
         var extra := .076*absf(f) if key=="tern" else -.022*absf(f)
         var tip := Vector3(-l*1.27-extra,w*.22,w*.73*f)
         if key=="cormorant": tip += Vector3(-.12,-.039,0)
         var root := Vector3(-l*.62,w*.24,w*.41*f)
-        vane(root,tip,w*.21,base)
+        var tail := base
+        if key=="pintail":
+            tip.x -= (.113 if form==key else .035)*pow(1.-absf(f),5.)
+            tip.y += .037*(1.-absf(f))
+            tail = BLACK if form==key else ASH
+        if key=="brent": tail = BLACK if absf(f)<.7 else WHITE
+        vane(root,tip,w*.21,tail)
         if key=="shelduck": vane(root.lerp(tip,.79)+Vector3.UP*.003,tip+Vector3(-.015,.004,0),w*.18,BLACK)
     finish("body")
     begin()
     for s in [-1,1]:
         var offset := Vector3(-.036,.023,s*w*.51)
+        if key=="grebe":
+            l = length_m*.76
+            offset.x = -.022
         var mantle := "394247" if key=="cormorant" else back
         loft([[-l*1.1,w*.39,.002,.002,mantle],[-l*.59,w*.33,w*.33,w*.19,SLATE if key!="egret" else WHITE],
             [-l*.22,w*.21,w*.50,w*.39,mantle],[l*.28,w*.16,w*.58,w*.51,mantle],
@@ -137,46 +192,105 @@ func trunk():
             if key=="shelduck": ink = GREEN if j<2 else SLATE
             elif key=="tern": ink = "515e69"
             elif key=="cormorant": ink = "242f33"
-            vane(root,tip,.013,ink)
+            if key in ["grebe","brent","blackhead","pintail"]:
+                var mid := root.lerp(tip,.63)
+                oval(mid,Vector3(l*(.61-j*.033),w*.105,w*.11),ink if j>0 else SLATE,"",8)
+            else: vane(root,tip,.013,ink)
+        if key in ["pintail","brent","grebe"]:
+            # Scalloped scapulars with narrow pale fringes.
+            for row in 3:
+                for col in 5:
+                    var x := l*(.27-col*.22+row*.045)
+                    var y := w*(.51-row*.28)
+                    var z := w*(.96-.044*absf(col-2)-.14*absf(row-1))
+                    var p := Vector3(x,y,s*z)
+                    var edge := "aaa092" if key!="pintail" else ("d8d8ce" if form==key else "d4b587")
+                    oval(p,Vector3(l*.145,w*.136,.006),edge,"",6)
+                    oval(p+Vector3(.005,.002,s*.002),Vector3(l*.124,w*.117,.006),mantle if key!="pintail" else ("484440" if form==key else "624933"),"",6)
+        if key=="pintail":
+            var ink := "236452" if form!="pintail_hen" else BRONZE
+            oval(Vector3(-.13,.016,.071*s),Vector3(.055,.011,.006),ink,"",8)
     finish("folded")
 
 func face():
     begin()
-    var cap := {"shelduck":GREEN,"tern":BLACK,"egret":WHITE,"cormorant":SLATE}[key] as String
+    var cap := {"shelduck":GREEN,"tern":BLACK,"egret":WHITE,"cormorant":SLATE,
+        "pintail":COCOA if form==key else "b99770","brent":BLACK,
+        "blackhead":"422e2b" if form==key else WHITE,"grebe":BLACK}[key] as String
     var cheek := WHITE if key=="tern" or key=="cormorant" else cap
+    if key=="grebe": cheek = WHITE
     var h := head
     loft([[-h*1.16,0,.001,.001,cap],[-h*.85,.002,h*.65,h*.62,cap,cheek],
         [-h*.37,.005,h*.93,h*.88,cap,cheek],[h*.14,.003,h*.95,h*.94,cap,cheek],
         [h*.65,0,h*.73,h*.71,cap,cheek],[h*.94,-h*.09,h*.4,h*.46,cap,cheek],
         [h*1.13,-h*.1,.001,.001,cap,cheek]])
     var origin := Vector3(.69*h,-h*.11,0)
-    if key=="shelduck":
+    if key=="grebe":
+        # Swept paired crests and a fan of black-tipped cheek feathers.
+        for s in [-1.,1.]:
+            if form==key:
+                loft([[-.084,.061+s*.009,.001,.001,BLACK],[-.036,.029,.014,.012,BLACK],
+                    [.009,.028,.006,.008,BLACK]],Vector3(0,0,s*.014),10)
+            oval(Vector3(-.005,-.007,s*.021),Vector3(.04,.024,.016),WHITE)
+            if form==key:
+                for j in 7:
+                    var a := j/6.
+                    loft([[-.087+.052*a,-.009-.06*a,.002,.002,BLACK],
+                        [-.063+.037*a,-.007-.044*a,.012,.01,BLACK],
+                        [-.033+.029*a,-.007-.024*a,.015,.013,"b65729"],
+                        [-.012+.021*a,-.006-.016*a,.006,.006,"e49851"]],Vector3(0,0,s*(.029+.012*sin(PI*a))),8)
+        loft([[0,0,.012,.008,"d8917e"],[.038,.001,.006,.004,"dc9886"],[.069,.004,0,0,"f4c7ad"]],origin)
+    elif key=="blackhead":
+        loft([[0,0,.011,.008,"ae3021"],[.035,-.002,.006,.006,"c13e2b"],[.048,-.006,0,0,"8b251d"]],origin)
+        for s in [-1.,1.]:
+            if form!=key:
+                oval(Vector3(-.019,.001,s*.029),Vector3(.009,.013,.004),"423b39")
+            else:
+                oval(Vector3(.011,.004,s*.032),Vector3(.009,.008,.003),WHITE)
+    elif key=="brent":
+        loft([[0,0,.019,.016,BLACK],[.028,-.006,.01,.013,SLATE],[.042,-.012,.002,.005,BLACK]],origin)
+    elif key=="pintail":
+        loft([[0,0,.016,.015,SLATE],[.029,-.005,.01,.016,"70838a"],
+            [.054,-.01,.007,.015,"667b84"],[.061,-.011,.002,.009,SLATE]],origin)
+        oval(origin+Vector3(.022,.002,0),Vector3(.028,.005,.006),SLATE)
+        for s in [-1.,1.]:
+            if form==key:
+                oval(Vector3(-.008,-.04,s*.017),Vector3(.037,.032,.021),COCOA)
+                oval(Vector3(-.031,-.042,s*.032),Vector3(.008,.029,.006),WHITE)
+            else:
+                oval(Vector3(-.012,.003,s*.037),Vector3(.032,.004,.004),"684939")
+    elif key=="shelduck":
         loft([[0.,0,.026,.019,RED],[.035,-.007,.016,.019,RED],[.066,-.011,.009,.023,RED],
             [.078,-.012,.005,.017,RED],[.081,-.012,.001,.001,RED]],origin)
-        oval(origin+Vector3(.011,.018,0),Vector3(.017,.023,.017),RED)
+        if form==key: oval(origin+Vector3(.011,.018,0),Vector3(.017,.023,.017),RED)
+        else: oval(origin+Vector3(.011,.012,0),Vector3(.014,.013,.015),"aa392d")
     elif key=="cormorant":
         loft([[0,0,.023,.021,GOLD],[.026,0,.013,.013,GOLD],[.084,.003,.009,.009,"bdac8e"],
             [.093,-.008,.006,.006,"ae9b79"],[.092,-.018,.001,.001,"947552"]],origin)
         oval(origin+Vector3(-.012,-.019,0),Vector3(.034,.019,.043),"ec9e27")
     else:
         var size := .115 if key=="egret" else .052
-        var colour := RED if key=="tern" else BLACK
+        var colour := RED if key=="tern" and form==key else BLACK
+        if form=="tern_winter":
+            oval(Vector3(.018,.009,0),Vector3(.018,.022,.028),WHITE)
         loft([[0,0,.013,.01,colour],[size*.34,-.002,.009,.008,colour],
             [size*.78,-.005,.004,.004,colour],[size,-.006,.0005,.0005,BLACK]],origin,10)
     for s in [-1,1]:
         var eye := Vector3(h*.34,.003,h*.822*s)
         var iris := GOLD if key=="egret" else ("57b3a1" if key=="cormorant" else "503d2e")
+        if key=="grebe": iris = "e93920"
         oval(eye,Vector3.ONE*h*.13,iris,"",8)
         oval(eye+Vector3(0,0,s*h*.069),Vector3.ONE*h*.092,BLACK,"",8)
         oval(eye+Vector3(.001,.002,s*h*.155),Vector3.ONE*.00125,WHITE,"",6)
-        if key=="egret": vane(Vector3(-.014,.032,.01*s),Vector3(-.14,-.012,.018*s),.004,WHITE)
+        if key=="egret" and form==key: vane(Vector3(-.014,.032,.01*s),Vector3(-.14,-.012,.018*s),.004,WHITE)
     finish("head")
 
 func pinions():
     # Two articulated panels. Inboard coverts, then a splayed hand
     # with a swept, pointed tip in the tern and fingers in the herons.
-    var root := GREY if key=="tern" else base
+    var root := mantle_ink
     var outer := SLATE if key=="shelduck" else root
+    if key in ["pintail","brent","blackhead","grebe"]: outer = "312f32"
     var l := length_m
     var half := span*.52
     begin()
@@ -194,7 +308,10 @@ func pinions():
         var f := i/9.
         var a := Vector3(l*(.14+f*.32),0.,half*f)
         var b := Vector3(-l*(1.22-.56*f),-.018,half*(f+.06))
-        vane(a,b,half*.135,GREEN if key=="shelduck" and i>3 else root)
+        var secondary := root
+        if key in ["shelduck","pintail"] and i>3: secondary = BRONZE if form=="pintail_hen" else GREEN
+        if key=="grebe": secondary = WHITE
+        vane(a,b,half*.135,secondary)
         vane(a.lerp(b,.12)+Vector3.UP*.011,a.lerp(b,.65)+Vector3.UP*.012,half*.135,root)
     finish("arm")
     begin()
@@ -207,12 +324,15 @@ func pinions():
         if key=="tern": tip.x = -l*(1.09-f*.26)
         var pen := outer
         if key=="tern" and i<3: pen = "596573"
+        if key=="blackhead":
+            tip.x = -l*(1.-f*.18)
+            if i<4: pen = WHITE
         vane(a,tip,l*.165,pen)
-        vane(a+Vector3.UP*.01,a.lerp(tip,.62)+Vector3.UP*.009,l*.18,root)
+        vane(a+Vector3.UP*.01,a.lerp(tip,.62)+Vector3.UP*.009,l*.18,WHITE if key=="blackhead" and i<4 else root)
     finish("hand")
 
 func legs():
-    var ink := "c55642" if key=="shelduck" else BLACK
+    var ink := "b73321" if key in ["shelduck","blackhead"] else BLACK
     begin()
     loft([[0.,0.,1.,1.,ink],[1.,0.,.81,.81,ink]],Vector3.ZERO,8)
     finish("leg")
@@ -220,5 +340,6 @@ func legs():
     var foot := GOLD if key=="egret" else ink
     for j in range(-1,2):
         var end := Vector3(.069,.001,j*.026)
+        if key=="blackhead": end *= .61
         vane(Vector3(-.014,0,0),end,.005 if key=="egret" else .023,foot)
     finish("foot")

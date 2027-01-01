@@ -76,7 +76,7 @@ The graph shows the latest hour of available panel power. Hover for a minute ave
 
 Look to your right as you enter the cabin and press **E** on the [daily calendar](../book/views/leaf.webp). Open the green book beside it and press **D** for the [daylight graph](../book/views/daylight.png). Hover over any day for sunrise and sunset.
 
-**F2** pauses for [date, light and weather options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to restore tide and weather at the current date. The June birds are still present for testing.
+**F2** pauses for [date, light and weather options](almanac/README.md). Choose a preset or adjust the UK date and time with the arrows. **Enter** applies, **Esc** cancels. Try December dusk at the Hythe. The selected date drives a continuous [Osea tide estimate](../lab/tide/README.md). **R** inside F2 switches to the December 2026 Harwich recording for comparison. Press **F2** then **R** again to restore tide and weather at the current date. The local date, light and tide select the birds and their plumage.
 
 In the green Companion, press **A** for **Today’s Almanac**. The dashed trace follows astronomy alone. Green shows the simulated river. Press **P** for the illustrated principle and again to return. Time continues aboard. Try **F2 → June bird trial → North Sea surge → Apply** with seed 0308. If repeating a preset, select **Restart trial**. Follow the wet mark on a pile as the wind eases. Compare the same date with manual wind at zero on a fresh start.
 
@@ -102,7 +102,11 @@ To reach the bow, stand in the open cockpit and press **Space**. Walk along the 
 
 Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above the starboard laptop shelf follows the boat on a north-up crop of the main chart. The orange marker shows heading. The helm reads heading, speed over ground, under-keel clearance and battery charge. The two light strips show motor demand and remaining charge. The worn laptop and media panel are props for now. The sofa is a fixed berth. The drawing and [power model](solar.gd) share their panel layout. A1 has four roof panels and two small bow panels. The original keeps two longer roof strips and its narrow decorative stern strip.
 
-## Birdwatching in June
+## Birdwatching through the year
+
+Try January around Northey for dark-bellied brents and pintails. Look across deeper water for the pale neck of a great crested grebe. Try March for its cheek ruff. Compare the heads of black-headed gulls in June and December. In the green Companion, **C** opens the calendar, **G** finds your last sighting and **B** shows field notes and seasonal model studies.
+
+### June at the Hythe
 
 From the roof at Hythe, hold **right mouse** and scan the first strip of wet mud to the north-east. Try a wide view first, then use the wheel to zoom in. Centre a bird to see its name, activity, location and book page. The bearing and the location of Aquarius stay visible. The location on the sighting belongs to the bird.
 

@@ -17,6 +17,7 @@ var sans := ThemeDB.fallback_font
 var spread := 0
 var buttons: Array = []
 var plate: Texture2D
+var studies := {}
 var credits := false
 var studying := false
 var last_seen := ""
@@ -48,6 +49,8 @@ func moon_page() -> int:
     return almanac_page()+2
 
 func _process(_dt):
+    if visible and spread==3 and clock.date.month!=printed_month:
+        queue_redraw()
     if visible and spread in [tides_page()+1,tides_page()+2] and tide_pages.second!=clock.utc:
         queue_redraw()
     if visible and spread==moon_page() and watch_pages.minute!=clock.utc/60:
@@ -80,6 +83,7 @@ func open_book():
 func close_book():
     hide()
     plate = null
+    studies.clear()
     var cfg := ConfigFile.new()
     var mark := "daylight"
     if spread>=almanac_page(): mark = MARKS[spread-almanac_page()]
@@ -111,16 +115,22 @@ func go(page: int, notes:=false):
     spread = clampi(page,0,last_page())
     credits = false
     plate = null
+    studies.clear()
     studying = false
     if spread>=FIRST_BIRD and spread<almanac_page():
         var row: Dictionary = book.birds[spread-FIRST_BIRD]
         studying = notes and row.has("observations")
-        var path: String = "res://book/"+("june/" if studying else "plates/")+row.id+".webp"
-        if ResourceLoader.exists(path):
-            plate = load(path)
+        if studying:
+            for form in row.forms:
+                studies[form] = illustration("res://book/june/"+form+".webp")
+            plate = studies[row.id]
         else:
-            plate = ImageTexture.create_from_image(Image.load_from_file(path))
+            plate = illustration("res://book/plates/"+row.id+".webp")
     queue_redraw()
+
+func illustration(path: String) -> Texture2D:
+    if ResourceLoader.exists(path): return load(path)
+    return ImageTexture.create_from_image(Image.load_from_file(path))
 
 func factor() -> float:
     return minf(size.x/SIZE.x,size.y/SIZE.y)
@@ -382,7 +392,10 @@ func legend_row(x,y):
         draw_rect(Rect2(x+136*n,y-14,15,15),TONES[n])
         small(x+21+136*n,y,book.legend[n],15,INK)
 
+var printed_month := 0
+
 func calendar():
+    printed_month = clock.date.month
     var half := ceili(book.birds.size()*.5)
     var step := minf(25.,456./half)
     for side in 2:
@@ -397,23 +410,39 @@ func calendar():
             label_at(x,y+14,row.name,18 if serif.get_string_size(row.name,0,-1,20).x>190 else 20)
             if row.has("observations"): draw_circle(Vector2(x+185,y+7),3.5,RUST)
             months(x+194,y,row.months,30,j==0)
+        var current := printed_month-1
+        draw_rect(Rect2(x+194+current*30,169,30,(half-1 if side==0 else book.birds.size()-half-1)*step+21),RUST,false,1.5)
         if side==0: legend_row(x,640)
         else:
             draw_circle(Vector2(x+4,634),3.5,RUST)
-            small(x+16,640,"June field notes aboard Aquarius. Select a bird to read.",16)
+            small(x+16,640,"Field notes aboard Aquarius. Select a bird to read.",16)
 
 func species(row):
     var photo = row.photo
     label_at(83,143,row.name,43,INK,556)
     label_at(83,178,row.scientific,24,RUST,556)
-    if plate:
+    if studies.size()>1:
+        var slot := 375./studies.size()
+        var y := 193.
+        for form in studies:
+            var dim := Vector2((slot-11.)*5./3.,slot-11.)
+            var actual: Vector2 = studies[form].get_size()
+            actual *= minf(dim.x/actual.x,dim.y/actual.y)
+            var rect := Rect2(Vector2(83,y)+(dim-actual)*.5,actual)
+            draw_rect(rect.grow(3),RULE,false)
+            draw_texture_rect(studies[form],rect,false)
+            var words: PackedStringArray = row.forms[form].split(" · ")
+            label_at(rect.end.x+18,y+slot*.46,words[0],23,INK,535-dim.x)
+            small(rect.end.x+18,y+slot*.46+27,words[1],17,TEAL,535-dim.x)
+            y += slot
+    elif plate:
         var dim := plate.get_size()
         dim *= minf(540./dim.x,356./dim.y)
         var rect := Rect2(Vector2(361,379)-dim*.5,dim)
         draw_rect(rect.grow(5),RULE,false)
         draw_texture_rect(plate,rect,false)
     if studying:
-        small(83,593,"June on the Blackwater   ·   In-game model",15,INK,556)
+        small(83,593,"Aboard Aquarius   ·   In-game plumage studies",15,INK,556)
         button(Rect2(122,605,478,41),-5)
         small(83,630,"‹   B   Photograph & species account",17,TEAL,556)
         label_at(735,142,"What to watch for",38)
@@ -426,7 +455,7 @@ func species(row):
     var width := 278 if row.has("observations") else 556
     if width==278:
         button(Rect2(83,605,278,41),-5)
-        small(83,630,"B   June field notes   ›",17,RUST,278)
+        small(83,630,"B   Field notes   ›",17,RUST,278)
     button(Rect2(639-width,605,width,41),-2)
     small(639-width,630,"Photograph & licence   ›" if not credits else "Return to account   ›",17,TEAL,width)
     if credits:
