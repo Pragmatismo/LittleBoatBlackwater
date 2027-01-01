@@ -77,6 +77,11 @@ def build():
             if key in live:
                 item = live[key]
                 assert all(actions[action] != 'off' for action in item['notes']), key
+                if 'vigilance' in item['design']:
+                    settings = item['design']['vigilance']
+                    assert {'watch','graze'} <= item['notes'].keys(), key
+                    assert all(settings[k] > 0 for k in ('radius','eye','scan','notice')), key
+                    assert settings['notice'] > item['design']['flush'], key
                 forms = item.get('forms', {key: 'Adult'})
                 dress = item.get('dress', [])
                 records = {y: data[key] for y, data in survey['counts'].items() if key in data}

@@ -558,7 +558,7 @@ Black head and neck with a little broken white collar. The dark-bellied form has
 
 Local evidence · Northey (1710), WeBS (>1000), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Southey (700), Basin walk (presence)
 
-Proposed AI · mass · tide rule marsh · routine graze swim · occasional dabble flyline walk. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule marsh · routine graze swim watch · occasional dabble flyline walk. Also fly, rest, preen and roost. Other actions off.
 
 [Branta bernicla bernicla - Brent Goose.jpg](https://commons.wikimedia.org/wiki/File:Branta_bernicla_bernicla_-_Brent_Goose.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/brent.webp)
 
@@ -570,13 +570,15 @@ Blackwater 2019 · 7276 / 5598 / 6050 / 910 / – / – / – / 1 / 2 / 1429 / 5
 
 **Field notes · implemented actions**
 
-[Behaviour source](https://www.rspb.org.uk/birds-and-wildlife/brent-goose/) · Dark-bellied adults only. See also [BTO RR 817](https://www.bto.org/sites/default/files/rr-817-feather-et-al-spas-final.pdf#page=31) on movement between intertidal feeding grounds and fields. Elevation proxies for vegetation. No mapped eelgrass beds or inland commuting yet.
+[Behaviour source](https://www.rspb.org.uk/birds-and-wildlife/brent-goose/) · Dark-bellied adults only. See also [BTO RR 817](https://www.bto.org/sites/default/files/rr-817-feather-et-al-spas-final.pdf#page=31) on movement between intertidal feeding grounds and fields. Elevation proxies for vegetation. No mapped eelgrass beds or inland commuting yet. [Spring staging dark-bellied brents](https://pub.dof.dk/artikler/903/download/doft-91-1997-109-115-tidsbudget-og-flokstruktur-hos-foraarsrastende-moerkbugede-knortegaes#page=3) supports vigilance while grazing. Scan timing and alert spread are illustrative.
 
 [Dark-bellied adult · winter visitor](../../game/book/june/brent.webp)
 
 **Swimming** — A dark little procession, each with a flash of white at the stern. Watch one thread its way from one patch of weed to the next.
 
 **Grazing** — A goose takes a series of small bites, clipping the short growth on the saltings. Now and then a head comes up for a look round.
+
+**Keeping watch** — A white collar comes into view as the neck straightens. See how many of the other geese carry on feeding.
 
 **Walking** — Webbed feet carry a brent just as well across a strip of exposed ground between bites.
 
@@ -586,11 +588,11 @@ Blackwater 2019 · 7276 / 5598 / 6050 / 910 / – / – / – / 1 / 2 / 1429 / 5
 
 ## Greylag goose · *Anser anser*
 
-**In game · No**  |  Names · Greylag  |  Fields, lakes and river margins
+**In game · Yes**  |  Names · Greylag  |  Fields, lakes and river margins
 
 Calendar estimate · `222222222222`  |  UK guide · January to December
 
-On the grass, watch the division of labour. Several heads may be down at once while one long neck remains extended. Follow the direction of that bill for a moment. You may discover that the object of interest is you.
+Count the pink feet on the grass, then count the heads you can see above it. As one goose bends to crop another mouthful, a neighbour may stretch up and look about. Follow the direction of that bill for a moment. You may discover that the object of interest is you.
 
 Britain has both resident greylags and winter guests. A grey goose on a cold day need not have come very far.
 
@@ -600,13 +602,35 @@ A heavy grey goose with a sturdy orange or pinkish bill and pink legs. Pale fore
 
 Local evidence · Basin walk (presence)
 
-Proposed AI · flock · tide rule marsh · routine graze walk swim · occasional flyline. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · flock · tide rule marsh · routine graze walk swim watch · occasional flyline. Also fly, rest, preen and roost. Other actions off.
 
 [Greylag Goose - St James's Park, London - Nov 2006.jpg](https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park%2C_London_-_Nov_2006.jpg) · Photo by DAVID ILIFF · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/greylag.webp)
 
+Blackwater 2017 · 236 / 266 / 351 / 294 / – / – / – / 0 / 0 / 349 / 496 / 478
+
+Blackwater 2018 · 445 / 372 / 121 / 246 / – / – / – / 0 / 130 / 196 / 282 / 67
+
+Blackwater 2019 · 258 / 320 / 96 / 134 / – / – / – / 95 / 379 / 697 / 520 / 127
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://pubmed.ncbi.nlm.nih.gov/16323263/) · Randler (2005) on vigilance in feeding geese. See [Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/greylag-goose) for identification. Model grazing, swimming and variable head-up scans among neighbours. No fixed sentry jobs. Scan timing, distances and delayed reactions to Aquarius are game choices. Higher ground stands in for grass.
+
+[Adult](../../game/book/june/greylag.webp)
+
+**Grazing** — Watch the orange bill work like a pair of shears. A goose takes short steps as it clips the grass in front of its feet.
+
+**Keeping watch** — One long neck rises clear of the others. The goose can scan for danger while its neighbours keep cropping. Stay a while and see whether the same bird is looking up next time.
+
+**Walking** — Follow those pink feet. On land the weight rolls from one to the other as the bird moves to a fresh patch.
+
+**Swimming** — On the water the feet vanish and the waddle becomes a steady glide. Look for the pale edges of the folded feathers.
+
+**In flight** — A broad silver-grey panel along the front of each wing shows beautifully as the geese turn away.
+
 ## Mute swan · *Cygnus olor*
 
-**In game · No**  |  Names · Mute swan  |  Canal, park water and sheltered reaches
+**In game · Yes**  |  Names · Mute swan  |  Canal, park water and sheltered reaches
 
 Calendar estimate · `222222222222`  |  UK guide · January to December
 
@@ -620,9 +644,29 @@ Adults white, with a black knob over an orange bill. Grey-brown cygnets graduall
 
 Local evidence · Basin walk (presence)
 
-Proposed AI · pair · tide rule shelter · routine swim upend · occasional graze. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · pair · tide rule shelter · routine swim dabble upend · occasional graze. Also fly, rest, preen and roost. Other actions off.
 
 [CygneVaires.jpg](https://commons.wikimedia.org/wiki/File:CygneVaires.jpg) · Sanchezn · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [Game copy](../../game/book/plates/swan.webp)
+
+Blackwater 2017 · 47 / 26 / 8 / 18 / – / – / – / 3 / 13 / 38 / 20 / 5
+
+Blackwater 2018 · 31 / 20 / 9 / 7 / – / – / – / 6 / 28 / 17 / 20 / 14
+
+Blackwater 2019 · 20 / 29 / 31 / 12 / – / – / – / 8 / 5 / 17 / 28 / 19
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://doi.org/10.1080/00063657.2023.2239554) · British Mute Swan population study on reaching submerged plants by upending. See [Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/mute-swan) on adult appearance and pairing. Model adults on sheltered water. Habitat weighting and feeding depths are approximations of access to vegetation. No plant survey, breeding territories or cygnets.
+
+[Adult](../../game/book/june/swan.webp)
+
+**Swimming** — Look for the little black hill at the root of the orange bill. Below it that long white neck curls into an S as the bird moves quietly along.
+
+**Dabbling** — The head slips under and the back stays level. A long neck lets a swan reach plants in the shallows with remarkably little fuss.
+
+**Feeding tail up** — Now the shoulders follow the head and the tail points skywards. Tipping the whole body gives the swan a few more inches of reach. The tail is the part to keep your eye on.
+
+**In flight** — Once airborne the swan stretches its neck straight out. Look for the black feet trailing behind the great white wings.
 
 ## Black-headed gull · *Chroicocephalus ridibundus*
 

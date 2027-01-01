@@ -58,7 +58,7 @@ func print_study(form: String) -> Error:
 func _initialize():
     var forms = JSON.parse_string(FileAccess.get_file_as_string("res://book/june.json"))
     var actions := {"egret":"stalk","tern":"flypatrol","cormorant":"perch","shelduck":"wade",
-        "knot":"walk","starling":"walk","pintail":"swim","brent":"walk","blackhead":"walk","grebe":"swim"}
+        "greylag":"watch","swan":"swim","knot":"walk","starling":"walk","pintail":"swim","brent":"walk","blackhead":"walk","grebe":"swim"}
     for key in actions:
         var only := OS.get_cmdline_user_args()
         if not only.is_empty() and key not in only: continue
@@ -71,7 +71,7 @@ func _initialize():
             b.key = key
             b.action = actions[key]
             b.duration = 5.
-            rig.pose(b,Vector3.ZERO,0.,.44,.48,true)
+            rig.pose(b,Vector3.ZERO,0.,.045 if key=="greylag" else .44,.48,true)
             parent.free()
             if print_study(form)!=OK:
                 quit(1)

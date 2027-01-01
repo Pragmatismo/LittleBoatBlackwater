@@ -29,6 +29,16 @@ func screen(origin: Vector3, size: Vector3, yaw: float):
             if not screens.has(key): screens[key] = []
             screens[key].append(volume)
 
+func in_structure(p: Vector2) -> bool:
+    var index: Vector2i = reach.cell(p)
+    if not screens.has(index): return false
+    for volume in screens[index]:
+        var local: Vector3 = volume[0]*Vector3(p.x,0.,p.y)
+        # Screen volumes are rotated about the vertical. Test the footprint.
+        local.y = 0.
+        if volume[1].has_point(local): return true
+    return false
+
 func water_material(view,shader: Shader) -> ShaderMaterial:
     var mat := ShaderMaterial.new()
     mat.shader = shader
@@ -39,6 +49,8 @@ func water_material(view,shader: Shader) -> ShaderMaterial:
 
 func install(view):
     reach = Reach.new(view.water)
+    reach.line_of_sight = exposed
+    reach.occupied = in_structure
     var skin := water_material(view,preload("res://birds/feather.gdshader"))
     for id in reach.species:
         for form in reach.species[id].forms:
@@ -129,12 +141,21 @@ func update(view,elapsed: float):
         rendered += 1
         if not looking or dist>glass_range or p.y<view.water.level-.095: continue
         var miss := Vector2(dx,dy).length()
+        # At full magnification the head can be well outside the body target.
+        var target := p+Vector3.UP*.085
+        if b.key=="swan" or b.data.has("vigilance"):
+            var head: Vector3 = models[b.plumage].head_world
+            var offset := head-cam.position
+            var to_head := Vector2(offset.dot(cam.basis.x),offset.dot(cam.basis.y)).length()
+            if head.y>=view.water.level and to_head<miss:
+                miss = to_head
+                target = head
         var score := miss/dist
         if score>=closest or miss>.25+z*threshold*.067: continue
-        var local: Vector3 = view.boat.to_local(p)
+        var local: Vector3 = view.boat.to_local(target)
         var eye: Vector3 = view.aboard.eye()
         if AABB(Vector3(-1.,1.52,-1.62),Vector3(2.,.09,2.1)).intersects_segment(eye,local)!=null: continue
-        if not exposed(cam.position,p+Vector3.UP*.085): continue
+        if not exposed(cam.position,target): continue
         closest = score
         sighting = observe(b,p)
         last_seen = b.key

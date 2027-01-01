@@ -1250,7 +1250,7 @@
       "dip": "off",
       "hover": "off",
       "plunge": "off",
-      "watch": "off",
+      "watch": "routine",
       "stalk": "off",
       "strike": "off",
       "stir": "off",
@@ -1323,13 +1323,14 @@
     "live_actions": [
       "swim",
       "graze",
+      "watch",
       "walk",
       "dabble",
       "fly"
     ]
   },
   "greylag": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Fields, lakes and river margins",
     "group": "flock",
     "tide_rule": "marsh",
@@ -1360,7 +1361,7 @@
       "dip": "off",
       "hover": "off",
       "plunge": "off",
-      "watch": "off",
+      "watch": "routine",
       "stalk": "off",
       "strike": "off",
       "stir": "off",
@@ -1376,10 +1377,64 @@
     "local_sources": [
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/greylag.webp",
+    "forms": {
+      "greylag": "Adult"
+    },
+    "blackwater_counts": {
+      "2017": [
+        236,
+        266,
+        351,
+        294,
+        null,
+        null,
+        null,
+        0,
+        0,
+        349,
+        496,
+        478
+      ],
+      "2018": [
+        445,
+        372,
+        121,
+        246,
+        null,
+        null,
+        null,
+        0,
+        130,
+        196,
+        282,
+        67
+      ],
+      "2019": [
+        258,
+        320,
+        96,
+        134,
+        null,
+        null,
+        null,
+        95,
+        379,
+        697,
+        520,
+        127
+      ]
+    },
+    "live_actions": [
+      "graze",
+      "watch",
+      "walk",
+      "swim",
+      "fly"
+    ]
   },
   "swan": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Canal, park water and sheltered reaches",
     "group": "pair",
     "tide_rule": "shelter",
@@ -1401,7 +1456,7 @@
       "run": "off",
       "display": "off",
       "flip": "off",
-      "dabble": "off",
+      "dabble": "routine",
       "upend": "routine",
       "graze": "occasional",
       "sieve": "off",
@@ -1426,7 +1481,60 @@
     "local_sources": [
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/swan.webp",
+    "forms": {
+      "swan": "Adult"
+    },
+    "blackwater_counts": {
+      "2017": [
+        47,
+        26,
+        8,
+        18,
+        null,
+        null,
+        null,
+        3,
+        13,
+        38,
+        20,
+        5
+      ],
+      "2018": [
+        31,
+        20,
+        9,
+        7,
+        null,
+        null,
+        null,
+        6,
+        28,
+        17,
+        20,
+        14
+      ],
+      "2019": [
+        20,
+        29,
+        31,
+        12,
+        null,
+        null,
+        null,
+        8,
+        5,
+        17,
+        28,
+        19
+      ]
+    },
+    "live_actions": [
+      "swim",
+      "dabble",
+      "upend",
+      "fly"
+    ]
   },
   "blackhead": {
     "implemented": true,

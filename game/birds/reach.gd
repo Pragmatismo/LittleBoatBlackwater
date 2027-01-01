@@ -14,6 +14,8 @@ var centre := Vector2.ZERO
 var birds: Array[Bird] = []
 var active := {}
 var posts := {}
+var line_of_sight: Callable
+var occupied: Callable
 var tile := Vector2i(-999,-999)
 var fraction := 0.
 var clock := 0.
@@ -39,6 +41,10 @@ func depth(p: Vector2) -> float:
 func habitat(p: Vector2, data: Dictionary, d: float) -> bool:
     var ground: float = water.level-d
     if ground>data.get("floor_max",INF) or ground<data.get("floor_min",-INF): return false
+    # Greylags use water and raised grazing ground. Exclude bare drying mud.
+    if data.guild=="greylag" and d<=.191 and ground<=1.25: return false
+    if (data.has("vigilance") or data.guild=="swan") and occupied.is_valid() and occupied.call(p):
+        return false
     return not water.margin.blocks(p)
 
 func suitable(p: Vector2, data: Dictionary) -> bool:

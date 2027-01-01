@@ -7,6 +7,7 @@ var rig
 var batches := {}
 var used := {}
 var frame: Transform3D
+var head_world: Vector3
 var capture: Callable
 var float_amount := 0.
 
@@ -19,7 +20,8 @@ func _init(parent: Node, id: String, material: Material, limit: int,form:=""):
         multi.use_custom_data = true
         multi.use_colors = true
         multi.mesh = rig.parts[part]
-        multi.instance_count = limit*int({"leg":4,"neck":3,"joint":2,"arm":2,"hand":2,"foot":2}.get(part,1))
+        var links := 9 if id=="swan" else 3
+        multi.instance_count = limit*int({"leg":4,"neck":links,"joint":links-1,"arm":2,"hand":2,"foot":2}.get(part,1))
         # Untinted MultiMesh instances otherwise multiply vertex ink by black on GL.
         for i in multi.instance_count: multi.set_instance_color(i,Color.WHITE)
         multi.visible_instance_count = 0
@@ -57,6 +59,11 @@ func neck(root: Vector3,knee: Vector3,tip: Vector3,r: float):
     if rig.key in ["pintail","blackhead","brent","grebe","knot","starling"]:
         link("neck",root,tip,r)
         return
+    if rig.key=="greylag":
+        link("neck",root,knee,r)
+        part("joint",knee,Basis.IDENTITY.scaled(Vector3.ONE*r))
+        link("neck",knee,tip,r)
+        return
     var midway := root.lerp(knee,.76)
     var elbow := knee.lerp(tip,.28)
     link("neck",root,midway,r*1.28)
@@ -81,12 +88,14 @@ func wings(beat: float,amount: float,angle: float,spread: bool):
 
 func feet(b,air: float,phase: float):
     var long_leg: bool = b.key=="egret"
-    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11,"knot":.087,"starling":.078}[b.key]
+    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11,"greylag":.235,"swan":.33,"knot":.087,"starling":.078}[b.key]
     var scale := .44 if b.key in ["knot","starling"] else 1.
+    if b.key=="greylag": scale = 1.48
+    if b.key=="swan": scale = 1.86
     for side in [-1.,1.]:
         var hip := Vector3(-.036,-.039,.033*side)*scale
         var toe := Vector3(-.018*scale,-height+.006,hip.z)
-        if b.action in ["stalk","wade","sieve","walk"]:
+        if b.action in ["stalk","wade","sieve","walk","graze"]:
             toe.x += .051*scale*sin(phase)*side
             toe.y += .033*scale*maxf(0.,cos(phase)*side)
         elif b.action=="stir" and side>0.:
@@ -97,16 +106,39 @@ func feet(b,air: float,phase: float):
             toe = foot_angle*toe
         var ankle := hip.lerp(toe,.46)-Vector3(.029*scale,0,0)
         var trail := Vector3(-height*(1.36 if long_leg else 1.),-.046,hip.z)
+        if b.key in ["greylag","swan"]: trail.x = -rig.length_m*1.24
         toe = toe.lerp(trail,air)
         ankle = ankle.lerp(hip.lerp(trail,.5),air)
         link("leg",hip,ankle,.009*scale)
         link("leg",ankle,toe,.006*scale)
         part("foot",toe,foot_angle*Basis(UP,PI*air))
 
+# The neck follows a continuous S, extending before the shoulders tip.
+func swan_neck(air: float, dip: float, tip: float, phase: float, depth: float) -> Vector3:
+    var start := Vector3(.239,.066,0)
+    var end := Vector3(.427,.604+.016*sin(phase*.34),0)
+    var a := Vector3(.61,.27,0)
+    var c := Vector3(-.045,.681,0)
+    end = end.lerp(Vector3(.538,-minf(.58,depth-.01),0),dip)
+    a = a.lerp(Vector3(.51,.17,0),dip)
+    c = c.lerp(Vector3(.586,-.12,0),dip)
+    end = end.lerp(Vector3(.812,-.058,0),tip).lerp(Vector3(.915,.054,0),air)
+    a = a.lerp(Vector3(.45,.07,0),maxf(air,tip))
+    c = c.lerp(Vector3(.68,.024,0),maxf(air,tip))
+    var last := start
+    for i in range(1,10):
+        var u := i/9.
+        var point := start.bezier_interpolate(a,c,end,u)
+        var r := .042+.014*pow(1.-u,4.)
+        link("neck",last,point,r)
+        if i<9: part("joint",point,Basis.IDENTITY.scaled(Vector3.ONE*r))
+        last = point
+    return end
+
 func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
     var air := 1. if airborne else 0.
-    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
+    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"greylag":3.35,"swan":2.65,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
     var phase: float = time*6.+b.phase
     var angle := .62
     var pitch := 0.
@@ -118,6 +150,8 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
         bank = clampf(angle_difference(b.last_yaw,b.yaw)*-3.,-.52,.52)
     if b.action=="upend":
         pitch = -1.13*smoothstep(0.,.45,minf(t,1.-t)*b.duration)
+    if b.key=="swan" and b.action=="upend":
+        pitch = -1.19*smoothstep(.36,1.26,minf(t,1.-t)*b.duration)
     if b.key=="blackhead" and b.action=="fly":
         angle *= .12+.88*smoothstep(-.55,.5,sin(time*2.+b.phase))
         bank = clampf(angle_difference(b.last_yaw,b.yaw)*-3.,-.5,.5)
@@ -150,12 +184,32 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
             head = head.lerp(Vector3(.092,reach,0),depth).lerp(Vector3(.089,.018,0),air)
             neck(Vector3(.038,.012,0),head*.65,head,.017)
             nod = -.19-depth*1.18
+        "swan":
+            var edge: float = minf(t,1.-t)*b.duration
+            var dip := smoothstep(0.,.76,edge) if b.action in ["dabble","upend"] else 0.
+            var tip := smoothstep(.36,1.26,edge) if b.action=="upend" else 0.
+            head = swan_neck(air,dip,tip,phase,b.feeding_depth)
+            nod = -.23-.97*dip+.96*tip+.19*air
+        "greylag":
+            var edge: float = minf(t,1.-t)*b.duration
+            var graze := smoothstep(0.,.42,edge) if b.action=="graze" else 0.
+            var scan := smoothstep(0.,.48,edge) if b.action=="watch" else 0.
+            if b.action=="watch": graze = b.lifting_from*(1.-smoothstep(0.,.43,t*b.duration))
+            var knee := Vector3(.204,.195,0).lerp(Vector3(.182,.228,0),scan)
+            head = Vector3(.274,.297+.012*sin(phase*.4),0).lerp(Vector3(.204,.41,0),scan)
+            knee = knee.lerp(Vector3(.363,.046,0),graze).lerp(Vector3(.366,.074,0),air)
+            head = head.lerp(Vector3(.424,-.098+.014*sin(phase*1.9),0),graze).lerp(Vector3(.544,.069,0),air)
+            neck(Vector3(.162,.048,0),knee,head,.048)
+            nod = -.14-.92*graze+.15*scan
         "pintail","brent":
             var dip := smoothstep(0.,.39,minf(t,1.-t)*b.duration) if b.action in ["graze","dabble"] else 0.
+            if b.action=="watch": dip = b.lifting_from*(1.-smoothstep(0.,.38,t*b.duration))
             var down := -.102+.018*sin(phase*1.9) if b.action=="graze" else -.066
             var goose: bool = b.key=="brent"
             var r := .037 if goose else .029
             head = Vector3(.16,.207+.009*sin(phase*.55),0).lerp(Vector3(.29,down,0),dip)
+            if b.action=="watch":
+                head = head.lerp(Vector3(.14,.282,0),smoothstep(0.,.32,minf(t,1.-t)*b.duration))
             head = head.lerp(Vector3(.323,.044,0),air)
             var root := Vector3(.122,.037,0)
             var knee := Vector3(.129,.134,0).lerp(Vector3(.216,.035,0),maxf(air,dip))
@@ -201,6 +255,10 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
             if b.action=="dive": head = head.lerp(Vector3(.37,.053,0),smoothstep(0.,.10,t)*(1.-smoothstep(.91,1.,t)))
             neck(Vector3(.151,.022,0),head.lerp(Vector3(.135,.127,0),.64),head,.043)
             nod = .13+aim-.61*upright
+    if b.action=="watch" and b.key in ["greylag","brent"]:
+        var sweep := .16 if b.alerted else .96
+        aim = sweep*sin(phase*.43)*smoothstep(0.,.3,minf(t,1.-t)*b.duration)
+    head_world = frame*head
     part("head",head,Basis(UP,aim)*Basis(Z,nod))
     if b.key!="tern" and float_amount==0. and (detail or b.key=="egret"):
         feet(b,air,phase)

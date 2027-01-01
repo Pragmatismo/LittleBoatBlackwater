@@ -1,5 +1,10 @@
 ## Decision and movement state only. Local X is the direction of travel.
 extends RefCounted
+const Vigilance = preload("res://birds/vigilance.gd")
+var next_scan := 0.
+var warning_delay := -1.
+var alerted := false
+var lifting_from := 0.
 var home: Vector2i
 var leader # One-way link to a companion in the same cell.
 var identity: String
@@ -29,12 +34,15 @@ var ring_time := 99.
 var ring_size := 1.
 var since_surface := 99.
 var afloat := false
+var feeding_depth := 0.
 
 func flat() -> Vector2:
     return Vector2(pos.x,pos.z)
 
 func change(next: String, seconds: float):
     assert(data.verbs.has(next),next)
+    if next=="watch" and data.has("vigilance"):
+        lifting_from = smoothstep(0.,.42,minf(age,duration-age)) if action=="graze" else 0.
     action = next
     age = 0.
     duration = seconds
@@ -48,6 +56,7 @@ func start(reach, id: String, at: Vector2, perch: Vector3):
     yaw = rng.randf_range(-PI,PI)
     phase = rng.randf_range(0.,TAU)
     pos = Vector3(at.x,reach.water.level,at.y)
+    if data.has("vigilance"): next_scan = rng.randf_range(.8,5.)
     post = perch
     afloat = data.guild=="dabbling" and reach.depth(at)>.126
     if post!=Vector3.INF:
@@ -87,6 +96,8 @@ func surface(reach, p: Vector2) -> float:
         "dabbling": return maxf(level+.029,reach.water.bottom(p)+.155)
         "diver": return level-.016 if key=="grebe" else level-.035
         "pintail": return level+.021
+        "swan": return level+.077
+        "greylag": return maxf(level+.044,reach.water.bottom(p)+.235)
         "brent": return maxf(level+.032,reach.water.bottom(p)+.165)
         "gull": return maxf(level+.015,reach.water.bottom(p)+.119)
     return level+4.
@@ -116,6 +127,16 @@ func forage(reach):
             if action!="swim": change("swim",rng.randf_range(2.,6.))
             elif d>=.38: change("upend",rng.randf_range(2.,4.5))
             else: change("dabble",rng.randf_range(1.,3.))
+        "swan":
+            if action=="swim" and d<=1.18 and rng.randf()<.73:
+                if d>=.81: change("upend",rng.randf_range(4.5,9.))
+                else: change("dabble",rng.randf_range(2.3,5.2))
+            else: change("swim",rng.randf_range(4.,11.))
+        "greylag":
+            if d>.191: change("swim",rng.randf_range(3.,7.))
+            elif grazing(reach,flat()) and (action!="graze" or rng.randf()<.53):
+                change("graze",rng.randf_range(3.,7.))
+            else: change("walk",rng.randf_range(1.,3.4))
         "brent":
             if d>.133:
                 if action=="swim" and d<.36: change("dabble",rng.randf_range(1.5,3.))
@@ -140,7 +161,7 @@ func forage(reach):
             else: change("swim",rng.randf_range(4.,12.))
 
 func grazing(reach,p: Vector2) -> bool:
-    return reach.depth(p)<=.025 and reach.water.bottom(p)>.62
+    return reach.depth(p)<=.025 and reach.water.bottom(p)>(1.25 if key=="greylag" else .62)
 
 func splash(reach, size:=1., offset:=0.):
     var p := flat()+Vector2.from_angle(yaw)*offset
@@ -274,7 +295,7 @@ func think(reach, dt: float):
         close = false
     # The nearest member can alert the party. Followers aim for suitable
     # patches around the leader's destination, each with a slight delay.
-    if key in ["pintail","brent","knot","starling"] and cooldown<0.:
+    if key in ["pintail","brent","knot","starling","greylag","swan"] and cooldown<0.:
         if close and leader and leader.action!="fly" and not leader.dormant:
             leader.depart(reach,true)
         if leader and leader.action=="fly" and leader.age>.08+.055*phase:
@@ -282,6 +303,7 @@ func think(reach, dt: float):
     if action!="dive" and (close or not reach.suitable(p,data)):
         depart(reach,close)
         return
+    if data.has("vigilance"): Vigilance.tick(self,reach,dt)
     var speed: float = data.speed
     if action in ["watch","stir","strike"]: speed = 0.
     if action in ["sieve","dabble","graze"]: speed *= .26
@@ -317,12 +339,17 @@ func think(reach, dt: float):
     if action=="swim" and ring_time>1.3 and since_surface>2.4: splash(reach,.5,-.15)
     if action=="sieve" and d>.005 and ring_time>.85: splash(reach,.32,.29)
     if action in ["dabble","upend"] and ring_time>.9: splash(reach,.36,.17)
-    if action=="upend" and d<.38: duration = age
-    if action=="dabble" and d>.38: duration = age
-    if data.guild in ["brent","gull"]:
-        var afloat_now := d>(.133 if key=="brent" else .104)
+    if key=="swan":
+        feeding_depth = d
+        if action=="upend" and (d<.81 or d>1.18): duration = age
+        if action=="dabble" and d>=.81: duration = age
+    else:
+        if action=="upend" and d<.38: duration = age
+        if action=="dabble" and d>.38: duration = age
+    if data.guild in ["brent","gull","greylag"]:
+        var afloat_now := d>(.133 if key=="brent" else (.191 if key=="greylag" else .104))
         if afloat_now!=(action in ["swim","dabble"]): duration = age
-        if action=="graze" and not grazing(reach,p): duration = age
+        if action in ["graze","watch"] and not grazing(reach,p): duration = age
     if action=="dive":
         pos.y -= clampf(d-.24,0.,1.65)*smoothstep(.32,1.,maxf(0.,minf(age,duration-age)))
     elif action=="swim" and since_surface<1.2:

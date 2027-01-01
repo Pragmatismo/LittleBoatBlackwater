@@ -7,6 +7,8 @@
   "scope": "Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern or Starling.",
   "counts": {
     "2017": {
+      "greylag": [236, 266, 351, 294, null, null, null, 0, 0, 349, 496, 478],
+      "swan": [47, 26, 8, 18, null, null, null, 3, 13, 38, 20, 5],
       "knot": [22067, 25661, 2338, 0, null, null, null, 0, 6, 35, 5349, 10690],
       "blackhead": [675, 251, 932, 850, null, null, null, 343, 1081, 511, 369, 310],
       "brent": [11825, 7349, 7366, 826, null, null, null, 2, 1, 1791, 6067, 3614],
@@ -17,6 +19,8 @@
       "shelduck": [3264, 2370, 1822, 679, null, null, null, 1, 36, 1372, 2686, 2483]
     },
     "2018": {
+      "greylag": [445, 372, 121, 246, null, null, null, 0, 130, 196, 282, 67],
+      "swan": [31, 20, 9, 7, null, null, null, 6, 28, 17, 20, 14],
       "knot": [16452, 17872, 5436, 4, null, null, null, 0, 67, 263, 4756, 3230],
       "blackhead": [733, 359, 470, 735, null, null, null, 699, 471, 262, 567, 464],
       "brent": [6229, 6966, 3634, 496, null, null, null, 0, 2, 302, 3966, 4556],
@@ -27,6 +31,8 @@
       "shelduck": [3924, 2594, 722, 271, null, null, null, 13, 314, 791, 2862, 1631]
     },
     "2019": {
+      "greylag": [258, 320, 96, 134, null, null, null, 95, 379, 697, 520, 127],
+      "swan": [20, 29, 31, 12, null, null, null, 8, 5, 17, 28, 19],
       "knot": [13770, 15496, 8, 0, null, null, null, 0, 21, 585, 13656, 12333],
       "blackhead": [404, 486, 1429, 1352, null, null, null, 1082, 602, 1044, 829, 775],
       "brent": [7276, 5598, 6050, 910, null, null, null, 1, 2, 1429, 5967, 7364],

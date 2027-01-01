@@ -48,6 +48,11 @@ func form(id: String, identity: String) -> String:
 
 func chance(id: String, data: Dictionary, origin: Vector2) -> float:
     var habitat := 1.
+    if id in ["swan","greylag"]:
+        # Sheltered upper river and inner Lawling Creek. Adult encounters only.
+        var distance := minf(origin.distance_to(Vector2(2110,2200)),origin.distance_to(Vector2(6350,6300)))
+        var shelter := 1.-smoothstep(530.,1450.,distance)
+        habitat = lerpf(.025,1.4,shelter) if id=="swan" else lerpf(.44,1.35,shelter)
     if id=="brent":
         # Northey and the western saltings. Broad preference, no feeding polygons.
         habitat = 1.6-.95*smoothstep(650.,2100.,origin.distance_to(Vector2(3900,2650)))

@@ -4,7 +4,7 @@
 
 ## What changes with the date
 
-Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the ten live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
+Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the twelve live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
 
 ### Evidence and limits
 
@@ -20,6 +20,18 @@ The [Companion calendar](../../book/player/fields.psv) estimates when to look in
 4. Each adult has a stable moult threshold, compared with the interpolated monthly `dress` curve. These curves and the pintail sex split are illustrations. A bird changes between finished models, with a mixture of plumages across the population. No continuous feather growth, juveniles, nesting or breeding success is simulated.
 
 Run `godot --headless --path game --script tests/seasons_test.gd` for 216 samples on the regional bed, three dates a month at six positions. Totals include repeat visits and cannot be compared with census totals. The test also isolates shallow feeding, disturbance, dives, winter dress, seasonal overlap, leap day and darkness on controlled patches.
+
+## Who’s watching?
+
+A feeding goose may stretch up and turn its head. Look away from that bird and watch the others. The head you see above the grass a few seconds later may belong to another bird.
+
+[Shared vigilance](vigilance.gd) runs on the existing bird tick. A grazing bird has its own scan clock and can delay a look if a nearby bird of the same species already has its head up. This works for single birds too. Nobody holds a permanent role. A lookout that notices Aquarius turns towards her. Neighbours can lift their heads a fraction later. Coming much closer can still flush the party. The wider alert uses the same terrain and building sightlines as the telescope in the regional trial. The close response also works out of sight.
+
+Greylag and dark-bellied brent are the first users. To opt in, supply the graze and watch actions and poses, a suitable grazing check, and a `vigilance` entry in the [design data](../../book/data/in_game.json). `notice` is the outer alert range, `radius` the social distance and `eye` the raised head height above the body in metres. `scan` is the nominal duration in seconds. Overlap, timing, response distances and cues between neighbours are gameplay approximations. Both the local count rows and the behavioural sources are in the research edition.
+
+Mute swans have their own feeding sequence. They glide in pairs where space permits, reach down in shallow water and tip forward in 0.81–1.18 m of water. Deeper water is for swimming. These bands approximate what the animated neck can reach. Sheltered water near Maldon, Heybridge and inner Lawling Creek is favoured. Greylags use raised margins and can also swim. The bed height stands in for grass and the game does not yet map underwater plants. Both models show adults year round.
+
+Run `godot --headless --path game --script tests/vigilance_test.gd` to follow two grazing groups, screen off an approach, check alarm and recovery, change feeding depth and identify both new species through the glass.
 
 ## Two watches, two clocks
 
@@ -42,10 +54,12 @@ The manager samples the same bottom and water level as the boat, excludes blocke
 
 | Bird | Sequence to look for | Visual cue |
 | --- | --- | --- |
+| Mute swan | Glide, reach down, tip tail up | Curved neck, black mask and knob, orange bill |
+| Greylag goose | Graze, scan, walk or swim | Pink legs, heavy orange bill, pale forewing in flight |
 | Knot | Probe wet mud, bank on a rising tide, roost | A low silver ribbon flashing white, brick-red breast in breeding dress |
 | Starling | Probe turf, join a dusk flight, settle | A dark folding cloud, pale feather tips in winter |
 | Pintail | Paddle, dabble or upend | A low rump when dabbling, a raised tail when reaching down in deeper shallows |
-| Dark-bellied brent | Paddle, dip, walk or graze in company | Short bites on high exposed margins, a broken collar and a bright stern |
+| Dark-bellied brent | Paddle, dip, graze and keep watch | Short bites on high exposed margins, a broken collar and a bright stern |
 | Black-headed gull | Walk, pick on the tide line, swim, change patches by air | White leading edge, red feet, brown hood or dark ear spot |
 | Great crested grebe | Swim, dive for fish or evade the boat, surface | Low back, white neck, twin crests and ruff in spring, no pile perching |
 | Shelduck | Wade or paddle, sift, move on | Sweeping bill, legs showing as the mud rises, a companion can follow |

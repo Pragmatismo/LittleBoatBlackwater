@@ -114,6 +114,8 @@ Weather can shift both watches. In the Companion press **C**, choose **Knot** or
 
 ### June at the Hythe
 
+At the start of the June trial, look roughly **030°** from the roof for a pair of mute swans, then swing round to **260°** for greylags on the bank. Give them a few moments. Follow the highest head, then see which goose looks up next. A closer approach can interrupt the grazing. Winter brents also [keep watch](birds/README.md#whos-watching).
+
 From the roof at Hythe, hold **right mouse** and scan the first strip of wet mud to the north-east. Try a wide view first, then use the wheel to zoom in. Centre a bird to see its name, activity, location and book page. The bearing and the location of Aquarius stay visible. The location on the sighting belongs to the bird.
 
 A little egret may pause for several seconds before striking. Look along the edge for shelduck, then above the channel for a common tern hanging in the air. Scan the piles towards the Chelmer for a dark cormorant with both wings out. Give them room. A close approach can send them elsewhere.

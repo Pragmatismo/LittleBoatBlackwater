@@ -64,6 +64,7 @@ python3 book/build.py
 python3 book/build.py --check
 godot --headless --path game --script tests/seasons_test.gd
 godot --headless --path game --script tests/flock_test.gd
+godot --headless --path game --script tests/vigilance_test.gd
 godot --headless --path game --script tests/birds_test.gd
 godot --headless --path game --script tests/book_test.gd
 ```
