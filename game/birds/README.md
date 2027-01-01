@@ -4,11 +4,11 @@
 
 ## What changes with the date
 
-Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the fourteen live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
+Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the fifteen live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
 
 ### Evidence and limits
 
-[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. Common tern, starling, marsh harrier and peregrine use the calendar alone for local abundance.
+[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. Common tern, starling, kingfisher, marsh harrier and peregrine use the calendar alone for local abundance.
 
 The [Companion calendar](../../book/player/fields.psv) estimates when to look in the right habitat. For grebes it primarily describes the tidal reach, where summer encounters are less likely than on still inland water. The [behaviour records](../../book/data/in_game.json) contain separate design values. Local feeding polygons, true detection rates and individual migration dates are unknown. Counts do not prescribe flock sizes, boat avoidance distances, time budgets or chances of a successful fishing dive.
 
@@ -44,6 +44,18 @@ Run `godot --headless --path game --script tests/vigilance_test.gd` to follow tw
 
 Run `godot --headless --path game --script tests/flock_test.gd` for a December day at one-minute intervals, a summer comparison, cloud, ebb, a small tide, a time jump, plate loading, telescope identification and fog. The timing excludes GPU rendering.
 
+## A blue flash on the bank
+
+[Perch scenery](../view/perches.gd) supplies fourteen fishing places in five short stretches at the Hythe, Chelmer, Heybridge, the Prom and Maylandsea. Each twig or rail ends in the crosspiece the feet grip. The fish-facing direction points out to a test spot 1.35 m away. The positions are invented for the game, with no collision or claim of surveyed timber. The tall cormorant piles are separate.
+
+[Kingfisher visits](kingfisher.gd) use one potential adult per stretch, outside the local feeding-party budget. A stable draw per stretch and UK day is compared with the season and daylight weight. Lower winter temperatures and individual fish are not simulated here. The calendar favours winter visits on this tidal reach. Adults keep the same bill colour throughout a visit.
+
+* Test the current tide against the branch, regional bed, blocked water and sightline. The fishing place must be 0.85–3.05 m above the tide with at least 0.32 m of water at the strike point. The Hythe field note consults the same test, so it can recommend a promising bank even on a day when no bird visits.
+* A bird pauses, tips its head to watch, then changes place or tries a dive. Occasionally it moves out to hover first. The model pitches down, sweeps its wings back, dips below the surface and returns to the perch. The little ring shares the water shader. No catch is inferred.
+* A drying margin or a boat within 13 m can send it to another twig. Listen for a [synthesised whistle](../audio/kingfisher_call.gd) as it changes places. The outdoor mixer pans it at take-off and softens it inside the cabin. Exit flights follow the bank with terrain clearance but can miss small scenery obstacles.
+
+All distances, pauses, visit weights and adult sex proportions are illustrative. See the [research edition](../../book/research/guide.md) for the local walk record, behaviour and sound sources. Run `godot --headless --path game --script tests/kingfisher_test.gd` for the telescope, dive, return, hover, displacement, call, daylight and tide checks.
+
 ## Hunting over the marsh
 
 [The two hunters](raptor.gd) have a wider range than feeding birds. At most one of each can be active in addition to the 64 local birds. The nearest eligible site within 850 m gets a visitor. Calendar weight, twilight and a repeatable draw per site and quarter hour control visits. An occupied site can keep its visitor into the next window. The anchors stand in for suitable habitat. The window lengths, equal adult harrier sex weights, flight speeds, cooldowns and response distances are game choices. No nests, catches or population losses are simulated.
@@ -64,6 +76,7 @@ The manager samples the same bottom and water level as the boat, excludes blocke
 
 | Bird | Sequence to look for | Visual cue |
 | --- | --- | --- |
+| Kingfisher | Wait, look down, plunge and return, sometimes hover | Blue rump in low flight, white throat, orange on the adult female’s lower bill |
 | Marsh harrier | Work low across the marsh, turn and glide | Long wings held in a shallow V, cream crown on the female, grey panels on the male |
 | Peregrine | Circle, stoop or pursue, then pull out | Pointed wings swept back in a dive, black moustache, barred belly |
 | Mute swan | Glide, reach down, tip tail up | Curved neck, black mask and knob, orange bill |

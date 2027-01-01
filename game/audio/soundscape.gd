@@ -32,6 +32,7 @@ var buses := []
 var panners := {}
 var paused := false
 var hits := 0
+var whistle := AudioStreamPlayer.new()
 
 func add_bus(label: String,send_to: StringName,pan:=false) -> StringName:
     var index := AudioServer.bus_count
@@ -90,6 +91,25 @@ func _ready():
         player.bus=add_bus("Contact %d"%i,mix if i<4 else outside,true)
         add_child(player)
         voices.append(player)
+
+    whistle.bus = add_bus("Birds",outside,true)
+    whistle.stream = preload("res://audio/kingfisher_call.gd").make()
+    add_child(whistle)
+    voices.append(whistle)
+
+func flight_calls(wildlife):
+    if not wildlife: return
+    for bird in wildlife.fishers:
+        if bird.pipe==Vector2.INF: continue
+        var delta: Vector2 = bird.pipe-listener
+        bird.pipe = Vector2.INF
+        var distance := delta.length()
+        if distance>105. or whistle.playing: continue
+        panners[whistle.bus].pan = pan(delta)
+        var gain := .047*(1.-smoothstep(60.,105.,distance))/(1.+.043*distance)
+        whistle.volume_db = linear_to_db(maxf(.00001,gain))
+        whistle.pitch_scale = 1.+.023*sin(bird.phase)
+        whistle.play()
 
 func _exit_tree():
     thunder.reset()
@@ -242,6 +262,7 @@ func listen(scene,dt: float):
     bed("lap",2,water_gain*(.14+.09*chop)*(1.-.60*run),.93+.085*chop,ease)
     bed("rush",2,water_gain*(.32*run+.23*chop),.79+.31*run+.09*chop,ease)
     impacts(b,dt)
+    flight_calls(scene.wildlife)
 
     var stern: Vector2=b.position-listener-b.bow()*2.94
     var demand := clampf(b.motor/b.MAX_W,0.,1.)

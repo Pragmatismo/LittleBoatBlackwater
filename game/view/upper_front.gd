@@ -61,6 +61,7 @@ func build(scene):
     maldon()
     holiday_shores(db)
     preload("res://view/banks.gd").new().build(self)
+    preload("res://view/perches.gd").build(self)
     finish()
 
 func maldon():

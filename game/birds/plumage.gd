@@ -80,6 +80,9 @@ func vane(a: Vector3,b: Vector3,w: float,ink: String):
 func _init(id: String, variant:=""):
     form = id if variant=="" else variant
     key = id
+    if key=="kingfisher":
+        kingfisher()
+        return
     if key in ["harrier","peregrine"]:
         raptor()
         return
@@ -547,4 +550,106 @@ func raptor():
         var width_m := .024 if falcon else .022
         vane(root,tip,width_m,tips)
         vane(root+Vector3.UP*.004,root.lerp(tip,.61)+Vector3.UP*.005,.025,cover)
+    finish("hand")
+
+# Common kingfisher. Dimensions in metres, head independent of the shoulders.
+# The short tail, long lance and uninterrupted blue rump carry the silhouette.
+func kingfisher():
+    span = .125
+    shoulder = Vector3(.012,.01,0.)
+    var copper := "e77723"
+    var fire := "fa9b36"
+    var azure := "21cafa"
+    var teal := "056884"
+    var navy := "073654"
+    var ivory := "fff6da"
+    begin()
+    loft([[-.049,.002,.004,.005,azure,copper],[-.037,.001,.014,.012,azure,copper],
+        [-.019,0.,.021,.019,teal,copper],[.002,0.,.025,.022,teal,copper],
+        [.018,0.,.024,.021,teal,fire],[.031,.005,.018,.016,teal,fire],
+        [.038,.01,.008,.009,teal,ivory]])
+    oval(Vector3(.010,-.005,0.),Vector3(.026,.022,.020),fire,copper,16)
+    oval(Vector3(.029,.003,0.),Vector3(.012,.016,.012),ivory,ivory)
+    loft([[-.068,.008,.001,.007,azure,"114985"],[-.054,.007,.004,.011,"1abadf","125597"],
+        [-.036,.006,.007,.013,"138ad1","0c466e"]])
+    for i in range(-3,4):
+        var z := i*.00265
+        vane(Vector3(-.036,.005,z*.7),Vector3(-.068+.00043*i*i,.008,z),.0029,"167bb0" if i else azure)
+    # The blue of the back continues onto the central tail feathers.
+    for i in range(-2,3):
+        var z := i*.0025
+        var a := Vector3(.024,.027-absf(z)*.24,z)
+        var b := Vector3(-.021,.023-absf(z)*.23,z)
+        var c := Vector3(-.066,.009,z*.8)
+        vane(a,b,.003,azure if abs(i)<2 else "0ca5d9")
+        vane(b,c,.003,azure if abs(i)<2 else "0ca5d9")
+    finish("body")
+    begin()
+    for s in [-1.,1.]:
+        oval(Vector3(-.007,.004,.017*s),Vector3(.032,.016,.0075),"0c6384",navy)
+        for j in 7:
+            var d := j/6.
+            var a := Vector3(-.003,-.006+.024*d,.021*s)
+            var b := Vector3(-.054+.009*d,.004+.014*d,.008*s)
+            var w := Vector3(0,.003,0)
+            var ink := "154571" if j%2 else "1175a1"
+            tri(a-w,a+w,b+w*.33,ink)
+            tri(a-w,b+w*.33,b-w*.33,ink)
+        for row in 3:
+            for j in 6:
+                var x := .012-j*.0065-row*.003+.00072*sin(row*11+j*7.)
+                var y := .012-row*.006+.0006*cos(j*3.+row)
+                var z := .017+.0075*sqrt(maxf(0.,1.-pow((x+.007)/.032,2.)-pow((y-.004)/.016,2.)))
+                oval(Vector3(x,y,z*s),Vector3(.00142,.00076,.0005),"49c5d6" if j%2 else "2db1ce","",6)
+    finish("folded")
+    begin()
+    oval(Vector3.ZERO,Vector3(.027,.021,.023),teal,ivory,20)
+    oval(Vector3(.01,-.013,0.),Vector3(.015,.012,.015),ivory)
+    for s in [-1.,1.]:
+        # White neck flash, orange ear coverts and the dark malar stripe.
+        oval(Vector3(-.016,-.009,.0145*s),Vector3(.010,.006,.0058),ivory)
+        oval(Vector3(-.002,-.002,.020*s),Vector3(.015,.0082,.004),copper)
+        oval(Vector3(.015,.004,.016*s),Vector3(.009,.0035,.004),fire)
+        oval(Vector3(.005,-.010,.019*s),Vector3(.016,.004,.004),navy)
+        oval(Vector3(.004,-.009,.022*s),Vector3(.013,.0015,.0014),"17a3c0")
+        oval(Vector3(.010,.001,.020*s),Vector3(.009,.005,.004),navy)
+        var eye := Vector3(.009,.001,.023*s)
+        oval(eye,Vector3.ONE*.0044,"44281d")
+        oval(eye+Vector3(0,0,.0013*s),Vector3.ONE*.0038,"071220")
+        oval(eye+Vector3(.001,.0015,.0048*s),Vector3.ONE*.00060,WHITE,"",8)
+    # Tiny swept bars follow the curvature of the crown.
+    for i in range(-5,6):
+        for j in range(-5,6):
+            var x := .0037*i+.0011*sin(10.*i+3.7*j)-.002
+            var a := j*.225+.07*sin(i*7.+j)
+            var scale := sqrt(1.-pow(x/.027,2.))
+            var c := Vector3(x,.0211*cos(a)*scale,.0231*sin(a)*scale)
+            var wide := Vector3(0,-sin(a),cos(a))*.00176
+            var edge := Vector3(1,-x/.027*cos(a),-x/.027*sin(a))*.00060
+            var ink := "46d6ed" if (i+j)%3 else "0c9cc7"
+            tri(c-wide,c+edge,c+wide,ink)
+            tri(c-wide,c+wide,c-edge,ink)
+    var lower := "ed6026" if form==key else "192335"
+    loft([[.014,-.002,.006,.010,navy,lower],[.024,-.002,.0058,.007,"20334a",lower],
+        [.040,-.002,.0043,.004,"182534",lower],[.057,-.002,.002,.002,"0e1a27",lower],
+        [.071,-.002,.00024,.0003,"0b1822","162233"]],Vector3.ZERO,12)
+    finish("head")
+    begin()
+    for s in [-1.,1.]:
+        oval(Vector3(-.002,-.027,.007*s),Vector3(.0015,.008,.00145),"ef5622")
+        for i in range(-1,2):
+            oval(Vector3(.0005,-.034,.007*s+.00175*i),Vector3(.0062,.0012,.001),"ff762a","",6)
+        oval(Vector3(-.005,-.034,.007*s),Vector3(.004,.0013,.0011),"c44e1c","",6)
+    finish("grip")
+    begin()
+    var elbow := span*.52
+    for i in 11:
+        var f := i*.1
+        vane(Vector3(.013,0,elbow*f),Vector3(-.052+.012*f,0,elbow*(f+.06)),.0065,navy)
+        vane(Vector3(.014,.001,elbow*f),Vector3(-.025,.001,elbow*(f+.04)),.006,"1389aa")
+    finish("arm")
+    begin()
+    for j in 10:
+        var t := j/9.
+        vane(Vector3(.012-.038*t,0,0),Vector3(-.009-.047*t,0,(span-elbow)*(1.-.91*t*t)),.0065,"105681" if j%2 else teal)
     finish("hand")

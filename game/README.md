@@ -106,6 +106,10 @@ Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above t
 
 Try January around Northey for dark-bellied brents and pintails. Look across deeper water for the pale neck of a great crested grebe. Try March for its cheek ruff. Compare the heads of black-headed gulls in June and December. In the green Companion, **C** opens the calendar, **G** finds your last sighting and **B** shows field notes and seasonal model studies.
 
+### The kingfisher opposite the Hythe
+
+Stay tied up at Hythe Quay. In **F2** set **11 December 2026, 12:00 GMT** with the default weather. From the roof look about **064°**, just below the horizon at the bare fork across the water, roughly 32 m away. Zoom in. Watch the bill tip down, then keep the branch in view after the dive. The female should return to it. Listen for a thin whistle when she changes places. In the Companion use **G** after a sighting or **C** then **Kingfisher** and **B** to compare the two adult bills.
+
 ### A winter double bill
 
 In **F2** try **11 December 2026** in the regional trial. Start in the channel west of Northey. Set **10:25 GMT** after you arrive, with the default weather and time at 1×. Look east across the feeding knot. A peregrine can come in from high on the left, put them up and leave them to settle again. Look low to the right for a marsh harrier. The hunters choose their own targets, so another position or a change of visibility can give you a different chase.

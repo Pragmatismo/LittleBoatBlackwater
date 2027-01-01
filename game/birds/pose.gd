@@ -136,6 +136,9 @@ func swan_neck(air: float, dip: float, tip: float, phase: float, depth: float) -
     return end
 
 func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
+    if b.key=="kingfisher":
+        kingfisher_pose(b,at,yaw,time,t)
+        return
     if b.key in ["harrier","peregrine"]:
         raptor_pose(b,at,yaw,time)
         return
@@ -288,3 +291,32 @@ func raptor_pose(b,at: Vector3,yaw: float,time: float):
     var head := Vector3(rig.length_m,.037,0.)
     head_world = frame*head
     part("head",head,Basis(Vector3.RIGHT,-b.bank)*Basis(UP,.28*sin(time*2.+b.phase))*Basis(Z,gaze))
+
+func kingfisher_pose(b,at: Vector3,yaw: float,time: float,t: float):
+    var settled: bool = b.action in ["perch","watch"]
+    var watching: bool = b.action=="watch"
+    var clock: float = time+b.phase
+    var beat := clock*TAU*14.7
+    var pitch: float = .68 if settled else b.tilt
+    var gaze := -.09 if settled else pitch
+    var scan := .31*sin(clock*2.3) if settled else 0.
+    if watching:
+        gaze = -.48+.11*sin(clock*4.)
+        scan *= .32
+        pitch -= .1
+    if b.action=="hover":
+        pitch = .31
+        gaze = -.91
+    frame = Transform3D(Basis(UP,-yaw),at)
+    float_amount = 0.
+    if settled: part("grip")
+    frame.basis *= Basis(Z,pitch)
+    part("body")
+    var open := 0. if settled else 1.
+    if b.action=="plunge": open = 1.-smoothstep(.12,.49,t)
+    if b.action=="fly" and t>.92: open = 1.-smoothstep(.92,1.,t)
+    wings(beat,open,.93,false)
+    var head := Vector3(.03,.014,0.)
+    if watching: head.y += .0025*sin(clock*5.)
+    head_world = frame*head
+    part("head",head,Basis(Z,-pitch)*Basis(UP,scan)*Basis(Z,gaze))

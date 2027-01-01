@@ -42,7 +42,7 @@ Resized, metadata removed and converted to WebP. Original licence retained.
 
 ## Local evidence
 
-Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern, Starling, Marsh Harrier or Peregrine.
+Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern, Starling, Kingfisher, Marsh Harrier or Peregrine.
 
 [Report 2017](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202017%20Bird%20Report.pdf) · [Report 2018](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf) · [Report 2019](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf)
 
@@ -938,7 +938,7 @@ Blackwater 2019 · 10 / 29 / 109 / 26 / – / – / – / 45 / 62 / 73 / 52 / 15
 
 ## Kingfisher · *Alcedo atthis*
 
-**In game · No**  |  Names · Common kingfisher  |  Sheltered banks, ditches and canal
+**In game · Yes**  |  Names · Common kingfisher  |  Sheltered banks, ditches and canal
 
 Calendar estimate · `221111122222`  |  UK guide · January to December
 
@@ -955,6 +955,24 @@ Local evidence · Southey (1)
 Proposed AI · single · tide rule shelter · routine perch watch plunge · occasional hover. Also fly, rest, preen and roost. Other actions off.
 
 [Alcedo atthis -England-8 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg) · Tony Wood · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Game copy](../../game/book/plates/kingfisher.webp)
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.wwt.org.uk/discover-wetlands/blog/the-king-of-fishers) · WWT on the head tilt, perch and hover dives. [BTO](https://www.bto.org/learn/about-birds/birdfacts/kingfisher) on the piping call and winter coastal movement. [Canal & River Trust](https://canalrivertrust.org.uk/things-to-do/canal-and-river-wildlife/a-spotters-guide-to-waterway-wildlife/kingfisher-waterway-wildlife) on plumage and returning to a perch. The synthetic flight call draws on [Fraser’s sonograms](https://www.fssbirding.org.uk/kingfishersonogram.htm). A winter observation on the Southey walk supports local presence. The branches, visit weights, equal adult sex weights, water depth limits, rates, timings and disturbance distances are design choices. The model checks water under a fishing spot. It simulates neither individual prey nor a successful catch.
+
+[Female · orange lower bill](../../game/book/june/kingfisher.webp)
+
+[Male · dark bill](../../game/book/june/kingfisher_male.webp)
+
+**Perching** — Try the very end of a branch. A kingfisher can sit so still that a little turn of the head gives it away. Look for the white flash behind the cheek.
+
+**Keeping watch** — The bill tilts down. With both eyes trained on the water the bird can judge the distance to a fish. A promising branch at high water may overlook nothing but mud a little later.
+
+**Hovering** — Occasionally the bird makes a perch of the air. Watch the head hold steady while the short wings work furiously.
+
+**Plunge-diving** — Bill first, wings swept back. Look for a tiny ring on the water, then check the branch again. A dive alone tells you nothing about the catch.
+
+**In flight** — Listen for a high, thin pipe. Look low along the bank for an electric blue streak. The brightest blue runs down the middle of the back.
 
 ## Marsh harrier · *Circus aeruginosus*
 

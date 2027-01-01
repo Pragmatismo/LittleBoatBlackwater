@@ -1,11 +1,13 @@
 extends Node3D
 const Reach = preload("res://birds/reach.gd")
+const Perches = preload("res://view/perches.gd")
 const Hunter = preload("res://birds/raptor.gd")
 const Pose = preload("res://birds/pose.gd")
 var reach
 var models := {}
 var flights := {}
 var hunters := []
+var fishers := []
 var hunt_time := -1
 var rings := MultiMesh.new()
 var sighting := {}
@@ -63,6 +65,7 @@ func install(view):
     for id in reach.species:
         for form in reach.species[id].forms:
             var capacity := 1 if reach.species[id].guild=="raptor" else Reach.MAX_BIRDS
+            if reach.species[id].guild=="bankside": capacity = Perches.BEATS.size()
             models[form] = Pose.new(self,id,skin,capacity,form)
     for id in ["knot","starling"]:
         flights[id] = preload("res://birds/flock_mesh.gd").new(id,view.water)
@@ -71,7 +74,7 @@ func install(view):
     rings.transform_format = MultiMesh.TRANSFORM_3D
     rings.use_custom_data = true
     rings.mesh = PlaneMesh.new()
-    rings.instance_count = Reach.MAX_BIRDS
+    rings.instance_count = Reach.MAX_BIRDS+Perches.BEATS.size()
     rings.visible_instance_count = 0
     ripples.multimesh = rings
     ripples.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -103,7 +106,12 @@ func observe(b,at: Vector3) -> Dictionary:
         "month":reach.water.clock.date.month,"utc":reach.water.clock.utc,"minute":reach.water.minutes,"position":at,
         "place":reach.water.margin.area(Vector2(at.x,at.z))}
 
+func add_beat(site: String,stations: Array):
+    fishers.append(preload("res://birds/kingfisher.gd").new(site,stations,reach.species.kingfisher))
+
 func hunting_tick(dt: float):
+    for bird in fishers:
+        if bird.active: bird.tick(reach,dt)
     for hunter in hunters:
         if hunter.active: hunter.tick(reach,flights,dt)
 
@@ -119,6 +127,9 @@ func update(view,elapsed: float):
     for hunter in hunters:
         if reset: hunter.reset()
         hunter.visit(reach)
+    for bird in fishers:
+        if reset: bird.reset()
+        bird.visit(reach)
     reach.advance(elapsed,view.launch.position)
     var cam: Camera3D = view.camera
     var looking: bool = view.aboard.binoculars
@@ -135,6 +146,8 @@ func update(view,elapsed: float):
     var visible_birds: Array = reach.birds.duplicate()
     for hunter in hunters:
         if hunter.active: visible_birds.append(hunter)
+    for bird in fishers:
+        if bird.active: visible_birds.append(bird)
     for b in visible_birds:
         if b.dormant and b.age>=b.duration: continue
         var p: Vector3 = b.previous.lerp(b.pos,factor)
@@ -171,7 +184,7 @@ func update(view,elapsed: float):
         if not looking or dist>limit or p.y<view.water.level-.095: continue
         var miss := Vector2(dx,dy).length()
         # At full magnification the head can be well outside the body target.
-        var target := p+Vector3.UP*.085
+        var target := p+Vector3.UP*(.012 if b.key=="kingfisher" else .085)
         if b.key=="swan" or b.data.has("vigilance"):
             var head: Vector3 = models[b.plumage].head_world
             var offset := head-cam.position
@@ -180,7 +193,8 @@ func update(view,elapsed: float):
                 miss = to_head
                 target = head
         var score := miss/dist
-        if score>=closest or miss>.25+z*threshold*.067: continue
+        var radius := .066 if b.key=="kingfisher" else .25
+        if score>=closest or miss>radius+z*threshold*.067: continue
         var local: Vector3 = view.boat.to_local(target)
         var eye: Vector3 = view.aboard.eye()
         if AABB(Vector3(-1.,1.52,-1.62),Vector3(2.,.09,2.1)).intersects_segment(eye,local)!=null: continue

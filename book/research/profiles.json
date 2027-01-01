@@ -2204,7 +2204,7 @@
     ]
   },
   "kingfisher": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Sheltered banks, ditches and canal",
     "group": "single",
     "tide_rule": "shelter",
@@ -2252,7 +2252,19 @@
     "local_sources": [
       "Southey"
     ],
-    "game_plate": null
+    "game_plate": "june/kingfisher.webp",
+    "forms": {
+      "kingfisher": "Female · orange lower bill",
+      "kingfisher_male": "Male · dark bill"
+    },
+    "blackwater_counts": {},
+    "live_actions": [
+      "perch",
+      "watch",
+      "hover",
+      "plunge",
+      "fly"
+    ]
   },
   "harrier": {
     "implemented": true,

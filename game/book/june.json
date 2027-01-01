@@ -537,6 +537,30 @@
       "fly": "in flight"
     }
   },
+  "kingfisher": {
+    "guild": "bankside",
+    "density": 0.59,
+    "male_form": "kingfisher_male",
+    "flush": 13,
+    "cruise": 12,
+    "months": "221111122222",
+    "counts": [],
+    "forms": {
+      "kingfisher": "Female · orange lower bill",
+      "kingfisher_male": "Male · dark bill"
+    },
+    "dress": [],
+    "night": 0,
+    "name": "Kingfisher",
+    "page": 71,
+    "verbs": {
+      "perch": "perching",
+      "watch": "keeping watch",
+      "hover": "hovering",
+      "plunge": "plunge-diving",
+      "fly": "in flight"
+    }
+  },
   "harrier": {
     "guild": "raptor",
     "density": 0.4,

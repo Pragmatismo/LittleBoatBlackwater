@@ -959,6 +959,17 @@
         "author": "Tony Wood",
         "license": "CC BY 2.0",
         "terms": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "forms": {
+        "kingfisher": "Female · orange lower bill",
+        "kingfisher_male": "Male · dark bill"
+      },
+      "observations": {
+        "Perching": "Try the very end of a branch. A kingfisher can sit so still that a little turn of the head gives it away. Look for the white flash behind the cheek.",
+        "Keeping watch": "The bill tilts down. With both eyes trained on the water the bird can judge the distance to a fish. A promising branch at high water may overlook nothing but mud a little later.",
+        "Hovering": "Occasionally the bird makes a perch of the air. Watch the head hold steady while the short wings work furiously.",
+        "Plunge-diving": "Bill first, wings swept back. Look for a tiny ring on the water, then check the branch again. A dive alone tells you nothing about the catch.",
+        "In flight": "Listen for a high, thin pipe. Look low along the bank for an electric blue streak. The brightest blue runs down the middle of the back."
       }
     },
     {

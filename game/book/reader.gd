@@ -449,6 +449,10 @@ func species(row):
         var hint := "Aboard Aquarius   ·   In-game plumage studies"
         if trial and trial.view.wildlife and trial.view.wildlife.flights.has(row.id):
             hint = trial.view.wildlife.flights[row.id].flight.watch(trial.water)
+        elif row.id=="kingfisher" and trial and trial.view.wildlife:
+            var wildlife = trial.view.wildlife
+            for bird in wildlife.fishers:
+                if bird.beat=="Hythe": hint = bird.hint(wildlife.reach)
         elif row.id in ["harrier","peregrine"]:
             hint = preload("res://birds/raptor.gd").watch(row.id,clock.sun.altitude)
         small(83,593,hint,16,INK,556)

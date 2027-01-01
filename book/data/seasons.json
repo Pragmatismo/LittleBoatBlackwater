@@ -4,7 +4,7 @@
     "2018": "https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf",
     "2019": "https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf"
   },
-  "scope": "Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern, Starling, Marsh Harrier or Peregrine.",
+  "scope": "Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern, Starling, Kingfisher, Marsh Harrier or Peregrine.",
   "counts": {
     "2017": {
       "greylag": [236, 266, 351, 294, null, null, null, 0, 0, 349, 496, 478],

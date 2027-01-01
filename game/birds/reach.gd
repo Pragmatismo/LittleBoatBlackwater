@@ -84,7 +84,7 @@ func populate(index: Vector2i, arriving:=false):
                 resident[b.key].append(b)
     for key in species:
         var data: Dictionary = species[key]
-        if data.guild=="raptor": continue # larger ranges, separate budget
+        if data.guild in ["raptor","bankside"]: continue # larger ranges, separate budget
         rng.seed = hash([index,key,WORLD_SEED])
         var perch := Vector3.INF
         if key=="cormorant" and posts.has(index):

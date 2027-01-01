@@ -336,5 +336,19 @@
       "pursue": "Sometimes the chase is low and nearly level. Watch for the quick wingbeats of a falcon closing on a bird from behind.",
       "stoop": "A falcon high above its quarry draws in its wings and drops, trading height for speed. As it pulls out, look for the sudden turn of the birds beneath it."
     }
+  },
+  "kingfisher": {
+    "reference": "https://www.wwt.org.uk/discover-wetlands/blog/the-king-of-fishers",
+    "scope": "WWT on the head tilt, perch and hover dives. [BTO](https://www.bto.org/learn/about-birds/birdfacts/kingfisher) on the piping call and winter coastal movement. [Canal & River Trust](https://canalrivertrust.org.uk/things-to-do/canal-and-river-wildlife/a-spotters-guide-to-waterway-wildlife/kingfisher-waterway-wildlife) on plumage and returning to a perch. The synthetic flight call draws on [Fraser’s sonograms](https://www.fssbirding.org.uk/kingfishersonogram.htm). A winter observation on the Southey walk supports local presence. The branches, visit weights, equal adult sex weights, water depth limits, rates, timings and disturbance distances are design choices. The model checks water under a fishing spot. It simulates neither individual prey nor a successful catch.",
+    "design": {"guild":"bankside", "density":0.59, "male_form":"kingfisher_male", "flush":13, "cruise":12},
+    "forms": {"kingfisher":"Female · orange lower bill", "kingfisher_male":"Male · dark bill"},
+    "night_activity": 0,
+    "notes": {
+      "perch": "Try the very end of a branch. A kingfisher can sit so still that a little turn of the head gives it away. Look for the white flash behind the cheek.",
+      "watch": "The bill tilts down. With both eyes trained on the water the bird can judge the distance to a fish. A promising branch at high water may overlook nothing but mud a little later.",
+      "hover": "Occasionally the bird makes a perch of the air. Watch the head hold steady while the short wings work furiously.",
+      "plunge": "Bill first, wings swept back. Look for a tiny ring on the water, then check the branch again. A dive alone tells you nothing about the catch.",
+      "fly": "Listen for a high, thin pipe. Look low along the bank for an electric blue streak. The brightest blue runs down the middle of the back."
+    }
   }
 }
