@@ -4,9 +4,10 @@
     "2018": "https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf",
     "2019": "https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf"
   },
-  "scope": "Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern.",
+  "scope": "Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern or Starling.",
   "counts": {
     "2017": {
+      "knot": [22067, 25661, 2338, 0, null, null, null, 0, 6, 35, 5349, 10690],
       "blackhead": [675, 251, 932, 850, null, null, null, 343, 1081, 511, 369, 310],
       "brent": [11825, 7349, 7366, 826, null, null, null, 2, 1, 1791, 6067, 3614],
       "cormorant": [338, 628, 130, 29, null, null, null, 15, 28, 253, 195, 96],
@@ -16,6 +17,7 @@
       "shelduck": [3264, 2370, 1822, 679, null, null, null, 1, 36, 1372, 2686, 2483]
     },
     "2018": {
+      "knot": [16452, 17872, 5436, 4, null, null, null, 0, 67, 263, 4756, 3230],
       "blackhead": [733, 359, 470, 735, null, null, null, 699, 471, 262, 567, 464],
       "brent": [6229, 6966, 3634, 496, null, null, null, 0, 2, 302, 3966, 4556],
       "cormorant": [307, 159, 20, 28, null, null, null, 13, 151, 208, 165, 251],
@@ -25,6 +27,7 @@
       "shelduck": [3924, 2594, 722, 271, null, null, null, 13, 314, 791, 2862, 1631]
     },
     "2019": {
+      "knot": [13770, 15496, 8, 0, null, null, null, 0, 21, 585, 13656, 12333],
       "blackhead": [404, 486, 1429, 1352, null, null, null, 1082, 602, 1044, 829, 775],
       "brent": [7276, 5598, 6050, 910, null, null, null, 1, 2, 1429, 5967, 7364],
       "cormorant": [597, 100, 55, 16, null, null, null, 37, 152, 89, 238, 106],

@@ -58,8 +58,10 @@ func print_study(form: String) -> Error:
 func _initialize():
     var forms = JSON.parse_string(FileAccess.get_file_as_string("res://book/june.json"))
     var actions := {"egret":"stalk","tern":"flypatrol","cormorant":"perch","shelduck":"wade",
-        "pintail":"swim","brent":"walk","blackhead":"walk","grebe":"swim"}
+        "knot":"walk","starling":"walk","pintail":"swim","brent":"walk","blackhead":"walk","grebe":"swim"}
     for key in actions:
+        var only := OS.get_cmdline_user_args()
+        if not only.is_empty() and key not in only: continue
         for form in forms[key].forms:
             if key in ["egret","tern","cormorant","shelduck"] and form==key: continue
             var parent := Node3D.new()

@@ -306,10 +306,10 @@
       "id": "knot",
       "name": "Knot",
       "other": "Red knot",
-      "months": "333210122333",
+      "months": "332110011233",
       "where": "Open mud and sand",
       "plumage": "Pewter and white in winter, with short greenish legs. Breeding birds turn brick-red below.",
-      "passage": "The tide has a rather better claim on this bird than the king. William Camden linked it with Canute in 1586, and the idea lives on in the scientific name. But ‘Knottys’ were already on record in 1452. Listen for a little grunt. The bird probably named itself.\n\nWatch a flock turn over the flats. A whole yard of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.",
+      "passage": "The tide has a rather better claim on this bird than the king. William Camden linked it with Canute in 1586, and the idea lives on in the scientific name. But ‘Knottys’ were already on record in 1452. Listen for a little grunt. The bird probably named itself.\n\nWatch a flock turn over the flats. A sheet of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.",
       "scientific": "Calidris canutus",
       "photo": {
         "title": "Red Knot 1 - Boat Harbour.jpg",
@@ -317,6 +317,18 @@
         "author": "JJ Harrison, www.jjharrison.com.au",
         "license": "CC BY-SA 4.0",
         "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "forms": {
+        "knot": "Breeding · brick-red breast",
+        "knot_winter": "Winter · silver and white"
+      },
+      "observations": {
+        "Probing the ground": "The bill goes into the mud almost to the face. A knot can feed on tiny shellfish hidden beneath the surface.",
+        "Pecking": "A little pick at the surface, then a few steps. Compare it with the deeper, slower probe.",
+        "Walking": "Watch the front rank. As the tide creeps up the flat, the birds have less and less space to feed.",
+        "In flight": "Even a small party can lift at a disturbance. Give them room, especially when there is very little mud left.",
+        "Banking with the flock": "The whole flock flashes white as the birds turn together. On a big flood the last feeding ledges go under and the flock wheels away to a high-water roost.",
+        "Roosting": "A packed band above the tide can look like a gravel bank. Here they can rest until the flats begin to show again."
       }
     },
     {
@@ -969,7 +981,7 @@
       "months": "333222223333",
       "where": "Pasture, rooftops and reed roosts",
       "plumage": "Winter feathers have pale tips. As these wear away, the gloss of spring shows through. Young birds start out plain brown.",
-      "passage": "There is a neat trick to a starling’s spring clothes. Much of the change comes about through wear. Pale tips rub away to reveal the metallic colours beneath.\n\nLate one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn.",
+      "passage": "There is a neat trick to a starling’s spring clothes. Much of the change comes about through wear. Pale tips rub away to reveal the metallic colours beneath.\n\nLate one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn. Here it pays to watch the fading light. For the knot out on the flats, watch the rising water.",
       "scientific": "Sturnus vulgaris",
       "photo": {
         "title": "Common starling (Sturnus vulgaris) breeding male Marken.jpg",
@@ -977,6 +989,17 @@
         "author": "Charles J. Sharp",
         "license": "CC BY-SA 4.0",
         "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "forms": {
+        "starling": "Spring · glossy and yellow-billed",
+        "starling_winter": "Autumn · pale spots and dark bill"
+      },
+      "observations": {
+        "Walking": "Look for quick, purposeful steps across short grass. The bird keeps stopping to inspect the ground.",
+        "Probing the ground": "The pointed bill goes into the turf. A starling can prise the ground apart with its bill to find invertebrates.",
+        "In flight": "Little parties come in from different directions towards evening. Follow their line and you may find where they spend the night.",
+        "In a murmuration": "Watch a ripple pass from one end to the other. On autumn and winter evenings the birds may wheel for a while before dropping into cover. A tight turn can make a hunting falcon’s job harder.",
+        "Roosting": "The last stream pours into cover and the sky is suddenly empty. The birds spend the night together. On a dull afternoon they may come in early."
       }
     }
   ]

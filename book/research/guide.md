@@ -42,7 +42,7 @@ Resized, metadata removed and converted to WebP. Original licence retained.
 
 ## Local evidence
 
-Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern.
+Essex Birdwatching Society, The Essex Bird Reports 2017–2019. WeBS tables, Blackwater Estuary row under each species. Individuals, January to December. A dash means no monthly figure in these tables (May to July). Zero is a count. Whole-estuary counts cannot tell us the chance of a sighting at a particular bend. No equivalent row used for Common Tern or Starling.
 
 [Report 2017](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202017%20Bird%20Report.pdf) · [Report 2018](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202018%20Bird%20Report.pdf) · [Report 2019](https://www.ebws.org.uk/sites/default/files/2025-05/EBS%202019%20Bird%20Report.pdf)
 
@@ -72,13 +72,13 @@ The monthly encounter bands, territory densities, flock sizes, colour change win
 
 ## Knot · *Calidris canutus*
 
-**In game · No**  |  Names · Red knot  |  Open mud and sand
+**In game · Yes**  |  Names · Red knot  |  Open mud and sand
 
-Calendar estimate · `333210122333`  |  UK guide · August to May
+Calendar estimate · `332110011233`  |  UK guide · August to May
 
 The tide has a rather better claim on this bird than the king. William Camden linked it with Canute in 1586, and the idea lives on in the scientific name. But ‘Knottys’ were already on record in 1452. Listen for a little grunt. The bird probably named itself.
 
-Watch a flock turn over the flats. A whole yard of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.
+Watch a flock turn over the flats. A sheet of silver cloth seems to be shaken out, edge on for an instant, then white again. As the mud disappears the birds pack into high-water roosts.
 
 Pewter and white in winter, with short greenish legs. Breeding birds turn brick-red below.
 
@@ -86,9 +86,35 @@ Pewter and white in winter, with short greenish legs. Breeding birds turn brick-
 
 Local evidence · WeBS (>1000), Maylandsea (presence)
 
-Proposed AI · mass · tide rule flat · routine probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule flat · routine walk probe peck · occasional bank. Also fly, rest, preen and roost. Other actions off.
 
 [Red Knot 1 - Boat Harbour.jpg](https://commons.wikimedia.org/wiki/File:Red_Knot_1_-_Boat_Harbour.jpg) · JJ Harrison, www.jjharrison.com.au · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/knot.webp)
+
+Blackwater 2017 · 22067 / 25661 / 2338 / 0 / – / – / – / 0 / 6 / 35 / 5349 / 10690
+
+Blackwater 2018 · 16452 / 17872 / 5436 / 4 / – / – / – / 0 / 67 / 263 / 4756 / 3230
+
+Blackwater 2019 · 13770 / 15496 / 8 / 0 / – / – / – / 0 / 21 / 585 / 13656 / 12333
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.rspb.org.uk/days-out/reserves/snettisham/) · RSPB Snettisham describes the compression of feeding flocks and flights on big tides on the Wash. Transfer the process, not the site’s tide heights or numbers. [Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/knot) on probing and winter roosts. Blackwater WeBS rows indexed under Knot or Red Knot.
+
+[Breeding · brick-red breast](../../game/book/june/knot.webp)
+
+[Winter · silver and white](../../game/book/june/knot_winter.webp)
+
+**Probing the ground** — The bill goes into the mud almost to the face. A knot can feed on tiny shellfish hidden beneath the surface.
+
+**Pecking** — A little pick at the surface, then a few steps. Compare it with the deeper, slower probe.
+
+**Walking** — Watch the front rank. As the tide creeps up the flat, the birds have less and less space to feed.
+
+**In flight** — Even a small party can lift at a disturbance. Give them room, especially when there is very little mud left.
+
+**Banking with the flock** — The whole flock flashes white as the birds turn together. On a big flood the last feeding ledges go under and the flock wheels away to a high-water roost.
+
+**Roosting** — A packed band above the tide can look like a gravel bank. Here they can rest until the flats begin to show again.
 
 ## Dunlin · *Calidris alpina*
 
@@ -926,13 +952,13 @@ Proposed AI · single · tide rule independent · routine watch perch pursue · 
 
 ## Starling · *Sturnus vulgaris*
 
-**In game · No**  |  Names · Common starling  |  Pasture, rooftops and reed roosts
+**In game · Yes**  |  Names · Common starling  |  Pasture, rooftops and reed roosts
 
 Calendar estimate · `333222223333`  |  UK guide · January to December
 
 There is a neat trick to a starling’s spring clothes. Much of the change comes about through wear. Pale tips rub away to reveal the metallic colours beneath.
 
-Late one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn.
+Late one November afternoon in 2020, some 1,500 gathered in a murmuration at Chigborough. Try following just one bird through a single turn. Here it pays to watch the fading light. For the knot out on the flats, watch the rising water.
 
 Winter feathers have pale tips. As these wear away, the gloss of spring shows through. Young birds start out plain brown.
 
@@ -943,6 +969,24 @@ Local evidence · Chigborough (1500), Basin walk (presence)
 Proposed AI · mass · tide rule independent · routine walk probe perch · occasional murmurate. Also fly, rest, preen and roost. Other actions off.
 
 [Common starling (Sturnus vulgaris) breeding male Marken.jpg](https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg) · Charles J. Sharp · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Game copy](../../game/book/plates/starling.webp)
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.rspb.org.uk/days-out/reserves/ham-wall/the-starling-roost) · RSPB Ham Wall on arrivals, cloud and settling. [Winter numbers and predators](https://web-cdn.rspb.org.uk/whats-happening/news/starlings-murmurations) and [Cornell Lab](https://www.allaboutbirds.org/guide/European_Starling/id) on changing bill and plumage. Chigborough is a local observation, not evidence of a fixed roost on our map.
+
+[Spring · glossy and yellow-billed](../../game/book/june/starling.webp)
+
+[Autumn · pale spots and dark bill](../../game/book/june/starling_winter.webp)
+
+**Walking** — Look for quick, purposeful steps across short grass. The bird keeps stopping to inspect the ground.
+
+**Probing the ground** — The pointed bill goes into the turf. A starling can prise the ground apart with its bill to find invertebrates.
+
+**In flight** — Little parties come in from different directions towards evening. Follow their line and you may find where they spend the night.
+
+**In a murmuration** — Watch a ripple pass from one end to the other. On autumn and winter evenings the birds may wheel for a while before dropping into cover. A tight turn can make a hunting falcon’s job harder.
+
+**Roosting** — The last stream pours into cover and the sky is suddenly empty. The birds spend the night together. On a dull afternoon they may come in early.
 
 ## Daylight · The shape of a year
 

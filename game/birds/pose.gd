@@ -54,7 +54,7 @@ func link(id: String,a: Vector3,b: Vector3,r: float):
     part(id,a,Basis(along,side,side.cross(along).normalized()*r))
 
 func neck(root: Vector3,knee: Vector3,tip: Vector3,r: float):
-    if rig.key in ["pintail","blackhead","brent","grebe"]:
+    if rig.key in ["pintail","blackhead","brent","grebe","knot","starling"]:
         link("neck",root,tip,r)
         return
     var midway := root.lerp(knee,.76)
@@ -81,31 +81,32 @@ func wings(beat: float,amount: float,angle: float,spread: bool):
 
 func feet(b,air: float,phase: float):
     var long_leg: bool = b.key=="egret"
-    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11}[b.key]
+    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11,"knot":.087,"starling":.078}[b.key]
+    var scale := .44 if b.key in ["knot","starling"] else 1.
     for side in [-1.,1.]:
-        var hip := Vector3(-.036,-.039,.033*side)
-        var toe := Vector3(-.018,-height+.006,hip.z)
+        var hip := Vector3(-.036,-.039,.033*side)*scale
+        var toe := Vector3(-.018*scale,-height+.006,hip.z)
         if b.action in ["stalk","wade","sieve","walk"]:
-            toe.x += .051*sin(phase)*side
-            toe.y += .033*maxf(0.,cos(phase)*side)
+            toe.x += .051*scale*sin(phase)*side
+            toe.y += .033*scale*maxf(0.,cos(phase)*side)
         elif b.action=="stir" and side>0.:
             toe += Vector3(.055+.022*sin(phase*5.),.018+.012*cos(phase*5.),.012)
         var foot_angle := Basis.IDENTITY
         if b.action in ["spread","perch"]:
             foot_angle = Basis(Z,-.61)
             toe = foot_angle*toe
-        var ankle := hip.lerp(toe,.46)-Vector3(.029,0,0)
+        var ankle := hip.lerp(toe,.46)-Vector3(.029*scale,0,0)
         var trail := Vector3(-height*(1.36 if long_leg else 1.),-.046,hip.z)
         toe = toe.lerp(trail,air)
         ankle = ankle.lerp(hip.lerp(trail,.5),air)
-        link("leg",hip,ankle,.009)
-        link("leg",ankle,toe,.006)
+        link("leg",hip,ankle,.009*scale)
+        link("leg",ankle,toe,.006*scale)
         part("foot",toe,foot_angle*Basis(UP,PI*air))
 
 func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
     var air := 1. if airborne else 0.
-    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"blackhead":3.4,"grebe":6.1}[b.key]+b.phase
+    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
     var phase: float = time*6.+b.phase
     var angle := .62
     var pitch := 0.
@@ -141,6 +142,14 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     var nod := 0.
     var head := Vector3.ZERO
     match b.key:
+        "knot","starling":
+            var depth := pow(sin(PI*t),1.65) if b.action in ["probe","peck"] else 0.
+            var bob := .005*sin(phase*2.)
+            head = Vector3(.064+bob,.051-bob,0)
+            var reach := -.044 if b.action=="probe" else -.031
+            head = head.lerp(Vector3(.092,reach,0),depth).lerp(Vector3(.089,.018,0),air)
+            neck(Vector3(.038,.012,0),head*.65,head,.017)
+            nod = -.19-depth*1.18
         "pintail","brent":
             var dip := smoothstep(0.,.39,minf(t,1.-t)*b.duration) if b.action in ["graze","dabble"] else 0.
             var down := -.102+.018*sin(phase*1.9) if b.action=="graze" else -.066

@@ -70,6 +70,10 @@ func run():
             if dives==3: break
         if not hidden and bird.action=="swim": view.camera.look_at(bird.pos)
     check(dives==3,"Expected three complete dives")
+    # Give the audio server a frame to start the streams created by the
+    # trial before we remove their players in this single-frame test.
+    await process_frame
+    await process_frame
     trial.free()
     # As in the book test, let looping audio retire before engine shutdown.
     await create_timer(.2).timeout

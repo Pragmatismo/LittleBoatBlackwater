@@ -4,11 +4,11 @@
 
 ## What changes with the date
 
-Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the eight live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
+Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the ten live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
 
 ### Evidence and limits
 
-[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. The common tern uses the calendar alone.
+[Monthly data and provenance](../../book/data/seasons.json) preserve the Blackwater Estuary rows from the 2017, 2018 and 2019 Essex Bird Reports. These Wetland Bird Survey counts cover a much larger area than the scene. In 2019, January’s 7,276 dark-bellied brents and August’s single bird describe two counts in one year. The model represents winter parties and omits exceptional summer lingerers. A missing survey month gives no correction. Zero contributes a low count. Common tern and starling use the calendar alone for local abundance.
 
 The [Companion calendar](../../book/player/fields.psv) estimates when to look in the right habitat. For grebes it primarily describes the tidal reach, where summer encounters are less likely than on still inland water. The [behaviour records](../../book/data/in_game.json) contain separate design values. Local feeding polygons, true detection rates and individual migration dates are unknown. Counts do not prescribe flock sizes, boat avoidance distances, time budgets or chances of a successful fishing dive.
 
@@ -16,10 +16,21 @@ The [Companion calendar](../../book/player/fields.psv) estimates when to look in
 
 1. `season.gd` assigns the four calendar bands weights of 0, 0.11, 0.67 and 1 and divides by the highest band for that species. For each month take the median of available counts across years. Multiply the band weight by `0.65 + 0.35 × sqrt(monthly median / highest monthly median)` where measured. This modest correction keeps an unusual single count from dictating the whole season.
 2. Interpolate from mid-month towards the neighbouring month using the local civil date and actual month length. Fade to zero at the edge of an excluded month. This is a game cutoff for scarce visitors. Twilight reduces activity in four steps between solar altitudes of −6° and +4°. Cormorants on suitable posts get a separate resting opportunity.
-3. Multiply by the territory density and a broad preference around Northey for brents. Compare with a fixed random draw for the cell and species. The same site can persist through the season. The boat still has to get close enough to see it. Local groups are compressed, with up to eight brents or four pintails. There is no distant mass-flock simulation yet.
+3. Multiply by the territory density and a broad preference around Northey for brents. Compare with a fixed random draw for the cell and species. The same site can persist through the season. The boat still has to get close enough to see it. Local groups are compressed, with up to eight brents or four pintails.
 4. Each adult has a stable moult threshold, compared with the interpolated monthly `dress` curve. These curves and the pintail sex split are illustrations. A bird changes between finished models, with a mixture of plumages across the population. No continuous feather growth, juveniles, nesting or breeding success is simulated.
 
 Run `godot --headless --path game --script tests/seasons_test.gd` for 216 samples on the regional bed, three dates a month at six positions. Totals include repeat visits and cannot be compared with census totals. The test also isolates shallow feeding, disturbance, dives, winter dress, seasonal overlap, leap day and darkness on controlled patches.
+
+## Two watches, two clocks
+
+[Flight logic](flock.gd) uses the same local date, tide and weather as the boat. The sites were chosen to demonstrate behaviour from navigable water. Neither is a surveyed roost. The monthly gathering weights, sizes and time windows are design choices separate from the calendar for local birds. For comparison, Blackwater knot counts in January 2017, 2018 and 2019 were 22,067, 16,452 and 13,770 across the estuary. The Chigborough starling record describes a single evening.
+
+* **Knot, west of Northey.** Sample the height of the feeding shelf on the game bed. Compress the feeding band as the water approaches it. On a substantial flood, send sections up in succession, bank low and land above the water. The next 13.5 cm of rise sets the duration, so a fast flood cuts the watch short. The local water level includes weather. Estimate the crest from half-hour samples around the current time. Return in small parties on the ebb as ground reappears. Dusk plays no part in this decision.
+* **Starling, Heybridge shore.** Small parties approach from different bearings, spiral together above cover and drop into the roost. Use a 21-minute window around the fading light. Sample cloud 20 minutes before local sunset to bring the gathering forward by up to eight minutes. This keeps the sequence steady through passing gaps. Tide plays no part in this decision.
+
+[Shared rendering](flock_mesh.gd) updates up to 64 sections of 24 lightweight birds per site inside 1,850 m. A delayed turn crosses the flock. Individual wings beat in the shader. The telescope checks actual offsets, sightlines and visibility, recording the group with an empty individual ID. Zooming preserves the formation. Close feeding parties have separate models and behaviours. The large formations use repeatable paths with no predator or boat response yet.
+
+Run `godot --headless --path game --script tests/flock_test.gd` for a December day at one-minute intervals, a summer comparison, cloud, ebb, a small tide, a time jump, plate loading, telescope identification and fog. The timing excludes GPU rendering.
 
 ## Where birds come from
 
@@ -31,6 +42,8 @@ The manager samples the same bottom and water level as the boat, excludes blocke
 
 | Bird | Sequence to look for | Visual cue |
 | --- | --- | --- |
+| Knot | Probe wet mud, bank on a rising tide, roost | A low silver ribbon flashing white, brick-red breast in breeding dress |
+| Starling | Probe turf, join a dusk flight, settle | A dark folding cloud, pale feather tips in winter |
 | Pintail | Paddle, dabble or upend | A low rump when dabbling, a raised tail when reaching down in deeper shallows |
 | Dark-bellied brent | Paddle, dip, walk or graze in company | Short bites on high exposed margins, a broken collar and a bright stern |
 | Black-headed gull | Walk, pick on the tide line, swim, change patches by air | White leading edge, red feet, brown hood or dark ear spot |

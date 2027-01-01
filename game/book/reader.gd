@@ -48,7 +48,10 @@ func tides_page() -> int:
 func moon_page() -> int:
     return almanac_page()+2
 
+var study_minute := -1
+
 func _process(_dt):
+    if visible and studying and study_minute!=clock.utc/60: queue_redraw()
     if visible and spread==3 and clock.date.month!=printed_month:
         queue_redraw()
     if visible and spread in [tides_page()+1,tides_page()+2] and tide_pages.second!=clock.utc:
@@ -442,7 +445,11 @@ func species(row):
         draw_rect(rect.grow(5),RULE,false)
         draw_texture_rect(plate,rect,false)
     if studying:
-        small(83,593,"Aboard Aquarius   ·   In-game plumage studies",15,INK,556)
+        study_minute = clock.utc/60
+        var hint := "Aboard Aquarius   ·   In-game plumage studies"
+        if trial and trial.view.wildlife and trial.view.wildlife.flights.has(row.id):
+            hint = trial.view.wildlife.flights[row.id].flight.watch(trial.water)
+        small(83,593,hint,16,INK,556)
         button(Rect2(122,605,478,41),-5)
         small(83,630,"‹   B   Photograph & species account",17,TEAL,556)
         label_at(735,142,"What to watch for",38)

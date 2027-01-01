@@ -196,5 +196,87 @@
       "dive": "A neat forward roll and the bird is gone. Lobed toes drive it after fish. A dive can also take a grebe away from a boat. Look beyond the first ring for its return.",
       "fly": "A grebe usually slips under to escape. In flight the neck stretches straight ahead and the feet trail behind its short tail."
     }
+  },
+  "knot": {
+    "reference": "https://www.rspb.org.uk/days-out/reserves/snettisham/",
+    "scope": "RSPB Snettisham describes the compression of feeding flocks and flights on big tides on the Wash. Transfer the process, not the site’s tide heights or numbers. [Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/knot) on probing and winter roosts. Blackwater WeBS rows indexed under Knot or Red Knot.",
+    "design": {
+      "guild": "shore",
+      "density": 0.35,
+      "company": 7,
+      "min_depth": -0.24,
+      "max_depth": 0.032,
+      "speed": 0.19,
+      "flush": 23,
+      "cruise": 14,
+      "floor_max": 0.87
+    },
+    "forms": {
+      "knot": "Breeding · brick-red breast",
+      "knot_winter": "Winter · silver and white"
+    },
+    "dress": [
+      0,
+      0,
+      0.03,
+      0.47,
+      0.92,
+      1,
+      0.94,
+      0.46,
+      0.08,
+      0,
+      0,
+      0
+    ],
+    "notes": {
+      "probe": "The bill goes into the mud almost to the face. A knot can feed on tiny shellfish hidden beneath the surface.",
+      "peck": "A little pick at the surface, then a few steps. Compare it with the deeper, slower probe.",
+      "walk": "Watch the front rank. As the tide creeps up the flat, the birds have less and less space to feed.",
+      "fly": "Even a small party can lift at a disturbance. Give them room, especially when there is very little mud left.",
+      "bank": "The whole flock flashes white as the birds turn together. On a big flood the last feeding ledges go under and the flock wheels away to a high-water roost.",
+      "roost": "A packed band above the tide can look like a gravel bank. Here they can rest until the flats begin to show again."
+    }
+  },
+  "starling": {
+    "reference": "https://www.rspb.org.uk/days-out/reserves/ham-wall/the-starling-roost",
+    "scope": "RSPB Ham Wall on arrivals, cloud and settling. [Winter numbers and predators](https://web-cdn.rspb.org.uk/whats-happening/news/starlings-murmurations) and [Cornell Lab](https://www.allaboutbirds.org/guide/European_Starling/id) on changing bill and plumage. Chigborough is a local observation, not evidence of a fixed roost on our map.",
+    "design": {
+      "guild": "pasture",
+      "density": 0.19,
+      "company": 4,
+      "min_depth": -10,
+      "max_depth": -0.14,
+      "speed": 0.23,
+      "flush": 11,
+      "cruise": 12,
+      "floor_min": 2.45
+    },
+    "night_activity": 0,
+    "forms": {
+      "starling": "Spring · glossy and yellow-billed",
+      "starling_winter": "Autumn · pale spots and dark bill"
+    },
+    "dress": [
+      0.15,
+      0.49,
+      0.88,
+      1,
+      1,
+      0.97,
+      0.73,
+      0.22,
+      0.02,
+      0,
+      0,
+      0.04
+    ],
+    "notes": {
+      "walk": "Look for quick, purposeful steps across short grass. The bird keeps stopping to inspect the ground.",
+      "probe": "The pointed bill goes into the turf. A starling can prise the ground apart with its bill to find invertebrates.",
+      "fly": "Little parties come in from different directions towards evening. Follow their line and you may find where they spend the night.",
+      "murmurate": "Watch a ripple pass from one end to the other. On autumn and winter evenings the birds may wheel for a while before dropping into cover. A tight turn can make a hunting falcon’s job harder.",
+      "roost": "The last stream pours into cover and the sky is suddenly empty. The birds spend the night together. On a dull afternoon they may come in early."
+    }
   }
 }

@@ -106,6 +106,12 @@ Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above t
 
 Try January around Northey for dark-bellied brents and pintails. Look across deeper water for the pale neck of a great crested grebe. Try March for its cheek ruff. Compare the heads of black-headed gulls in June and December. In the green Companion, **C** opens the calendar, **G** finds your last sighting and **B** shows field notes and seasonal model studies.
 
+### A winter double bill
+
+In **F2** try **11 December 2026** in the regional trial. In the default test conditions, look east from the channel west of Northey at **10:40 GMT**. Watch the pale band lift off the mud and turn. Later, from the channel off the end of the Prom, look north-east over the Heybridge shore around **15:37 GMT**. Start wide to catch the starlings streaming in, then zoom into a turn.
+
+Weather can shift both watches. In the Companion press **C**, choose **Knot** or **Starling**, then **B** for the live hint. The exact sites and times belong to the simulation. See [how each flight works](birds/README.md#two-watches-two-clocks).
+
 ### June at the Hythe
 
 From the roof at Hythe, hold **right mouse** and scan the first strip of wet mud to the north-east. Try a wide view first, then use the wheel to zoom in. Centre a bird to see its name, activity, location and book page. The bearing and the location of Aquarius stay visible. The location on the sighting belongs to the bird.

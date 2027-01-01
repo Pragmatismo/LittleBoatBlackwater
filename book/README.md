@@ -63,15 +63,16 @@ godot --headless --path game --script tests/field_plates.gd
 python3 book/build.py
 python3 book/build.py --check
 godot --headless --path game --script tests/seasons_test.gd
+godot --headless --path game --script tests/flock_test.gd
 godot --headless --path game --script tests/birds_test.gd
 godot --headless --path game --script tests/book_test.gd
 ```
 
 ## Behaviour design and future work
 
-See [the wildlife system](../game/birds/README.md) for population limits, movement, animation and the observation record. Photography, passengers and mass flocks remain future work.
+See [the wildlife system](../game/birds/README.md) for population limits, movement, animation and the observation record. Knot and Starling field notes include seasonal plates and a live watch hint. Photography and passengers remain future work.
 
 * [Actions](data/actions.json) give stable IDs and readable caption fragments. The first set of actions in each source row is routine, the set after the separator occasional. Resting, flying, preening and roosting are shared. Every other action is explicitly off for the prototype. Off says nothing about biological impossibility. A curlew can probe and preen, with plunge-diving off. A tern can plunge, with probing off. These are animation choices. Store future weights and render budgets separately from field evidence.
 * [Tide rules](data/tides.json) suggest destinations. Intersect those with habitat, actual exposed ground, water depth and allowed actions. A heron needs a shallow edge to strike, a cormorant enough water to dive, a kingfisher a suitable perch to watch from. Keep freshwater separate. Allow display in season, defer to a resting flock at high water and offer birds a retreat from disturbance. Group codes describe a typical shot, from a single bird or pair to loose parties, flocks and massed flight.
 * For photography record the visible subject ID, current action, simulated timestamp and local area at shutter time. An example caption is “Curlew preening, Heybridge, June”. Resolve the action from the subject that was actually visible. A distant group may only support a flock label. Use the same observable event for passenger call-outs and telescope confirmations, with credit once per requested sighting. Check feasibility against the trip’s month, tide and route.
-* For massed flight, try a small set of moving neighbourhoods with lagged turns and individual offsets. Switch between distant instanced silhouettes, banking groups with flashing undersides and a few animated birds close to the glass. Keep flock membership stable across zoom changes. Distinguish wader flights between mud and roost from starling gatherings at dusk. Pan a few wing-noise sources with the moving groups and scale by distance and apparent density. Compare the impression against the dated records before choosing any budgets.
+* [Massed flight](../game/birds/README.md#two-watches-two-clocks) uses lagged sections, with separate triggers for the tide and the evening roost. Future work includes wing noise that follows the moving groups and scales with apparent density and distance.

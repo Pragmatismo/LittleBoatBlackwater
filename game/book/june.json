@@ -1,4 +1,59 @@
 {
+  "knot": {
+    "guild": "shore",
+    "density": 0.35,
+    "company": 7,
+    "min_depth": -0.24,
+    "max_depth": 0.032,
+    "speed": 0.19,
+    "flush": 23,
+    "cruise": 14,
+    "floor_max": 0.87,
+    "months": "332110011233",
+    "counts": [
+      16452,
+      17872,
+      2338,
+      0,
+      null,
+      null,
+      null,
+      0,
+      21,
+      263,
+      5349,
+      10690
+    ],
+    "forms": {
+      "knot": "Breeding · brick-red breast",
+      "knot_winter": "Winter · silver and white"
+    },
+    "dress": [
+      0,
+      0,
+      0.03,
+      0.47,
+      0.92,
+      1,
+      0.94,
+      0.46,
+      0.08,
+      0,
+      0,
+      0
+    ],
+    "night": 1,
+    "name": "Knot",
+    "page": 9,
+    "verbs": {
+      "probe": "probing the ground",
+      "peck": "pecking",
+      "walk": "walking",
+      "fly": "in flight",
+      "bank": "banking with the flock",
+      "roost": "roosting"
+    }
+  },
   "pintail": {
     "guild": "pintail",
     "density": 0.26,
@@ -389,6 +444,47 @@
       "swim": "swimming",
       "dive": "diving from the surface",
       "fly": "in flight"
+    }
+  },
+  "starling": {
+    "guild": "pasture",
+    "density": 0.19,
+    "company": 4,
+    "min_depth": -10,
+    "max_depth": -0.14,
+    "speed": 0.23,
+    "flush": 11,
+    "cruise": 12,
+    "floor_min": 2.45,
+    "months": "333222223333",
+    "counts": [],
+    "forms": {
+      "starling": "Spring · glossy and yellow-billed",
+      "starling_winter": "Autumn · pale spots and dark bill"
+    },
+    "dress": [
+      0.15,
+      0.49,
+      0.88,
+      1,
+      1,
+      0.97,
+      0.73,
+      0.22,
+      0.02,
+      0,
+      0,
+      0.04
+    ],
+    "night": 0,
+    "name": "Starling",
+    "page": 77,
+    "verbs": {
+      "walk": "walking",
+      "probe": "probing the ground",
+      "fly": "in flight",
+      "murmurate": "in a murmuration",
+      "roost": "roosting"
     }
   }
 }

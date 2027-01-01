@@ -3,6 +3,7 @@ const Reach = preload("res://birds/reach.gd")
 const Pose = preload("res://birds/pose.gd")
 var reach
 var models := {}
+var flights := {}
 var rings := MultiMesh.new()
 var sighting := {}
 var last_seen := ""
@@ -42,6 +43,9 @@ func install(view):
     for id in reach.species:
         for form in reach.species[id].forms:
             models[form] = Pose.new(self,id,skin,Reach.MAX_BIRDS,form)
+    for id in ["knot","starling"]:
+        flights[id] = preload("res://birds/flock_mesh.gd").new(id,view.water)
+        add_child(flights[id])
     var ripples := MultiMeshInstance3D.new()
     rings.transform_format = MultiMesh.TRANSFORM_3D
     rings.use_custom_data = true
@@ -137,5 +141,10 @@ func update(view,elapsed: float):
         if b.data.guild=="diver" and b.action in ["swim","dive"]:
             watched_diver=b
             watch_until=reach.clock+1.2
+    for flock in flights.values():
+        flock.update(view.water,view.launch.position)
+        if looking and not flock.centres.is_empty():
+            var range_m := minf(view.aboard.power*94.,3./maxf(view.squalls.extinction,.0001))
+            closest = minf(closest,flock.identify(self,view,range_m,threshold,closest))
     rings.visible_instance_count = ring_count
     for rig in models.values(): rig.flush()

@@ -1,6 +1,6 @@
 {
   "knot": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Open mud and sand",
     "group": "mass",
     "tide_rule": "flat",
@@ -18,7 +18,7 @@
       "swim": "off",
       "hammer": "off",
       "pry": "off",
-      "walk": "off",
+      "walk": "routine",
       "run": "off",
       "display": "off",
       "flip": "off",
@@ -48,7 +48,63 @@
       "WeBS",
       "Maylandsea"
     ],
-    "game_plate": null
+    "game_plate": "june/knot.webp",
+    "forms": {
+      "knot": "Breeding · brick-red breast",
+      "knot_winter": "Winter · silver and white"
+    },
+    "blackwater_counts": {
+      "2017": [
+        22067,
+        25661,
+        2338,
+        0,
+        null,
+        null,
+        null,
+        0,
+        6,
+        35,
+        5349,
+        10690
+      ],
+      "2018": [
+        16452,
+        17872,
+        5436,
+        4,
+        null,
+        null,
+        null,
+        0,
+        67,
+        263,
+        4756,
+        3230
+      ],
+      "2019": [
+        13770,
+        15496,
+        8,
+        0,
+        null,
+        null,
+        null,
+        0,
+        21,
+        585,
+        13656,
+        12333
+      ]
+    },
+    "live_actions": [
+      "probe",
+      "peck",
+      "walk",
+      "fly",
+      "bank",
+      "roost"
+    ]
   },
   "dunlin": {
     "implemented": false,
@@ -2161,7 +2217,7 @@
     "game_plate": null
   },
   "starling": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Pasture, rooftops and reed roosts",
     "group": "mass",
     "tide_rule": "independent",
@@ -2209,6 +2265,18 @@
       "Chigborough",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/starling.webp",
+    "forms": {
+      "starling": "Spring · glossy and yellow-billed",
+      "starling_winter": "Autumn · pale spots and dark bill"
+    },
+    "blackwater_counts": {},
+    "live_actions": [
+      "walk",
+      "probe",
+      "fly",
+      "murmurate",
+      "roost"
+    ]
   }
 }

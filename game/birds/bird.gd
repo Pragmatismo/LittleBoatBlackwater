@@ -81,6 +81,8 @@ func arrive(reach):
 func surface(reach, p: Vector2) -> float:
     var level: float = reach.water.level
     match data.guild:
+        "shore": return reach.water.bottom(p)+.087
+        "pasture": return reach.water.bottom(p)+.078
         "wader": return reach.water.bottom(p)+.296
         "dabbling": return maxf(level+.029,reach.water.bottom(p)+.155)
         "diver": return level-.016 if key=="grebe" else level-.035
@@ -92,6 +94,10 @@ func surface(reach, p: Vector2) -> float:
 func forage(reach):
     var d: float = reach.depth(flat())
     match data.guild:
+        "shore","pasture":
+            if action!="walk": change("walk",rng.randf_range(.7,2.8))
+            elif key=="knot" and rng.randf()<.32: change("peck",.49)
+            else: change("probe",rng.randf_range(.75,1.38))
         "wader":
             match action:
                 "stalk": change("watch",rng.randf_range(1.4,5.))
@@ -268,7 +274,7 @@ func think(reach, dt: float):
         close = false
     # The nearest member can alert the party. Followers aim for suitable
     # patches around the leader's destination, each with a slight delay.
-    if key in ["pintail","brent"] and cooldown<0.:
+    if key in ["pintail","brent","knot","starling"] and cooldown<0.:
         if close and leader and leader.action!="fly" and not leader.dormant:
             leader.depart(reach,true)
         if leader and leader.action=="fly" and leader.age>.08+.055*phase:
@@ -279,7 +285,7 @@ func think(reach, dt: float):
     var speed: float = data.speed
     if action in ["watch","stir","strike"]: speed = 0.
     if action in ["sieve","dabble","graze"]: speed *= .26
-    if action in ["upend","peck"]: speed = 0.
+    if action in ["upend","peck","probe"]: speed = 0.
     if action=="dive": speed *= 2.4
     if speed>0.:
         yaw += sin(phase+age*.84)*dt*.24

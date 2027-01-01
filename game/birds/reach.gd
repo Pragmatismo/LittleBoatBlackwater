@@ -36,9 +36,14 @@ func add_post(p: Vector3):
 func depth(p: Vector2) -> float:
     return water.level-water.bottom(p)
 
+func habitat(p: Vector2, data: Dictionary, d: float) -> bool:
+    var ground: float = water.level-d
+    if ground>data.get("floor_max",INF) or ground<data.get("floor_min",-INF): return false
+    return not water.margin.blocks(p)
+
 func suitable(p: Vector2, data: Dictionary) -> bool:
     var d := depth(p)
-    return d>=data.min_depth and d<=data.max_depth and not water.margin.blocks(p)
+    return d>=data.min_depth and d<=data.max_depth and habitat(p,data,d)
 
 # A few samples locate open water. Bisect across a contour for a narrow
 # feeding strip, even where the intertidal zone is only a few metres wide.
@@ -51,7 +56,7 @@ func site(rng: RandomNumberGenerator, origin: Vector2, span: float, data: Dictio
         var d := depth(p)
         if d<data.min_depth: low = p
         elif d>data.max_depth: high = p
-        elif p.distance_to(centre)>avoid and not water.margin.blocks(p):
+        elif p.distance_to(centre)>avoid and habitat(p,data,d):
             return p
         else:
             low = NONE
