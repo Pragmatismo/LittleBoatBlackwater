@@ -67,6 +67,7 @@ godot --headless --path game --script tests/flock_test.gd
 godot --headless --path game --script tests/vigilance_test.gd
 godot --headless --path game --script tests/raptor_test.gd
 godot --headless --path game --script tests/kingfisher_test.gd
+godot --headless --path game --script tests/shorebirds_test.gd
 godot --headless --path game --script tests/birds_test.gd
 godot --headless --path game --script tests/book_test.gd
 ```

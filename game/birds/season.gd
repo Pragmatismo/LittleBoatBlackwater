@@ -42,9 +42,9 @@ func sample(species: Dictionary,at: Dictionary, altitude: float):
 
 func form(id: String, identity: String) -> String:
     if not breeding.has(id): return id
-    if id=="pintail" and hash([identity,"sex"])%2==0: return "pintail_hen"
+    if id in ["pintail","mallard"] and hash([identity,"sex"])%2==0: return id+"_hen"
     if hash([identity,"moult"])%10000 < breeding[id]*10000.: return id
-    return id+("_eclipse" if id=="pintail" else "_winter")
+    return id+("_eclipse" if id in ["pintail","mallard"] else "_winter")
 
 func chance(id: String, data: Dictionary, origin: Vector2) -> float:
     var habitat := 1.
@@ -53,6 +53,9 @@ func chance(id: String, data: Dictionary, origin: Vector2) -> float:
         var distance := minf(origin.distance_to(Vector2(2110,2200)),origin.distance_to(Vector2(6350,6300)))
         var shelter := 1.-smoothstep(530.,1450.,distance)
         habitat = lerpf(.025,1.4,shelter) if id=="swan" else lerpf(.44,1.35,shelter)
+    if id=="mallard":
+        var d := minf(origin.distance_to(Vector2(2050,2160)),origin.distance_to(Vector2(6340,6340)))
+        habitat = lerpf(1.48,.19,smoothstep(460.,1590.,d))
     if id=="brent":
         # Northey and the western saltings. Broad preference, no feeding polygons.
         habitat = 1.6-.95*smoothstep(650.,2100.,origin.distance_to(Vector2(3900,2650)))

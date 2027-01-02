@@ -35,6 +35,9 @@ var ring_size := 1.
 var since_surface := 99.
 var afloat := false
 var feeding_depth := 0.
+var display_wait := 0.
+var feeding_style := 0
+var run_heading := 0.
 
 func flat() -> Vector2:
     return Vector2(pos.x,pos.z)
@@ -56,6 +59,8 @@ func start(reach, id: String, at: Vector2, perch: Vector3):
     yaw = rng.randf_range(-PI,PI)
     phase = rng.randf_range(0.,TAU)
     pos = Vector3(at.x,reach.water.level,at.y)
+    if key=="oystercatcher": feeding_style = hash([identity,"bill"])%3
+    if key=="lapwing": display_wait = rng.randf_range(6.,42.)
     if data.has("vigilance"): next_scan = rng.randf_range(.8,5.)
     post = perch
     afloat = data.guild=="dabbling" and reach.depth(at)>.126
@@ -90,6 +95,10 @@ func arrive(reach):
 func surface(reach, p: Vector2) -> float:
     var level: float = reach.water.level
     match data.guild:
+        "shell": return reach.water.bottom(p)+.152
+        "curlew": return reach.water.bottom(p)+.205
+        "lapwing": return reach.water.bottom(p)+.116
+        "mallard": return maxf(level+.025,reach.water.bottom(p)+.145)
         "shore": return reach.water.bottom(p)+.087
         "pasture": return reach.water.bottom(p)+.078
         "wader": return reach.water.bottom(p)+.296
@@ -105,6 +114,28 @@ func surface(reach, p: Vector2) -> float:
 func forage(reach):
     var d: float = reach.depth(flat())
     match data.guild:
+        "shell":
+            if action!="walk": change("walk",rng.randf_range(1.2,4.))
+            elif rng.randf()<.26: change("peck",.55)
+            elif feeding_style==0 and d<=0.: change("hammer",rng.randf_range(1.6,2.6))
+            elif feeding_style==1 and d>=-.018: change("pry",1.64)
+            else: change("probe",1.27)
+        "curlew":
+            if action not in ["walk","wade"]: change("wade" if d>.005 else "walk",rng.randf_range(1.,4.6))
+            elif rng.randf()<.27: change("peck",.76)
+            else: change("probe",rng.randf_range(1.5,3.6))
+        "lapwing":
+            if action=="run": change("peck",.6)
+            elif action=="walk": change("run",rng.randf_range(.6,1.3))
+            else: change("walk",rng.randf_range(1.5,4.))
+        "mallard":
+            if d<=.12:
+                change("graze" if action=="walk" and grazing(reach,flat()) else "walk",rng.randf_range(1.6,4.))
+            elif action=="swim" and d<=.56:
+                change("upend" if d>=.38 else "dabble",rng.randf_range(1.6,3.6))
+            elif action=="swim" and rng.randf()<.48:
+                change("dabble",2.)
+            else: change("swim",rng.randf_range(2.,5.))
         "shore","pasture":
             if action!="walk": change("walk",rng.randf_range(.7,2.8))
             elif key=="knot" and rng.randf()<.32: change("peck",.49)
@@ -186,7 +217,7 @@ func depart(reach, disturbed: bool, threat:=Vector2.INF):
         if q.distance_to(reach.centre)>data.flush+4 and post.y>reach.water.level+.3:
             destination = q
             return_to_post = true
-    if threat==Vector2.INF and leader and leader.action=="fly" and not leader.dormant:
+    if threat==Vector2.INF and leader and leader.action in ["fly","bank"] and not leader.dormant:
         var near := Vector2(leader.goal.x,leader.goal.z)
         var partner: Vector2 = reach.site(rng,near,3.,data,data.flush+4.)
         if partner!=Vector2.INF and partner.distance_to(near)>.85: destination = partner
@@ -208,7 +239,8 @@ func depart(reach, disturbed: bool, threat:=Vector2.INF):
     if disturbed: bend = (flat()-origin).normalized()*minf(v.length()*.48,21.)
     flight_height = minf(7.,v.length()*.135)
     cooldown = 18.
-    change("fly",maxf(1.4,v.length()/data.cruise))
+    var banking: bool = key=="lapwing" and reach.water.clock.date.month in [10,11,12,1,2] and v.length()>23.
+    change("bank" if banking else "fly",maxf(1.4,v.length()/data.cruise))
 
 func transit(reach,t: float):
     var from := Vector2(start_pos.x,start_pos.z)
@@ -282,11 +314,29 @@ func think(reach, dt: float):
     if data.guild=="aerial" and not dormant:
         fish_from_air(reach,t)
         return
-    if action=="fly":
+    if action in ["fly","bank"]:
         transit(reach,t)
         return
     var p := flat()
     var close: bool = p.distance_to(reach.centre)<data.flush
+    if key=="lapwing":
+        display_wait -= dt
+        if action=="display":
+            var u := TAU*t
+            var offset := Vector2(17.*sin(u),10.*(1.-cos(u))).rotated(run_heading)
+            var point := Vector2(start_pos.x,start_pos.z)+offset
+            var h := start_pos.y+sin(PI*t)*(9.+4.*sin(2.*u))
+            pos = Vector3(point.x,maxf(h,reach.water.bottom(point)+.116),point.y)
+            yaw = run_heading+Vector2(17.*cos(u),10.*sin(u)).angle()
+            if t>=1.:
+                if reach.suitable(point,data): forage(reach)
+                else: depart(reach,false)
+            return
+        if display_wait<=0. and not close and not leader and reach.water.clock.date.month in [3,4,5] and reach.water.clock.sun.altitude>0. and reach.suitable(p,data):
+            run_heading = yaw
+            display_wait = rng.randf_range(84.,180.)
+            change("display",7.8)
+            return
     if action in ["spread","perch"]:
         if close or (action=="spread" and t>=1.): depart(reach,close)
         elif t>=1.: change("spread",rng.randf_range(10.,32.))
@@ -300,10 +350,10 @@ func think(reach, dt: float):
         close = false
     # The nearest member can alert the party. Followers aim for suitable
     # patches around the leader's destination, each with a slight delay.
-    if key in ["pintail","brent","knot","starling","greylag","swan"] and cooldown<0.:
-        if close and leader and leader.action!="fly" and not leader.dormant:
+    if key in ["pintail","brent","knot","starling","greylag","swan","mallard","oystercatcher","lapwing"] and cooldown<0.:
+        if close and leader and leader.action not in ["fly","bank"] and not leader.dormant:
             leader.depart(reach,true)
-        if leader and leader.action=="fly" and leader.age>.08+.055*phase:
+        if leader and leader.action in ["fly","bank"] and leader.age>.08+.055*phase:
             close = true
     if action!="dive" and (close or not reach.suitable(p,data)):
         depart(reach,close)
@@ -312,7 +362,8 @@ func think(reach, dt: float):
     var speed: float = data.speed
     if action in ["watch","stir","strike"]: speed = 0.
     if action in ["sieve","dabble","graze"]: speed *= .26
-    if action in ["upend","peck","probe"]: speed = 0.
+    if action=="run": speed *= 4.
+    if action in ["upend","peck","probe","hammer","pry"]: speed = 0.
     if action=="dive": speed *= 2.4
     if speed>0.:
         yaw += sin(phase+age*.84)*dt*.24
@@ -344,7 +395,13 @@ func think(reach, dt: float):
     if action=="swim" and ring_time>1.3 and since_surface>2.4: splash(reach,.5,-.15)
     if action=="sieve" and d>.005 and ring_time>.85: splash(reach,.32,.29)
     if action in ["dabble","upend"] and ring_time>.9: splash(reach,.36,.17)
-    if key=="swan":
+    if key=="curlew" and action in ["walk","wade"]: action = "wade" if d>.005 else "walk"
+    if key=="oystercatcher" and ((action=="hammer" and d>0.) or (action=="pry" and d<-.018)): duration = age
+    if key=="mallard":
+        if (d>.12)!=(action in ["swim","dabble","upend"]): duration = age
+        if action=="upend" and (d<.38 or d>.56): duration = age
+        if action=="graze" and not grazing(reach,p): duration = age
+    elif key=="swan":
         feeding_depth = d
         if action=="upend" and (d<.81 or d>1.18): duration = age
         if action=="dabble" and d>=.81: duration = age

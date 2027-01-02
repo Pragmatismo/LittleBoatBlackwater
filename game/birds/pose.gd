@@ -56,7 +56,7 @@ func link(id: String,a: Vector3,b: Vector3,r: float):
     part(id,a,Basis(along,side,side.cross(along).normalized()*r))
 
 func neck(root: Vector3,knee: Vector3,tip: Vector3,r: float):
-    if rig.key in ["pintail","blackhead","brent","grebe","knot","starling"]:
+    if rig.key in ["pintail","blackhead","brent","grebe","knot","starling","curlew","lapwing","oystercatcher","mallard"]:
         link("neck",root,tip,r)
         return
     if rig.key=="greylag":
@@ -88,14 +88,17 @@ func wings(beat: float,amount: float,angle: float,spread: bool):
 
 func feet(b,air: float,phase: float):
     var long_leg: bool = b.key=="egret"
-    var height: float = {"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11,"greylag":.235,"swan":.33,"knot":.087,"starling":.078}[b.key]
+    var height: float = {"curlew":.205,"lapwing":.116,"oystercatcher":.152,"mallard":.145,"egret":.296,"cormorant":.23,"shelduck":.155,"pintail":.135,"brent":.165,"blackhead":.119,"grebe":.11,"greylag":.235,"swan":.33,"knot":.087,"starling":.078}[b.key]
     var scale := .44 if b.key in ["knot","starling"] else 1.
+    if b.key=="lapwing": scale = .65
+    if b.key=="oystercatcher": scale = .82
+    if b.action=="run": phase *= 2.8
     if b.key=="greylag": scale = 1.48
     if b.key=="swan": scale = 1.86
     for side in [-1.,1.]:
         var hip := Vector3(-.036,-.039,.033*side)*scale
         var toe := Vector3(-.018*scale,-height+.006,hip.z)
-        if b.action in ["stalk","wade","sieve","walk","graze"]:
+        if b.action in ["stalk","wade","sieve","walk","graze","run"]:
             toe.x += .051*scale*sin(phase)*side
             toe.y += .033*scale*maxf(0.,cos(phase)*side)
         elif b.action=="stir" and side>0.:
@@ -142,9 +145,9 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     if b.key in ["harrier","peregrine"]:
         raptor_pose(b,at,yaw,time)
         return
-    var airborne: bool = b.action in ["fly","hover","flypatrol","plunge"]
+    var airborne: bool = b.action in ["fly","hover","flypatrol","plunge","bank","display"]
     var air := 1. if airborne else 0.
-    var beat: float = time*TAU*{"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"greylag":3.35,"swan":2.65,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
+    var beat: float = time*TAU*{"mallard":5.6,"curlew":3.8,"lapwing":3.5,"oystercatcher":5.,"egret":3.15,"tern":4.2,"cormorant":3.65,"shelduck":4.4,"pintail":5.3,"brent":4.1,"greylag":3.35,"swan":2.65,"blackhead":3.4,"grebe":6.1,"knot":7.3,"starling":8.4}[b.key]+b.phase
     var phase: float = time*6.+b.phase
     var angle := .62
     var pitch := 0.
@@ -169,10 +172,15 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     if b.action=="dive": pitch = -.94*sin(PI*minf(1.,t*6.))+.64*smoothstep(.85,.98,t)*(1.-smoothstep(.98,1.,t))
     if b.action in ["perch","spread"]: pitch = .61
     if spread: amount = smoothstep(0.,.7,minf(t,1.-t)*b.duration)
-    if b.action=="fly" and b.key!="tern":
+    if b.action in ["fly","display","bank"] and b.key!="tern":
         air = smoothstep(0.,.43,minf(t,1.-t)*b.duration)
         amount = .18+.82*air
         pitch = .16*cos(t*PI)
+    if b.action=="display":
+        bank = air*(.49+.72*sin(2.*TAU*t))
+        pitch = air*(.28*cos(PI*t)+.43*cos(2.*TAU*t))
+    elif b.action=="bank":
+        bank = air*.77*sin(TAU*t)
     if airborne: at.y += .018*cos(beat)*air
     frame = Transform3D(Basis(UP,-yaw)*Basis(Z,pitch)*Basis(Vector3.RIGHT,bank),at)
     float_amount = 1. if b.action in ["swim","dive","upend","dabble"] or (b.action=="sieve" and b.afloat) else 0.
@@ -182,6 +190,40 @@ func pose(b,at: Vector3,yaw: float,time: float,t: float,detail: bool):
     var nod := 0.
     var head := Vector3.ZERO
     match b.key:
+        "curlew","lapwing","oystercatcher":
+            var height: float = {"curlew":.205,"lapwing":.116,"oystercatcher":.152}[b.key]
+            var tip: Vector3 = {"curlew":Vector3(.166,-.056,0),"lapwing":Vector3(.062,-.005,0),"oystercatcher":Vector3(.117,-.003,0)}[b.key]
+            var dip := 0.
+            var sink := .0
+            match b.action:
+                "peck": dip = pow(maxf(0.,sin(PI*t)),2.)
+                "probe":
+                    dip = smoothstep(0.,.32,minf(t,1.-t))
+                    sink = .033+.009*sin(TAU*t*4.)
+                "hammer","pry":
+                    dip = smoothstep(0.,.21,minf(t,1.-t))
+                    sink = -.012
+                    part("shell",Vector3(.226,-height+.006,0))
+                    if b.action=="hammer": dip *= .82+.18*cos(TAU*6.*t)
+                    else: aim = .085*sin(TAU*t*3.)
+            nod = lerpf(-.12,-1.03,dip)*(1.-air)
+            var x: float = .226 if b.key=="oystercatcher" else rig.length_m*1.57
+            var target := Vector3(x,-height-sink,0)-Basis(UP,aim)*Basis(Z,nod)*tip
+            var l: float = rig.length_m
+            head = Vector3(l*.87,l*.75+.005*sin(phase*2.),0).lerp(target,dip).lerp(Vector3(l*1.36,l*.19,0),air)
+            neck(Vector3(l*.63,.015,0),head*.6,head,rig.head*.72)
+        "mallard":
+            var edge: float = minf(t,1.-t)*b.duration
+            var feed := smoothstep(0.,.5,edge)
+            head = Vector3(.163,.141+.005*sin(phase),0)
+            if b.action=="graze" or b.action=="dabble":
+                var y := -.048 if b.action=="graze" else -.019
+                head = head.lerp(Vector3(.258,y,0),feed)
+                aim += .45*sin(phase)*feed
+                nod = -.83*feed
+            if b.action=="upend": head = head.lerp(Vector3(.31,.033,0),feed)
+            head = head.lerp(Vector3(.29,.038,0),air)
+            neck(Vector3(.12,.024,0),head*.6,head,.036)
         "knot","starling":
             var depth := pow(sin(PI*t),1.65) if b.action in ["probe","peck"] else 0.
             var bob := .005*sin(phase*2.)

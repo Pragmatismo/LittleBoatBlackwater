@@ -44,7 +44,8 @@ func habitat(p: Vector2, data: Dictionary, d: float) -> bool:
     if ground>data.get("floor_max",INF) or ground<data.get("floor_min",-INF): return false
     # Greylags use water and raised grazing ground. Exclude bare drying mud.
     if data.guild=="greylag" and d<=.191 and ground<=1.25: return false
-    if (data.has("vigilance") or data.guild=="swan") and occupied.is_valid() and occupied.call(p):
+    if data.guild=="mallard" and d<.12 and ground<.72: return false
+    if (data.has("vigilance") or data.guild in ["swan","lapwing","mallard","shell","curlew"]) and occupied.is_valid() and occupied.call(p):
         return false
     return not water.margin.blocks(p)
 
@@ -108,6 +109,7 @@ func populate(index: Vector2i, arriving:=false):
         if at==NONE and perch==Vector3.INF: continue
         var lead: Bird
         var count := int(data.company)
+        if key=="lapwing" and water.clock.date.month in [3,4,5,6]: count = 2
         if count>2: count = rng.randi_range(count/2,count)
         var placed := PackedVector2Array()
         for n in count:

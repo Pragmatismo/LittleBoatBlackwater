@@ -165,7 +165,7 @@
     "game_plate": null
   },
   "curlew": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Creek margins and wet pasture",
     "group": "loose",
     "tide_rule": "flat",
@@ -184,7 +184,7 @@
       "swim": "off",
       "hammer": "off",
       "pry": "off",
-      "walk": "off",
+      "walk": "routine",
       "run": "off",
       "display": "off",
       "flip": "off",
@@ -217,7 +217,61 @@
       "BTO 296",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/curlew.webp",
+    "forms": {
+      "curlew": "Adult"
+    },
+    "blackwater_counts": {
+      "2017": [
+        820,
+        936,
+        1200,
+        598,
+        null,
+        null,
+        null,
+        177,
+        495,
+        1548,
+        601,
+        758
+      ],
+      "2018": [
+        1097,
+        897,
+        482,
+        232,
+        null,
+        null,
+        null,
+        405,
+        1050,
+        1357,
+        1038,
+        976
+      ],
+      "2019": [
+        921,
+        914,
+        1077,
+        240,
+        null,
+        null,
+        null,
+        451,
+        582,
+        1054,
+        948,
+        943
+      ]
+    },
+    "live_actions": [
+      "walk",
+      "wade",
+      "probe",
+      "peck",
+      "fly"
+    ]
   },
   "whimbrel": {
     "implemented": false,
@@ -436,7 +490,7 @@
     "game_plate": null
   },
   "oystercatcher": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Shell banks and mussel beds",
     "group": "flock",
     "tide_rule": "flat",
@@ -455,7 +509,7 @@
       "swim": "off",
       "hammer": "routine",
       "pry": "routine",
-      "walk": "off",
+      "walk": "routine",
       "run": "off",
       "display": "off",
       "flip": "off",
@@ -485,10 +539,66 @@
       "Maylandsea",
       "Heybridge"
     ],
-    "game_plate": null
+    "game_plate": "june/oystercatcher.webp",
+    "forms": {
+      "oystercatcher": "Summer · black throat",
+      "oystercatcher_winter": "Winter · white collar"
+    },
+    "blackwater_counts": {
+      "2017": [
+        1295,
+        509,
+        839,
+        670,
+        null,
+        null,
+        null,
+        626,
+        722,
+        846,
+        1114,
+        764
+      ],
+      "2018": [
+        1100,
+        1362,
+        560,
+        420,
+        null,
+        null,
+        null,
+        327,
+        506,
+        485,
+        812,
+        565
+      ],
+      "2019": [
+        1000,
+        616,
+        669,
+        383,
+        null,
+        null,
+        null,
+        572,
+        586,
+        538,
+        1248,
+        351
+      ]
+    },
+    "live_actions": [
+      "walk",
+      "hammer",
+      "pry",
+      "probe",
+      "peck",
+      "fly"
+    ]
   },
   "lapwing": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Grazing marsh and damp fields",
     "group": "mass",
     "tide_rule": "marsh",
@@ -508,7 +618,7 @@
       "hammer": "off",
       "pry": "off",
       "walk": "routine",
-      "run": "off",
+      "run": "routine",
       "display": "occasional",
       "flip": "off",
       "dabble": "off",
@@ -540,7 +650,63 @@
       "BTO 296",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/lapwing.webp",
+    "forms": {
+      "lapwing": "Spring · dark throat",
+      "lapwing_winter": "Winter · pale throat"
+    },
+    "blackwater_counts": {
+      "2017": [
+        7004,
+        11503,
+        457,
+        163,
+        null,
+        null,
+        null,
+        215,
+        561,
+        1032,
+        865,
+        1513
+      ],
+      "2018": [
+        3912,
+        5851,
+        116,
+        58,
+        null,
+        null,
+        null,
+        116,
+        252,
+        284,
+        4964,
+        3636
+      ],
+      "2019": [
+        3708,
+        4374,
+        315,
+        114,
+        null,
+        null,
+        null,
+        258,
+        339,
+        1061,
+        2883,
+        5019
+      ]
+    },
+    "live_actions": [
+      "walk",
+      "run",
+      "peck",
+      "bank",
+      "display",
+      "fly"
+    ]
   },
   "golden": {
     "implemented": false,
@@ -864,7 +1030,7 @@
     "game_plate": null
   },
   "mallard": {
-    "implemented": false,
+    "implemented": true,
     "habitat": "Town water and quiet creeks",
     "group": "loose",
     "tide_rule": "shelter",
@@ -883,7 +1049,7 @@
       "swim": "routine",
       "hammer": "off",
       "pry": "off",
-      "walk": "off",
+      "walk": "occasional",
       "run": "off",
       "display": "off",
       "flip": "off",
@@ -913,7 +1079,64 @@
       "Heybridge",
       "Basin walk"
     ],
-    "game_plate": null
+    "game_plate": "june/mallard.webp",
+    "forms": {
+      "mallard": "Drake · green head",
+      "mallard_hen": "Duck · mottled brown",
+      "mallard_eclipse": "Eclipse · yellow bill"
+    },
+    "blackwater_counts": {
+      "2017": [
+        383,
+        198,
+        334,
+        350,
+        null,
+        null,
+        null,
+        34,
+        119,
+        306,
+        512,
+        463
+      ],
+      "2018": [
+        337,
+        240,
+        167,
+        180,
+        null,
+        null,
+        null,
+        88,
+        422,
+        269,
+        414,
+        247
+      ],
+      "2019": [
+        466,
+        204,
+        321,
+        220,
+        null,
+        null,
+        null,
+        160,
+        372,
+        387,
+        385,
+        304
+      ]
+    },
+    "live_actions": [
+      "swim",
+      "dabble",
+      "upend",
+      "walk",
+      "graze",
+      "fly"
+    ]
   },
   "teal": {
     "implemented": false,

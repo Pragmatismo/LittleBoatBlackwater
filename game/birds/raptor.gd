@@ -6,7 +6,7 @@ const SITES := {
     "harrier": [Vector2(3690,2530),Vector2(4350,3020),Vector2(6200,5900)],
     "peregrine": [Vector2(3510,2450),Vector2(2760,2020),Vector2(7600,3190)]
 }
-const QUARRY := ["knot","starling","blackhead"]
+const QUARRY := ["knot","starling","blackhead","lapwing"]
 var anchor := Vector2.INF
 var slot := -1
 var active := false
@@ -220,9 +220,9 @@ func disturb(r,flights):
     if falcon_pass and action not in ["stoop","pursue"]: return
     var radius := 62. if falcon_pass else 29.
     for b in r.birds:
-        if b.dormant or b.retiring or b.cooldown>0. or b.action in ["fly","dive"]: continue
+        if b.dormant or b.retiring or b.cooldown>0. or b.action in ["fly","dive","bank","display"]: continue
         var wary: bool = b.data.has("vigilance") and b.action in ["graze","walk"]
-        if not wary and b.key not in QUARRY and b.key not in ["pintail","shelduck"]: continue
+        if not wary and b.key not in QUARRY and b.key not in ["pintail","shelduck","mallard","oystercatcher","curlew"]: continue
         if not approaching(b.pos,radius) or not clear_view(r,b.pos+Vector3.UP*.1): continue
         if wary:
             b.change("watch",2.8)

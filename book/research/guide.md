@@ -140,7 +140,7 @@ Proposed AI · mass · tide rule flat · routine probe peck · occasional bank e
 
 ## Curlew · *Numenius arquata*
 
-**In game · No**  |  Names · Eurasian curlew  |  Creek margins and wet pasture
+**In game · Yes**  |  Names · Eurasian curlew  |  Creek margins and wet pasture
 
 Calendar estimate · `333211233333`  |  UK guide · January to December
 
@@ -154,9 +154,31 @@ Streaked brown throughout the year. A long, unbroken curve of bill and a compara
 
 Local evidence · Northey (presence), Maylandsea (presence), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
 
-Proposed AI · loose · tide rule flat · routine probe peck · occasional wade. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · loose · tide rule flat · routine walk probe peck · occasional wade. Also fly, rest, preen and roost. Other actions off.
 
 [Eurasian Curlew.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/curlew.webp)
+
+Blackwater 2017 · 820 / 936 / 1200 / 598 / – / – / – / 177 / 495 / 1548 / 601 / 758
+
+Blackwater 2018 · 1097 / 897 / 482 / 232 / – / – / – / 405 / 1050 / 1357 / 1038 / 976
+
+Blackwater 2019 · 921 / 914 / 1077 / 240 / – / – / – / 451 / 582 / 1054 / 948 / 943
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://wwrg.org.uk/species/curlew) · Mudflat encounters only. The long bill is a single representative adult length. No sex assignment from bill size, prey inventory or guaranteed catch.
+
+[Adult](../../game/book/june/curlew.webp)
+
+**Walking** — Follow the grey legs across the mud. The head travels a little ahead of each step as the bird searches for another place to try.
+
+**Wading** — In ankle-deep water a curlew can keep working the edge as it shifts with the tide.
+
+**Probing the ground** — Watch how far that curved bill goes in. Its sensitive tip can find buried food by touch. Sometimes the bird works the same spot for several seconds.
+
+**Pecking** — Even a bird with such a splendid probing tool will take an easy meal from the surface.
+
+**In flight** — Look for the white wedge running up the back. The curved bill still shows against the sky as the bird stretches out its neck.
 
 ## Whimbrel · *Numenius phaeopus*
 
@@ -240,7 +262,7 @@ Proposed AI · flock · tide rule pool · routine sweep wade · occasional peck 
 
 ## Oystercatcher · *Haematopus ostralegus*
 
-**In game · No**  |  Names · Eurasian oystercatcher  |  Shell banks and mussel beds
+**In game · Yes**  |  Names · Eurasian oystercatcher  |  Shell banks and mussel beds
 
 Calendar estimate · `332222233333`  |  UK guide · January to December
 
@@ -254,13 +276,39 @@ Black over white, with a vermilion bill. A small white collar appears on adults 
 
 Local evidence · Maylandsea (presence), Heybridge (presence)
 
-Proposed AI · flock · tide rule flat · routine hammer pry peck · occasional probe. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · flock · tide rule flat · routine walk hammer pry peck · occasional probe. Also fly, rest, preen and roost. Other actions off.
 
 [Haematopus ostralegus He.jpg](https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/oystercatcher.webp)
 
+Blackwater 2017 · 1295 / 509 / 839 / 670 / – / – / – / 626 / 722 / 846 / 1114 / 764
+
+Blackwater 2018 · 1100 / 1362 / 560 / 420 / – / – / – / 327 / 506 / 485 / 812 / 565
+
+Blackwater 2019 · 1000 / 616 / 669 / 383 / – / – / – / 572 / 586 / 538 / 1248 / 351
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://doi.org/10.1080/00063657109476289) · See also [individual specialisation](https://doi.org/10.1111/j.1558-5646.2009.00859.x). Model individual preferences for hammering exposed shells, prising at the wet edge or probing soft ground. A small shell represents a feeding attempt. No surveyed mussel beds, bill wear or catch rate.
+
+[Summer · black throat](../../game/book/june/oystercatcher.webp)
+
+[Winter · white collar](../../game/book/june/oystercatcher_winter.webp)
+
+**Walking** — Follow the pink legs along the strand. A promising shell can bring the whole business to a sudden halt.
+
+**Hammering a shell** — A short lift and a smart blow, then another in much the same place. The aim is to break through the shell.
+
+**Prising open a shell** — A mussel under water may gape a fraction. Watch the bill slip between the valves. The bird can cut the muscle that holds them shut.
+
+**Probing the ground** — Some individuals make a speciality of worms. The bill disappears into the mud and comes up remarkably clean.
+
+**Pecking** — A quick pick at the surface takes only a moment. Try following one bird to see which feeding trick it favours.
+
+**In flight** — As the wings open, a white stripe appears along each black wing. The orange bill points out the direction of travel.
+
 ## Lapwing · *Vanellus vanellus*
 
-**In game · No**  |  Names · Northern lapwing, peewit  |  Grazing marsh and damp fields
+**In game · Yes**  |  Names · Northern lapwing, peewit  |  Grazing marsh and damp fields
 
 Calendar estimate · `333221122333`  |  UK guide · January to December
 
@@ -274,9 +322,35 @@ A fine crest and round-ended wings. Green and violet gloss up close, a whiter th
 
 Local evidence · Northey (presence), WeBS (>1000), Heybridge (presence), BTO 296 (presence), Basin walk (presence)
 
-Proposed AI · mass · tide rule marsh · routine peck walk · occasional bank display. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · mass · tide rule marsh · routine peck walk run · occasional bank display. Also fly, rest, preen and roost. Other actions off.
 
 [Northern-Lapwing-Vanellus-vanellus.jpg](https://commons.wikimedia.org/wiki/File:Northern-Lapwing-Vanellus-vanellus.jpg) · Andreas Trepte, www.avi-fauna.info · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/lapwing.webp)
+
+Blackwater 2017 · 7004 / 11503 / 457 / 163 / – / – / – / 215 / 561 / 1032 / 865 / 1513
+
+Blackwater 2018 · 3912 / 5851 / 116 / 58 / – / – / – / 116 / 252 / 284 / 4964 / 3636
+
+Blackwater 2019 · 3708 / 4374 / 315 / 114 / – / – / – / 258 / 339 / 1061 / 2883 / 5019
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.northyorkmoors.org.uk/wildlife-and-habitats/birds/lapwing) · See [seasonal dress](https://www.garden-birds.co.uk/birds/lapwing.html). A raised margin approximates short damp turf. Small parties, spring display circuits and winter banking on departure represent some of the movements. The game does not model nest sites or whole winter counts.
+
+[Spring · dark throat](../../game/book/june/lapwing.webp)
+
+[Winter · pale throat](../../game/book/june/lapwing_winter.webp)
+
+**Walking** — The crest bobs along above the short grass. Watch for a pause while the bird looks for movement at its feet.
+
+**Running** — A little rush, a stop, then a look round. A lapwing hunts largely by sight.
+
+**Pecking** — The short bill picks at worms and insects close to the surface.
+
+**Banking with the flock** — A turning party goes from dark to almost white as the broad wings tip and show their undersides.
+
+**Displaying** — In spring a male climbs, tips over and comes sweeping back across the field. The tumbling flight advertises a territory and helps attract a mate.
+
+**In flight** — The rounded outer wings make a wonderfully floppy silhouette. Look for the white tail with its dark end band.
 
 ## Golden plover · *Pluvialis apricaria*
 
@@ -400,7 +474,7 @@ Proposed AI · loose · tide rule flat · routine flip peck run · occasional pr
 
 ## Mallard · *Anas platyrhynchos*
 
-**In game · No**  |  Names · Wild duck  |  Town water and quiet creeks
+**In game · Yes**  |  Names · Wild duck  |  Town water and quiet creeks
 
 Calendar estimate · `222222222222`  |  UK guide · January to December
 
@@ -414,9 +488,37 @@ The drake has a bottle-green head, white collar and curled tail feathers. In sum
 
 Local evidence · Heybridge (presence), Basin walk (presence)
 
-Proposed AI · loose · tide rule shelter · routine swim dabble upend · occasional graze. Also fly, rest, preen and roost. Other actions off.
+Proposed AI · loose · tide rule shelter · routine swim dabble upend · occasional graze walk. Also fly, rest, preen and roost. Other actions off.
 
 [Anas platyrhynchos male female quadrat.jpg](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg) · Richard Bartz · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · [Game copy](../../game/book/plates/mallard.webp)
+
+Blackwater 2017 · 383 / 198 / 334 / 350 / – / – / – / 34 / 119 / 306 / 512 / 463
+
+Blackwater 2018 · 337 / 240 / 167 / 180 / – / – / – / 88 / 422 / 269 / 414 / 247
+
+Blackwater 2019 · 466 / 204 / 321 / 220 / – / – / – / 160 / 372 / 387 / 385 / 304
+
+**Field notes · implemented actions**
+
+[Behaviour source](https://www.allaboutbirds.org/guide/Mallard/id) · See [Canal & River Trust](https://canalrivertrust.org.uk/things-to-do/canal-and-river-wildlife/a-spotters-guide-to-waterway-wildlife/duck/mallard) on feeding. Use sheltered margins, hen and drake plumages and a summer eclipse curve. Colour is not a test of flight ability. Ground elevation stands in for grass.
+
+[Drake · green head](../../game/book/june/mallard.webp)
+
+[Duck · mottled brown](../../game/book/june/mallard_hen.webp)
+
+[Eclipse · yellow bill](../../game/book/june/mallard_eclipse.webp)
+
+**Swimming** — The feet paddle out of sight. Look for a blue panel edged with white on the folded wing of either sex.
+
+**Dabbling** — The front end dips, the back stays fairly level. The bill sifts food from the surface and the shallows.
+
+**Feeding tail up** — The tail rises like a little pennant. With its feet paddling for balance the duck can now reach farther down.
+
+**Walking** — Out on the bank the same broad feet give the duck a rolling walk.
+
+**Grazing** — Watch the bill nip at the grass as the duck takes a few short steps.
+
+**In flight** — A sudden lift off the water opens a fine view of the blue wing panels. During the annual wing moult mallards spend several weeks unable to fly.
 
 ## Teal · *Anas crecca*
 

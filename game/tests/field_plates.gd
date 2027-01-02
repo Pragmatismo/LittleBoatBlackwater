@@ -57,7 +57,8 @@ func print_study(form: String) -> Error:
 
 func _initialize():
     var forms = JSON.parse_string(FileAccess.get_file_as_string("res://book/june.json"))
-    var actions := {"kingfisher":"perch","harrier":"glide","peregrine":"glide","egret":"stalk","tern":"flypatrol","cormorant":"perch","shelduck":"wade",
+    var actions := {"curlew":"walk","lapwing":"walk","mallard":"swim","oystercatcher":"walk",
+        "kingfisher":"perch","harrier":"glide","peregrine":"glide","egret":"stalk","tern":"flypatrol","cormorant":"perch","shelduck":"wade",
         "greylag":"watch","swan":"swim","knot":"walk","starling":"walk","pintail":"swim","brent":"walk","blackhead":"walk","grebe":"swim"}
     for key in actions:
         var only := OS.get_cmdline_user_args()

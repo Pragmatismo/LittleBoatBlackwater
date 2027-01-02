@@ -364,6 +364,16 @@
         "author": "Andreas Trepte, www.avi-fauna.info",
         "license": "CC BY-SA 2.5",
         "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "forms": {
+        "curlew": "Adult"
+      },
+      "observations": {
+        "Walking": "Follow the grey legs across the mud. The head travels a little ahead of each step as the bird searches for another place to try.",
+        "Wading": "In ankle-deep water a curlew can keep working the edge as it shifts with the tide.",
+        "Probing the ground": "Watch how far that curved bill goes in. Its sensitive tip can find buried food by touch. Sometimes the bird works the same spot for several seconds.",
+        "Pecking": "Even a bird with such a splendid probing tool will take an easy meal from the surface.",
+        "In flight": "Look for the white wedge running up the back. The curved bill still shows against the sky as the bird stretches out its neck."
       }
     },
     {
@@ -449,6 +459,18 @@
         "author": "Andreas Trepte, www.avi-fauna.info",
         "license": "CC BY-SA 2.5",
         "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "forms": {
+        "oystercatcher": "Summer · black throat",
+        "oystercatcher_winter": "Winter · white collar"
+      },
+      "observations": {
+        "Walking": "Follow the pink legs along the strand. A promising shell can bring the whole business to a sudden halt.",
+        "Hammering a shell": "A short lift and a smart blow, then another in much the same place. The aim is to break through the shell.",
+        "Prising open a shell": "A mussel under water may gape a fraction. Watch the bill slip between the valves. The bird can cut the muscle that holds them shut.",
+        "Probing the ground": "Some individuals make a speciality of worms. The bill disappears into the mud and comes up remarkably clean.",
+        "Pecking": "A quick pick at the surface takes only a moment. Try following one bird to see which feeding trick it favours.",
+        "In flight": "As the wings open, a white stripe appears along each black wing. The orange bill points out the direction of travel."
       }
     },
     {
@@ -466,6 +488,18 @@
         "author": "Andreas Trepte, www.avi-fauna.info",
         "license": "CC BY-SA 2.5",
         "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "forms": {
+        "lapwing": "Spring · dark throat",
+        "lapwing_winter": "Winter · pale throat"
+      },
+      "observations": {
+        "Walking": "The crest bobs along above the short grass. Watch for a pause while the bird looks for movement at its feet.",
+        "Running": "A little rush, a stop, then a look round. A lapwing hunts largely by sight.",
+        "Pecking": "The short bill picks at worms and insects close to the surface.",
+        "Banking with the flock": "A turning party goes from dark to almost white as the broad wings tip and show their undersides.",
+        "Displaying": "In spring a male climbs, tips over and comes sweeping back across the field. The tumbling flight advertises a territory and helps attract a mate.",
+        "In flight": "The rounded outer wings make a wonderfully floppy silhouette. Look for the white tail with its dark end band."
       }
     },
     {
@@ -585,6 +619,19 @@
         "author": "Richard Bartz",
         "license": "CC BY-SA 2.5",
         "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+      },
+      "forms": {
+        "mallard": "Drake · green head",
+        "mallard_hen": "Duck · mottled brown",
+        "mallard_eclipse": "Eclipse · yellow bill"
+      },
+      "observations": {
+        "Swimming": "The feet paddle out of sight. Look for a blue panel edged with white on the folded wing of either sex.",
+        "Dabbling": "The front end dips, the back stays fairly level. The bill sifts food from the surface and the shallows.",
+        "Feeding tail up": "The tail rises like a little pennant. With its feet paddling for balance the duck can now reach farther down.",
+        "Walking": "Out on the bank the same broad feet give the duck a rolling walk.",
+        "Grazing": "Watch the bill nip at the grass as the duck takes a few short steps.",
+        "In flight": "A sudden lift off the water opens a fine view of the blue wing panels. During the annual wing moult mallards spend several weeks unable to fly."
       }
     },
     {

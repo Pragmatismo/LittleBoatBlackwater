@@ -4,7 +4,7 @@
 
 ## What changes with the date
 
-Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the fifteen live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
+Try the same reach in January, March and June at midday. Compare similar tidal heights. Use **F2** for the date and **C** inside the Companion for the calendar. Rust dots mark the nineteen live species. **G** opens the last sighting and **B** compares the model studies with the photograph. Adult plumages change at different times for different individuals. Look for both kinds of gull in August. A drake pintail can already be in fine breeding colours in midwinter.
 
 ### Evidence and limits
 
@@ -17,7 +17,7 @@ The [Companion calendar](../../book/player/fields.psv) estimates when to look in
 1. `season.gd` assigns the four calendar bands weights of 0, 0.11, 0.67 and 1 and divides by the highest band for that species. For each month take the median of available counts across years. Multiply the band weight by `0.65 + 0.35 × sqrt(monthly median / highest monthly median)` where measured. This modest correction keeps an unusual single count from dictating the whole season.
 2. Interpolate from mid-month towards the neighbouring month using the local civil date and actual month length. Fade to zero at the edge of an excluded month. This is a game cutoff for scarce visitors. Twilight reduces activity in four steps between solar altitudes of −6° and +4°. Cormorants on suitable posts get a separate resting opportunity.
 3. Multiply by the territory density and a broad preference around Northey for brents. Compare with a fixed random draw for the cell and species. The same site can persist through the season. The boat still has to get close enough to see it. Local groups are compressed, with up to eight brents or four pintails.
-4. Each adult has a stable moult threshold, compared with the interpolated monthly `dress` curve. These curves and the pintail sex split are illustrations. A bird changes between finished models, with a mixture of plumages across the population. No continuous feather growth, juveniles, nesting or breeding success is simulated.
+4. Each adult has a stable moult threshold, compared with the interpolated monthly `dress` curve. These curves and the pintail and mallard sex splits are illustrations. A bird changes between finished models, with a mixture of plumages across the population. No continuous feather growth, juveniles, nesting or breeding success is simulated.
 
 Run `godot --headless --path game --script tests/seasons_test.gd` for 216 samples on the regional bed, three dates a month at six positions. Totals include repeat visits and cannot be compared with census totals. The test also isolates shallow feeding, disturbance, dives, winter dress, seasonal overlap, leap day and darkness on controlled patches.
 
@@ -72,10 +72,23 @@ Run `godot --headless --path game --script tests/raptor_test.gd` to exercise the
 
 The manager samples the same bottom and water level as the boat, excludes blocked surfaces and bisects across depth changes to find shallow edges. Pier positions come from the scenery builder. Instant waits reset the population. During normal travel the manager checks one cell each 100 ms, trying vacant habitats after a 12 cm change or a change of twilight band. Existing cells wait until the next tide or light check across midnight. A date jump rebuilds the population. Arrivals on newly suitable ground fly in from outside the draw radius. This is a depth proxy for habitat. Food availability, nest sites, salinity and sediment are not simulated.
 
+## Shore and pasture
+
+The four new species use the local 64-bird budget. Their Blackwater count series have gaps in May, June and July. Those months retain the field calendar weights. The thresholds below are design choices. Measurements of individual feeding depths and local feeding success would be needed to calibrate them.
+
+* Each oystercatcher gets a repeatable feeding preference. Hammering needs exposed ground. Prising needs water or a margin within 18 mm of it. Both can fall back to probing and all can pick at the surface. The shell is a temporary visual cue. We have no mussel-bed survey.
+* Curlews alternate searching with stationary probes or quick pecks. A moving tide changes walking to wading. The model uses a single representative adult bill length.
+* Lapwings use raised ground as a proxy for grazed marsh. In March to May a party leader represents a displaying male in daylight. In October to February longer departures show banking, including after a disturbance. These are small parties with separate paths. A harrier can put them up and a peregrine may select one for pursuit.
+* Mallards favour the upper river and Lawling Creek. Water deeper than 12 cm switches the walking bird to swimming. In 38–56 cm a feeding bird tips up. Deeper water still allows surface feeding. An eclipse drake retains a yellow bill. We do not yet track individual flightless moult periods.
+
 ## Following a bird
 
 | Bird | Sequence to look for | Visual cue |
 | --- | --- | --- |
+| Oystercatcher | Follow one individual through several feeding stops | Orange bill, pink legs and a white winter collar |
+| Mallard | Graze, swim, dabble or tip up | Blue wing panel and the drake’s yellow bill even in eclipse |
+| Curlew | Walk, wade, stop and probe | Downcurved bill and white wedge up the back in flight |
+| Lapwing | Run, peck and pause, spring tumbling or winter banking | Crest, broad wings, pale winter throat |
 | Kingfisher | Wait, look down, plunge and return, sometimes hover | Blue rump in low flight, white throat, orange on the adult female’s lower bill |
 | Marsh harrier | Work low across the marsh, turn and glide | Long wings held in a shallow V, cream crown on the female, grey panels on the male |
 | Peregrine | Circle, stoop or pursue, then pull out | Pointed wings swept back in a dive, black moustache, barred belly |
