@@ -1,11 +1,16 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — review the Northey and Mundon habitat candidates and first planting pass against seasonal photographs. Keep the two winter flight checks on the sailing list. Nineteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
+**Next up** — finish the natural landscape for the first game, then return to Aquarius. Nineteen bird species follow the calendar. The map and simulation registers below retain the longer-term work.
 
-1. [Atmospherics](#atmospherics) · water, waves, weather and power
-2. [Mapping](#mapping) · bed evidence and shoreline detail
-3. [Landscape](#landscape) · wildlife, habitats and local history
-4. [Human landscape](#human-landscape) · later work on boats, people and lights
+## First game priorities
+
+1. **[Natural landscape](#landscape).** Finish the remaining birds, habitat integration, strandlines and drifting leaves, insects and frost. Keep further nature detail and the major audio pass for later.
+2. **[Aquarius](#aquarius-controls-and-equipment).** Refine moving around aboard, controls, UI, equipment and screens.
+3. **[Mapping](#mapping).** Start with usable landings. Follow with distinctive landmarks, then give the remaining shore a lighter pass.
+4. **[Human landscape](#human-landscape).** Place marks and signs first, then recognisable boats at their moorings.
+5. **[Story tools](#story-tools).** Build the tools for authoring the plot and playable missions once the places and interactions work.
+
+[Atmospherics](#atmospherics) covers the underlying water, waves, weather and power simulation. Keep its outstanding checks alongside the relevant work.
 
 A player leaves the Hythe in the light, notices a bank of cloud building, checks the battery and decides whether to go round Osea. Coming home in the dark, they recognise the Plough and find north. On the next trip they look for the same birds on a different stretch of mud because they remember what the tide did.
 
@@ -120,7 +125,36 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 - [x] Share a [lightning channel](lab/weather/README.md#thunder-over-the-estuary) between scene illumination, distance-delayed thunder and the live Companion plate. Provide reduced and disabled flashes independently of sound.
 - [ ] Check night contrast from the wheel, cabin and telescope on a player display. Listen to near and distant thunder against the Force 9 mix.
 
+## Aquarius controls and equipment
+
+- [ ] Revisit Space for climbing onto and off the roof. Make the intended action clear before pressing, with predictable transitions, reliable footing and an easy return to the helm. Test in a swell with the boathook and when switching to the telescope.
+- [ ] Review input conflicts, interaction prompts, UI readability and access to boat screens while underway. Keep the fun of physically moving between helm and chart.
+- [ ] Add useful equipment, storage interactions and working boat screens. Update the Aquarius binder and Companion where appropriate.
+
 ## Mapping
+
+### Order of shoreline work
+
+- [ ] Establish a repeatable landing record. Include approach, turning room, tie-up point or pickup, usable tide window, access, services, contacts and a clear view from the boat. Test arrival, waiting and departure before dressing the site.
+- [ ] Start with the existing Hythe, Osea and Maylandsea berths. Then try Heybridge and a working yard. See the [candidate stops](#candidate-stops).
+- [ ] Next address recognisable landmarks, including the beach huts, Byrhtnoth statue, lock gates and club silhouettes. Finish with a lighter continuous pass over the stretches between them.
+
+### Candidate stops
+
+These are fictional game roles. Check each site against the game bed, structures and local references before adding a berth. A private slip or swinging mooring may suit a meeting by tender.
+
+| Reach | Possible stops | Gameplay role |
+| --- | --- | --- |
+| 02 | Hythe Quay, Downs Road Boatyard, Chandlers Quay | Town errands, running repairs, traditional shipwright |
+| 03 | Maldon Yacht Club cove | Short club trips, dinghies and the wreck |
+| 04 | Heybridge Sea Lock, Blackwater Sailing Club | Lockkeeper, waiting for a passage, club events |
+| 05–06 | Millbeach Marine Club, Goldhanger Sailing Club | Beach huts, small craft, tidal creek collections |
+| 07 | Northey | Arranged wildlife rendezvous offshore |
+| 09 | Osea landing | Booked passenger transfers and island supplies |
+| 11 | Marconi Sailing Club | Mooring pickup, race support and an electronics contact |
+| 13 | Steeple Bay holiday park | Prearranged slipway collection |
+| 14 | Mundon Creek | Possible fictional private farm staging, subject to depth checks |
+| 15 | Blackwater Marina, Harlow (Blackwater) Sailing Club | Heavy refits, parts deliveries and passenger work |
 
 ### Bathymetry and tidal access
 
@@ -173,6 +207,14 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 
 ## Landscape
 
+### Natural landscape for the first game
+
+- [ ] Feed habitat and seasonal cover into existing wildlife decisions. Check short grazing turf, exposed feeding ground, shelter and high-water roosts. Keep uncertain reed and ditch assignments provisional.
+- [ ] Leave broken reeds, wrack and shell patches at recent high-water lines. Let autumn leaves drift out of the Chelmer with the local current, strand and refloat. Bound the active debris count near Aquarius.
+- [ ] Add local, seasonal insect activity around flowers, sheltered water and reeds, responsive to light, warmth, rain and wind.
+- [ ] Add frost to suitable exposed grass, paths and boat surfaces. Show it retreating with warming and sunlight. Keep winter days without frost possible.
+- [ ] Review these effects together from the helm and telescope. Treat further fauna, environmental embellishment and extra seasonal effects as later polish.
+
 ### Seasonal wildlife and the Companion · milestone 6
 
 - [x] Establish June behaviour and telescope identification for shelduck, common tern, cormorant and little egret.
@@ -185,7 +227,7 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 - [x] Add [kingfishers and waterside perches](game/birds/README.md#a-blue-flash-on-the-bank), with adult bill colours, low flight, a directional call, hovering, dives and returns. Test fishing windows against the live tide.
 - [x] Add [oystercatcher, mallard, curlew and lapwing](game/birds/README.md#shore-and-pasture) with individual feeding preferences, seasonal forms, tide-sensitive foraging and spring display flights.
 - [ ] Check the shell strikes, curlew bill contact and lapwing underwing flashes through the glass in motion at normal speed.
-- [ ] Watch both flights on board at 1× and under acceleration. Check the feeding edge, landings, distant contrast and zoom. Check the raptor passes at Northey, extend boat disturbance to large groups and add wing sounds.
+- [ ] Watch both flights on board at 1× and under acceleration. Check the feeding edge, landings, distant contrast and zoom. Check the raptor passes at Northey, extend boat disturbance to large groups and leave wing sounds for the later audio pass.
 - [ ] For each species link evidence, plumage, animations, action captions and the player entry. Update the seasonal calendar, implementation flag and game plate together. Keep distant flock counts affordable and individual birds readable through the glass.
 - [ ] Check wildlife trips and timed missions against daylight, sightlines, weather, depth and return windows. Save the start conditions for retries. Let a missed tide produce a quiet evening aboard where the story allows it.
 
@@ -208,12 +250,21 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 
 ## Human landscape
 
-**Deferred until the natural landscape and its book entries are established.**
+- [ ] First place buoys, channel marks, shoreline markers, notices, landing signs and other cues. Check identification from each approach and through the telescope.
+- [ ] Then populate moorings with stationary boats. Pick a couple of recognisable real designs for a classic small sailing boat and a rowing dinghy. Check how each lies against the pontoon or mooring as the tide changes.
 
-- [ ] Replace placeholder boats by reach. Add moored and passing craft, then attach rigging sounds to the individual boats as marina layouts improve.
+### Later atmosphere and audio
+
+- [ ] Add passing traffic after the static fleet works.
+- [ ] Give audio a dedicated high-effort review when better tools or recordings are available. Revisit wind, rigging on individual boats, motor, water, thunder, bird calls, flock wings, reeds and insects. Check perspective and mix aboard and outside.
 - [ ] Add walkers on the Prom and coastal paths, people at the lock and activity on pontoons. Vary numbers with time, weather and season.
 - [ ] Add occupied windows, pub and quay lights, boat lights and their reflections. Keep dark stretches of coast distinct.
 - [ ] Extend skyglow to individual quays and boat lighting. Test dark adaptation after looking at a screen. Repeat the same watch from Maldon and Osea under clear and overcast skies.
+
+## Story tools
+
+- [ ] Author ordered calls, optional local encounters and timed objectives using shared landing, character and service records. Support conditions such as date, tide, weather and equipment.
+- [ ] Test a short trip with a pickup, a conversation underway and a handover. Capture reproducible starts for story retries and let ordinary missed opportunities have softer consequences.
 
 ## Definition of done for each step
 
