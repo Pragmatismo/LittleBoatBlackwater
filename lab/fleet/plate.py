@@ -4,7 +4,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-source, dest = sys.argv[sys.argv.index('--')+1:]
+source, dest, *study = sys.argv[sys.argv.index('--')+1:]
 def read(f, cols, dtype='<f4'):
     n = int(np.fromfile(f, '<i4', 1)[0])
     return np.fromfile(f, dtype, n*cols).reshape(n,cols)
@@ -54,6 +54,13 @@ def render(name, direction, z, width, height, scale):
     scene.render.resolution_y=height
     scene.render.filepath=dest+'/'+name+'.png'
     bpy.ops.render.render(write_still=True)
-render('cruiser',(10,-18,1.7),.85,1500,788,8.25)
-render('feet',(19,-6,-3),.57,920,752,5.2)
-render('rig',(-6,-20,3),4.1,1060,1450,11.25)
+if study:
+    kind, trim = study
+    if trim == 'sail':
+        render(kind, (-7,-19,3.4), 2.97, 810, 1215, 7.96)
+    else:
+        render(kind+'_yard', (-11,-16,11), .21, 1040, 684, 5.56)
+else:
+    render('cruiser',(10,-18,1.7),.85,1500,788,8.25)
+    render('feet',(19,-6,-3),.57,920,752,5.2)
+    render('rig',(-6,-20,3),4.1,1060,1450,11.25)

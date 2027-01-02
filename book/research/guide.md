@@ -1228,6 +1228,36 @@ That short blade aft is the rudder. On this boat its tip sits well above the sol
 
 ![Twin-keel model](../../game/book/plates/c1_hull.webp)
 
+## Sailing Dinghies
+
+### Laser · ILCA 7
+
+MONOHULL    /    4.23 × 1.37 m
+
+A Laser looks almost empty. One sail, one narrow cockpit and, most useful on a blustery afternoon, a strap to hook your feet under.
+
+**Look for the sailor**
+
+With feet tucked under the strap, the sailor can lean a long way out over the windward side. This is hiking. The further out that weight goes, the more it helps keep the boat upright.
+
+![Laser · ILCA 7 under sail](../../game/book/plates/laser.webp)
+
+![Laser · ILCA 7 ashore](../../game/book/plates/laser_yard.webp)
+
+### Dart 15
+
+MULTIHULL    /    4.54 × 2.13 m
+
+Look between the bows for a little square of river. Two slim hulls carry a platform of stretched fabric called a trampoline. There’s a rudder on each stern.
+
+**Count the wakes**
+
+Watch a Dart pick up speed in a gust. As the windward hull lifts, its wake dwindles to a thread and may vanish altogether. For a moment a boat with two hulls is sailing on one.
+
+![Dart 15 under sail](../../game/book/plates/dart.webp)
+
+![Dart 15 ashore](../../game/book/plates/dart_yard.webp)
+
 [Fleet evidence, identification limits and model choices](boats.md)
 
 ## Daylight · The shape of a year

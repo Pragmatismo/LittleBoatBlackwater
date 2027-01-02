@@ -447,6 +447,7 @@ func _physics_process(dt):
         if water.clock.ended: break
         water.advance(dt)
         craft.tick(dt,steer,throttle if i==0 else 0.0,water)
+        if water.regional: view.cruisers.update(water.level,craft.sea,craft.position)
         view.wake.tick(dt,craft,water)
         view.spray.tick(dt,craft,water)
         wind_sound.sample(craft,view.spray.flush)

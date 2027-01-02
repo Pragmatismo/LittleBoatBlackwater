@@ -135,6 +135,12 @@ def build():
     for title, passage in chapters['bilge_cruiser']:
         notes.extend(["### " + title, passage])
     notes.append("![Twin-keel model](../../game/book/plates/c1_hull.webp)")
+    notes.append("## Sailing Dinghies")
+    assert len(chapters["dinghies"]) == 2
+    for key, (boat, size, passage, heading, detail) in zip(("laser","dart"), chapters["dinghies"]):
+        notes.extend(["### " + boat, size, passage, "**" + heading + "**", detail,
+                      f"![{boat} under sail](../../game/book/plates/{key}.webp)",
+                      f"![{boat} ashore](../../game/book/plates/{key}_yard.webp)"])
     notes.append("[Fleet evidence, identification limits and model choices](boats.md)")
     notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],
                   "The player chart shows each UK civil day, sunrise and sunset, civil, nautical and "

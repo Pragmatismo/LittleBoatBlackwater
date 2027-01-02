@@ -256,6 +256,7 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 
 - [x] Start the [boat-type library and Marconi reference survey](book/research/boats.md) and add the identification spread to the Companion.
 - [x] Place C1 afloat and on timber pads at Marconi. Add the twin-keel spread to Boats.
+- [x] Add D1 and K1 on launching gear and the Sailing Dinghies comparison. Damp the moored cruiser’s response to short chop.
 - [ ] Use zone 11 as the first detailed landing study. Verify the hard, jetty and buildings, then review C1 against the surveyed yard and test the singlehander, beach cat and tender with their supports. Check seasonal mooring rows and the guided departure towards Maldon.
 
 - [ ] First place buoys, channel marks, shoreline markers, notices, landing signs and other cues. Check identification from each approach and through the telescope.

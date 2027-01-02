@@ -20,13 +20,13 @@ Image numbers follow the supplied order. The times identify the screenshot files
 
 ### Model register
 
-**C1 is in game** as static scenery. D1, K1, T1, D2, C2, L1 and R1 are planned. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
+**C1, D1 and K1 are in game** as scenery. T1, D2, C2, L1 and R1 are planned. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
 
 | ID | First model and target | Geometry that has to survive at a distance | Configurations |
 | --- | --- | --- | --- |
 | C1 | Older bilge-keel sloop · 7.6 × 2.7 | Reference 3, rounded topsides, short raised cabin, paired feet, rudder, bow rail and sprayhood | First build. Blue with red trim for the companion’s boat. Cream and faded white variants. Moored, dried out or ashore on pads. |
-| D1 | Laser-style singlehander · 4.2 × 1.4 | Flat narrow deck, small cockpit, one unstayed mast | Blue cover, uncovered or unrigged on a light trolley. |
-| K1 | Dart 15-style beach cat · 4.6 × 2.1 | Slender twin hulls, two beams, trampoline, twin rudders and clear space between bows | Mast up, trampoline cover, beach wheels under both hulls. |
+| D1 | Laser / ILCA 7 singlehander · 4.23 × 1.37 | Flat narrow deck, small cockpit, one unstayed mast | Open on a launching trolley. Full sail in the book. |
+| K1 | Dart 15 beach cat · 4.54 × 2.13 | Slender twin hulls, two beams, trampoline, twin rudders and clear space between bows | Mast up, blue trampoline and beach wheels. Single sail in the book. |
 | T1 | Rigid rowing tender · 2.6 × 1.3 | Blunt transom, rubrail, thwarts, rowlocks, bow painter | Upright in a rack, inverted on grass, afloat or towed later. |
 | D2 | Wayfarer-style doublehander · 4.8 × 1.9 | Deep open cockpit, side benches, stayed mast and jib | Wider trolley, contrasting gunwale, high tented cover or open. |
 | C2 | Larger fin-keel family yacht · 9.4 × 3.2 | Higher coachroof, longer glazing, broad stern and taller rig | Deep-water rows or ashore in a cradle. Give it a distinct hull and deck mould. |
@@ -44,9 +44,17 @@ The [Sirius design comparison](https://www.sirius-yachts.com/choosing-the-best-k
 Our [C1](../../game/fleet/bilge_cruiser.gd) is an original interpretation with three cabin lights per side, teak cockpit and ochre trim. The hull measures 7.60 × 2.70 m at the design stations. Model draught is 1.03 m. These dimensions belong to the artwork. The two demonstration positions are design choices within the game.
 
 - In [cruisers.gd](../../game/fleet/cruisers.gd), use `moor(scene, position, heading, paint)` in deep water or `ashore(scene, position, heading, paint)` on a flat yard before the scene batches props. Coordinates are game X/Z, heading in radians from east towards south and paint is an RGB hex string. Repeated colours share a mesh.
-- The navy boat at (9162, 2896) has a buoy and pennant. Four wind-sea samples set the pose, with a simple grounding limit. The model stays on station at a fixed heading. Wake response, swinging to the stream, contact physics and boarding remain outside this pass.
+- The navy boat at (9162, 2896) has a buoy and pennant. Four wind-sea samples supply targets for heave, pitch and roll. A critically damped response runs on each simulated physics step, with a simple grounding limit. The response speeds are visual tuning choices. A time jump clears the stored motion. The model stays on station at a fixed heading. Wake response, swinging to the stream, contact physics and boarding remain outside this pass.
 - The green boat at (9193, 3112) rests on timber near the top of the hard. Check these places again when the actual slip and mooring plan are surveyed.
 - From the root, `sh lab/fleet/build.sh` exports the same indexed mesh from Godot and renders the three book views with Blender and ImageMagick. The illustrations use studio lighting. Rebuild the text with `python3 book/build.py`. Run `godot --headless --path game --script res://tests/cruiser_test.gd` and the companion test after edits.
+
+### D1 and K1 · Sailing Dinghies
+
+[ILCA Sailing](https://ilcasailing.org/about-the-ilca-boat/) documents the Laser name and the shared hull. The [ILCA handbook](https://www.laserinternational.org/wp-content/uploads/2025/01/HANDBOOK_2025.pdf#page=15) illustrates the hiking strap, rig and foils. [World Sailing](https://www.sailing.org/classes/ilca-7/) identifies the 7 as the original full rig. A sailor hiking to windward increases the righting moment by moving their weight farther out.
+
+The [UK Dart 15 Association](https://dart15.co.uk/the-dart-15.php) and [builder](https://dartcatamaran.com/dart-15) give the dimensions and rig options. Our single-sail boat has a boomless main, shrouds, bridle and twin rudders. Look for the moulded skegs instead of a daggerboard. See the [association buying guide](https://dart15.co.uk/buysell/buyguide.php) and [earlier Sprint 15 brochure](https://dart15.co.uk/buysell/Sprint%2015%20brochure%2028022011.pdf). The windward hull can lift clear when the heeling moment is sufficient. The wake description is an observation to look for on a sailing boat.
+
+The [models](../../game/fleet/dinghy.gd) follow the published hull lengths and beams. The remaining proportions, equipment, colours and placement are illustrative. In-game both are parked beside C1 on the hard with sails and steering gear removed. D1 has a hand trolley, K1 has beach wheels and an aft rest. The two dressed models in the book demonstrate the rigs. There is no sailing AI or simulated crew yet. Run `sh lab/fleet/dinghies.sh` from the root to regenerate all four illustrations, then run the book and cruiser tests.
 
 ### Supporting equipment
 

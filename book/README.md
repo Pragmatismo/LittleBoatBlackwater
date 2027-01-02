@@ -1,6 +1,6 @@
 # A Little Companion to the Blackwater
 
-[Boats of the Blackwater · fleet register and Marconi survey](research/boats.md) · Open **Boats of the Blackwater** on the left contents page aboard Aquarius. Choose **Bilge-keel cruiser** at the foot of the spread for three views of C1.
+[Boats of the Blackwater · fleet register and Marconi survey](research/boats.md) · Open **Boats of the Blackwater** on the left contents page aboard Aquarius. Choose **Bilge-keel cruiser** at the foot of the spread for three views of C1, or **Sailing Dinghies** to compare a Laser (ILCA 7) with a Dart 15 under sail and ashore.
 
 [Botanical research and seasonal values](research/flora.md)
 
