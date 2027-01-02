@@ -2,6 +2,7 @@
 ## small details around the bend cost no draw calls from the launch.
 extends RefCounted
 
+var inland := preload("res://view/inland.gd").new()
 var marsh := preload("res://view/saltmarsh.gd").new()
 const ShaderAsset = preload("res://view/strand.gdshader")
 const PLANTS = ["315337","597534","264937","48703b","6c8038","526b3a"]
@@ -34,6 +35,7 @@ func install(view):
     distant = [simplified(meshes[0]),simplified(meshes[1])]
     if view.water.regional:
         marsh.install(view)
+        inland.install(view)
         var blank := Image.create(1,1,false,Image.FORMAT_RG8)
         blank.fill(Color.BLACK)
         view.ground.set_shader_parameter("imprint",ImageTexture.create_from_image(blank))
@@ -138,7 +140,7 @@ func scatter(tile: Vector2, water):
         if base<-.94 or base>2.78: continue
         var colony := cover.get_noise_2dv(centre)
         var plants := base>.29 and i<277
-        if plants and water.regional and marsh.cell(centre)!=0: continue
+        if plants and water.regional and (marsh.cell(centre)!=0 or inland.cell(centre)!=0): continue
         if plants and colony<-.22: continue
         if not plants and (base>1.1 or i%3==0): continue
         var kind := (1 if rng.randf()<.46 else 0) if plants else 2
@@ -152,7 +154,7 @@ func scatter(tile: Vector2, water):
             var t := float(j)/count
             var p := centre+Vector2.RIGHT.rotated(j*2.4)*radius*sqrt(t)*2.55*Vector2(1.36,.79)
             var h: float = water.bottom(p)
-            if plants and water.regional and marsh.cell(p)!=0: continue
+            if plants and water.regional and (marsh.cell(p)!=0 or inland.cell(p)!=0): continue
             if plants and (h<.28 or absf(h-base)>.38): continue
             var scale := radius*rng.randf_range(.78,1.18)*(1.-.65*t)
             var y := scale*rng.randf_range(.48,.88)
@@ -201,6 +203,8 @@ var previous := Vector2i(-999,-999)
 
 func follow(view, p: Vector2):
     marsh.update(view)
+    inland.update(view)
+    foliage.set_shader_parameter("verge",inland.states[5].x)
     if magnified!=view.aboard.binoculars:
         magnified = view.aboard.binoculars
         for patch in patches.values():
@@ -226,6 +230,7 @@ func follow(view, p: Vector2):
     rng.seed=hash(key)
     scatter(Vector2(key)*40,view.water)
     batch(group)
+    inland.scatter(group,Vector2(key)*40,view.water)
     var stands := salt_colonies(Vector2(key)*40,view.water)
     if not stands.is_empty():
         group.set_meta("colony_start",group.get_child_count())

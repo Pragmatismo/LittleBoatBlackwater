@@ -7,6 +7,11 @@ func point(p: Array) -> Vector2:
 func at(p: Vector2, offset:=0.) -> Vector3:
     return Vector3(p.x,v.water.bottom(p)+offset,p.y)
 
+func tree(x: float,z: float,h: float):
+    v.strand.inland.register(at(Vector2(x,z),-.3),h)
+    # Preserve the layout stream previously used by three crown offsets.
+    for i in 3: rng.randf_range(-.9,.9)
+
 func build(scene):
     v=scene
     rng.seed=991

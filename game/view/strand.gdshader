@@ -9,6 +9,7 @@ uniform vec4 growth;
 uniform vec3 leaf : source_color;
 uniform vec3 petal : source_color;
 uniform float blush;
+uniform float verge = 1.;
 varying float visible_part;
 varying float elevation;
 varying vec3 tint;
@@ -47,6 +48,10 @@ void vertex(){
         VERTEX *= stem;
         if(UV.x>.5 && visible_part<.5) VERTEX = vec3(0.);
         tint *= ink;
+    }
+    if(plant && species==0){
+        tint = mix(vec3(.285,.219,.114)*(.6+tint.g),tint,verge);
+        VERTEX.y *= .58+.42*verge;
     }
     if(plant){
         // Use the nearby air, never the apparent wind of a moving camera.

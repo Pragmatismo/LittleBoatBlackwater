@@ -8,6 +8,7 @@ uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D imprint : filter_linear_mipmap, repeat_disable;
 uniform sampler2D canopy : filter_linear_mipmap, repeat_disable;
 uniform vec4 marsh_season;
+uniform vec4 meadow;
 uniform float level;
 uniform float ebb;
 varying vec3 world;
@@ -76,6 +77,14 @@ void fragment(){
     float turf = smoothstep(.62,1.1,h+.9*(patch-.5)+.55*(lace-.5)-.58*shell)*(1.-bank);
     vec3 grass = mix(vec3(.064,.125,.069),vec3(.37,.347,.112),smoothstep(.28,.79,bed));
     if(regional){
+        // Gradual change from rough grass at the wall to sheltered pasture.
+        float hay = meadow.w*smoothstep(.24,.75,bed+.18*(lace-.5));
+        vec3 spring = mix(vec3(.096,.17,.056),vec3(.26,.356,.092),patch);
+        vec3 winter = mix(vec3(.099,.12,.061),vec3(.286,.225,.127),bed);
+        vec3 field = mix(winter,grass,clamp(meadow.x-.52*meadow.y,0.,1.));
+        field = mix(field,spring,meadow.z*.77);
+        field = mix(field,vec3(.39,.321,.129),hay*.61);
+        grass = mix(grass,field,smoothstep(2.1,2.76,h));
         vec4 stands = texture(canopy,(p+vec2(lace,crumbs)*2.-1.)/vec2(12000.,8000.));
         vec3 glass = mix(vec3(.18,.26,.048),vec3(.36,.065,.026),marsh_season.y);
         vec3 blades = mix(vec3(.32,.23,.119),vec3(.17,.217,.056),marsh_season.z);

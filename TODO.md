@@ -194,6 +194,8 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 - [x] Assemble [botanical research](book/research/flora.md) and preliminary seasonal curves for 24 plants and groups.
 - [x] Screen the regional grid against a year of astronomical tides and annotate [15 reaches](coast/upper/habitats.md).
 - [x] Stream [six seasonal saltmarsh plants](coast/upper/habitats.md#first-live-planting-pass) from the regional exposure grid with shared telescope placements and wind response.
+- [x] Add [seasonal inland cover](coast/upper/habitats.md#inland-seasons) with branching deciduous trees, thorn blossom and fruit, field colours, rough grasses, wild carrot and reed patches.
+- [ ] Compare winter skyline gaps at the Prom with summer foliage. Check hedge and reed placement, tree shadows and draw cost from the boat and through the telescope. Verify ditch positions before assigning reedbed-dependent wildlife.
 - [ ] Verify substrate, wall management, restoration footprint and plant identity at Northey and Mundon. Review provisional curves against February, June, September and November views before tuning the distribution.
 - [ ] Compare the same mudbank, saltmarsh edge and sea wall in June and winter. Match plant patches to height and flooding, and check bird habitat against them.
 

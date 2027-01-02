@@ -37,22 +37,25 @@ func install(view):
         far.append(model(k,true))
     season(view.water.clock.date,view.ground)
 
-func season(at: Dictionary,ground: ShaderMaterial):
-    if at.midnight==date_id: return
-    date_id = at.midnight
+static func sample_curve(curve: String,at: Dictionary) -> float:
     var i: int = at.month-1
     var f: float = (at.day-.5)/Civil.last_day(at.year,at.month)-.5
     var j := posmod(i+int(signf(f)),12)
+    return lerpf(float(curve[i]),float(curve[j]),absf(f))/3.
+
+func season(at: Dictionary,ground: ShaderMaterial):
+    if at.midnight==date_id: return
+    date_id = at.midnight
     states.clear()
     for k in 6:
         var state := Vector4.ZERO
         for c in 4:
             var curve: String = curves[NAMES[k]][c]
-            state[c] = lerpf(float(curve[i]),float(curve[j]),absf(f))/3.
+            state[c] = sample_curve(curve,at)
         states.append(state)
         materials[k].set_shader_parameter("growth",state)
     var red := "000000013300"
-    var blush := lerpf(float(red[i]),float(red[j]),absf(f))/3.
+    var blush := sample_curve(red,at)
     materials[0].set_shader_parameter("blush",blush)
     ground.set_shader_parameter("marsh_season",Vector4(states[0].x,blush,states[2].x,(states[4].y+states[5].y)*.5))
 

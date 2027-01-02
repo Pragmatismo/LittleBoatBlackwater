@@ -106,6 +106,10 @@ Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above t
 
 Try January around Northey for dark-bellied brents and pintails. Look across deeper water for the pale neck of a great crested grebe. Try March for its cheek ruff. Compare the heads of black-headed gulls in June and December. In the green Companion, **C** opens the calendar, **G** finds your last sighting and **B** shows field notes and seasonal model studies.
 
+### The view inland
+
+Stay near Promenade Park and use **F2** to compare February with May, August and late October. Watch the skyline behind the park as the bare branches fill in, then take the telescope along the wall at Heybridge. Look for pale flower heads above the summer grass and dry stalks persisting into winter. [Inland planting notes](../coast/upper/habitats.md#inland-seasons)
+
 ### The colours of Northey
 
 Try the southern creeks around Northey on **15 August 2026 at noon BST**. Scan the upper bank for lilac sea-lavender and the gold centres of sea asters. Follow the green down towards bare mud to find low glasswort and taller cord-grass. Compare October for the red flush, then winter for pale grass and silver purslane. Match water levels when comparing dates. [Planting notes and test viewpoint](../coast/upper/habitats.md#first-live-planting-pass)

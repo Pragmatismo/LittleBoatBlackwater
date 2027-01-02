@@ -2,7 +2,7 @@
 
 Follow the water back up a creek. A few fleshy shoots may stand on open mud. Farther up, the glint of a creek can disappear beneath a silver lip of sea purslane. A few steps inland the bank may carry tall grass and a hard footpath. On the other side a drainage ditch can be lower than the marsh and still support a completely different community.
 
-Use the [24 plant records](../data/flora.psv) with the [reach atlas](../../coast/upper/habitats.md). The first six rows are now [modelled in the upper estuary](../../coast/upper/habitats.md#first-live-planting-pass). The remaining 18 are candidates. Model placement is illustrative and does not establish local presence.
+Use the [24 plant records](../data/flora.psv) with the [reach atlas](../../coast/upper/habitats.md). The first six rows are now [modelled in the upper estuary](../../coast/upper/habitats.md#first-live-planting-pass). Eight more profiles drive [inland seasons](../../coast/upper/habitats.md#inland-seasons), leaving ten candidates. The H entries remain habitat hypotheses even where the art now uses them. Model placement is illustrative and does not establish local presence.
 
 ## Evidence key
 
