@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — check the two winter flights from the boat and extend the Landscape pages of the Companion. Nineteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
+**Next up** — review the Northey and Mundon habitat candidates against seasonal photographs before implementing plants. Keep the two winter flight checks on the sailing list. Nineteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -147,23 +147,25 @@ Keep the [upper Blackwater bed](coast/upper/README.md) as the playable baseline.
 
 First pass from the [in-game area names](game/blackwater.gd), [regional scenery](game/view/upper_front.gd), [mapping notes](coast/upper/README.md) and player feedback. Maldon, Heybridge Sea Lock and Marconi are the playtest benchmarks. Other scores are provisional. A 0 flags a site for review.
 
+Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md). The shore scores still describe visible scenery.
+
 | Reach | Shore now | Sites within the reach · separate scores |
 | --- | --- | --- |
-| Chelmer mouth and opposite bank | 1 | Chelmer entrance **1** · FP 39 bends and benches **1** |
-| Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · St Mary’s skyline **2** |
-| Promenade Park | 2 | Lake and promenade **2** · Byrhtnoth **2** · Maldon Yacht Club cove **1** · wreck **1** |
-| Heybridge Basin | 1 | Sea Lock and gates **2** · sea wall and approach path **1** |
-| North bank east of the Basin | 1 | Osea Leisure Park **1** · beach huts **1** |
-| Goldhanger Creek | 1 | Creek entrance **1** · sea wall and path **0** |
-| Northey Island | 1 | Mud banks **1** · causeway **1** · Southey Creek **1** |
-| Osea north channel | 1 | The Stumble **1** · Osea causeway **1** |
-| Osea south shore | 1 | Landing and jetty **1** · island frontage **1** |
-| Osea eastern reach | 1 | Eastern point and shoals **1** |
-| South bank at the eastern limit | 1 | Marconi Sailing Club **1** |
-| Lawling Creek entrance | 1 | Mundon Stone Point **1** · branch approaches **1** |
-| Steeple Bay and Mayland Creek | 1 | Holiday park **1** · creek frontage **1** |
-| Mundon Creek | 1 | Upper creek **0** · moorings **0** |
-| Maylandsea | 1 | Blackwater Marina **1** · waterfront and landing **1** |
+| 01 · Chelmer mouth and opposite bank | 1 | Chelmer entrance **1** · FP 39 bends and benches **1** |
+| 02 · Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · St Mary’s skyline **2** |
+| 03 · Promenade Park | 2 | Lake and promenade **2** · Byrhtnoth **2** · Maldon Yacht Club cove **1** · wreck **1** |
+| 04 · Heybridge Basin | 1 | Sea Lock and gates **2** · sea wall and approach path **1** |
+| 05 · North bank east of the Basin | 1 | Osea Leisure Park **1** · beach huts **1** |
+| 06 · Goldhanger Creek | 1 | Creek entrance **1** · sea wall and path **0** |
+| 07 · Northey Island | 1 | Mud banks **1** · causeway **1** · Southey Creek **1** |
+| 08 · Osea north channel | 1 | The Stumble **1** · Osea causeway **1** |
+| 09 · Osea south shore | 1 | Landing and jetty **1** · island frontage **1** |
+| 10 · Osea eastern reach | 1 | Eastern point and shoals **1** |
+| 11 · South bank at the eastern limit | 1 | Marconi Sailing Club **1** |
+| 12 · Lawling Creek entrance | 1 | Mundon Stone Point **1** · branch approaches **1** |
+| 13 · Steeple Bay and Mayland Creek | 1 | Holiday park **1** · creek frontage **1** |
+| 14 · Mundon Creek | 1 | Upper creek **0** · moorings **0** |
+| 15 · Maylandsea | 1 | Blackwater Marina **1** · waterfront and landing **1** |
 
 - [ ] Sail each reach both ways with labels hidden. Note the first feature that gives the place away. Update the shore score and only the sites actually checked.
 - [ ] Compare FP 39 bends and benches with field observations. Check the sea wall and lock approach separately from the gates.
@@ -189,7 +191,9 @@ First pass from the [in-game area names](game/blackwater.gd), [regional scenery]
 
 ### Plants and habitats
 
-- [ ] Document local growth, flowering, seed and winter dieback for marsh grasses, samphire and other conspicuous plants. Blend stages over weeks by habitat and inundation. Compare the same camera position in February, June, September and November.
+- [x] Assemble [botanical research](book/research/flora.md) and preliminary seasonal curves for 24 plants and groups.
+- [x] Screen the regional grid against a year of astronomical tides and annotate [15 reaches](coast/upper/habitats.md).
+- [ ] Verify substrate, wall management, restoration footprint and plant identity at Northey and Mundon. Review provisional curves against February, June, September and November views before building the first patch.
 - [ ] Compare the same mudbank, saltmarsh edge and sea wall in June and winter. Match plant patches to height and flooding, and check bird habitat against them.
 
 ### Waterside history and field notes

@@ -1,5 +1,7 @@
 # Upper Blackwater
 
+[Tidal access and habitat register](habitats.md)
+
 The game uses metres east and south from British National Grid E584000 N209000, with elevation in metres ODN. The surrounding 12 × 8 km raster keeps scenery beyond the playable boundary. The boat can travel between E584460 and E593750, N201840 and N208740. The eastern limit leaves room to round Osea past Marconi. The old compressed Maldon trial remains separate on key 2.
 
 ## Inputs
