@@ -27,6 +27,7 @@ var floats := PackedVector2Array()
 var surface := ShaderMaterial.new()
 var ground := ShaderMaterial.new()
 var signals := preload("res://view/wind_signals.gd").new()
+var cruisers := preload("res://fleet/cruisers.gd").new()
 var tide := Node3D.new()
 var camera := Camera3D.new()
 var aboard := preload("res://view/aboard.gd").new()
@@ -77,6 +78,7 @@ func setup(channel, craft, route, proxy: PackedScene):
         add_child(wildlife)
         wildlife.install(self)
         preload("res://view/upper_front.gd").new().build(self)
+        cruisers.install(self)
         for i in 10: floats.append(Vector2(-500,-500))
     elif water.maldon:
         preload("res://view/maldon_front.gd").new().build(self)
@@ -421,6 +423,7 @@ func refresh(delta: float,elapsed: float):
     if wind_sea.last!=water.clock.utc+water.clock.fraction or wind_sea.previous.distance_squared_to(p)>900.:
         launch.sample_hull(water,0.)
     wind_sea.bind(surface)
+    if water.regional: cruisers.update(water.level,wind_sea,p)
     wake.render(p)
     for mat in materials:
         mat.set_shader_parameter("waterline",water.level)

@@ -326,5 +326,27 @@
       "Gaps in the ranks",
       "Marconi has three rows of deep-water moorings and three that dry. The deep-water gear comes ashore in autumn. Come back in winter and look for the missing masts on the other side of the sea wall."
     ]
+  ],
+  "bilge_cruiser": [
+    [
+      "The bilge-keel cruiser",
+      "On a summer morning she looks much like her neighbours. It takes a whole tide to see her best trick."
+    ],
+    [
+      "A berth twice a day",
+      "Watch a twin-keeler on a drying mooring. First she swings to the stream. Then, as the last of the water slips away, she stops turning. By teatime you might see a redshank walk underneath her."
+    ],
+    [
+      "Two keels, one hull",
+      "The two long fins resist the sideways push of the sails. Set well apart, they can also carry the boat upright on firm, level ground. On a slope, or where one foot sinks further into the mud, she may take quite a list."
+    ],
+    [
+      "A little longer on the river",
+      "Many twin-keelers draw less water than a similar yacht with a deep fin. On a rising tide that can mean an earlier start up a shallow creek. On the ebb it buys a little more time to come home."
+    ],
+    [
+      "Look again",
+      "That short blade aft is the rudder. On this boat its tip sits well above the soles of the keels."
+    ]
   ]
 }

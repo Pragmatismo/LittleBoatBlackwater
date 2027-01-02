@@ -20,7 +20,7 @@ Image numbers follow the supplied order. The times identify the screenshot files
 
 ### Model register
 
-All eight are **planned**. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
+**C1 is in game** as static scenery. D1, K1, T1, D2, C2, L1 and R1 are planned. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
 
 | ID | First model and target | Geometry that has to survive at a distance | Configurations |
 | --- | --- | --- | --- |
@@ -33,7 +33,20 @@ All eight are **planned**. Existing generic scenery can remain until each replac
 | L1 | Committee-style launch · 6.5 × 2.2 | White hull, yellow wheelhouse, little staff and open afterdeck | One distinctive local boat. Verify with a closer view before naming it. |
 | R1 | Club safety RIB · 4.8 × 2.0 | Inflatable collar, centre console, outboard and stern frame | On a road trailer or afloat for club activity. Local evidence only. |
 
-Build C1, D1, K1 and T1 together as the first comparison set. Add D2 and C2 for scale variation, then L1 and R1 for club duties. Keep the boom, rig, cover, boat name and underwater fittings interchangeable only where their attachment points agree. Use the same boat identity in the field and on the river. Preserve the mast and hull gap in distant views, then add stays, blocks and fittings through the telescope.
+Use C1, D1, K1 and T1 together as the first comparison set. Add D2 and C2 for scale variation, then L1 and R1 for club duties. Keep the boom, rig, cover, boat name and underwater fittings interchangeable only where their attachment points agree. Use the same boat identity in the field and on the river. Preserve the mast and hull gap in distant views, then add stays, blocks and fittings through the telescope.
+
+### C1 · bilge-keel cruiser
+
+![C1 bow view](../../game/book/plates/c1_feet.webp)
+
+The [Sirius design comparison](https://www.sirius-yachts.com/choosing-the-best-keel/) discusses lateral resistance, draught and standing on twin keels. A shallow fin can draw less than a particular twin-keel alternative. Keep the comparison with a typical deep fin. See also the club’s [drying rows](https://www.marconi-sc.org.uk/sailing/fleets/cruisers/moorings/). The redshank vignette illustrates the change of habitat, with no prediction of local tide time. The rudder clearance refers to our model.
+
+Our [C1](../../game/fleet/bilge_cruiser.gd) is an original interpretation with three cabin lights per side, teak cockpit and ochre trim. The hull measures 7.60 × 2.70 m at the design stations. Model draught is 1.03 m. These dimensions belong to the artwork. The two demonstration positions are design choices within the game.
+
+- In [cruisers.gd](../../game/fleet/cruisers.gd), use `moor(scene, position, heading, paint)` in deep water or `ashore(scene, position, heading, paint)` on a flat yard before the scene batches props. Coordinates are game X/Z, heading in radians from east towards south and paint is an RGB hex string. Repeated colours share a mesh.
+- The navy boat at (9162, 2896) has a buoy and pennant. Four wind-sea samples set the pose, with a simple grounding limit. The model stays on station at a fixed heading. Wake response, swinging to the stream, contact physics and boarding remain outside this pass.
+- The green boat at (9193, 3112) rests on timber near the top of the hard. Check these places again when the actual slip and mooring plan are surveyed.
+- From the root, `sh lab/fleet/build.sh` exports the same indexed mesh from Godot and renders the three book views with Blender and ImageMagick. The illustrations use studio lighting. Rebuild the text with `python3 book/build.py`. Run `godot --headless --path game --script res://tests/cruiser_test.gd` and the companion test after edits.
 
 ### Supporting equipment
 

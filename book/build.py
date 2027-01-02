@@ -131,6 +131,10 @@ def build():
     assert len(chapters['boats']) == 6
     for title, passage in chapters['boats']:
         notes.extend(["### " + title, passage])
+    assert len(chapters['bilge_cruiser']) == 5
+    for title, passage in chapters['bilge_cruiser']:
+        notes.extend(["### " + title, passage])
+    notes.append("![Twin-keel model](../../game/book/plates/c1_hull.webp)")
     notes.append("[Fleet evidence, identification limits and model choices](boats.md)")
     notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],
                   "The player chart shows each UK civil day, sunrise and sunset, civil, nautical and "
