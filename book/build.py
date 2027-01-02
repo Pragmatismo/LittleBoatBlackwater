@@ -127,6 +127,11 @@ def build():
                               *(f"[{caption}](../../game/book/june/{form}.webp)" for form, caption in forms.items())])
                 notes.extend(f"**{verbs[k].capitalize()}** — {v}" for k,v in item['notes'].items())
     light = chapters['daylight']
+    notes.append("## Boats of the Blackwater · Marconi")
+    assert len(chapters['boats']) == 6
+    for title, passage in chapters['boats']:
+        notes.extend(["### " + title, passage])
+    notes.append("[Fleet evidence, identification limits and model choices](boats.md)")
     notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],
                   "The player chart shows each UK civil day, sunrise and sunset, civil, nautical and "
                   "astronomical twilight, night and calculated longest and shortest daylight. "

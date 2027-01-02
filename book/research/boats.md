@@ -1,0 +1,63 @@
+# Boats of the Blackwater
+
+## First collection · Marconi at Stansgate
+
+[Companion copy](guide.md#boats-of-the-blackwater--marconi) · [Shoreline atlas](../../coast/upper/atlas/README.md) · [Development order](../../TODO.md#human-landscape)
+
+Look for the different ways a hull meets the ground. A cruiser stands high on its keels, the dinghy sits barely a wheel above the grass, and a rack of tenders puts a row of little white hulls almost on end. Those differences should give the place away even before the clubhouse sign becomes legible.
+
+### What the five references establish
+
+Image numbers follow the supplied order. The times identify the screenshot files, not the time of the tide. These are observation notes. The screenshots have not been redistributed as textures or book plates.
+
+| View | Read from the image | What remains open |
+| --- | --- | --- |
+| 1 · 14-47-50 · river aerial | At lower left a white motor launch with an ochre wheelhouse and open stern. A smaller open boat lies above it. Cabin yachts line the curving track. Upright white hulls stand behind the sheds. Long paired hulls show in the field on the right. | Treat the small boat as a possible tender. Check the rack and the launch identity. |
+| 2 · 14-47-29 · along the hard | A low, rigged sailing boat on wheels, long trolley frames, empty supports, cones, panel seams, a dark wet strip and steps beside white weatherboarding. | The angle hides the far side of the hull. Leave the class undecided. |
+| 3 · 14-48-19 · blue cruiser | High confidence. A single-masted twin-keel cruising yacht. Near keel on a timber pad, far keel in shadow, propeller and separate rudder aft. Furled headsail, bare boom, pulpit, netted guard wires, two long cabin lights, sprayhood and lifebuoy. | Sloop is a good working rig. No readable builder, exact class or length. The red-and-white band at deck level is separate from the white stripe above red antifouling. |
+| 4 · 14-46-51 · clubhouse from land | Rows of covered sailing dinghies, both stepped and absent masts, small open boats and racks beside the lane. Longer and wider pairs in the park suit beach cats. | Covers hide cockpits. Identify by type. No sail numbers or badges to prove a class. |
+| 5 · 14-48-34 · moorings | Several loose rows of mostly pale sailing yachts, occasional dark covers, uneven spacing and empty buoys. Compare bows within a row. | The frame covers only part of the field. Neither underwater keel types nor the complete layout can be read from it. |
+
+### Model register
+
+All eight are **planned**. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
+
+| ID | First model and target | Geometry that has to survive at a distance | Configurations |
+| --- | --- | --- | --- |
+| C1 | Older bilge-keel sloop · 7.6 × 2.7 | Reference 3, rounded topsides, short raised cabin, paired feet, rudder, bow rail and sprayhood | First build. Blue with red trim for the companion’s boat. Cream and faded white variants. Moored, dried out or ashore on pads. |
+| D1 | Laser-style singlehander · 4.2 × 1.4 | Flat narrow deck, small cockpit, one unstayed mast | Blue cover, uncovered or unrigged on a light trolley. |
+| K1 | Dart 15-style beach cat · 4.6 × 2.1 | Slender twin hulls, two beams, trampoline, twin rudders and clear space between bows | Mast up, trampoline cover, beach wheels under both hulls. |
+| T1 | Rigid rowing tender · 2.6 × 1.3 | Blunt transom, rubrail, thwarts, rowlocks, bow painter | Upright in a rack, inverted on grass, afloat or towed later. |
+| D2 | Wayfarer-style doublehander · 4.8 × 1.9 | Deep open cockpit, side benches, stayed mast and jib | Wider trolley, contrasting gunwale, high tented cover or open. |
+| C2 | Larger fin-keel family yacht · 9.4 × 3.2 | Higher coachroof, longer glazing, broad stern and taller rig | Deep-water rows or ashore in a cradle. Give it a distinct hull and deck mould. |
+| L1 | Committee-style launch · 6.5 × 2.2 | White hull, yellow wheelhouse, little staff and open afterdeck | One distinctive local boat. Verify with a closer view before naming it. |
+| R1 | Club safety RIB · 4.8 × 2.0 | Inflatable collar, centre console, outboard and stern frame | On a road trailer or afloat for club activity. Local evidence only. |
+
+Build C1, D1, K1 and T1 together as the first comparison set. Add D2 and C2 for scale variation, then L1 and R1 for club duties. Keep the boom, rig, cover, boat name and underwater fittings interchangeable only where their attachment points agree. Use the same boat identity in the field and on the river. Preserve the mast and hull gap in distant views, then add stays, blocks and fittings through the telescope.
+
+### Supporting equipment
+
+- **Launching trolley** · long hand drawbar, two fat tyres, padded hull support and bow locator. Give D1 and D2 different bunks. Keep some empty by the water.
+- **Cat wheels** · wide transverse axle with paired cups. Check that the trampoline clears the axle.
+- **Road trailer** · drawbar coupling, winch post, rollers or bunks, guards and lighting board. Offer a nesting trolley base and a separate RIB fit.
+- **Cruiser yard** · distinguish a wheeled yard trailer from a stationary fin-keel cradle with keel bed and adjustable side pads. Show C1 on two timber pads. Leave space for the rudder and propeller.
+- **Tender rack** · repeated bays with retaining bars, straps and a few gaps. Check the orientation against a close photograph.
+
+### Local evidence and reading
+
+- [Marconi monohulls](https://www.marconi-sc.org.uk/sailing/fleets/monohull-dinghies/) names Lasers and Wayfarers among over 150 boats. The [catamaran fleet](https://www.marconi-sc.org.uk/sailing/fleets/catamarans/) describes around 70 cats and singles out the Dart 15. This supports the examples on the left page.
+- [Cruiser fleet](https://www.marconi-sc.org.uk/sailing/fleets/cruisers/) describes tender racks and winter storage for up to 150 cruisers, including bilge-keel boats standing ashore. Reference 3 supplies the geometry for the right page. A tender serves a larger vessel, so several different hull forms can do the job. The dog is an imagined passenger.
+- [Moorings](https://www.marconi-sc.org.uk/sailing/fleets/cruisers/moorings/) groups A–C in deep water and D–F on drying ground. The spring laying and autumn recovery concern the deep-water gear. The cruiser page lists 80 deep and 62 drying positions. Capacity, seasonal occupation and visible model count must remain separate.
+- [Committee boat report](https://www.marconi-sc.org.uk/racing-ends-river/) and [club outing](https://www.marconi-sc.org.uk/chernobyl-children-water-msc/) support Jack B and RIBs in club life. They do not establish which launch appears in view 1.
+- [Club history](https://www.marconi-sc.org.uk/about-marconi-sailing-club/club-history/) connects the race box to a former gun emplacement. Verify the building against a ground view before assigning that history to a particular shed.
+
+## Zone 11 build sequence
+
+1. **Align the site.** In game X/Z metres, the baked shore data places the club boundary roughly inside X 9099–9420, Z 3085–3318. The pier trace runs (9220,3104) → (9231,3100) → (9221,3068) → (9226,3066). Check the large footprint near (9173,3150) and smaller ones near (9218,3133) and (9299,3154) against the rooflines in views 1 and 4. These are candidate anchors. Compare the actual sea wall, path and bends with the [map sources](../../coast/upper/README.md). Rectify a plan view before measuring any widths. Do not scale from the oblique screenshots.
+2. **Set the water contact.** Trace both edges of the concrete hard, its toe, seams, steps, gravel shoulders, jetty and separate pile structure. Take high, mid and low tide views at helm height. Preserve the ramp gradient and test the depth and turning space for Aquarius before choosing a pickup.
+3. **Match the skyline.** Block the connected brick volumes, stepped dark roofs, long window bands and river balcony. Add the timber buildings, white box, hedges, access lane, mown park, caravans and fields. Compare the river and road views with the masts hidden.
+4. **Populate the park.** Match rows and lanes from both aerials. Review hull support, wheel contact, cover heights and depth of the mast skyline. Keep a launch route clear.
+5. **Lay the moorings.** Obtain a position plan before placing individual rows. Test swing clearance and seasonal removal. Keep fin keels in suitable depths. Turn floating boats about the bow with the local stream and wind, then settle drying boats onto the bed. Leave gaps and vary headings gently.
+6. **Rehearse the opening.** Start with Aquarius already afloat by arrangement in the fictional setting. The [club’s membership page](https://www.marconi-sc.org.uk/about-marconi-sailing-club/becoming-member/) excludes motorboat launches. Keep the coating job fictional too. Test a fair-weather flood towards Maldon via the south sides of Osea and Northey. Give the guide one observation at a time, then leave the Hythe reveal quiet. Check the companion’s return window independently. Repeat the sightline test in day-two rain.
+
+Keep zone 11 at representative until the club can be picked out from both directions without a label. The test for detail is whether a player looking back through the telescope can distinguish a boat on a trolley from one drying on its keels.

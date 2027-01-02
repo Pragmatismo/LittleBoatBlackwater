@@ -1,5 +1,7 @@
 # A Little Companion to the Blackwater
 
+[Boats of the Blackwater · fleet register and Marconi survey](research/boats.md) · Open **Boats of the Blackwater** on the left contents page aboard Aquarius.
+
 [Botanical research and seasonal values](research/flora.md)
 
 [Read the research edition](research/guide.md) · [Aquarius loading notes](research/loading.md) · [Behaviour profiles](research/profiles.json) · [Species and plate sources](data/sources.json) · [Local records](data/local.json)

@@ -34,8 +34,11 @@ var lessons := preload("res://book/lessons.gd").new()
 var example := false
 var annual := preload("res://book/daylight.gd").new()
 
-func almanac_page() -> int:
+func boats_page() -> int:
     return FIRST_BIRD+book.birds.size()
+
+func almanac_page() -> int:
+    return boats_page()+1
 
 const MARKS := ["daylight","sky","moon","tides","log","streams","today","solar","thunder","weather","wind","methods"]
 
@@ -68,6 +71,7 @@ func _ready():
         var mark = saved.get_value("book","mark","")
         for i in book.birds.size():
             if book.birds[i].id==mark: spread = FIRST_BIRD+i
+        if mark=="boats": spread = boats_page()
         if mark in MARKS: spread = almanac_page()+MARKS.find(mark)
         if mark in ["home","hook_page","season","calendar"]: spread = ["home","hook_page","season","calendar"].find(mark)
 
@@ -89,7 +93,8 @@ func close_book():
     studies.clear()
     var cfg := ConfigFile.new()
     var mark := "daylight"
-    if spread>=almanac_page(): mark = MARKS[spread-almanac_page()]
+    if spread==boats_page(): mark = "boats"
+    elif spread>=almanac_page(): mark = MARKS[spread-almanac_page()]
     else:
         mark = book.birds[spread-FIRST_BIRD].id if spread>=FIRST_BIRD else ["home","hook_page","season","calendar"][spread]
     cfg.set_value("book","mark",mark)
@@ -120,7 +125,7 @@ func go(page: int, notes:=false):
     plate = null
     studies.clear()
     studying = false
-    if spread>=FIRST_BIRD and spread<almanac_page():
+    if spread>=FIRST_BIRD and spread<boats_page():
         var row: Dictionary = book.birds[spread-FIRST_BIRD]
         studying = notes and row.has("observations")
         if studying:
@@ -236,7 +241,8 @@ func _draw():
         line(680-i,28,680-i,705,shade)
         line(681+i,28,681+i,705,shade)
     var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
-    if spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
+    if spread==boats_page(): section = "I I    /    B O A T S   O F   T H E   B L A C K W A T E R"
+    elif spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
     elif sea_mark()=="solar": section = "S O L A R    /    P A S S A G E   L O G"
     elif spread==today_page(): section = "T O D A Y ’ S    A L M A N A C"
     elif spread==last_page(): section = "V I I I    /    H O W   W E   K N O W"
@@ -263,6 +269,7 @@ func _draw():
     elif spread==1: equipment()
     elif spread==2: season()
     elif spread==3: calendar()
+    elif spread==boats_page(): fleet_plate()
     elif spread==almanac_page(): annual.draw(self)
     elif spread==last_page(): tide_pages.sources(self)
     elif spread==last_page()-1: wind_page()
@@ -317,6 +324,9 @@ func front():
     small(85,619,"F R O M   T H E   H Y T H E   T O   T H E   S A L T I N G S",14,RUST,550)
     label_at(738,153,"On leaving Maldon",42)
     prose(738,198,517,book.intro,24,398)
+    draw_rect(Rect2(155,535,410,42),TEAL)
+    button(Rect2(155,535,410,42),boats_page())
+    label_at(155,564,"Boats of the Blackwater   ·   Marconi",22,PAPER,410)
     var links := [1,2,almanac_page(),almanac_page()+1,tides_page(),last_page()-2,last_page()-1,last_page()]
     for i in links.size():
         var y := 412+i*31
@@ -571,3 +581,44 @@ func wind_page():
     var lee := "—" if slip==null else "%.1f°"%absf(slip)+(" port" if slip<-.05 else " starboard" if slip>.05 else "")
     small(728,573,"Heading %03d°T    ·    Track %s    ·    Leeway %s"%[w.Wind.bearing(heading,site),cog,lee],18,INK,536)
     prose(737,610,518,"The pointers show where the air comes from. Close the book and press I for the same view at the wheel.",20,643)
+
+# Small identification studies. Left pair seen from above, cruiser from ahead.
+func fleet_plate():
+    for side in 2:
+        var x := 94+638*side
+        for i in 3:
+            var part = book.boats[side*3+i]
+            var y: int = [134,425,568][i]
+            if i>0: line(x,y-31,x+525,y-31)
+            label_at(x,y,part[0],40 if i==0 else 28,TEAL)
+            prose(x,y+29,525,part[1],21,[228,528,637][i])
+    var blue := Color("244466")
+    var cream := Color("fffcf0")
+    var sea := Color("afc7bb")
+    # Dinghy with cockpit, centreboard case and tiller.
+    draw_colored_polygon(PackedVector2Array([Vector2(215,235),Vector2(242,271),Vector2(251,317),Vector2(241,350),Vector2(189,350),Vector2(179,317),Vector2(188,271)]),TEAL)
+    draw_rect(Rect2(193,284,44,54),sea)
+    draw_rect(Rect2(212,284,6,35),PAPER)
+    draw_circle(Vector2(215,270),4,RUST)
+    line(215,328,215,359,INK,3)
+    # Catamaran, cross beams and trampoline.
+    draw_rect(Rect2(436,283,77,56),blue)
+    for x in [431,508]:
+        draw_colored_polygon(PackedVector2Array([Vector2(x+5,231),Vector2(x+12,274),Vector2(x+11,351),Vector2(x,351),Vector2(x-2,277)]),RUST)
+    for y in [281,340]: line(427,y,522,y,INK,4)
+    draw_circle(Vector2(474,281),4,GOLD)
+    small(109,380,"DINGHY",14,TEAL,212)
+    small(369,380,"CATAMARAN",14,TEAL,212)
+    # Twin keels and the waterline band on the photographed blue cruiser.
+    for side in [-1,1]:
+        var foot: int = 995+side*84
+        draw_colored_polygon(PackedVector2Array([Vector2(foot,311),Vector2(foot+side*22,354),Vector2(foot+side*38,354),Vector2(foot+side*24,302)]),RUST)
+        line(foot+side*10,356,foot+side*52,356,INK,4)
+        line(995,219,995+side*144,271,RULE,1.5)
+    line(995,216,995,272,INK,4)
+    draw_rect(Rect2(922,248,146,26),sea)
+    for x in [932,1001]: draw_rect(Rect2(x,253,57,12),blue)
+    draw_colored_polygon(PackedVector2Array([Vector2(846,269),Vector2(1144,269),Vector2(1113,312),Vector2(1054,329),Vector2(936,329),Vector2(877,312)]),RUST)
+    draw_colored_polygon(PackedVector2Array([Vector2(846,273),Vector2(1144,273),Vector2(1124,299),Vector2(866,299)]),blue)
+    line(865,300,1125,300,cream,4)
+    small(763,380,"BILGE KEELS    /    BOW VIEW",14,TEAL,464)

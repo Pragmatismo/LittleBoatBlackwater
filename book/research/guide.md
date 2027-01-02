@@ -1180,6 +1180,34 @@ Proposed AI · mass · tide rule independent · routine walk probe perch · occa
 
 **Roosting** — The last stream pours into cover and the sky is suddenly empty. The birds spend the night together. On a dull afternoon they may come in early.
 
+## Boats of the Blackwater · Marconi
+
+### A forest of masts
+
+Stand on the sea wall at Marconi and look inland. It takes a moment to realise how much of the fleet is behind you.
+
+### One hull or two?
+
+Look under a blue cover. A single hull on a little two-wheeled trolley might be a Laser. A Wayfarer has a much roomier cockpit. Two slender bows with daylight between them belong to a catamaran. The Dart 15 is a particular favourite here.
+
+### The smallest voyage
+
+A tender is named for its job. The little rowing boat going out with a bag of shopping and coming back with a wet dog may have done the most useful work of the morning.
+
+### When the tide goes out
+
+From the water, a cruising yacht gives away very little about the shape of her bottom. On the hard at Marconi you can get a remarkably good view.
+
+### A pair of feet
+
+Seen almost bow on, the two keels of a bilge-keeler stand apart like the legs of a trestle. On a firm, level patch she can settle upright. Look astern for a third, much narrower blade. That’s the rudder.
+
+### Gaps in the ranks
+
+Marconi has three rows of deep-water moorings and three that dry. The deep-water gear comes ashore in autumn. Come back in winter and look for the missing masts on the other side of the sea wall.
+
+[Fleet evidence, identification limits and model choices](boats.md)
+
 ## Daylight · The shape of a year
 
 The last of the light

@@ -190,7 +190,7 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 | Reach | Shore now | Sites within the reach · separate scores |
 | --- | --- | --- |
 | 01 · Chelmer mouth and opposite bank | 1 | Chelmer entrance **1** · FP 39 bends and benches **1** |
-| 02 · Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · Fish on the Quay **0** · St Mary’s skyline **2** |
+| 02 · Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · Fish on the Quay (formerly the Jolly Sailor) **0** · St Mary’s skyline **2** |
 | 03 · Promenade Park | 2 | Lake and promenade **2** · Byrhtnoth **2** · Maldon Yacht Club cove **1** · wreck **1** |
 | 04 · Heybridge Basin | 1 | Sea Lock and gates **2** · Jolly Sailor **0** (missing) · sea wall and approach path **1** |
 | 05 · North bank east of the Basin | 1 | Osea Leisure Park **1** · beach huts **1** |
@@ -253,6 +253,9 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 - [ ] Review those pages for missing field examples, especially reading cloud sequences, spring tides and heading versus track. Keep optional aids easy to put away.
 
 ## Human landscape
+
+- [x] Start the [boat-type library and Marconi reference survey](book/research/boats.md) and add the identification spread to the Companion.
+- [ ] Use zone 11 as the first detailed landing study. Verify the hard, jetty and buildings, then test the twin-keel cruiser, singlehander, beach cat and tender with their supports. Check seasonal mooring rows and the guided departure towards Maldon.
 
 - [ ] First place buoys, channel marks, shoreline markers, notices, landing signs and other cues. Check identification from each approach and through the telescope.
 - [ ] Then populate moorings with stationary boats. Pick a couple of recognisable real designs for a classic small sailing boat and a rowing dinghy. Check how each lies against the pontoon or mooring as the tide changes.
