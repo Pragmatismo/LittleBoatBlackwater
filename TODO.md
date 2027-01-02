@@ -133,6 +133,10 @@ Reference · [Met Office wind conventions](https://weather.metoffice.gov.uk/guid
 
 ## Mapping
 
+Open the [Upper Blackwater development atlas](coast/upper/atlas/Blackwater.html) locally after pulling. Select a zone for individual landmark scores or **Stop notes** for potential game locations. [Editing and rebuilding](coast/upper/atlas/README.md).
+
+The 13 zones follow the reach numbers below. Zone 08 keeps the Osea circuit (08–10) together. These are provisional work areas. Add omissions as we review reference photos and sail each approach.
+
 ### Order of shoreline work
 
 - [ ] Establish a repeatable landing record. Include approach, turning room, tie-up point or pickup, usable tide window, access, services, contacts and a clear view from the boat. Test arrival, waiting and departure before dressing the site.
@@ -186,9 +190,9 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 | Reach | Shore now | Sites within the reach · separate scores |
 | --- | --- | --- |
 | 01 · Chelmer mouth and opposite bank | 1 | Chelmer entrance **1** · FP 39 bends and benches **1** |
-| 02 · Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · St Mary’s skyline **2** |
+| 02 · Maldon waterfront | 2 | Hythe Quay and barges **2** · Queen’s Head **2** · Fish on the Quay **0** · St Mary’s skyline **2** |
 | 03 · Promenade Park | 2 | Lake and promenade **2** · Byrhtnoth **2** · Maldon Yacht Club cove **1** · wreck **1** |
-| 04 · Heybridge Basin | 1 | Sea Lock and gates **2** · sea wall and approach path **1** |
+| 04 · Heybridge Basin | 1 | Sea Lock and gates **2** · Jolly Sailor **0** (missing) · sea wall and approach path **1** |
 | 05 · North bank east of the Basin | 1 | Osea Leisure Park **1** · beach huts **1** |
 | 06 · Goldhanger Creek | 1 | Creek entrance **1** · sea wall and path **0** |
 | 07 · Northey Island | 1 | Mud banks **1** · causeway **1** · Southey Creek **1** |

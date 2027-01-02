@@ -1,0 +1,75 @@
+{
+"01":{"name": "Chelmer & opposite bank", "score": 1, "focus": "Follow the bends from the Chelmer mouth. Check the benches from the opposite bank.", "badge": [1120, 550],"sites":[
+["Heybridge", 1470, 910, "place", 0],
+["Chelmer entrance", 990, 1550, "mark", 1],
+["FP 39 · riverside benches", 2090, 1920, "mark", 1]]},
+"02":{"name": "Maldon waterfront", "score": 2, "focus": "Compare the approach with waterfront photos. Separate the two pubs, yards and gaps between roofs.", "badge": [1350, 3130],"sites":[
+["Maldon", 1120, 2070, "place", 2],
+["Hythe Quay", 1788, 2140, "berth", 2, "Existing berth. Provisions, barge crews and a town noticeboard."],
+["Queen’s Head", 1719, 2150, "mark", 2, "Present. Compare frontage and sign against the river view."],
+["Fish on the Quay", 1670, 2110, "mark", 0, "Review the second pub frontage and its sightline past the barges."],
+["St Mary’s", 1688, 2249, "mark", 2],
+["All Saints", 935, 1934, "mark", 0],
+["Thames barges", 1765, 2090, "mark", 2],
+["Downs Road Boatyard", 1600, 1950, "idea", 0, "Running repairs and an awkward delivery by water. Survey the slip."],
+["Maldon Little Ship Club", 1700, 2030, "idea", 0, "A local contact for the first club outing."],
+["Chandlers Quay", 1230, 1810, "idea", 0, "Check quay ownership and frontage. A collection for a traditional shipwright."]]},
+"03":{"name": "Promenade Park", "score": 2, "focus": "Keep the park, spit and yacht club cove together. Check the silhouette on the return to Maldon.", "badge": [2410, 3500],"sites":[
+["Promenade Park", 2090, 2500, "place", 2],
+["Marine Lake", 1863, 2409, "mark", 2],
+["Model boating lake", 2300, 2479, "mark", 2],
+["Byrhtnoth", 2521, 2516, "mark", 2],
+["Maldon Yacht Club", 2427, 2573, "place", 1, "Club trip or dinghy handover in the cove. Check drying access.", true],
+["Wreck", 2494, 2614, "mark", 1]]},
+"04":{"name": "Heybridge Basin", "score": 1, "focus": "Review the village separately from the gates. Keep both lock arms and the waiting water together.", "badge": [2880, 1050],"sites":[
+["Heybridge Basin", 3120, 1940, "place", 1],
+["Sea Lock", 3203, 2164, "mark", 2, "Lockkeeper errands and waiting for a passage. Check room to turn outside.", true],
+["Sea wall & towpath", 3245, 2020, "mark", 1],
+["Blackwater Sailing Club", 3270, 1720, "place", 0, "The Doubles. Club events and a crew pickup by tender.", true],
+["Jolly Sailor", 3150, 2135, "mark", 0, "Missing. Basin Road by the lock. Check the pub silhouette, sign and terrace from the river."]]},
+"05":{"name": "Mill Beach & Osea Leisure", "score": 1, "focus": "Follow the hut line in both directions. Locate the club and park entrances separately.", "badge": [4300, 650],"sites":[
+["Mill Beach", 3860, 1160, "place", 1],
+["Millbeach Marine Club", 3848, 1278, "idea", 0, "Small craft, a lost tender and a beach collection."],
+["Osea Leisure Park", 4360, 1430, "place", 1, "Holiday supplies and family pickups. Check the jetty first.", true],
+["Beach huts", 4494, 1686, "mark", 1],
+["Park jetty", 4565, 1761, "mark", 0]]},
+"06":{"name": "Goldhanger Creek", "score": 1, "focus": "Trace the creek inland. The village lies towards the northern edge. Verify the club position.", "badge": [5660, 630],"sites":[
+["Goldhanger · inland", 6990, 390, "place", 0, "Direction label for the village beyond the creek."],
+["Goldhanger Sailing Club", 6550, 780, "idea", 0, "Check the club approach. A tide-dependent small parcel collection."],
+["Creek entrance", 6550, 1120, "mark", 1],
+["Sea wall & path", 6020, 1140, "mark", 0]]},
+"07":{"name": "Northey Island", "score": 1, "focus": "Keep the whole causeway with the island. Check the changing outline at low and high water.", "badge": [3670, 4080],"sites":[
+["Northey Island", 4060, 2770, "place", 1],
+["Drying causeway", 3075, 3260, "mark", 1, "Possible Battle of Maldon interpretation. Keep the precise battle site open."],
+["Mud banks", 4590, 2640, "mark", 1],
+["Southey Creek", 3898, 3578, "mark", 1],
+["Wildlife rendezvous", 4560, 3380, "idea", 0, "Offshore watch with a guide. Respect roosts and avoid a landing."]]},
+"08":{"name": "Osea Island · 08–10", "score": 1, "focus": "Review the north channel, southern landing and eastern shoals as a circuit. Retain separate reach scores in TODO.", "badge": [8260, 1700],"sites":[
+["Osea Island", 7420, 2650, "place", 1],
+["The Stumble", 6240, 2110, "mark", 1],
+["Osea causeway", 5670, 2070, "mark", 1],
+["Island landing", 7600, 3228, "berth", 1, "Existing berth. Booked transfers and island stores."],
+["South frontage", 7140, 2980, "mark", 1],
+["Eastern point", 8630, 2640, "mark", 1],
+["East shoals", 9000, 2380, "mark", 1]]},
+"11":{"name": "Marconi shore", "score": 1, "focus": "Check the club silhouette, slip and mooring field before adding the electronics contact.", "badge": [8800, 3650],"sites":[
+["Marconi Sailing Club", 9250, 3210, "place", 1, "Race support, a mooring pickup and a retired electronics engineer.", true],
+["Club pier", 9226, 3066, "mark", 0]]},
+"12":{"name": "Lawling entrance", "score": 1, "focus": "Keep the fork visible as a single decision from the helm. Compare both approaches.", "badge": [5850, 3990],"sites":[
+["Lawling Creek", 7040, 4380, "place", 1],
+["Mundon Stone Point", 7320, 4050, "mark", 1],
+["Branch approaches", 7090, 4700, "mark", 1]]},
+"13":{"name": "Steeple Bay & Mayland Creek", "score": 1, "focus": "Check the holiday park from the creek and place the slip relative to the caravans.", "badge": [8550, 5660],"sites":[
+["Steeple Bay Holiday Park", 8100, 4820, "place", 1],
+["Park slip", 7818, 4928, "idea", 0, "Prearranged passenger collection. Test turning and waiting at low water."],
+["Mayland Creek", 7790, 5570, "mark", 1]]},
+"14":{"name": "Mundon Creek", "score": 1, "focus": "Survey the upper channel and moorings. The proposed farm stop depends on sufficient depth.", "badge": [5030, 5690],"sites":[
+["Mundon Creek", 5690, 6290, "place", 0],
+["Upper moorings", 5590, 6460, "mark", 0],
+["Farm staging", 5480, 6220, "idea", 0, "Fictional private staging for a farm delivery. Check access before committing."]]},
+"15":{"name": "Maylandsea", "score": 1, "focus": "Keep the yard, marina and village frontage together. Check the branch turn and delivery route.", "badge": [7090, 5900],"sites":[
+["Maylandsea", 6790, 6700, "place", 1],
+["Blackwater Marina", 6335, 6340, "berth", 1, "Existing berth. Heavy refits, batteries and parts deliveries."],
+["Harlow (Blackwater) SC", 6594, 6131, "idea", 0, "Club passengers and equipment runs. Verify the boarding point."],
+["Waterfront", 6500, 6270, "mark", 1]]}
+}
