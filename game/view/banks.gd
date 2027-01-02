@@ -34,6 +34,8 @@ func build(front):
         # The three foot crossings are carried on the gates.
         if path[0] not in ["w43123095","w43123097","w143620029"]:
             ribbon(path[4],path[3],PATH_COLOURS[path[2]])
+    for track in preload("res://fleet/marconi.gd").TRACKS:
+        ribbon(track,3.65,"c6b590")
     var mat := ShaderMaterial.new()
     mat.shader = preload("res://view/front.gdshader")
     f.v.materials.append(mat)

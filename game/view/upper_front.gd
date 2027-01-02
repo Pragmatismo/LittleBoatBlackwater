@@ -8,7 +8,8 @@ func at(p: Vector2, offset:=0.) -> Vector3:
     return Vector3(p.x,v.water.bottom(p)+offset,p.y)
 
 func tree(x: float,z: float,h: float):
-    v.strand.inland.register(at(Vector2(x,z),-.3),h)
+    if not Rect2(9208,3100,172,71).has_point(Vector2(x,z)):
+        v.strand.inland.register(at(Vector2(x,z),-.3),h)
     # Preserve the layout stream previously used by three crown offsets.
     for i in 3: rng.randf_range(-.9,.9)
 
@@ -19,12 +20,13 @@ func build(scene):
     var db: Dictionary = v.water.margin.places
     buildings = Architecture.new(v)
     for b in db.buildings:
-        buildings.mapped(b)
+        if not preload("res://fleet/marconi.gd").ANCHORS.has(point(b)): buildings.mapped(b)
         v.wildlife.screen(at(Vector2(b[0],b[1]),b[4]*.5),Vector3(b[2],b[4],b[3]),b[5])
     for a in db.trees: tree(a[0],a[1],rng.randf_range(6,15))
     var crowns: Array = JSON.parse_string(v.water.Region.unpack("crowns").get_string_from_utf8())
     for a in crowns: tree(a[0],a[1],a[2])
     for line in db.piers:
+        if point(line[0])==Vector2(9220,3104): continue # Detailed landing in fleet/marconi.gd
         for j in range(1,line.size()):
             var a := point(line[j-1])
             var b := point(line[j])
@@ -140,4 +142,5 @@ func holiday_shores(db: Dictionary):
     for p in [Vector2(9210,3110),Vector2(3330,2050),Vector2(6370,6420)]:
         for i in 16:
             var foot := at(p+Vector2(rng.randf_range(-41,41),rng.randf_range(-26,26)))
-            rod(foot,foot+Vector3.UP*rng.randf_range(8,17),.145,"b7b4a6")
+            var h:=rng.randf_range(8,17)
+            if p.x!=9210: rod(foot,foot+Vector3.UP*h,.145,"b7b4a6")

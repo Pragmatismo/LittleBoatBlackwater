@@ -9,12 +9,61 @@ func check(ok: bool, note: String):
 func _initialize():
     run.call_deferred()
 
+const Marconi=preload("res://fleet/marconi.gd")
+const Hard=preload("res://fleet/hard.gd")
+
+# A headless renderer does not return MultiMesh transforms. Inspect the
+# actual transforms as they are submitted to the batches instead.
+class SurveyFleet extends "res://fleet/cruisers.gd":
+    var submitted:={}
+    func group(key:String,pose:Transform3D):
+        super.group(key,pose)
+        if not submitted.has(key): submitted[key]=[]
+        submitted[key].append(pose)
+
+func check_club(scene):
+    var site=scene.get_node("Marconi")
+    var fleet=scene.cruisers
+    var mapped:=0
+    for row in scene.water.margin.places.buildings:
+        var p:=Vector2(row[0],row[1])
+        if not Marconi.ANCHORS.has(p): continue
+        mapped+=1
+        var node=site.get_node(Marconi.ANCHORS[p])
+        check(Vector2(node.position.x,node.position.z)==p,"Building centre")
+        check(absf(cos(node.rotation.y-row[5]))>.99999,"Building axis")
+    check(mapped==4,"All four mapped footprints")
+    check(Hard.contains(Vector2(9187,3100)) and Hard.contains(Vector2(9195,3128)),"Hard and crest")
+    check(not Hard.contains(Vector2(9173,3150)),"Clubhouse clear of slip")
+    var count:=0
+    for key in fleet.submitted:
+        var poses:Array=fleet.submitted[key]
+        check(site.get_node(key).multimesh.instance_count==poses.size(),"Yard batch "+key)
+        for pose in poses:
+            if key=="EmptyTrolley": continue
+            var p:=Vector2(pose.origin.x,pose.origin.z)
+            check(not Hard.contains(p),"Boat clear of slip "+key)
+            if key.begins_with("T1"):
+                var gap:=INF
+                for v in fleet.meshes[key].surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+                    var q:Vector3=pose*v
+                    gap=minf(gap,q.y-scene.water.bottom(Vector2(q.x,q.z)))
+                check(absf(gap)<.003,"Tender ground contact "+str(p))
+                count+=1
+    check(count>10 and fleet.submitted.has("T1Open"),"Tender rack and open boats")
+    for node in scene.get_children():
+        if node is MeshInstance3D and node.material_override==fleet.finish:
+            check(not Hard.contains(Vector2(node.position.x,node.position.z)),"Full hull clear of slip")
+    print("Marconi footprints ",mapped,", tenders ",count,", moorings ",fleet.afloat.size())
+
 func run():
     var trial=load("res://trial.tscn").instantiate()
+    trial.view.cruisers=SurveyFleet.new()
     root.add_child(trial)
     trial.set_process(false)
     trial.set_physics_process(false)
     var scene=trial.view
+    check_club(scene)
     var fleet=scene.cruisers
     var row=fleet.afloat[0]
     var p: Vector2=row.p

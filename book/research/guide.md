@@ -1258,6 +1258,26 @@ Watch a Dart pick up speed in a gust. As the windward hull lifts, its wake dwind
 
 ![Dart 15 ashore](../../game/book/plates/dart_yard.webp)
 
+### Rowing tenders
+
+Somewhere out among the moorings is a yacht with a kettle, a warm bunk and a perfectly good engine. All three are a quarter of a mile out of reach.
+
+### The first voyage
+
+This is where the smallest boat in the fleet earns her keep. A tender carries people and stores between ship and shore. Listen for the little double knock of the oars as the rower changes stroke.
+
+### Reading the boat
+
+The wooden seats across the boat are thwarts. On the middle one you sit facing aft. The two metal forks on the gunwales are rowlocks. Each gives an oar a pivot.
+
+### Nose to the sky
+
+The painter is the short line at the bow, coiled here on the forward thwart. Look for those little bows in a row behind the shed at Marconi. Stand a tender on her transom and there’s room for a whole street of them.
+
+![T1 tender](../../game/book/plates/tender.webp)
+
+![T1 thwarts](../../game/book/plates/thwarts.webp)
+
 [Fleet evidence, identification limits and model choices](boats.md)
 
 ## Daylight · The shape of a year

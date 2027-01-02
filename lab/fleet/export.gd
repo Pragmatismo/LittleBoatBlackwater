@@ -3,7 +3,9 @@ extends SceneTree
 func _initialize():
     var args := OS.get_cmdline_user_args()
     var mesh: ArrayMesh
-    if args.size()==1:
+    if args.size()>1 and args[1]=="tender":
+        mesh=preload("res://fleet/tender.gd").new().build()
+    elif args.size()==1:
         mesh=preload("res://fleet/bilge_cruiser.gd").new().build()
     else:
         mesh=preload("res://fleet/dinghy.gd").new().build(args[1]=="dart",args[2]=="sail")

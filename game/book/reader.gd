@@ -43,8 +43,11 @@ func cruiser_page() -> int:
 func dinghy_page() -> int:
     return cruiser_page()+1
 
-func almanac_page() -> int:
+func tender_page() -> int:
     return dinghy_page()+1
+
+func almanac_page() -> int:
+    return tender_page()+1
 
 const MARKS := ["daylight","sky","moon","tides","log","streams","today","solar","thunder","weather","wind","methods"]
 
@@ -77,6 +80,7 @@ func _ready():
         var mark = saved.get_value("book","mark","")
         for i in book.birds.size():
             if book.birds[i].id==mark: spread = FIRST_BIRD+i
+        if mark=="tender": spread = tender_page()
         if mark=="dinghies": spread = dinghy_page()
         if mark=="bilge_cruiser": spread = cruiser_page()
         if mark=="boats": spread = boats_page()
@@ -102,6 +106,7 @@ func close_book():
     var cfg := ConfigFile.new()
     var mark := "daylight"
     if spread==boats_page(): mark = "boats"
+    elif spread==tender_page(): mark = "tender"
     elif spread==dinghy_page(): mark = "dinghies"
     elif spread==cruiser_page(): mark = "bilge_cruiser"
     elif spread>=almanac_page(): mark = MARKS[spread-almanac_page()]
@@ -135,7 +140,10 @@ func go(page: int, notes:=false):
     plate = null
     studies.clear()
     studying = false
-    if spread==dinghy_page():
+    if spread==tender_page():
+        for key in ["tender","thwarts"]:
+            studies[key]=illustration("res://book/plates/"+key+".webp")
+    elif spread==dinghy_page():
         for key in ["laser","laser_yard","dart","dart_yard"]:
             studies[key]=illustration("res://book/plates/"+key+".webp")
     elif spread==cruiser_page():
@@ -257,7 +265,8 @@ func _draw():
         line(680-i,28,680-i,705,shade)
         line(681+i,28,681+i,705,shade)
     var section: String = ["M A L D O N    ·    E S S E X","I    /    B O A T   E Q U I P M E N T","I I    /    W I L D L I F E"][mini(spread,2)]
-    if spread==dinghy_page(): section = "B O A T S     /     S A I L I N G   D I N G H I E S"
+    if spread==tender_page(): section = "B O A T S     /     R O W I N G   T E N D E R S"
+    elif spread==dinghy_page(): section = "B O A T S     /     S A I L I N G   D I N G H I E S"
     elif spread in [boats_page(),cruiser_page()]: section = "I I    /    B O A T S   O F   T H E   B L A C K W A T E R"
     elif spread==almanac_page(): section = "I I I    /    D A Y L I G H T"
     elif sea_mark()=="solar": section = "S O L A R    /    P A S S A G E   L O G"
@@ -276,7 +285,7 @@ func _draw():
             small(x,68,"A Q U A R I U S     /     S H I P ’ S   L I B R A R Y" if not side else section,14,TEAL,556)
         line(x,83,x+556,83)
         line(x,659,x+556,659)
-        if side==1 and spread in [boats_page(),cruiser_page(),dinghy_page()]: small(1274,686,str(2+spread*2),15,RUST,40)
+        if side==1 and spread in [boats_page(),cruiser_page(),dinghy_page(),tender_page()]: small(1274,686,str(2+spread*2),15,RUST,40)
         elif sea_mark().is_empty(): label_at(x,688,str(1+spread*2+side),19,INK,556)
         else: small(45 if side==0 else 1274,686,str(1+spread*2+side),15,RUST,40)
     tabs()
@@ -290,6 +299,7 @@ func _draw():
     elif spread==boats_page(): fleet_plate()
     elif spread==cruiser_page(): cruiser_plate()
     elif spread==dinghy_page(): dinghy_plate()
+    elif spread==tender_page(): tender_plate()
     elif spread==almanac_page(): annual.draw(self)
     elif spread==last_page(): tide_pages.sources(self)
     elif spread==last_page()-1: wind_page()
@@ -324,13 +334,13 @@ func tabs():
         draw_rect(rect,TEAL if chapter==i else Color("e6d6b4"))
         button(rect,targets[i])
         small(x,35,["Contents","Aboard","Landscape","Sea & Sky","A   Today’s Almanac","Sources"][i],16,PAPER if chapter==i else INK,178)
-    if spread in [boats_page(),cruiser_page(),dinghy_page()]:
-        for i in 3:
-            var rect:=Rect2(720+183*i,665,178,31)
+    if spread in [boats_page(),cruiser_page(),dinghy_page(),tender_page()]:
+        for i in 4:
+            var rect:=Rect2(714+137*i,665,135,31)
             var target:=boats_page()+i
             if spread==target: draw_rect(rect,TEAL)
             button(rect,target)
-            small(rect.position.x,686,["Boats at Marconi","Bilge-keel cruiser","Sailing Dinghies"][i],16,PAPER if spread==target else TEAL,178)
+            small(rect.position.x,686,["Boats at Marconi","Bilge-keel cruiser","Sailing Dinghies","Rowing tenders"][i],15,PAPER if spread==target else TEAL,135)
     if mark.is_empty(): return
     for i in MARKS.size()-1:
         var x:=86+109*i if i<5 else 724+91*(i-5)
@@ -681,3 +691,18 @@ func dinghy_plate():
         line(x,506,x+545,506)
         label_at(x+6,540,copy[3],27,TEAL)
         prose(x+6,569,532,copy[4],21,641)
+
+func tender_plate():
+    var copy: Array=book.tender
+    for side in 2:
+        var x:=93+638*side
+        var j:=side*2
+        label_at(x,135,copy[j][0],38,TEAL,532)
+        prose(x,174,532,copy[j][1],21,254)
+        if side==0:
+            draw_texture_rect(studies.tender,Rect2(x+39,251,454,265),false)
+        else:
+            draw_texture_rect(studies.thwarts,Rect2(x+28,263,476,246),false)
+        line(x,510,x+532,510)
+        label_at(x,543,copy[j+1][0],27,TEAL)
+        prose(x,571,531,copy[j+1][1],21,644)

@@ -54,7 +54,10 @@ def render(name, direction, z, width, height, scale):
     scene.render.resolution_y=height
     scene.render.filepath=dest+'/'+name+'.png'
     bpy.ops.render.render(write_still=True)
-if study:
+if study == ['tender']:
+    render('tender', (7,-12,9), .28, 1200, 700, 3.17)
+    render('thwarts', (0,-0.001,12), .28, 1200, 620, 2.94)
+elif study:
     kind, trim = study
     if trim == 'sail':
         render(kind, (-7,-19,3.4), 2.97, 810, 1215, 7.96)

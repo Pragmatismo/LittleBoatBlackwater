@@ -20,14 +20,14 @@ Image numbers follow the supplied order. The times identify the screenshot files
 
 ### Model register
 
-**C1, D1 and K1 are in game** as scenery. T1, D2, C2, L1 and R1 are planned. Existing generic scenery can remain until each replacement passes review. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
+**C1, D1, K1 and T1 are in game** as scenery. Empty bays allow for D2, C2, L1 and R1. Dimensions below are provisional artwork targets in metres, length × beam. They set scene scale for blocking, with no claim to be measurements of the photographed boats or class rules.
 
 | ID | First model and target | Geometry that has to survive at a distance | Configurations |
 | --- | --- | --- | --- |
 | C1 | Older bilge-keel sloop · 7.6 × 2.7 | Reference 3, rounded topsides, short raised cabin, paired feet, rudder, bow rail and sprayhood | First build. Blue with red trim for the companion’s boat. Cream and faded white variants. Moored, dried out or ashore on pads. |
 | D1 | Laser / ILCA 7 singlehander · 4.23 × 1.37 | Flat narrow deck, small cockpit, one unstayed mast | Open on a launching trolley. Full sail in the book. |
 | K1 | Dart 15 beach cat · 4.54 × 2.13 | Slender twin hulls, two beams, trampoline, twin rudders and clear space between bows | Mast up, blue trampoline and beach wheels. Single sail in the book. |
-| T1 | Rigid rowing tender · 2.6 × 1.3 | Blunt transom, rubrail, thwarts, rowlocks, bow painter | Upright in a rack, inverted on grass, afloat or towed later. |
+| T1 | Rigid rowing tender · 2.6 × 1.3 | Blunt transom, rubrail, thwarts, rowlocks, bow painter | Upright in a rack and open beside the office. Inverted, afloat or towed later. |
 | D2 | Wayfarer-style doublehander · 4.8 × 1.9 | Deep open cockpit, side benches, stayed mast and jib | Wider trolley, contrasting gunwale, high tented cover or open. |
 | C2 | Larger fin-keel family yacht · 9.4 × 3.2 | Higher coachroof, longer glazing, broad stern and taller rig | Deep-water rows or ashore in a cradle. Give it a distinct hull and deck mould. |
 | L1 | Committee-style launch · 6.5 × 2.2 | White hull, yellow wheelhouse, little staff and open afterdeck | One distinctive local boat. Verify with a closer view before naming it. |
@@ -41,11 +41,11 @@ Use C1, D1, K1 and T1 together as the first comparison set. Add D2 and C2 for sc
 
 The [Sirius design comparison](https://www.sirius-yachts.com/choosing-the-best-keel/) discusses lateral resistance, draught and standing on twin keels. A shallow fin can draw less than a particular twin-keel alternative. Keep the comparison with a typical deep fin. See also the club’s [drying rows](https://www.marconi-sc.org.uk/sailing/fleets/cruisers/moorings/). The redshank vignette illustrates the change of habitat, with no prediction of local tide time. The rudder clearance refers to our model.
 
-Our [C1](../../game/fleet/bilge_cruiser.gd) is an original interpretation with three cabin lights per side, teak cockpit and ochre trim. The hull measures 7.60 × 2.70 m at the design stations. Model draught is 1.03 m. These dimensions belong to the artwork. The two demonstration positions are design choices within the game.
+Our [C1](../../game/fleet/bilge_cruiser.gd) is an original interpretation with three cabin lights per side, teak cockpit and ochre trim. The hull measures 7.60 × 2.70 m at the design stations. Model draught is 1.03 m. These dimensions belong to the artwork. Yard bays and mooring stations are illustrative.
 
 - In [cruisers.gd](../../game/fleet/cruisers.gd), use `moor(scene, position, heading, paint)` in deep water or `ashore(scene, position, heading, paint)` on a flat yard before the scene batches props. Coordinates are game X/Z, heading in radians from east towards south and paint is an RGB hex string. Repeated colours share a mesh.
 - The navy boat at (9162, 2896) has a buoy and pennant. Four wind-sea samples supply targets for heave, pitch and roll. A critically damped response runs on each simulated physics step, with a simple grounding limit. The response speeds are visual tuning choices. A time jump clears the stored motion. The model stays on station at a fixed heading. Wake response, swinging to the stream, contact physics and boarding remain outside this pass.
-- The green boat at (9193, 3112) rests on timber near the top of the hard. Check these places again when the actual slip and mooring plan are surveyed.
+- The first green boat now stands on timber in the eastern park at about (9254, 3130). Keep the hard clear.
 - From the root, `sh lab/fleet/build.sh` exports the same indexed mesh from Godot and renders the three book views with Blender and ImageMagick. The illustrations use studio lighting. Rebuild the text with `python3 book/build.py`. Run `godot --headless --path game --script res://tests/cruiser_test.gd` and the companion test after edits.
 
 ### D1 and K1 · Sailing Dinghies
@@ -54,7 +54,13 @@ Our [C1](../../game/fleet/bilge_cruiser.gd) is an original interpretation with t
 
 The [UK Dart 15 Association](https://dart15.co.uk/the-dart-15.php) and [builder](https://dartcatamaran.com/dart-15) give the dimensions and rig options. Our single-sail boat has a boomless main, shrouds, bridle and twin rudders. Look for the moulded skegs instead of a daggerboard. See the [association buying guide](https://dart15.co.uk/buysell/buyguide.php) and [earlier Sprint 15 brochure](https://dart15.co.uk/buysell/Sprint%2015%20brochure%2028022011.pdf). The windward hull can lift clear when the heeling moment is sufficient. The wake description is an observation to look for on a sailing boat.
 
-The [models](../../game/fleet/dinghy.gd) follow the published hull lengths and beams. The remaining proportions, equipment, colours and placement are illustrative. In-game both are parked beside C1 on the hard with sails and steering gear removed. D1 has a hand trolley, K1 has beach wheels and an aft rest. The two dressed models in the book demonstrate the rigs. There is no sailing AI or simulated crew yet. Run `sh lab/fleet/dinghies.sh` from the root to regenerate all four illustrations, then run the book and cruiser tests.
+The [models](../../game/fleet/dinghy.gd) follow the published hull lengths and beams. The remaining proportions, equipment, colours and placement are illustrative. In-game both are parked in rows on the grass with sails and steering gear removed. D1 has a hand trolley, K1 has beach wheels and an aft rest. The two dressed models in the book demonstrate the rigs. There is no sailing AI or simulated crew yet. Run `sh lab/fleet/dinghies.sh` from the root to regenerate all four illustrations, then run the book and cruiser tests.
+
+### T1 · Rowing tenders
+
+![Open rowing tender](../../game/book/plates/tender.webp)
+
+[T1](../../game/fleet/tender.gd) is an original pram tender with the bow narrower than the stern. See the cruiser fleet link below for the local rack. The rowlock forks, coiled painter, paired oars and three thwarts illustrate the terms on the spread. The kettle and the sound of rowing are a vignette. Sizes, finish and the assumed lean of the rack are art choices. Only the open examples carry loose oars. Run `sh lab/fleet/tenders.sh` to regenerate the two plates from the game mesh.
 
 ### Supporting equipment
 
@@ -72,9 +78,15 @@ The [models](../../game/fleet/dinghy.gd) follow the published hull lengths and b
 - [Committee boat report](https://www.marconi-sc.org.uk/racing-ends-river/) and [club outing](https://www.marconi-sc.org.uk/chernobyl-children-water-msc/) support Jack B and RIBs in club life. They do not establish which launch appears in view 1.
 - [Club history](https://www.marconi-sc.org.uk/about-marconi-sailing-club/club-history/) connects the race box to a former gun emplacement. Verify the building against a ground view before assigning that history to a particular shed.
 
-## Zone 11 build sequence
+## Zone 11 · first site pass
 
-1. **Align the site.** In game X/Z metres, the baked shore data places the club boundary roughly inside X 9099–9420, Z 3085–3318. The pier trace runs (9220,3104) → (9231,3100) → (9221,3068) → (9226,3066). Check the large footprint near (9173,3150) and smaller ones near (9218,3133) and (9299,3154) against the rooflines in views 1 and 4. These are candidate anchors. Compare the actual sea wall, path and bends with the [map sources](../../coast/upper/README.md). Rectify a plan view before measuring any widths. Do not scale from the oblique screenshots.
+[Marconi](../../game/fleet/marconi.gd) replaces the four generic buildings at the map centres below and (9142,3156). Each uses the actual baked footprint axes and dimensions. The three jetty spans follow the mapped vertices. The weatherboard hut, separate pile platform, heights, roof divisions, yard tracks and hedges are interpretations of views 1, 2 and 4. The hard is a surface treatment of the existing four-metre bed. Its taper and lower edge are estimates. No depth, stream or route edits.
+
+The yard uses 36 cruisers ashore, two dinghy fields, 14 tenders on end and three open. The nine floating cruisers are a small illustrative group. Their headings and stations are fixed. Covered D1/K1 hulls share reduced meshes in batches, with a repeatable seed for the gaps, paint and headings. The weathering shader keeps marks fixed to each hull.
+
+## Checks for the next visit
+
+1. **Align the site.** In game X/Z metres, the baked shore data places the club boundary roughly inside X 9099–9420, Z 3085–3318. The pier trace runs (9220,3104) → (9231,3100) → (9221,3068) → (9226,3066). Check the large footprint near (9173,3150) and smaller ones near (9218,3133) and (9299,3154) against the rooflines in views 1 and 4. Revisit these anchors if the source map changes. Compare the actual sea wall, path and bends with the [map sources](../../coast/upper/README.md). Rectify a plan view before measuring any widths. Do not scale from the oblique screenshots.
 2. **Set the water contact.** Trace both edges of the concrete hard, its toe, seams, steps, gravel shoulders, jetty and separate pile structure. Take high, mid and low tide views at helm height. Preserve the ramp gradient and test the depth and turning space for Aquarius before choosing a pickup.
 3. **Match the skyline.** Block the connected brick volumes, stepped dark roofs, long window bands and river balcony. Add the timber buildings, white box, hedges, access lane, mown park, caravans and fields. Compare the river and road views with the masts hidden.
 4. **Populate the park.** Match rows and lanes from both aerials. Review hull support, wheel contact, cover heights and depth of the mast skyline. Keep a launch route clear.

@@ -99,7 +99,7 @@ func scatter(parent: Node3D,tile: Vector2,water):
             for n in count:
                 var p := a+Vector2(rng.randf(),rng.randf())*3.6+Vector2(.2,.2)
                 var y: float = water.bottom(p)
-                if y<1.6 or water.margin.blocks(p): continue
+                if y<1.6 or water.margin.blocks(p) or preload("res://fleet/hard.gd").contains(p): continue
                 var size: float = rng.randf_range(.65,1.17)
                 var dims := Vector3(WIDTH[k],HEIGHT[k],WIDTH[k])*size
                 var pose := Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled_local(dims),Vector3(p.x,y-.04,p.y))

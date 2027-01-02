@@ -8,13 +8,117 @@ var finish := ShaderMaterial.new()
 var afloat := []
 
 func install(scene):
-    finish.shader=preload("res://view/front.gdshader")
+    finish.shader=preload("res://fleet/weathered.gdshader")
     scene.materials.append(finish)
-    # Deep water west of the jetty, and a level apron on the river side of the wall.
+    var port:=preload("res://fleet/marconi.gd").new()
+    var masonry:=ShaderMaterial.new()
+    masonry.shader=preload("res://view/front.gdshader")
+    scene.materials.append(masonry)
+    port.install(scene,masonry)
+    var rng:=RandomNumberGenerator.new()
+    rng.seed=11457
+    # Staggered moorings west of the landing. Preserve an open approach.
     moor(scene,Vector2(9162,2896),-.16)
-    ashore(scene,Vector2(9193,3112),-.18,"236362")
-    park_dinghy(scene,false,Vector2(9200,3111),-1.48)
-    park_dinghy(scene,true,Vector2(9204,3110),-1.32)
+    for i in 2:
+        for j in 5:
+            if (i==0 and j==2) or (i==1 and j==3): continue
+            moor(scene,Vector2(9044+59*j+21*i,2916+57*i-10*j),-.16+rng.randf_range(-.07,.07),PAINT[rng.randi()%PAINT.size()])
+    # East of the office, bows towards the curved track. Empty bays for
+    # larger cruisers and the launch. Avoid the stores and the sea wall.
+    for row in 2:
+        for i in (23 if row==0 else 20):
+            if i in [5,14] or (row==1 and i in [6,7,8]): continue
+            var x:=9254.+5.8*i
+            var z:=3126.-.127*(x-9254.)+.0011*pow(x-9316.,2.)+row*12.
+            ashore(scene,Vector2(x,z),-1.74+.002*(x-9254.)+rng.randf_range(-.064,.064),
+                "236362" if i==0 else PAINT[rng.randi()%PAINT.size()])
+    # Western field and the second park east of the access lane.
+    for block in 2:
+        var start:=Vector2(9143,3174) if block==0 else Vector2(9216,3156)
+        var yaw:=-.198 if block==0 else -.122
+        for row in 5:
+            var cat:=row in [0,3] if block==0 else row==2
+            var pitch:=3.48 if cat else 2.57
+            for i in floori((38. if block==0 else 51.)/pitch):
+                if i>1 and (rng.randf()<.105 or i==6): continue
+                var p:=start+Vector2(i*pitch,8.4*row+rng.randf_range(-.45,.45)).rotated(yaw)
+                var angle:=yaw-PI*.5+rng.randf_range(-.078,.078)
+                if row<2 and i%3==0:
+                    park_dinghy(scene,cat,p,angle)
+                else:
+                    var paint:String=COVERS[rng.randi()%COVERS.size()]
+                    var key:=("K1" if cat else "D1")+paint
+                    if not meshes.has(key): meshes[key]=preload("res://fleet/covered.gd").new().build(cat,paint)
+                    group(key,trolley(scene,cat,p,angle))
+    # Trolleys left at the west edge, with the launching line clear.
+    var trolley_mesh:=Dinghy.new()
+    trolley_mesh.st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    trolley_mesh.launching_gear(false)
+    trolley_mesh.st.index()
+    meshes["EmptyTrolley"]=trolley_mesh.st.commit()
+    for i in 3:
+        group("EmptyTrolley",trolley(scene,false,Vector2(9166+i*2.21,3110-i*.8),1.22+.051*i))
+    tenders(scene)
+    for key in groups:
+        var batch:=MultiMesh.new()
+        batch.transform_format=MultiMesh.TRANSFORM_3D
+        batch.mesh=meshes[key]
+        batch.instance_count=groups[key].size()
+        for i in batch.instance_count: batch.set_instance_transform(i,groups[key][i])
+        var display:=MultiMeshInstance3D.new()
+        display.name=key
+        display.multimesh=batch
+        display.material_override=finish
+        display.visibility_range_end=1550.
+        port.site.add_child(display)
+    groups.clear()
+
+const PAINT:=["ede9d8","f5f5ed","173f58","dee4dc","236362","ede9d8","803d32"]
+const COVERS:=["365980","245b85","435872","226b89","bfc3bf","778b9d","285583"]
+var groups:={}
+
+func group(key:String,pose:Transform3D):
+    if not groups.has(key): groups[key]=[]
+    groups[key].append(pose)
+
+func tenders(scene):
+    const Tender=preload("res://fleet/tender.gd")
+    meshes["T1"]=Tender.new().build(false)
+    meshes["T1Open"]=Tender.new().build()
+    var axis:=Vector2.from_angle(-.19)
+    var lean:=Basis(Vector3.UP,.19)*Basis(Vector3.RIGHT,.28)*Basis(Vector3.BACK,PI/2.)*Basis(Vector3.RIGHT,PI/2.)
+    var rack_floor:=contact_points(meshes.T1,lean)
+    for i in 16:
+        var p:=Vector2(9231,3143)+axis*i*1.46
+        var base:=Vector3(p.x,scene.water.bottom(p),p.y)
+        if i%3==0: scene.prop(base+Vector3(0,.82,.66),Vector3(.13,2.12,.14),"665641",Vector3(0,.19,0))
+        if i<15: scene.prop(base+Vector3(.72,1.68,.51),Vector3(1.5,.12,.12),"836e54",Vector3(0,.19,0))
+        if i not in [4,12]:
+            group("T1",resting_pose(scene.water,lean,p,rack_floor))
+    for i in 3:
+        var p:=Vector2(9205,3128)+Vector2(.58,2.04)*i
+        var frame:=Basis(Vector3.UP,.23+i*.057)
+        group("T1Open",resting_pose(scene.water,frame,p,contact_points(meshes.T1Open,frame)))
+
+# Sample only the underside, once per orientation. A tender on end rests on
+# its transom. Lying flat, the rocker can touch the slope away from midships.
+func contact_points(mesh:Mesh,frame:Basis) -> PackedVector3Array:
+    var points:=PackedVector3Array()
+    var floor_y:=INF
+    for vertex in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+        var q:Vector3=frame*vertex
+        points.append(q)
+        floor_y=minf(floor_y,q.y)
+    var low:=PackedVector3Array()
+    for q in points:
+        if q.y<floor_y+.32: low.append(q)
+    return low
+
+func resting_pose(water,frame:Basis,p:Vector2,points:PackedVector3Array) -> Transform3D:
+    var y:=-INF
+    for q in points:
+        y=maxf(y,water.bottom(p+Vector2(q.x,q.z))-q.y)
+    return Transform3D(frame,Vector3(p.x,y,p.y))
 
 func hull(scene,p: Vector2,heading: float,paint: String) -> MeshInstance3D:
     if not meshes.has(paint): meshes[paint]=C1.new().build(paint)
@@ -138,6 +242,12 @@ func park_dinghy(scene,cat: bool,p: Vector2,heading: float) -> MeshInstance3D:
     boat.name=key+"Yard"
     boat.mesh=meshes[key]
     boat.material_override=finish
+    boat.transform=trolley(scene,cat,p,heading)
+    boat.visibility_range_end=1550.
+    scene.add_child(boat)
+    return boat
+
+func trolley(scene,cat:bool,p:Vector2,heading:float) -> Transform3D:
     var forward:=Vector2.from_angle(heading)
     var side:=-forward.orthogonal()
     var half:=1.19 if cat else .79
@@ -150,8 +260,5 @@ func park_dinghy(scene,cat: bool,p: Vector2,heading: float) -> MeshInstance3D:
     var z:=Vector3(side.x,across,side.y).normalized()
     var x:=Vector3(forward.x,along,forward.y)
     var y:=z.cross(x).normalized()
-    boat.basis=Basis(y.cross(z),y,z)
-    boat.position=Vector3(p.x,mid,p.y)+y*(Dinghy.WHEEL-(Dinghy.CAT_AXLE if cat else Dinghy.AXLE))
-    boat.visibility_range_end=1550.
-    scene.add_child(boat)
-    return boat
+    var origin:=Vector3(p.x,mid,p.y)+y*(Dinghy.WHEEL-(Dinghy.CAT_AXLE if cat else Dinghy.AXLE))
+    return Transform3D(Basis(y.cross(z),y,z),origin)

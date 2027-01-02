@@ -141,6 +141,11 @@ def build():
         notes.extend(["### " + boat, size, passage, "**" + heading + "**", detail,
                       f"![{boat} under sail](../../game/book/plates/{key}.webp)",
                       f"![{boat} ashore](../../game/book/plates/{key}_yard.webp)"])
+    assert len(chapters["tender"]) == 4
+    for title, passage in chapters["tender"]:
+        notes.extend(["### " + title, passage])
+    for key in ("tender", "thwarts"):
+        notes.append(f"![T1 {key}](../../game/book/plates/{key}.webp)")
     notes.append("[Fleet evidence, identification limits and model choices](boats.md)")
     notes.extend(["## Daylight · " + light["title"], light["heading"], light["passage"],
                   "The player chart shows each UK civil day, sunrise and sunset, civil, nautical and "

@@ -103,6 +103,26 @@ void fragment(){
     float shine = (1.-bank)*(1.-turf)*film*damp;
     vec2 bump = vec2(crumbs-.5,grit-.5)+fine*(sand-.5)*.52;
     vec3 n = normalize(mix(up+vec3(bump.x,0.,bump.y)*.51,vec3(0.,1.,0.),water));
+    // Marconi hard. Paint the actual bed to keep depth, tide and reflection
+    // coincident. The wet toe has smaller joints and bands of green growth.
+    if(regional && abs(p.x-9187.)<43. && abs(p.y-3100.)<40.){
+        vec2 a=p-vec2(9187.,3100.);
+        vec2 slab=vec2(.958*a.x-.287*a.y,.287*a.x+.958*a.y);
+        float width=32.-25.*clamp((slab.y-9.)/22.,0.,1.);
+        float edge=min(width-abs(slab.x-2.),min(slab.y+20.,31.-slab.y));
+        float foot=1.-smoothstep(1.,2.54,h+.35*lace);
+        vec2 cell=mix(vec2(3.65,4.1),vec2(.81,.58),step(slab.y,-5.));
+        vec2 joints=abs(fract(slab/cell+.5)-.5)*cell;
+        float aa_m=clamp(length(fwidth(p))*.4,.006,.5);
+        float seam=1.-smoothstep(.012,.018+aa_m,min(joints.x,joints.y));
+        vec3 concrete=mix(vec3(.58,.505,.425),vec3(.263,.265,.195),foot);
+        concrete*=.79+.21*grit+.22*crumbs+.19*(lace-.5)-.26*wet-.43*seam*(1.-smoothstep(.04,.21,aa_m));
+        float apron=smoothstep(-aa_m,aa_m,edge+.13*(grit-.5));
+        soil=mix(soil,concrete,apron);
+        shine=mix(shine,.68*wet,apron);
+        water*=1.-apron;
+        n=normalize(mix(n,up+.1*vec3(bump.x,0.,bump.y),apron));
+    }
     vec3 ray = reflect(-look,n);
     float cloud = grain_at(ray.xz*.095/(max(.0,ray.y)+.15));
     vec3 sky = mix(vec3(.43,.64,.79),vec3(.92,.897,.827),.52*low_angle+.47*cloud);

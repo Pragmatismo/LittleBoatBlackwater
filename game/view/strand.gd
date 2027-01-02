@@ -154,6 +154,7 @@ func scatter(tile: Vector2, water):
             var t := float(j)/count
             var p := centre+Vector2.RIGHT.rotated(j*2.4)*radius*sqrt(t)*2.55*Vector2(1.36,.79)
             var h: float = water.bottom(p)
+            if water.regional and preload("res://fleet/hard.gd").contains(p): continue
             if plants and water.regional and (marsh.cell(p)!=0 or inland.cell(p)!=0): continue
             if plants and (h<.28 or absf(h-base)>.38): continue
             var scale := radius*rng.randf_range(.78,1.18)*(1.-.65*t)
@@ -263,7 +264,7 @@ func salt_colonies(tile: Vector2,water) -> Dictionary:
                     var p := centre+Vector2.from_angle(phase+j*2.4)*sqrt(j)*.43
                     if (marsh.cell(p)&7)!=k+1: continue
                     var h: float = water.bottom(p)
-                    if h<.7 or h>2.92 or water.margin.blocks(p): continue
+                    if h<.7 or h>2.92 or water.margin.blocks(p) or preload("res://fleet/hard.gd").contains(p): continue
                     var radius: float = marsh.WIDTH[k]*rng.randf_range(.87,1.57)
                     var height_m: float = marsh.HEIGHT[k]*rng.randf_range(.74,1.23)
                     var size := Vector3(radius,height_m,radius*rng.randf_range(.73,1.))
