@@ -106,6 +106,10 @@ Aquarius keeps her 7.3 × 2.56 m hull and dropped cabin sole. The screen above t
 
 Try January around Northey for dark-bellied brents and pintails. Look across deeper water for the pale neck of a great crested grebe. Try March for its cheek ruff. Compare the heads of black-headed gulls in June and December. In the green Companion, **C** opens the calendar, **G** finds your last sighting and **B** shows field notes and seasonal model studies.
 
+### The colours of Northey
+
+Try the southern creeks around Northey on **15 August 2026 at noon BST**. Scan the upper bank for lilac sea-lavender and the gold centres of sea asters. Follow the green down towards bare mud to find low glasswort and taller cord-grass. Compare October for the red flush, then winter for pale grass and silver purslane. Match water levels when comparing dates. [Planting notes and test viewpoint](../coast/upper/habitats.md#first-live-planting-pass)
+
 ### Two birds from one rooftop
 
 Try **11 December 2026 at noon GMT** from the Hythe berth. In the test scene the telescope picked up a mallard about 120 m away on 033° and an oystercatcher farther out on 027° at about 215 m. Scan either side as the birds move. Open the Companion with **G** after a sighting and use **B** for the model studies. Try another tide to see how the feeding edge shifts.
@@ -245,6 +249,6 @@ At 08:35, look to starboard between the pontoon and the first red buoy. The twin
 
 - **intertidal.gd** builds a seeded 800 × 240 m strip at 0.625 m spacing. It adds raised shelves and branching creeks to the lab terrain and fades back to the original grid at the margins and in the deep fairway. The small channels are invented for the scene. The chart, depth reading, grounding check, shore mesh and water shader all sample this bed. Currents still come from the original 20 m flow fields.
 - **view/marsh.gdshader** shades wet silt, cut faces, shell drifts and turf. Exposed clay retains more sheen on a falling tide. The small silver pools use an angle-dependent sky approximation. They are surface detail with no extra navigable depth or drainage simulation.
-- **view/strand.gd** plants salt grass and samphire in patches and scatters flints. A contact texture darkens the ground beneath tufts and adds wet hollows around stones. The detailed clumps give way to fewer blades at a distance.
+- **view/strand.gd** streams six seasonal saltmarsh plants on the regional map. The smaller Fleet trial keeps its original grass, samphire and flints. A contact texture darkens the ground beneath tufts and adds wet hollows around stones. The detailed clumps give way to fewer blades at a distance.
 
 Run `godot --headless --path game --script tests/shore_test.gd` to check the grid edges, fairway and flooding of the first bank.

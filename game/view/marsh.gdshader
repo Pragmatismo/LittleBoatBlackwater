@@ -6,6 +6,8 @@ uniform vec3 moon_dir;
 uniform float moon_power;
 uniform sampler2D grain : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D imprint : filter_linear_mipmap, repeat_disable;
+uniform sampler2D canopy : filter_linear_mipmap, repeat_disable;
+uniform vec4 marsh_season;
 uniform float level;
 uniform float ebb;
 varying vec3 world;
@@ -73,6 +75,18 @@ void fragment(){
     soil += vec3(.254,.231,.203)*flecks*fine*(.25+.75*shell);
     float turf = smoothstep(.62,1.1,h+.9*(patch-.5)+.55*(lace-.5)-.58*shell)*(1.-bank);
     vec3 grass = mix(vec3(.064,.125,.069),vec3(.37,.347,.112),smoothstep(.28,.79,bed));
+    if(regional){
+        vec4 stands = texture(canopy,(p+vec2(lace,crumbs)*2.-1.)/vec2(12000.,8000.));
+        vec3 glass = mix(vec3(.18,.26,.048),vec3(.36,.065,.026),marsh_season.y);
+        vec3 blades = mix(vec3(.32,.23,.119),vec3(.17,.217,.056),marsh_season.z);
+        vec3 flowers = mix(blades,vec3(.38,.25,.48),marsh_season.w*.52);
+        stands.r *= marsh_season.x;
+        float cover = dot(stands,vec4(1.));
+        vec3 mat = (glass*stands.r+blades*stands.g+vec3(.199,.255,.148)*stands.b+flowers*stands.a)/max(.001,cover);
+        float colony = smoothstep(.04,.78,cover*(.56+lace*.9));
+        turf = mix(turf*smoothstep(1.73,2.67,h),1.-bank,colony);
+        grass = mix(grass,mat,colony);
+    }
     soil = mix(soil,grass*(.43+.73*crumbs+.44*grit),turf);
     // The thin films have a broken sheen, the pools return a smoother sky.
     soil *= 1.-.58*contact.g-.15*contact.r;

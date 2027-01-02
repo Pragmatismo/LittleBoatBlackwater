@@ -2,6 +2,7 @@
 ## small details around the bend cost no draw calls from the launch.
 extends RefCounted
 
+var marsh := preload("res://view/saltmarsh.gd").new()
 const ShaderAsset = preload("res://view/strand.gdshader")
 const PLANTS = ["315337","597534","264937","48703b","6c8038","526b3a"]
 const GRASS = ["7b803e","6f833f","58683c","889059","9b8849"]
@@ -32,6 +33,7 @@ func install(view):
     meshes = [tuft(false),tuft(true),pebble()]
     distant = [simplified(meshes[0]),simplified(meshes[1])]
     if view.water.regional:
+        marsh.install(view)
         var blank := Image.create(1,1,false,Image.FORMAT_RG8)
         blank.fill(Color.BLACK)
         view.ground.set_shader_parameter("imprint",ImageTexture.create_from_image(blank))
@@ -136,6 +138,7 @@ func scatter(tile: Vector2, water):
         if base<-.94 or base>2.78: continue
         var colony := cover.get_noise_2dv(centre)
         var plants := base>.29 and i<277
+        if plants and water.regional and marsh.cell(centre)!=0: continue
         if plants and colony<-.22: continue
         if not plants and (base>1.1 or i%3==0): continue
         var kind := (1 if rng.randf()<.46 else 0) if plants else 2
@@ -149,6 +152,7 @@ func scatter(tile: Vector2, water):
             var t := float(j)/count
             var p := centre+Vector2.RIGHT.rotated(j*2.4)*radius*sqrt(t)*2.55*Vector2(1.36,.79)
             var h: float = water.bottom(p)
+            if plants and water.regional and marsh.cell(p)!=0: continue
             if plants and (h<.28 or absf(h-base)>.38): continue
             var scale := radius*rng.randf_range(.78,1.18)*(1.-.65*t)
             var y := scale*rng.randf_range(.48,.88)
@@ -191,10 +195,16 @@ func section(view, list: Array, mesh: Mesh, near_m: float, far_m: float):
 # Reuse the Fleet clumps in a small window. Keep seeded patches fixed in the
 # world. Generate at most one new cell per frame when cruising.
 var patches := {}
+var magnified := false
 var pending: Array[Vector2i] = []
 var previous := Vector2i(-999,-999)
 
 func follow(view, p: Vector2):
+    marsh.update(view)
+    if magnified!=view.aboard.binoculars:
+        magnified = view.aboard.binoculars
+        for patch in patches.values():
+            if patch.has_meta("colony_start"): focus_plants(patch)
     var cell := Vector2i((p/40.).floor())
     if cell!=previous:
         previous=cell
@@ -216,3 +226,43 @@ func follow(view, p: Vector2):
     rng.seed=hash(key)
     scatter(Vector2(key)*40,view.water)
     batch(group)
+    var stands := salt_colonies(Vector2(key)*40,view.water)
+    if not stands.is_empty():
+        group.set_meta("colony_start",group.get_child_count())
+        for k in stands:
+            section(group,stands[k],marsh.close[k],0,66)
+            section(group,stands[k],marsh.far[k],66,184)
+        if magnified: focus_plants(group)
+
+# Keep the same placements on both sides of the detail change.
+func focus_plants(group: Node3D):
+    var limit := 128. if magnified else 66.
+    for i in range(group.get_meta("colony_start"),group.get_child_count(),2):
+        group.get_child(i).visibility_range_end = limit
+        group.get_child(i+1).visibility_range_begin = limit
+
+func salt_colonies(tile: Vector2,water) -> Dictionary:
+    var stands := {}
+    for z in 10:
+        for x in 10:
+            var origin_m := tile+Vector2(x,z)*4.
+            var code := marsh.cell(origin_m)
+            var k := (code&7)-1
+            if k<0 or k>=6: continue
+            var density := (code>>3)/31.
+            rng.seed = hash(Vector2i(origin_m))
+            for i in ceili(4.*density):
+                var centre := origin_m+Vector2(rng.randf(),rng.randf())*4.
+                var phase := rng.randf()*TAU
+                for j in 5:
+                    var p := centre+Vector2.from_angle(phase+j*2.4)*sqrt(j)*.43
+                    if (marsh.cell(p)&7)!=k+1: continue
+                    var h: float = water.bottom(p)
+                    if h<.7 or h>2.92 or water.margin.blocks(p): continue
+                    var radius: float = marsh.WIDTH[k]*rng.randf_range(.87,1.57)
+                    var height_m: float = marsh.HEIGHT[k]*rng.randf_range(.74,1.23)
+                    var size := Vector3(radius,height_m,radius*rng.randf_range(.73,1.))
+                    var pose := Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled_local(size),Vector3(p.x,h-.018,p.y))
+                    if not stands.has(k): stands[k]=[]
+                    stands[k].append([pose,Color.WHITE*rng.randf_range(.73,1.)])
+    return stands

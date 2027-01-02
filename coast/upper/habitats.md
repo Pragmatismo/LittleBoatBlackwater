@@ -35,3 +35,26 @@ From the repository root run `python3 coast/upper/habitats.py` with Godot 4, Num
 For every quarter-hour of UTC 2026 use the game's [astronomical Osea level](../../lab/tide/README.md). Count the samples strictly above both the regional bed and the [connecting sill](../../lab/stream/README.md). A closed sill gives zero. Divide by 35,040 for fraction of time. A value of 3,504 means 10% of sampled time, which could be distributed across many tides. It says nothing about the length of each visit. The 2%, 10%, 25% and 90% breaks aid visual comparison only.
 
 Limitations include 5 cm sill quantisation, the regional bed in place of the finer Hythe inset, mixed survey dates and one common tidal surface. No surge, run-up, ponding, rainfall, salinity or sediment estimate. Compare with current habitat surveys before treating a boundary as real. For the [original data, credits and licences](README.md#inputs) see the mapping notes. The derived spatial layer follows the existing ODbL terms. Not for navigation.
+
+## First live planting pass
+
+Run `python3 coast/upper/flora.py` from the root after rebuilding wet.png or changing the [plant calendar](../../book/data/flora.psv). Then run `godot --headless --path game --script tests/saltmarsh_test.gd`. The game reads the baked files directly. No Python or survey download is needed to play.
+
+The [bake](flora.py) uses the connected portion of the 2026 grid across the whole upper estuary. It excludes steep cells, known structures, paths, defence lines, lakes and roads. One fixed noise field breaks up the outer edge and others bias neighbouring plants towards the same species. All cutoffs are design values. The outer limit of 31.5% connected time and soft division near 14.8% aim to leave extensive open mud. These are not physiological limits. Current water level does not redraw the colonies.
+
+* **flora.bin** holds one gzip-compressed byte per 4 m cell. Low bits 0, 1–6 and 7 mean fallback cover, a plant in the order below, and a reserved gap respectively. Upper five bits give clump density.
+* **canopy.bin** averages the same stands over 8 m into glasswort, grasses, purslane and flowering cover. It gives the bank colour beyond mesh range. These two derived layers follow the spatial data terms in [Inputs](README.md#inputs).
+* **flora.json** copies the four seasonal channels in the research order. The game interpolates around mid-month using the local civil calendar. Annual glasswort also has an illustrative September–October blush. Brown blades and spent heads can persist as green cover falls.
+
+| Plant | First cue to inspect |
+|---|---|
+| Annual glasswort | Low branched shoots, autumn colour, gaps after dieback |
+| Common cord-grass | Tall upright blades and pale seed spikes |
+| Common saltmarsh-grass | Short splayed tufts |
+| Sea purslane | Silver-green cushions with paired leaves |
+| Common sea-lavender | Broad low leaves and branching lilac sprays |
+| Sea aster | Later violet rays with gold discs and pale spent heads |
+
+[Regional streaming](../../game/view/strand.gd) builds at most one new 40 m tile per frame. Detailed and sparse [models](../../game/view/saltmarsh.gd) share roots. The telescope raises the detail transition from 66 to 128 m. Tile bounds affect the exact switch. Existing birds still use their own habitat rules. No feeding, nesting, sediment transport or succession is inferred from these stands.
+
+**Check from the water.** The model samples near game X 3898, Z 3578 put all six types within about 50 m, mostly west and southwest. This is a development viewpoint in the Southey Creek area. On 15 August 2026 at noon BST the test clock returned roughly 0.62 m ODN here. Compare with February and October at similar heights. Verify sightlines, performance through the telescope, patches crossing hard surfaces and the transition to distant cover before tuning the bake.

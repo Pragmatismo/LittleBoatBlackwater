@@ -1,6 +1,6 @@
 # Little Boat in the Blackwater · Development roadmap
 
-**Next up** — review the Northey and Mundon habitat candidates against seasonal photographs before implementing plants. Keep the two winter flight checks on the sailing list. Nineteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
+**Next up** — review the Northey and Mundon habitat candidates and first planting pass against seasonal photographs. Keep the two winter flight checks on the sailing list. Nineteen species now follow the calendar. The sunlight and power pass is in place. Keep the visual checks below for the next sail. The map register lets us improve individual reaches as we work on them.
 
 1. [Atmospherics](#atmospherics) · water, waves, weather and power
 2. [Mapping](#mapping) · bed evidence and shoreline detail
@@ -193,7 +193,8 @@ Numbers match the [tidal exposure map and habitat notes](coast/upper/habitats.md
 
 - [x] Assemble [botanical research](book/research/flora.md) and preliminary seasonal curves for 24 plants and groups.
 - [x] Screen the regional grid against a year of astronomical tides and annotate [15 reaches](coast/upper/habitats.md).
-- [ ] Verify substrate, wall management, restoration footprint and plant identity at Northey and Mundon. Review provisional curves against February, June, September and November views before building the first patch.
+- [x] Stream [six seasonal saltmarsh plants](coast/upper/habitats.md#first-live-planting-pass) from the regional exposure grid with shared telescope placements and wind response.
+- [ ] Verify substrate, wall management, restoration footprint and plant identity at Northey and Mundon. Review provisional curves against February, June, September and November views before tuning the distribution.
 - [ ] Compare the same mudbank, saltmarsh edge and sea wall in June and winter. Match plant patches to height and flooding, and check bird habitat against them.
 
 ### Waterside history and field notes
